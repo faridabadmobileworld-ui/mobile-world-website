@@ -14,6 +14,7 @@ import { modelListing } from '@/lib/commerce/model';
 import { comparisonHref } from '@/lib/commerce/comparison';
 import { ShareChoice } from './commerce/ShareChoice';
 import { AddSelection } from './commerce/ShoppingControls';
+import { onlineOrderingEnabled } from '@/lib/commerce/availability';
 
 const noPrices: ReferencePrice[] = [];
 const mainFeatures = ['spec_016','spec_022','spec_032','spec_046','spec_049'];
@@ -107,8 +108,8 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
           {price ? <><strong className="mp-price-amount">{rupees(price.amount)}</strong>
             <p>{preference} · <time dateTime={price.checkedAt}>{new Intl.DateTimeFormat('hi-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date(price.checkedAt+'T12:00:00+05:30'))}</time> को जाँचा गया।</p></> :
             <p>इस पसंद का official India price अभी उपलब्ध नहीं है।</p>}
-          <p>Mobile World दुकान का दाम और stock आपकी request पर confirm करेगा।</p>
-          <AddSelection key={lineKey(choice)} name={name} choice={choice}/>
+          <p>दुकान का मौजूदा दाम और stock जानने के लिए Mobile World से पूछिए।</p>
+          {onlineOrderingEnabled && <AddSelection key={lineKey(choice)} name={name} choice={choice}/>}
           <ShareChoice key={href} href={href} name={name}/>
         </section>
         <div className="mp-enquiry"><MotionHeading as="h2">इस model के बारे में पूछिए</MotionHeading><p>अपनी पसंद दुकान को भेजिए। Colour और stock की पुष्टि हमारी team से होगी।</p><div className="btns"><a className="btn btn-w" href={enquiry} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> WhatsApp पर पूछिए</a><a className="btn btn-o" href={shop.phone.tel}>दुकान पर call कीजिए</a></div></div>

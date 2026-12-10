@@ -2,7 +2,7 @@ export const categoryGuides = {
   smartphones: {
     title: 'Mobile Phones in Jawahar Colony, NIT Faridabad', heading: 'अपना अगला phone, समझकर चुनिए।',
     description: 'Mobile World, Jawahar Colony में smartphones देखिए। Brand, इस्तेमाल और पसंद के अनुसार models समझिए; exchange, EMI और दुकान का रास्ता जानिए।',
-    intro: 'Camera, रोज़ की apps, पढ़ाई या काम—phone चुनने की शुरुआत आपकी ज़रूरत से होती है। Mobile World पर अपनी पसंद के brands और models देखिए, shortlist बनाइए और दुकान आने से पहले उपलब्धता पूछ लीजिए।',
+    intro: 'Camera, रोज़ की apps, पढ़ाई या काम—phone चुनने की शुरुआत आपकी ज़रूरत से होती है। Mobile World पर अपनी पसंद के brands और models की तुलना कीजिए और दुकान आने से पहले उपलब्धता पूछ लीजिए।',
     points: ['Camera के लिए photo और video samples साथ में देखिए; केवल megapixels से फैसला नहीं होता।', 'Storage में आपकी photos, videos और apps के लिए जगह होनी चाहिए। RAM और storage अलग चीज़ें हैं।', 'Display, weight और grip को दुकान पर हाथ में लेकर समझिए। उपलब्ध demo की पुष्टि पहले कर लीजिए।', 'Software updates की घोषित अवधि launch से गिनी जाती है; model और region की policy देखिए।'],
     faq: [['क्या website की list live stock है?', 'यह product guide है। Colour, RAM/storage और दुकान पर मौजूद stock की पुष्टि team से कीजिए।'], ['पुराना phone exchange हो सकता है?', 'दुकान पर phone की condition और जाँच के बाद exchange value बताई जाती है। आने से पहले backup और accounts की तैयारी समझ लीजिए।'], ['Warranty कौन देता है?', 'Warranty संबंधित brand की terms के अनुसार होती है। Mobile World की team खरीदारी के बाद जानकारी और मार्गदर्शन में मदद करती है।']],
   },

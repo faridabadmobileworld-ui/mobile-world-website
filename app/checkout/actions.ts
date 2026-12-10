@@ -1,9 +1,13 @@
 'use server';
 import { headers } from 'next/headers';
+import { onlineOrderingEnabled } from '@/lib/commerce/availability';
 import { customerDecision, customerOrders, placeRequest, ShoppingError } from '@/lib/commerce/orders';
 import type { Contact, Line, Receipt } from '@/lib/commerce/core';
 
 async function result<T>(work: () => Promise<T>) {
+  if (!onlineOrderingEnabled) {
+    return { ok: false as const, message: 'Website पर online orders अभी बंद हैं। सहायता के लिए दुकान से संपर्क कीजिए।' };
+  }
   try { return { ok: true as const, value: await work() }; }
   catch (e) { return { ok: false as const, message: e instanceof ShoppingError ? e.message : 'दुकान से connection नहीं बन सका। कुछ देर बाद फिर कोशिश कीजिए।' }; }
 }

@@ -5,6 +5,7 @@ import { IconArrow } from "./Icons";
 import { categorySearchAliases } from "@/data/search";
 
 import { AddSelection } from './commerce/ShoppingControls';
+import { onlineOrderingEnabled } from '@/lib/commerce/availability';
 
 export function ProductCard({ item, badge }: { item: Item; badge?: string }) {
   return (
@@ -32,7 +33,7 @@ export function ProductCard({ item, badge }: { item: Item; badge?: string }) {
         <div className="pc-f"><span className="ask">जानकारी पूछिए <IconArrow /></span></div>
       </div>
       </a>
-      <AddSelection name={item.title} choice={{productId:item.id,variant:"",colour:""}} category/>
+      {onlineOrderingEnabled && <AddSelection name={item.title} choice={{productId:item.id,variant:"",colour:""}} category/>}
     </article>
   );
 }

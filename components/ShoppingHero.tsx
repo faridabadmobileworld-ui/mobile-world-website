@@ -77,11 +77,11 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
                 <p className="campaign-description">{slide.body}</p>
                 <div className="campaign-actions">
                   <Link className="shopping-primary" href={slide.href}>{slide.cta}<IconArrow /></Link>
-                  <a className="shopping-secondary" href={slideEnquiry(slide.topic)} target="_blank" rel="noopener noreferrer">
+                  {slide.id !== "diwali" && <a className="shopping-secondary" href={slideEnquiry(slide.topic)} target="_blank" rel="noopener noreferrer">
                     <IconWhatsApp /> WhatsApp पर पूछिए
-                  </a>
+                  </a>}
                 </div>
-                <p className="campaign-note">{slide.detail}</p>
+                {slide.detail && <p className="campaign-note">{slide.detail}</p>}
               </div>
             </div>
           </div>

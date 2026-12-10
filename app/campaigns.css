@@ -60,15 +60,19 @@
 .festival-copy>p:not(.shopping-overline){font-size:14px;line-height:1.9;color:var(--ink-2);margin:0 0 16px}
 .festival-copy .mw-text-link{font-size:13px}
 .festival-terms{font-size:11px;line-height:1.8;color:#6b7280;margin-top:14px}
-.campaign-social{padding:35px 0 55px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.1fr;gap:45px;align-items:center}
-.campaign-social h2{font-size:30px;line-height:1.5;margin:10px 0 15px}
-.campaign-social p:not(.shopping-overline){font-size:14px;line-height:1.9;color:var(--ink-2);margin:0}
-.campaign-social-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
-.campaign-social-links a{min-width:0;display:flex;align-items:center;gap:12px;padding:21px 0;border-bottom:1px solid var(--line)}
-.campaign-social-links a>svg:first-child{color:var(--brand);width:24px;height:24px;flex:none}
-.campaign-social-links a>svg:last-child{width:15px;height:15px;margin-left:auto;flex:none}
-.campaign-social-links b{display:block;font-size:13px;font-weight:650;line-height:1.6}
-.campaign-social-links small{display:block;font-size:10px;line-height:1.8;color:#69717b;margin-top:3px}
+.campaign-social {
+  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:32px; align-items:center;
+  margin-top:clamp(16px,3vw,32px); padding:clamp(18px,3vw,36px);
+  border:1px solid #ecd7cc; border-inline-start:4px solid var(--brand); border-radius:16px;
+  background:linear-gradient(110deg,#fff3e9,#fffafa);
+}
+.campaign-social h2{font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.4;margin:0 0 8px}
+.campaign-social p{font-size:1rem;line-height:1.7;color:var(--ink-2);margin:0}
+.campaign-social-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.campaign-social-links a{min-width:0;min-height:48px;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #ded0ca;border-radius:9px;background:#fff}
+.campaign-social-links a:hover,.campaign-social-links a:focus-visible{border-color:var(--brand);color:var(--brand)}
+.campaign-social-links svg{color:var(--brand);width:22px;height:22px;flex:none}
+.campaign-social-links b{font-size:.9375rem;font-weight:650;line-height:1.4}
 .reader[data-product-guide="true"] .rmedia{aspect-ratio:16/8;background:#fff;border-radius:8px;box-shadow:none}
 .reader[data-product-guide="true"] .rmedia::after{display:none}
 .reader[data-product-guide="true"] .rmedia img.ph-img{object-fit:contain;padding:24px;transform:none!important}
@@ -120,14 +124,10 @@
   .festival-copy h3{font-size:23px}
   .festival-copy>p:not(.shopping-overline){font-size:13px}
   .festival-terms{font-size:10px}
-  .campaign-social{grid-template-columns:1fr;gap:15px;padding:30px 0 40px}
-  .campaign-social h2{font-size:26px}
-  .campaign-social-links{gap:0 16px}
-  .campaign-social-links a{gap:8px}
-  .campaign-social-links b{font-size:11px}
-  .campaign-social-links small{font-size:9px}
-  .campaign-social-links a>svg:first-child{width:20px;height:20px}
-  .campaign-social-links a>svg:last-child{display:none}
+  .campaign-social{grid-template-columns:1fr;gap:16px}
+  .campaign-social-links{gap:8px}
+  .campaign-social-links a{gap:8px;padding-inline:8px}
+  .campaign-social-links b{font-size:.875rem}
   .reader[data-product-guide="true"] .rtitle{font-size:27px}
   .reader[data-product-guide="true"] .rmedia{aspect-ratio:4/3}
   .reader[data-product-guide="true"] .rmedia img.ph-img{padding:15px}

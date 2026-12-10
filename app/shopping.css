@@ -115,7 +115,10 @@
   .ec-header-shopping .ec-nav-link>span:last-child:not(.ec-nav-symbol) { display:none; }
   .ec-header-shopping { gap:2px; }
 }
-@media (max-width:999px) { .mbar { grid-template-columns:repeat(5,minmax(0,1fr)); } .mbar .ec-nav-mobile { flex-direction:column; gap:3px; } }
+@media (max-width:999px) {
+  .mbar { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); }
+  .mbar .ec-nav-mobile { flex-direction:column; gap:3px; }
+}
 @media (max-width:760px) {
   .ec-header-shopping { display:none; }
   .ec-page { padding-block:22px 40px; }

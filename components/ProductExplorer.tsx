@@ -13,6 +13,7 @@ import { ProductCard } from "./ProductCard";
 import { IconArrow, IconWhatsApp, IconSearch } from "./Icons";
 
 import { useBasket, updateBasket } from './commerce/basket';
+import { onlineOrderingEnabled } from '@/lib/commerce/availability';
 import { defaultChoice, findChoice } from '@/lib/commerce/discovery';
 import { lineKey, type Choice, type Listing } from '@/lib/commerce/core';
 import { comparisonHref } from '@/lib/commerce/comparison';
@@ -47,7 +48,7 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
   const modelIds = new Set([...phoneModels.map(p => p.id), ...listings.map(p => p.id)]);
   const ids = shared !== null ? (sharedList?.source === shared ? sharedList.ids : shared.split(',')) : favourites;
   const saved = [...new Set(ids)].filter(id => modelIds.has(id));
-  const [onlySaved, setOnlySaved] = useState(params.has("shortlist") || params.get("view") === "shortlist");
+  const [onlySaved, setOnlySaved] = useState(onlineOrderingEnabled && (params.has("shortlist") || params.get("view") === "shortlist"));
   const [selections,setSelections] = useState<Choice[]>([]);
   const compare = selections.map(choice => choice.productId);
   const [compareOpen, setCompareOpen] = useState(false);
@@ -136,7 +137,7 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
       <label className="mw-catalog-search"><span className="sr">Product या brand ढूँढ़िए</span><IconSearch /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Model, brand या सामान का नाम…" type="search" /></label>
       <label><span className="sr">Brand चुनिए</span><select value={brand} onChange={(e) => { trackAction("brand", e.target.value); setBrand(e.target.value); setCategory("all"); }}><option value="all">सभी brands / सामान</option>{phoneBrands.map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}</select></label>
       <label><span className="sr">Models का क्रम</span><select value={sort} onChange={e => setSort(e.target.value)}><option value="relevance">सुझाया गया क्रम</option><option value="name">Model का नाम · A–Z</option><option value="price">सबसे कम दर्ज India reference पहले</option></select></label>
-      <button className={`mw-filter ${onlySaved ? "active" : ""}`} type="button" aria-pressed={onlySaved} onClick={() => {setOnlySaved(!onlySaved);setCategory("all");setQuery("");setBrand("all");}}>♡ मेरी Favourites <span>{saved.length}</span></button>
+      {onlineOrderingEnabled && <button className={`mw-filter ${onlySaved ? "active" : ""}`} type="button" aria-pressed={onlySaved} onClick={() => {setOnlySaved(!onlySaved);setCategory("all");setQuery("");setBrand("all");}}>♡ मेरी Favourites <span>{saved.length}</span></button>}
     </div>
     <div className="mw-filter-row" aria-label="Product category"><button type="button" className={`mw-filter ${category === "all" ? "active" : ""}`} aria-pressed={category === "all"} onClick={() => chooseCategory("all")}>सभी products</button>{categories.map((c) => <button type="button" key={c.slug} className={`mw-filter ${category === c.slug ? "active" : ""}`} aria-pressed={category === c.slug} onClick={() => chooseCategory(c.slug)}>{c.label}</button>)}</div>
     <p className="mw-small mw-catalog-note" role="status">{results.length} phone results · {generic.length} अन्य products। दुकान का दाम और stock Mobile World से confirm होगा।</p>
@@ -155,7 +156,7 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
         const track = () => trackAction("product", modelDisplayName(p));
         return <article className={`mw-model-card${p.imageKind === "creative" ? " mw-model-creative" : ""}`} key={p.id}>
           <div className="mw-model-media">
-            <button type="button" className="mw-save" onClick={() => toggleSaved(p.id)} aria-label={`${modelDisplayName(p)} ${saved.includes(p.id) ? "shortlist से हटाइए" : "shortlist में रखिए"}`} aria-pressed={saved.includes(p.id)}>{saved.includes(p.id) ? "♥" : "♡"}</button>
+            {onlineOrderingEnabled && <button type="button" className="mw-save" onClick={() => toggleSaved(p.id)} aria-label={`${modelDisplayName(p)} ${saved.includes(p.id) ? "shortlist से हटाइए" : "shortlist में रखिए"}`} aria-pressed={saved.includes(p.id)}>{saved.includes(p.id) ? "♥" : "♡"}</button>}
             <a className="mw-image-button" href={href} onClick={track} aria-label={modelDisplayName(p) + (fullSpecs ? " की पूरी specifications" : " की guide खोलिए")}>
               <Image src={p.image} alt={p.imageAlt} width={700} height={520} sizes="(max-width:700px) 90vw, 380px" />
             </a>

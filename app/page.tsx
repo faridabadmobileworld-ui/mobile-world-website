@@ -8,7 +8,7 @@ import { HomeProductVideo } from "@/components/HomeProductVideo";
 import { ShoppingCategories } from "@/components/ShoppingCategories";
 import { HomeBody } from "@/components/HomeBody";
 import { LatestPost } from "@/components/LatestPost";
-import { CampaignSocial, FestivalHighlights } from "@/components/CampaignHighlights";
+import { DiwaliWinners, FestivalHighlights } from "@/components/CampaignHighlights";
 import { FestivalFlightScene } from "./FestivalFrame";
 import { SpinWheel } from "./SpinWheel";
 import { CurrentOffers } from "./CurrentOffers";
@@ -27,6 +27,7 @@ export default async function Home() {
 
       <ShoppingHero hiddenCampaigns={[...(!live("diwali") ? ["diwali"] : []), ...(!live("gifts") ? ["gifts"] : [])]} />
       <div className="wrap shopping-home">
+        <DiwaliWinners />
         <ShoppingCategories />
         <HomeBody current="/" section="discovery" />
         <CurrentOffers settings={campaigns} />
@@ -59,7 +60,6 @@ export default async function Home() {
         <FestivalHighlights settings={campaigns} />
         <LatestPost />
         <HomeBody current="/" section="details" />
-        <CampaignSocial />
       </div>
     </>
   );

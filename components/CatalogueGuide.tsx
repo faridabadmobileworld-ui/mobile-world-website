@@ -7,6 +7,7 @@ import { modelDisplayName, modelEnquiry, type PhoneModel } from '@/data/catalog'
 import { MotionHeading } from './MotionHeading';
 import { IconArrow, IconWhatsApp } from './Icons';
 import { FavouriteButton } from './commerce/ShoppingControls';
+import { onlineOrderingEnabled } from '@/lib/commerce/availability';
 
 type Props = { model: PhoneModel; isSeries: boolean; source: string; related: { name: string; href: string }[] };
 
@@ -36,7 +37,7 @@ export function CatalogueGuide({ model, isSeries, source, related }: Props) {
       {source && <a className="mw-text-link" href={source} rel="noopener noreferrer" target="_blank">{model.brand} की product जानकारी देखिए ↗</a>}
       <div className="mp-enquiry"><MotionHeading as="h2">{isSeries ? 'इस series के models पूछिए' : 'इस model के बारे में पूछिए'}</MotionHeading>
         <div className="btns"><a className="btn btn-w" href={modelEnquiry([model])} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> WhatsApp पर पूछिए</a>
-          <FavouriteButton productId={model.id} name={name}/></div>
+          {onlineOrderingEnabled && <FavouriteButton productId={model.id} name={name}/>}</div>
       </div>
       <Link className="mw-text-link" href={brandPath}>{model.brand} का catalogue देखिए <IconArrow /></Link>
     </div>

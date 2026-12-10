@@ -12,12 +12,12 @@ export const primaryCategories = primaryCategorySlugs
 export const shoppingSlides = [
   {
     id: "diwali", label: "Diwali", eyebrow: "MOBILE WORLD · DIWALI 2026",
-    heading: "इस Diwali,\nख़ुशियाँ घर लाइए।",
-    body: "माँ वैष्णो देवी यात्रा और घर के gifts वाली हमारी Diwali campaign की जानकारी लीजिए। आपकी ख़ुशियों में हमारा भी एक छोटा सा हिस्सा।",
+    heading: "Diwali के विजेताओं का\nऐलान बहुत जल्द।",
+    body: "माँ वैष्णो देवी यात्रा और Diwali gifts के विजेताओं की ख़बर हमारे official social media channels पर मिलेगी।",
     image: "/images/mw-diwali-2026.webp",
     alt: "Diwali campaign artwork: माँ वैष्णो देवी, helicopter यात्रा, Fridge, Washing Machine, TV और Oven",
-    theme: "festive", detail: "Campaign की eligibility और शर्तें दुकान से जानिए।",
-    cta: "Diwali की जानकारी", href: "#festival-highlights", topic: "Diwali campaign, भागीदारी और prizes की शर्तों",
+    theme: "festive", detail: "",
+    cta: "हमारे social channels देखिए", href: "#diwali-winners",
   },
   {
     id: "everything", label: "सभी Products", eyebrow: "MOBILE WORLD · आपकी अपनी दुकान",
