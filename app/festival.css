@@ -1,20 +1,197 @@
-:root{--festival-gutter:56px;--festival-crown-height:128px;--festival-gold:#b7863d;--festival-wine:#802832;--festival-cream:#fffbf3}
-body.festival-site{padding-inline:var(--festival-gutter);padding-top:var(--festival-crown-height);background:var(--festival-cream)}
-.festival-rail{position:fixed;inset-block:0;width:var(--festival-gutter);z-index:61;pointer-events:none;background-image:url('/festival-v2/garland-side.webp'),linear-gradient(90deg,#8a2c12,#edc27450,#fff6e100);background-size:calc(var(--festival-gutter)*3.4) auto,100% 100%;background-position:center top;background-repeat:repeat-y,no-repeat;filter:drop-shadow(2px 0 5px #54331530);transform-origin:top center}
-.festival-rail-left{left:0}.festival-rail-right{right:0;transform:scaleX(-1)}
-.festival-crown{position:fixed;inset:0 0 auto;height:var(--festival-crown-height);background:transparent url('/festival-v2/garland-top.webp') repeat-x center -12px / 520px auto;z-index:62;pointer-events:none;filter:drop-shadow(0 4px 3px #75481316)}
-.festival-site .shopping-header,.festival-site .shopping-nav{position:relative;top:auto}
-.festival-site main[id],.festival-site main [id]{scroll-margin-top:calc(var(--festival-crown-height) + 16px)}
-.festival-greeting{min-height:49px;display:flex;align-items:center;justify-content:center;gap:16px;padding:3px 22px 9px;color:#772732;border-bottom:1px solid #ecdabb;background:#fffbf3}.festival-greeting p{font-size:13px;font-weight:600;line-height:1.7;margin:0}.festival-eyebrow{font-family:var(--font-inter),sans-serif;font-size:9px;letter-spacing:.17em;margin-right:17px;color:#805728}.festival-motion{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;border:1px solid #decba9;border-radius:30px;padding:7px 11px;background:#fffaf1;color:#694934;font-size:10px;cursor:pointer;flex-shrink:0}.festival-motion svg{width:12px;height:12px}.festival-motion:focus-visible{outline:3px solid #802832;outline-offset:3px}.festival-diya{position:relative;display:block;width:24px;height:10px;margin-top:14px;border-radius:2px 2px 18px 18px;background:linear-gradient(#d39138,#985124);flex-shrink:0}.festival-diya i{position:absolute;width:8px;height:15px;left:8px;bottom:9px;border-radius:90% 10% 70% 30%;background:linear-gradient(#e67819,#ffca4b,#fff6ce);transform:rotate(-20deg);transform-origin:bottom center}
-.festival-flight-scene{position:relative;isolation:isolate;min-height:330px;margin:0 0 60px;border-radius:22px;overflow:hidden;background:#073247;box-shadow:0 15px 42px #172b351c}.festival-flight-landscape{object-fit:cover;object-position:right center;z-index:-2}.festival-flight-scene:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#05283cd9,#05283c15 58%,transparent);z-index:-1}.festival-flight-copy{position:relative;z-index:2;padding:58px 44px;max-width:42%;color:#fff5df}.festival-flight-copy p{font-size:10px;letter-spacing:.16em;color:#edc58c;margin:0 0 18px}.festival-flight-copy h2{font-size:clamp(24px,3vw,40px);font-weight:450;line-height:1.5;letter-spacing:-.02em;margin:0 0 25px}.festival-flight-copy h2 span{color:#f1d5a5}.festival-flight-copy a{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:650;color:#fff1d7;text-decoration:none;border-bottom:1px solid #d8ba8566;padding-bottom:8px}.festival-flight-copy svg{width:16px;height:16px}.festival-flight{position:absolute;left:45%;top:35px;width:34%;max-width:400px;z-index:1;pointer-events:none;transform:translate3d(var(--flight-x,0),var(--flight-y,0),0) rotate(var(--flight-tilt,0deg));will-change:transform;filter:drop-shadow(0 25px 18px #0006)}.festival-flight-body{position:relative;transform-origin:50% 55%}.festival-flight img{display:block;width:100%;height:auto}.festival-beacon{position:absolute;top:33%;left:46%;width:3px;height:3px;background:#fffbd3;border-radius:50%;box-shadow:0 0 10px 4px #fff8bc80}.festival-scene-note{position:absolute;right:22px;bottom:17px;font-size:8px;letter-spacing:.17em;color:#ffedcaaa}
-.festival-site .ann{background:#6c2530}.festival-site .shopping-nav{border-bottom-color:#e8daca}.festival-site .campaign-hero,.festival-site .campaign-controls{background:var(--festival-cream)}.festival-site .shopping-section-heading h2{color:#382d29}.festival-site .shopping-category,.festival-site .mw-model,.festival-site .mw-featured,.festival-site .mw-guide,.festival-site .mw-latest-link,.festival-site .festival-card{border-color:#e9dfd0}.festival-site .mw-footer{background:#fff7e8;border-top-color:#ddc79d}.festival-site .mbar{left:var(--festival-gutter);right:var(--festival-gutter);width:auto}.festival-site .mw-compare-tray{max-width:calc(100vw - 2*var(--festival-gutter) - 20px)}.festival-site .phv-stage,.festival-site .jrn-hero .jrn-stage{width:100%;max-width:100%;margin-inline:0!important}
-@media(prefers-reduced-motion:no-preference){.festival-diya i{animation:festival-flame 3.2s ease-in-out infinite alternate}.festival-flight-body{animation:festival-hover 4.5s ease-in-out infinite}.festival-beacon{animation:festival-beacon 2.4s linear infinite}.festival-rail{animation:festival-flowers 7s ease-in-out infinite alternate}.festival-rail-right{animation-delay:-3s}}
-[data-festival-motion='paused'] .festival-diya i,[data-festival-motion='paused'] .festival-flight-body,[data-festival-motion='paused'] .festival-beacon,[data-festival-motion='paused'] .festival-rail{animation-play-state:paused}
-@keyframes festival-flame{to{transform:rotate(-12deg) scaleY(.92);opacity:.85}}@keyframes festival-hover{0%,100%{transform:translate3d(0,6px,0) rotate(-1deg)}50%{transform:translate3d(0,-12px,0) rotate(1deg)}}@keyframes festival-beacon{0%,12%,100%{opacity:.2}6%{opacity:1}}@keyframes festival-flowers{to{background-position:calc(50% + 2px) -5px,center}}
-@media(min-width:1600px){:root{--festival-gutter:70px}}
-@media(max-width:1100px){:root{--festival-gutter:35px}.festival-flight-copy{padding:48px 28px}.festival-flight{left:43%;width:40%;top:55px}}
-@media(max-width:760px){:root{--festival-gutter:18px;--festival-crown-height:76px}.festival-crown{background-size:305px auto;background-position:center -4px}.festival-greeting{min-height:52px;gap:9px;padding:3px 10px 8px;justify-content:space-between}.festival-greeting p{font-size:11px;flex:1}.festival-eyebrow{font-size:8px;display:block;margin:0 0 2px;letter-spacing:.11em}.festival-motion{min-width:44px;min-height:44px;padding:9px}.festival-motion span{display:none}.festival-motion svg{width:15px;height:15px}.festival-diya{width:20px;height:8px}.festival-diya i{width:7px;height:13px;left:7px;bottom:7px}.festival-site .wrap{padding-inline:14px}.festival-flight-scene{min-height:470px;margin-bottom:35px;border-radius:15px}.festival-flight-landscape{object-position:77% center}.festival-flight-scene:after{background:linear-gradient(#052a3de6,#042c3f33 65%,transparent)}.festival-flight-copy{max-width:100%;padding:28px 25px}.festival-flight-copy h2{font-size:27px;margin-bottom:16px}.festival-flight-copy p{font-size:8px;margin-bottom:10px}.festival-flight{left:14%;top:218px;width:76%;max-width:270px}.festival-scene-note{font-size:7px;right:12px;bottom:13px}}
-@media(max-width:370px){.festival-site .shopping-header .logo{font-size:16px;gap:4px}.festival-site .shopping-header .logo i{width:27px;height:27px}.festival-site .shopping-header .wrap{gap:3px}.festival-site .shopping-header .callbtn,.festival-site .shopping-header .wrap>.iconbtn{width:32px;min-width:32px}.festival-site .shopping-category{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.festival-flight{transform:none!important;will-change:auto}}
-@media print{.festival-crown,.festival-rail,.festival-flight-scene,.festival-greeting{display:none}body.festival-site{padding:0}}
-.festival-site .festival-flight-copy h2{color:#fff5df}
+:root {
+  --wedding-wine: #641021;
+  --wedding-gold: #e6bb6a;
+  --wedding-ivory: #fffaf1;
+}
+
+body.wedding-season { background: var(--wedding-ivory); }
+.wedding-season .shopping-header, .wedding-season .shopping-nav { position: relative; top: auto; }
+.wedding-season main [id] { scroll-margin-top: 16px; }
+.wedding-season .phv-stage, .wedding-season .jrn-hero .jrn-stage { width: 100%; max-width: 100%; margin-inline: 0 !important; }
+.wedding-season .ann { background: var(--wedding-wine); color: white; }
+.wedding-season .ann a, .wedding-season .ann .live { color: #fff9ed; }
+.wedding-season .ann .wrap { flex-wrap: wrap; gap: 4px 18px; padding-block: 4px; }
+.wedding-announcement { font-weight: 650; }
+.wedding-season .shopping-nav { border-bottom-color: #dfcba3; }
+.wedding-season .mw-footer { border-top-color: #ddc49d; background: #fff7e9; }
+
+.wedding-masthead {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(166px, 17vw, 245px);
+  padding: 12px 45px 18px;
+  background: #fae8c7;
+  text-align: center;
+}
+.wedding-masthead-art { z-index: -1; object-fit: fill; pointer-events: none; }
+.wedding-masthead-content { display: grid; justify-items: center; max-width: 100%; color: var(--wedding-wine); }
+.wedding-brand { display: inline-flex; gap: 7px; align-items: center; justify-content: center; color: var(--wedding-wine); }
+.wedding-brand img { width: clamp(25px, 3vw, 42px); height: auto; mix-blend-mode: multiply; }
+.wedding-brand strong { font-size: clamp(1.42rem, 2.6vw, 2.65rem); line-height: 1.06; letter-spacing: -.055em; }
+.wedding-brand-line { margin-top: 3px; font-size: clamp(.65rem, .91vw, .91rem); font-weight: 600; }
+.wedding-seal {
+  position: relative;
+  margin-top: 16px;
+  padding: 8px clamp(17px, 3vw, 50px) 7px;
+  background: linear-gradient(120deg, #450b17, #82222d 49%, #4f0a18);
+  border: 3px double #e8ba6e;
+  border-radius: 22px 6px;
+  color: #ffe9a9;
+  box-shadow: 0 4px 9px #591a2038, inset 0 0 0 2px #863924;
+}
+.wedding-seal strong, .wedding-hero-title h2 {
+  font-family: var(--font-wedding), Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+}
+.wedding-seal strong { display: block; font-size: clamp(1.9rem, 3.3vw, 3.85rem); line-height: 1; }
+.wedding-seal > span:last-child { display: block; margin-top: 3px; font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.wedding-rings { position: absolute; left: 50%; top: -10px; width: 32px; height: 13px; transform: translateX(-50%); }
+.wedding-rings::before, .wedding-rings::after {
+  content: ""; position: absolute; top: 0; width: 19px; height: 11px;
+  border: 2px solid #eac264; border-radius: 50%; background: transparent; box-shadow: 0 1px 1px #7f4618;
+}
+.wedding-rings::before { left: 1px; transform: rotate(-25deg); }
+.wedding-rings::after { right: 1px; transform: rotate(25deg); }
+.festival-motion {
+  position: absolute; right: max(8px, env(safe-area-inset-right)); bottom: 7px;
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid #c8a56c; border-radius: 50%; background: #fff7e9eb; color: var(--wedding-wine);
+}
+.festival-motion svg { width: 16px; height: 16px; }
+.wedding-season :is(.festival-motion,.wedding-brand,.wedding-offer-link,.wedding-services a):focus-visible {
+  outline: 3px solid #075fa3; outline-offset: 3px;
+}
+
+.wedding-season .campaign-hero { background: var(--wedding-ivory); }
+.wedding-season .campaign-stage { position: relative; background: #480c1b; }
+.wedding-season .campaign-slide:not(.is-active) { position: absolute; inset: 0; visibility: hidden; }
+.wedding-season .campaign-wedding {
+  display: block; width: 100%; min-height: 0; aspect-ratio: 2.1 / 1; position: relative;
+  background: #540d1d; color: #fff7e6; isolation: isolate;
+}
+.wedding-season .campaign-wedding:not(.is-active) { position: absolute; }
+.campaign-wedding .campaign-art { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; aspect-ratio: auto; }
+.campaign-wedding .campaign-art img { width: 100% !important; max-width: 100%; object-fit: cover; object-position: 50% 46%; }
+.wedding-hero-title {
+  position: absolute; z-index: 1; left: 42%; right: 4%; top: 3.5%;
+  text-align: center; color: #ffe5a0;
+}
+.wedding-hero-title h2 {
+  margin: 0; color: inherit; line-height: .99; font-size: clamp(2.3rem, 7.2vw, 9rem);
+  letter-spacing: -.043em; text-shadow: 0 2px 9px #430715;
+}
+.wedding-hero-title > span {
+  display: inline-block; margin-top: .2em; padding: .05em .9em .1em;
+  font-family: Georgia, serif; font-weight: 700; font-size: clamp(1.05rem, 1.8vw, 2.3rem);
+  line-height: 1.35; background: linear-gradient(100deg,#efd199,#ffeab2,#dfac62);
+  color: #521322; border: 1px solid #b98142; border-radius: 2px 10px;
+}
+.wedding-hero-details { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.wedding-hero-details p {
+  position: absolute; left: 44%; right: 5%; top: 28%; margin: 0 auto;
+  max-width: 37ch; font-size: clamp(.95rem, 1.25vw, 1.65rem); line-height: 1.5; font-weight: 550;
+  color: white; text-align: center; text-wrap: balance; text-shadow: 0 1px 5px #500b1a;
+}
+.wedding-offer-link {
+  pointer-events: auto; position: absolute; right: 4%; bottom: 4%; display: inline-flex; gap: 8px;
+  justify-content: center; align-items: center; min-height: 48px; padding: 10px 19px;
+  color: #4c111b; background: linear-gradient(120deg,#ffe9ae,#edc572); border: 1px solid #b47833;
+  border-radius: 100px; box-shadow: 0 4px 15px #39061444; font-weight: 750; font-size: 1rem;
+}
+.wedding-offer-link:hover { background: #fff1c1; }
+.wedding-offer-link svg { width: 20px; height: 20px; flex: none; }
+
+.wedding-services {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 0 auto;
+  background: #fff9ec; border-block: 1px solid #e7d4b2; color: #502a25;
+}
+.wedding-services a { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 65px; padding: 9px; line-height: 1.4; font-size: .97rem; font-weight: 650; }
+.wedding-services a + a { border-inline-start: 1px solid #eddfc9; }
+.wedding-services a:hover { background: #f9ecd4; }
+.wedding-services svg { width: 25px; height: 25px; flex: none; color: #8b5425; }
+.wedding-services small { display: block; font-size: .8rem; font-weight: 450; color: #634b39; }
+.wedding-season .campaign-controls { background: var(--wedding-ivory); }
+.wedding-season .campaign-tabs button { min-height: 50px; font-size: .9rem; }
+.wedding-season .campaign-tabs button > span { display: none; }
+.wedding-season .campaign-tabs button.is-active { color: var(--wedding-wine); border-bottom-color: var(--wedding-wine); }
+.wedding-season .campaign-count { color: #604e45; }
+
+.wedding-season .campaign-social {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: #fff3d9; border: 1px solid #dfc296; border-radius: 18px;
+  grid-template-columns: minmax(0,1.25fr) minmax(195px,.75fr); padding-inline: clamp(26px,7vw,115px);
+}
+.wedding-social-art { z-index: -2; object-fit: fill; pointer-events: none; }
+.wedding-season .campaign-social::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #fff3dd38, #fff3dfed 17%, #fff4e0e8 82%, #fff3dd28);
+}
+.wedding-winners-copy h2 { color: var(--wedding-wine); text-wrap: balance; }
+.wedding-winners-copy p { color: #46362f; }
+.wedding-season .campaign-social-links { grid-template-columns: 1fr; gap: 6px; }
+.wedding-season .campaign-social-links a { min-height: 44px; background: #fffcf7; border-color: #e8d6bd; padding-block: 6px; box-shadow: 0 2px 5px #6742280e; }
+.wedding-season .campaign-social-links a:nth-child(1) svg { color: #b92864; }
+.wedding-season .campaign-social-links a:nth-child(2) svg { color: #c82131; }
+.wedding-season .campaign-social-links a:nth-child(3) svg { color: #1c5cab; }
+.wedding-season .campaign-social-links a:nth-child(4) svg { color: #137944; }
+.wedding-season .shopping-section-heading h2 { color: var(--wedding-wine); }
+.wedding-season .shopping-category { background: #fffcf6; border-color: #e7d9c5; }
+.wedding-season .shopping-category-image { background: transparent; }
+.wedding-selection-heading {
+  isolation: isolate; position: relative; overflow: hidden; display: grid; align-content: center; justify-items: start;
+  min-height: clamp(165px, 17vw, 255px); padding: clamp(18px,3.6vw,56px); gap: 9px;
+  border-radius: 15px; border: 1px solid #e9d2ae; background: #f7e7cb;
+}
+.wedding-selection-heading > img { z-index: -2; object-fit: cover; object-position: 65% 52%; }
+.wedding-selection-heading::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#fff5e7ee,#fff4e685 44%,transparent 65%); }
+.wedding-selection-heading > div { max-width: 56%; }
+.wedding-selection-heading > a { color: var(--wedding-wine); min-height: 44px; align-items: center; }
+.wedding-prizes-art { aspect-ratio: 3/1; background: #f7e7cb url('/wedding-season/rings-card.webp') center / cover; }
+
+@media (min-width: 1000px) {
+  .wedding-season .shopping-category-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .wedding-season .ann .wrap { justify-content: space-between; }
+  .wedding-announcement { flex-basis: 100%; text-align: center; font-size: .83rem; }
+  .wedding-season .ann .r { margin-left: auto; }
+  .wedding-masthead { min-height: clamp(150px, 23vw, 192px); padding: 10px 34px 14px; }
+  .wedding-season .mbar {
+    inset-inline: max(9px, env(safe-area-inset-left)) max(9px, env(safe-area-inset-right));
+    bottom: max(6px, env(safe-area-inset-bottom)); padding: 2px 3px;
+    background: #fffcf5fa; border: 1px solid #dac4a2; border-radius: 26px;
+    box-shadow: 0 4px 22px #50261726;
+  }
+  .wedding-season .mbar a { min-height: 46px; justify-content: center; }
+}
+@media (max-width: 640px) {
+  .wedding-season .campaign-wedding { aspect-ratio: auto; }
+  .campaign-wedding .campaign-art { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 16/9; }
+  .campaign-wedding .campaign-art img { object-position: center; }
+  .wedding-hero-title { top: clamp(9px, 3.3vw, 20px); left: 41%; right: 3%; }
+  .wedding-hero-title h2 { font-size: clamp(1.75rem, 6.95vw, 2.85rem); }
+  .wedding-hero-title > span { font-size: clamp(.93rem, 2.65vw, 1.15rem); }
+  .wedding-hero-details { position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px 16px; padding: 12px 16px; }
+  .wedding-hero-details p { position: static; margin: 0; flex: 1 1 190px; max-width: 42ch; font-size: .95rem; text-align: left; }
+  .wedding-offer-link { position: static; min-height: 44px; font-size: .9rem; padding: 8px 13px; }
+  .wedding-services { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .wedding-services a { justify-content: start; gap: 9px; padding: 8px 12px; min-height: 49px; font-size: .875rem; }
+  .wedding-services small { font-size: .77rem; }
+  .wedding-services a:nth-child(3) { border-inline-start: 0; }
+  .wedding-services a:nth-child(n+3) { border-top: 1px solid #eddfc9; }
+  .wedding-season .campaign-controls { gap: 0; }
+  .wedding-season .campaign-tabs button { min-height: 44px; font-size: .84rem; }
+  .wedding-season .campaign-social { grid-template-columns: 1fr; padding: 23px 17px 19px; gap: 14px; }
+  .wedding-season .campaign-social::before { background: #fff4e4e8; }
+  .wedding-season .campaign-social-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .wedding-selection-heading > div { max-width: 68%; }
+  .wedding-selection-heading::before { background: linear-gradient(90deg,#fff5e7ed,#fff3dfc4 52%,transparent 83%); }
+  .wedding-selection-heading .shopping-overline { font-size: .76rem; }
+  .wedding-selection-heading h2 { font-size: 1.35rem; }
+}
+@media print {
+  .wedding-masthead, .wedding-services, .campaign-controls, .wedding-season .mbar { display: none; }
+}

@@ -11,13 +11,14 @@ export const primaryCategories = primaryCategorySlugs
 
 export const shoppingSlides = [
   {
-    id: "diwali", label: "Diwali", eyebrow: "MOBILE WORLD · DIWALI 2026",
-    heading: "Diwali के विजेताओं का\nऐलान बहुत जल्द।",
-    body: "माँ वैष्णो देवी यात्रा और Diwali gifts के विजेताओं की ख़बर हमारे official social media channels पर मिलेगी।",
-    image: "/images/mw-diwali-2026.webp",
-    alt: "Diwali campaign artwork: माँ वैष्णो देवी, helicopter यात्रा, Fridge, Washing Machine, TV और Oven",
-    theme: "festive", detail: "",
-    cta: "हमारे social channels देखिए", href: "#diwali-winners",
+    id: "wedding", label: "Wedding Specials", eyebrow: "Special Offers",
+    heading: "Wedding Season",
+    body: "शादी की तैयारियों के लिए मोबाइल, लैपटॉप, TV और Home Appliances एक ही छत के नीचे।",
+    image: "/wedding-season/wedding-hero-4k.webp",
+    alt: "लाल गुलाब और सुनहरी झालरों के बीच दूल्हा-दुल्हन, साथ में शादी के लिए electronics और home appliances",
+    theme: "wedding", detail: "",
+    cta: "दुकान के offers पूछिए", topic: "शादी की खरीदारी के लिए दुकान पर उपलब्ध offers और दाम",
+    href: slideEnquiry("शादी की खरीदारी के लिए दुकान पर उपलब्ध offers और दाम"),
   },
   {
     id: "everything", label: "सभी Products", eyebrow: "MOBILE WORLD · आपकी अपनी दुकान",

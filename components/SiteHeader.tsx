@@ -72,6 +72,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
     <>
       <div className="ann">
         <div className="wrap">
+          <span className="wedding-announcement">शादी के सीज़न के ख़ास offers दुकान पर पूछिए</span>
           <LiveBadge />
           <span className="r">
             <a className="shopping-location" href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer"><IconPin /> {shop.address.locality}, {shop.address.city}</a>

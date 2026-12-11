@@ -9,7 +9,6 @@ import { ShoppingCategories } from "@/components/ShoppingCategories";
 import { HomeBody } from "@/components/HomeBody";
 import { LatestPost } from "@/components/LatestPost";
 import { DiwaliWinners, FestivalHighlights } from "@/components/CampaignHighlights";
-import { FestivalFlightScene } from "./FestivalFrame";
 import { SpinWheel } from "./SpinWheel";
 import { CurrentOffers } from "./CurrentOffers";
 
@@ -25,7 +24,7 @@ export default async function Home() {
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(localBusinessSchema()) }} />
 
-      <ShoppingHero hiddenCampaigns={[...(!live("diwali") ? ["diwali"] : []), ...(!live("gifts") ? ["gifts"] : [])]} />
+      <ShoppingHero hiddenCampaigns={live("gifts") ? [] : ["gifts"]} />
       <div className="wrap shopping-home">
         <DiwaliWinners />
         <ShoppingCategories />
@@ -56,7 +55,6 @@ export default async function Home() {
             />
           </div>
         </section>
-        {live("diwali") && <FestivalFlightScene />}
         <FestivalHighlights settings={campaigns} />
         <LatestPost />
         <HomeBody current="/" section="details" />

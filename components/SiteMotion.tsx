@@ -8,7 +8,7 @@ const headings = 'h1,h2,h3';
 const images = 'img';
 const content = 'p,.shopping-overline,.campaign-eyebrow,.mp-spec-section dl>div,.mp-prices dl>div,details,.btns,.campaign-actions,.campaign-social-links>a,.mw-footer-top>div';
 const candidates = [cards, headings, images, content].join(',');
-const exclude = '.sr,.sr-only,[inert],[aria-hidden="true"],dialog,[role="dialog"],.festival-flight,.festival-flight-landscape,.mp-thumbnails,.mp-zoom,.mw-home-video,.av,.shopping-drawer,.mw-compare-tray,[data-motion="off"]';
+const exclude = '.sr,.sr-only,[inert],[aria-hidden="true"],dialog,[role="dialog"],.mp-thumbnails,.mp-zoom,.mw-home-video,.av,.shopping-drawer,.mw-compare-tray,[data-motion="off"]';
 const ease = 'cubic-bezier(.22,1,.36,1)';
 
 /** One observer and one event-driven cursor for all public routes, including filtered cards. */

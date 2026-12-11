@@ -13,10 +13,11 @@ import "./campaigns.css";
 import "./festival.css";
 import "./motion.css";
 import "./shopping.css";
-import { DM_Sans, Noto_Sans_Devanagari } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Noto_Sans_Devanagari } from "next/font/google";
 
 // Retain the existing font token so every shared and route-specific style updates together.
 const inter = DM_Sans({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const weddingDisplay = Cormorant_Garamond({ subsets: ["latin"], weight: "600", style: "italic", variable: "--font-wedding", display: "swap", preload: false });
 const hindi = Noto_Sans_Devanagari({ subsets: ["devanagari"], variable: "--font-hindi", display: "swap" });
 
 /**
@@ -77,8 +78,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="hi" data-scroll-behavior="smooth" className={`${inter.variable} ${hindi.variable}`}>
-      <body className="festival-site">
+    <html lang="hi" data-scroll-behavior="smooth" className={`${inter.variable} ${hindi.variable} ${weddingDisplay.variable}`}>
+      <body className="festival-site wedding-season">
         <a className="skip" href="#main">सीधे content पर जाइए</a>
         {/*
           पीछे वाली परत — पूरी site के नीचे टिकी रहती है और धीरे-धीरे हिलती है।
