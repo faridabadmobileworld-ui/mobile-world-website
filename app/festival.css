@@ -151,6 +151,14 @@ body.wedding-season { background: var(--wedding-ivory); }
 .wedding-selection-heading > a { color: var(--wedding-wine); min-height: 44px; align-items: center; }
 .wedding-prizes-art { aspect-ratio: 3/1; background: #f7e7cb url('/wedding-season/rings-card.webp') center / cover; }
 
+/* Keep the in-store finance photograph beside the live copy on wide screens. */
+.campaign-counter .campaign-art { left: 46%; max-width: none; }
+.campaign-counter .campaign-art img { object-fit: cover; object-position: 50% 55%; }
+@media (max-width: 767px) {
+  .campaign-counter .campaign-art { left: auto; aspect-ratio: 16/9; }
+  .campaign-counter .campaign-art img { width: 100% !important; }
+}
+
 @media (min-width: 1000px) {
   .wedding-season .shopping-category-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
 }

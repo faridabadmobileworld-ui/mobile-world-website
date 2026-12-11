@@ -11,7 +11,7 @@ import { IconArrow, IconChevL, IconChevR, IconPause, IconPlay, IconWhatsApp } fr
 export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: string[] }) {
   const slides = shoppingSlides.filter(slide => !hiddenCampaigns.includes(slide.id));
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);
   const touch = useRef<{ x: number; y: number } | null>(null);
 

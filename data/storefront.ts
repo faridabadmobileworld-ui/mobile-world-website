@@ -49,11 +49,11 @@ export const shoppingSlides = [
   },
   {
     id: "finance", label: "Finance", eyebrow: "FINANCE और EMI · पूरी जानकारी",
-    heading: "पसंद का product.\nसमझकर payment plan।",
+    heading: "दुकान पर EMI की\nजानकारी लीजिए।",
     body: "Card EMI, paper finance और documents की जानकारी एक जगह। अपनी ज़रूरत बताइए, हमारी finance team से बात कीजिए।",
-    image: "/images/mw-finance-2026.webp",
-    alt: "Shopping trolley में phone और accessories, साथ में Laptop, TV, Fridge और Washing Machine का finance campaign visual",
-    theme: "light", detail: "Down payment, charges और approval lender की शर्तों पर हैं।",
+    image: "/images/card-machine-dukaan-ke-counter-par.webp",
+    alt: "दुकान के counter पर रखी card machine",
+    theme: "counter", detail: "Down payment, charges और approval lender की शर्तों पर हैं।",
     cta: "Finance समझिए", href: "/finance", topic: "EMI, down payment, charges और ज़रूरी documents",
   },
   {
