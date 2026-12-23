@@ -24,6 +24,14 @@
     "oppo-f35-pro-5g",
     "oppo-reno16-5g",
     "oppo-reno16c-5g",
-    "vivo-vivo-v80-5g"
-  ]
+    "vivo-vivo-v80-5g",
+    "xiaomi-redmi-note-14-pro-plus-5g",
+    "xiaomi-redmi-note-14-5g",
+    "xiaomi-redmi-note-14-se-5g"
+  ],
+  "modelUpdatedAt": {
+    "xiaomi-redmi-note-14-pro-plus-5g": "2026-12-23T00:00:00+05:30",
+    "xiaomi-redmi-note-14-5g": "2026-12-23T00:00:00+05:30",
+    "xiaomi-redmi-note-14-se-5g": "2026-12-23T00:00:00+05:30"
+  }
 }

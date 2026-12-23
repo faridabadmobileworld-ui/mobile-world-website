@@ -50,3 +50,10 @@
   .mp-highlights dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 .mp-shortcuts { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; }
+
+.mp-model-summary { max-width: 60ch; color: #52444b; font-size: 1rem; line-height: 1.6; margin: 0 0 14px; }
+.mp-local-stock { padding: 15px 18px; margin: 0 0 18px; border: 1px solid #cfdbce; border-radius: 12px; background: #f2f7f0; }
+.mp-local-stock h2 { margin: 0; color: #285431; font-size: 1.1rem; }
+.mp-local-stock p { margin: 5px 0; }
+.mp-local-stock a { display: inline-flex; align-items: center; min-height: 40px; font-weight: 650; text-decoration: underline; color: #295634; }
+.mp-spec-source { margin: 0 0 1rem; }

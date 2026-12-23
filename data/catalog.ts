@@ -1,7 +1,8 @@
 import { shop } from "./shop";
+import redmiNote14India from "./india-models/redmi-note14.json";
 import samsungAIndia from "./india-models/samsung-a.json";
 import oppoIndia from "./india-models/oppo-reno-f35.json";
-export type PhoneModel={id:string;brand:string;brandSlug:string;name:string;image:string;imageAlt:string;imageKind?:"creative";imageCaption?:string;imageSource?:string;gallery?:{src:string;alt:string}[];note:string;display:string;camera:string;processor:string;power:string;software:string;colours:{name:string;hex:string}[];variants:string[];system:"Android"|"iOS";reasons:Record<string,string>;source:string;checked:string;rank:number;status?:"available"|"upcoming"|"prebooking"};
+export type PhoneModel={id:string;brand:string;brandSlug:string;name:string;slug?:string;searchAliases?:string;image:string;imageAlt:string;imageKind?:"creative";imageCaption?:string;imageSource?:string;gallery?:{src:string;alt:string}[];note:string;display:string;camera:string;processor:string;power:string;software:string;colours:{name:string;hex:string}[];variants:string[];system:"Android"|"iOS";reasons:Record<string,string>;source:string;checked:string;rank:number;status?:"available"|"upcoming"|"prebooking"};
 export type PhoneBrand={slug:string;name:string;image:string;imageAlt:string;headline:string;note:string;models:PhoneModel[]};
 const img={apple:"/images/iphone-display-at-the-mobile-world-counter-346d3e71.webp",samsung:"/images/flagship-phones-apple-samsung-xiaomi-vivo-c3df528a.webp",xiaomi:"/images/redmi-17-5g-colours-mobile-world-faridabad.webp",google:"/images/flagship-smartphone-e6739d50.webp",nothing:"/images/model-nothing3a.png",mid:"/images/mid-range-5g-phones-five-colours-v2-7c07be19.webp"};
 const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -813,6 +814,10 @@ oppoBrand.models = [
   ...oppoBrand.models.filter(model => !(model.id in legacyGuideGroups) && !auditedOppoIds.has(model.id)),
   ...oppoIndia.map(model => ({ ...model, system: 'Android' as const })),
 ].sort((a, b) => a.rank - b.rank);
+xiaomiBrand.models.push(...redmiNote14India.map((model): PhoneModel => ({
+  ...model, brand: 'Xiaomi Redmi', brandSlug: 'xiaomi', system: 'Android', status: 'available',
+  reasons: { camera: model.camera, everyday: model.note, updates: model.software },
+})));
 export const phoneModels:PhoneModel[]=phoneBrands.flatMap(x=>x.models);
 export function searchPhoneModels(query: string): PhoneModel[] {
   const phrase = query.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -820,7 +825,7 @@ export function searchPhoneModels(query: string): PhoneModel[] {
   const group = Object.values(legacyGuideGroups).find(group => group.query.toLowerCase() === phrase);
   if (group) return phoneModels.filter(model => model.brandSlug === group.brand && model.name.toLowerCase().startsWith(phrase));
   const terms = phrase.split(' ').filter(Boolean);
-  return phoneModels.filter(model => terms.every(term => `${model.brand} ${model.name} ${model.note} ${model.display} ${model.processor} ${model.system} phone mobile मोबाइल फोन फ़ोन smartphone`.toLowerCase().includes(term)));
+  return phoneModels.filter(model => terms.every(term => `${model.brand} ${model.name} ${model.searchAliases ?? ''} ${model.note} ${model.display} ${model.processor} ${model.system} phone mobile मोबाइल फोन फ़ोन smartphone`.toLowerCase().includes(term)));
 }
 export const shortlistStorageKey = 'mobile-world-shortlist-v1';
 export function catalogueGuidePath(id: string) { return '/products/guide/' + encodeURIComponent(id); }

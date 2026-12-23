@@ -464,8 +464,39 @@ test('Model colour preferences and official price references never invent sellab
       if (price.colour) assert.match(selectedPreference(guide.variants[0], price.colour), /Colour preference:/);
     }
     assert.equal(JSON.stringify(guide.variants), before);
-    assert.ok(guide.variants.every(v => v.colour === ''), 'preferences do not fabricate confirmed colour SKUs');
+    const listedRedmi = load('data/india-models/redmi-note14.json').some(model => model.slug === slug);
+    if (listedRedmi) {
+      for (const variant of guide.variants) {
+        assert.ok(variant.colour && variant.imageVerified);
+        assert.ok(references.some(p => p.ram === variant.ram && p.storage === variant.storage && p.colour === variant.colour));
+      }
+    } else {
+      assert.ok(guide.variants.every(v => v.colour === ''), 'a model-level colour preference is not an exact SKU');
+    }
   }
+});
+
+test('Featured Redmi stock has distinct model routes, India SKUs and box contents', () => {
+  const { models } = load('data/redmi-stock').redmiStock;
+  const guides = load('lib/catalog/guides').publicPhoneGuides();
+  const { buildSearchIndex, searchIn } = load('data/search');
+  const index = buildSearchIndex();
+  const counts = [12, 14, 3];
+  assert.deepEqual(models.map(model => model.slug), ['redmi-note-14-pro-plus-5g', 'redmi-note-14-5g', 'redmi-note-14-se-5g']);
+  for (const [i, model] of models.entries()) {
+    const guide = guides.find(item => item.id === model.id);
+    assert.equal(guide.variants.length, counts[i]);
+    assert.equal(new Set(guide.variants.map(v => [v.ram,v.storage,v.colour].join('|'))).size, counts[i]);
+    assert.ok(index.some(hit => hit.t === model.name && hit.h === '/phones/' + guide.slug));
+  }
+  const [, base, se] = models.map(model => guides.find(item => item.id === model.id));
+  assert.equal(base.extraValues.box_charger_power, '45 W');
+  assert.equal(se.values.spec_049, 'Up to 45 W');
+  assert.equal(se.values.spec_083, 'No');
+  assert.equal(se.extraValues.box_charger_power, undefined);
+  assert.ok(!base.variants.some(v => v.colour === 'Crimson Art' && v.ram === '6 GB'));
+  assert.equal(searchIn(index, 'Redmi Note 14 Pro Plus')[0].h, '/phones/redmi-note-14-pro-plus-5g');
+  assert.equal(searchIn(index, 'रेडमी नोट 14 एसई')[0].h, '/phones/redmi-note-14-se-5g');
 });
 
 // Family navigation and the existing Home card must survive exact-model replacement.

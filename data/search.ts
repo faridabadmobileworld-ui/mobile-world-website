@@ -58,7 +58,11 @@ function key(...parts: (string | undefined)[]): string {
  * category, फिर पढ़ने की चीज़ें, और आख़िर में बाक़ी pages।
  */
 export function buildSearchIndex(): SearchEntry[] {
-  const out: SearchEntry[] = phoneModels.map((p) => ({t: `${p.brand} ${p.name}`, k: "Model की जानकारी", h: `/products?model=${p.id}`, s: key(p.brand, p.name, p.processor, "phone mobile मोबाइल") }));
+  const out: SearchEntry[] = phoneModels.map(p => ({
+    t: p.slug ? p.name : `${p.brand} ${p.name}`, k: "Model की जानकारी",
+    h: p.slug ? '/phones/' + p.slug : `/products?model=${p.id}`,
+    s: key(p.brand, p.name, p.searchAliases, p.processor, "phone mobile मोबाइल"),
+  }));
 
   // 1. दुकान का सामान
   for (const it of items) {

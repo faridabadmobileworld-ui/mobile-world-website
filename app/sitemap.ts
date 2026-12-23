@@ -47,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'weekly', priority: 0.7,
   }));
   const phoneGuides: MetadataRoute.Sitemap = publicPhoneGuides().map(product => ({
-    url: shop.siteUrl + '/phones/' + product.slug, lastModified: new Date(product.updatedAt), changeFrequency: 'monthly', priority: 0.7,
+    url: shop.siteUrl + '/phones/' + product.slug, images: [new URL(product.image, shop.siteUrl).href], lastModified: new Date(product.updatedAt), changeFrequency: 'monthly', priority: 0.7,
   }));
   return [...pages, ...Object.keys(categoryGuides).map(category => ({ url: `${shop.siteUrl}/products/${category}`, lastModified: new Date("2026-10-24T00:00:00+05:30"), changeFrequency: "monthly" as const, priority: 0.8 })), ...articles, ...products, ...phoneGuides];
 }

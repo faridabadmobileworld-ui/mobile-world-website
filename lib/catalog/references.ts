@@ -2,6 +2,9 @@ import 'server-only';
 import xiaomi17t from '@/data/verified-products/xiaomi-17t-india.json';
 import xiaomi17 from '@/data/verified-products/xiaomi-17-india.json';
 import xiaomi17Ultra from '@/data/verified-products/xiaomi-17-ultra-india.json';
+import redmiNote14ProPlus from '@/data/verified-products/redmi-note-14-pro-plus-5g-india.json';
+import redmiNote14 from '@/data/verified-products/redmi-note-14-5g-india.json';
+import redmiNote14Se from '@/data/verified-products/redmi-note-14-se-5g-india.json';
 import redmiNote17 from '@/data/verified-products/redmi-note-17-5g-india.json';
 import redmiNote17ProMax from '@/data/verified-products/redmi-note-17-pro-max-5g-india.json';
 import redmiNote17Pro from '@/data/verified-products/redmi-note-17-pro-5g-india.json';
@@ -25,7 +28,7 @@ import oppoReno16c from '@/data/verified-products/oppo-reno16c-india.json';
 import vivoV80 from '@/data/verified-products/vivo-v80-india.json';
 import { normalizeProduct } from './core';
 
-const references = [xiaomi17t, xiaomi17, xiaomi17Ultra, redmiNote17, redmiNote17ProMax, redmiNote17Pro, redmi17, redmi17c, iphone18Pro, iphone18ProMax, pixel10Pro, pixel10ProXL, nothingPhone3, nothingPhone3a, samsungA57, samsungA37, samsungA27, samsungA17, samsungA08, samsungA07, oppoF35Pro, oppoReno16, oppoReno16c, vivoV80];
+const references = [xiaomi17t, xiaomi17, xiaomi17Ultra, redmiNote17, redmiNote17ProMax, redmiNote17Pro, redmi17, redmi17c, iphone18Pro, iphone18ProMax, pixel10Pro, pixel10ProXL, nothingPhone3, nothingPhone3a, samsungA57, samsungA37, samsungA27, samsungA17, samsungA08, samsungA07, oppoF35Pro, oppoReno16, oppoReno16c, vivoV80, redmiNote14ProPlus, redmiNote14, redmiNote14Se];
 
 // Checked source data can start a draft, but never writes or publishes content.
 // Normalization returns a fresh copy, so editing cannot mutate the reference.

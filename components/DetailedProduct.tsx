@@ -26,8 +26,9 @@ function Options({ label, values, active, onChoose }: {label:string; values:stri
       <span>{value || 'बाद में चुनें'}</span></label>)}</div></fieldset>;
 }
 
-export function DetailedProduct({ product, productPath = '/catalog/' + product.slug, referencePrices = noPrices }: {
+export function DetailedProduct({ product, productPath = '/catalog/' + product.slug, referencePrices = noPrices, stock }: {
   product: PublicProduct; productPath?: string; referencePrices?: ReferencePrice[];
+  stock?: { checkedOn: string; dateLabel: string; specsUrl: string };
 }) {
   const item = useMemo(() => modelListing(product,productPath,referencePrices),[product,productPath,referencePrices]);
   const [choice,setChoice] = useState(() => defaultChoice(item));
@@ -84,6 +85,7 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
       <header className="mp-heading">
         <p className="shopping-overline">{product.brand}{product.series ? ' · ' + product.series : ''}</p>
         <MotionHeading as="h1">{name}</MotionHeading>
+        {stock && <p className="mp-model-summary">{product.description}</p>}
         <nav className="mp-shortcuts" aria-label="इस model को समझिए"><a className="mw-text-link" href="#product-specifications">पूरी specifications</a>
           <a className="mw-text-link" href={comparisonHref([choice])}>दूसरे phone से तुलना करें</a></nav>
       </header>
@@ -96,6 +98,11 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
         {galleryImage && shown.src !== photo.src ? <p className="mw-small">Photo में {shown.alt}। आपकी चुनी हुई पसंद नीचे है।</p> : choice.colour && photo.src === item.image && !variant?.image && <p className="mw-small">यह model की reference photo है। चुना हुआ colour नीचे दिया है।</p>}
       </div>
       <div className="mp-intro">
+        {stock && <section className="mp-local-stock" aria-label="दुकान में उपलब्धता">
+          <h2>Mobile World में उपलब्ध</h2>
+          <p>{shop.address.locality}, {shop.address.city} · <time dateTime={stock.checkedOn}>{stock.dateLabel}</time> को इस model के stock की पुष्टि हुई।</p>
+          <a href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer">दुकान का रास्ता देखिए →</a>
+        </section>}
         <div className="mp-variants mp-picker">
           {variant && (['ram','storage'] as const).map(field => {
             const values = [...new Set(product.variants.filter(v => field === 'ram' || v.ram === variant.ram).map(v => v[field]).filter(Boolean))];
@@ -108,7 +115,7 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
           {price ? <><strong className="mp-price-amount">{rupees(price.amount)}</strong>
             <p>{preference} · <time dateTime={price.checkedAt}>{new Intl.DateTimeFormat('hi-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date(price.checkedAt+'T12:00:00+05:30'))}</time> को जाँचा गया।</p></> :
             <p>इस पसंद का official India price अभी उपलब्ध नहीं है।</p>}
-          <p>दुकान का मौजूदा दाम और stock जानने के लिए Mobile World से पूछिए।</p>
+          <p>{stock ? 'यह Xiaomi India का online price reference है। चुने हुए variant का आज का दाम और उपलब्धता दुकान से पूछिए।' : 'दुकान का मौजूदा दाम और stock जानने के लिए Mobile World से पूछिए।'}</p>
           {onlineOrderingEnabled && <AddSelection key={lineKey(choice)} name={name} choice={choice}/>}
           <ShareChoice key={href} href={href} name={name}/>
         </section>
@@ -119,6 +126,7 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
       <dl>{highlights.map(f => <div key={f.key}><dt>{featureLabels[f.key]}</dt><dd><a href={'#phone-' + f.key} onClick={() => setSpecSearch('')}>{f.value}</a></dd></div>)}</dl></section>}
     {sections.length > 0 && <section className="mp-specifications" aria-labelledby="product-specifications">
       <div className="shopping-section-heading"><div><p className="shopping-overline">DETAILS · एक-एक ख़ूबी जानिए</p><MotionHeading as="h2" id="product-specifications">पूरी specifications</MotionHeading><p>{fields.length} specifications · हर ख़ूबी अलग देखिए।</p></div></div>
+      {stock && <p className="mp-spec-source"><a className="mw-text-link" href={stock.specsUrl} target="_blank" rel="noopener noreferrer">Xiaomi India की आधिकारिक specifications ↗</a></p>}
       <div className="mp-spec-search"><label>Specification ढूँढ़िए<input type="search" value={specSearch} placeholder="जैसे battery, charging या camera" onChange={e => setSpecSearch(e.target.value)}/></label>
         {term && <span role="status">{displayed.reduce((sum,s) => sum+s.fields.length,0)} नतीजे <button type="button" className="ec-text" onClick={() => setSpecSearch('')}>सभी दिखाएँ</button></span>}</div>
       <nav className="mp-section-links" aria-label="Specifications के sections">{displayed.map(section => <a key={section.id} href={'#phone-section-' + section.id}>{sectionNames[section.id]}</a>)}</nav>

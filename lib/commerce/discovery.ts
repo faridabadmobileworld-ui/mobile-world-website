@@ -37,7 +37,7 @@ export function defaultChoice(item: Listing): Choice {
 }
 
 function words(value: string) {
-  return value.toLowerCase().normalize('NFKC').replace(/(\d)\s*(gb|tb)\b/g,'$1$2')
+  return value.toLowerCase().normalize('NFKC').replace(/\bpro\s*\+/g,'pro plus ').replace(/(\d)\s*(gb|tb)\b/g,'$1$2')
     .replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim().split(/\s+/).filter(Boolean);
 }
 

@@ -1,8 +1,10 @@
+import { withSocialMetadata } from "@/lib/page-metadata";
 import { MotionHeading } from "@/components/MotionHeading";
 import { publicCampaigns } from "@/lib/campaigns/store";
 import { campaignIsLive } from "@/lib/campaigns/core";
 import Link from "next/link";
 import { localBusinessSchema, jsonLdScript } from "@/data/schema";
+import { FeaturedRedmi } from "@/components/FeaturedRedmi";
 import { ShoppingHero } from "@/components/ShoppingHero";
 import { HomeProductVideo } from "@/components/HomeProductVideo";
 import { ShoppingCategories } from "@/components/ShoppingCategories";
@@ -15,6 +17,16 @@ import { CurrentOffers } from "./CurrentOffers";
 /* Home page ka saara content ab `components/HomeBody.tsx` mein hai, taaki
    `/showcase` bhi bilkul wahi content dikha sake — do jagah likhe bina. */
 
+const homeTitle = 'Mobile World Faridabad · Mobiles और Home Appliances';
+export const metadata = {
+  ...withSocialMetadata({
+    title: homeTitle,
+    description: 'Jawahar Colony, NIT Faridabad में Redmi Note 14 Pro+ 5G, Redmi Note 14 5G और Redmi Note 14 SE 5G देखिए। Mobile World पर phones, laptops और home appliances की जानकारी पाइए।',
+    alternates: { canonical: '/' },
+  }),
+  title: { absolute: homeTitle },
+};
+
 export const revalidate = 60;
 export default async function Home() {
   const campaigns = await publicCampaigns();
@@ -24,6 +36,7 @@ export default async function Home() {
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(localBusinessSchema()) }} />
 
+      <FeaturedRedmi />
       <ShoppingHero hiddenCampaigns={live("gifts") ? [] : ["gifts"]} />
       <div className="wrap shopping-home">
         <DiwaliWinners />

@@ -60,7 +60,6 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) choose(index + (dx < 0 ? 1 : -1));
         touch.current = null;
       }} onTouchCancel={() => { touch.current = null; }}>
-      <MotionHeading as="h1" className="sr">Mobile World, Faridabad · Mobiles और Home Appliances</MotionHeading>
       <div className="campaign-stage" aria-live={playing ? "off" : "polite"}>
         {slides.map((slide, n) => (
           <div className={`campaign-slide campaign-${slide.theme}${index === n ? " is-active" : ""}`}
@@ -69,7 +68,7 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
             aria-hidden={index !== n} inert={index !== n}>
             <div className="campaign-art">
               <Image src={slide.image} alt={slide.alt} fill
-                sizes={slide.theme === "wedding" ? "100vw" : "(max-width:767px) 160vw, 100vw"} preload={n === 0} />
+                sizes={slide.theme === "wedding" ? "100vw" : "(max-width:767px) 160vw, 100vw"} loading="lazy" />
             </div>
             {slide.theme === "wedding" ? <>
               <div className="wedding-hero-title">

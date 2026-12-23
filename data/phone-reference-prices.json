@@ -368,5 +368,243 @@
       "checkedAt": "2026-11-25",
       "source": "https://store.google.com/in/config/pixel_10_pro?hl=en-IN"
     }
+  ],
+  "redmi-note-14-pro-plus-5g": [
+    {
+      "amount": 28999,
+      "ram": "8 GB",
+      "storage": "128 GB",
+      "colour": "Champagne Gold",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 28999,
+      "ram": "8 GB",
+      "storage": "128 GB",
+      "colour": "Phantom Purple",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 28999,
+      "ram": "8 GB",
+      "storage": "128 GB",
+      "colour": "Spectre Blue",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 28999,
+      "ram": "8 GB",
+      "storage": "128 GB",
+      "colour": "Titan Black",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 30999,
+      "ram": "8 GB",
+      "storage": "256 GB",
+      "colour": "Champagne Gold",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 30999,
+      "ram": "8 GB",
+      "storage": "256 GB",
+      "colour": "Phantom Purple",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 30999,
+      "ram": "8 GB",
+      "storage": "256 GB",
+      "colour": "Spectre Blue",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 30999,
+      "ram": "8 GB",
+      "storage": "256 GB",
+      "colour": "Titan Black",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 33999,
+      "ram": "12 GB",
+      "storage": "512 GB",
+      "colour": "Champagne Gold",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 33999,
+      "ram": "12 GB",
+      "storage": "512 GB",
+      "colour": "Phantom Purple",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 33999,
+      "ram": "12 GB",
+      "storage": "512 GB",
+      "colour": "Spectre Blue",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 33999,
+      "ram": "12 GB",
+      "storage": "512 GB",
+      "colour": "Titan Black",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    }
+  ],
+  "redmi-note-14-5g": [
+    {
+      "amount": 16499,
+      "ram": "6 GB",
+      "storage": "128 GB",
+      "colour": "Ivy Green",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 16499,
+      "ram": "6 GB",
+      "storage": "128 GB",
+      "colour": "Mystique White",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 16499,
+      "ram": "6 GB",
+      "storage": "128 GB",
+      "colour": "Phantom Purple",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 16499,
+      "ram": "6 GB",
+      "storage": "128 GB",
+      "colour": "Titan Black",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 16999,
+      "ram": "8 GB",
+      "storage": "128 GB",
+      "colour": "Ivy Green",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 16999,
+      "ram": "8 GB",
+      "storage": "128 GB",
+      "colour": "Crimson Art",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 16999,
+      "ram": "8 GB",
+      "storage": "128 GB",
+      "colour": "Mystique White",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 16999,
+      "ram": "8 GB",
+      "storage": "128 GB",
+      "colour": "Phantom Purple",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 16999,
+      "ram": "8 GB",
+      "storage": "128 GB",
+      "colour": "Titan Black",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 18499,
+      "ram": "8 GB",
+      "storage": "256 GB",
+      "colour": "Ivy Green",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 18499,
+      "ram": "8 GB",
+      "storage": "256 GB",
+      "colour": "Crimson Art",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 18499,
+      "ram": "8 GB",
+      "storage": "256 GB",
+      "colour": "Mystique White",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 18499,
+      "ram": "8 GB",
+      "storage": "256 GB",
+      "colour": "Phantom Purple",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 18499,
+      "ram": "8 GB",
+      "storage": "256 GB",
+      "colour": "Titan Black",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    }
+  ],
+  "redmi-note-14-se-5g": [
+    {
+      "amount": 19999,
+      "ram": "6 GB",
+      "storage": "128 GB",
+      "colour": "Crimson Art",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 19999,
+      "ram": "6 GB",
+      "storage": "128 GB",
+      "colour": "Mystique White",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    },
+    {
+      "amount": 19999,
+      "ram": "6 GB",
+      "storage": "128 GB",
+      "colour": "Titan Black",
+      "checkedAt": "2026-12-23",
+      "source": "https://www.mi.com/in/product-list/redmi/"
+    }
   ]
 }

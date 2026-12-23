@@ -21,6 +21,7 @@ const definitions: [string, string, number, string][] = [
   ['storage_version_128', 'UFS version — 128 GB variant', 4, 'spec_030'],
   ['storage_version_256', 'UFS version — 256 GB variant', 4, 'spec_030'],
   ['camera_lens_brand', 'Camera lens brand', 5, 'spec_032'],
+  ['macro_resolution', 'Macro camera resolution', 5, 'spec_033'],
   ['main_aperture', 'Main camera aperture', 5, 'spec_032'],
   ['main_focal_length', 'Main camera focal length', 5, 'spec_032'],
   ['main_sensor_size', 'Main camera sensor size', 5, 'spec_036'],

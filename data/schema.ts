@@ -139,8 +139,9 @@ export { fullAddress };
  * click बढ़ाती है। हर page पर `<MoreLinks>` इसे अपने आप लगा देता है, इसलिए
  * किसी page में अलग से कुछ नहीं लिखना पड़ता।
  */
-export function breadcrumbSchema(href: string, label: string) {
-  const items = [{ name: "Home", url: `${shop.siteUrl}/` }];
+export function breadcrumbSchema(href: string, label: string, parents: { name: string; href: string }[] = []) {
+  const items = [{ name: "Home", url: `${shop.siteUrl}/` },
+    ...parents.map(parent => ({ name: parent.name, url: shop.siteUrl + parent.href }))];
   if (href !== "/") items.push({ name: label, url: `${shop.siteUrl}${href}` });
 
   return {

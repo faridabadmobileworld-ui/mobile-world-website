@@ -1,0 +1,126 @@
+[
+  {
+    "id": "xiaomi-redmi-note-14-pro-plus-5g",
+    "slug": "redmi-note-14-pro-plus-5g",
+    "name": "Redmi Note 14 Pro+ 5G",
+    "highlight": "2.5× optical zoom",
+    "image": "/images/redmi-note-14/redmi-note-14-pro-plus-5g-champagne-gold.webp",
+    "imageAlt": "Redmi Note 14 Pro+ 5G · Champagne Gold, Xiaomi India की product तस्वीर",
+    "imageSource": "https://i03.appmifile.com/532_item_in/01/07/2025/41c072d12911e9c54514a879bfdb2d95.png",
+    "note": "Portrait के लिए अलग 50 MP telephoto camera मिलता है। 2.5× optical zoom से दूर खड़े व्यक्ति को भी frame में क़रीब ला सकते हैं।",
+    "display": "6.67-inch 1.5K curved AMOLED · up to 120 Hz",
+    "camera": "50 MP Light Hunter 800 · OIS",
+    "processor": "Snapdragon 7s Gen 3",
+    "power": "6200 mAh (typical)",
+    "software": "Xiaomi HyperOS · Android 14 (launch)",
+    "colours": [
+      {
+        "name": "Champagne Gold",
+        "hex": "#cbb0ac"
+      },
+      {
+        "name": "Phantom Purple",
+        "hex": "#a7a6ca"
+      },
+      {
+        "name": "Spectre Blue",
+        "hex": "#8eb8c5"
+      },
+      {
+        "name": "Titan Black",
+        "hex": "#1b1b1f"
+      }
+    ],
+    "variants": [
+      "8 GB / 128 GB",
+      "8 GB / 256 GB",
+      "12 GB / 512 GB"
+    ],
+    "rank": 16,
+    "source": "https://www.mi.com/in/product/redmi-note-14-pro-plus-5g/specs/",
+    "checked": "2026-12-23",
+    "searchAliases": "Redmi Note 14 Pro Plus 5G रेडमी नोट 14 प्रो प्लस 5जी"
+  },
+  {
+    "id": "xiaomi-redmi-note-14-5g",
+    "slug": "redmi-note-14-5g",
+    "name": "Redmi Note 14 5G",
+    "highlight": "Sony LYT-600 camera",
+    "image": "/images/redmi-note-14/redmi-note-14-5g-ivy-green.webp",
+    "imageAlt": "Redmi Note 14 5G · Ivy Green, Xiaomi India की product तस्वीर",
+    "imageSource": "https://i03.appmifile.com/930_item_in/11/02/2025/7c9ac30b8bfe2a6d2a02cdba118b29f8.png",
+    "note": "मुख्य camera में Sony LYT-600 sensor और OIS है। 45 W charger भी India box में मिलता है।",
+    "display": "6.67-inch AMOLED · up to 120 Hz",
+    "camera": "50 MP Sony LYT-600 · OIS",
+    "processor": "MediaTek Dimensity 7025-Ultra",
+    "power": "5110 mAh",
+    "software": "Xiaomi HyperOS · Android 14 (launch)",
+    "colours": [
+      {
+        "name": "Ivy Green",
+        "hex": "#a1cdc8"
+      },
+      {
+        "name": "Mystique White",
+        "hex": "#eef3f6"
+      },
+      {
+        "name": "Phantom Purple",
+        "hex": "#a7a6ca"
+      },
+      {
+        "name": "Titan Black",
+        "hex": "#1b1b1f"
+      },
+      {
+        "name": "Crimson Art",
+        "hex": "#672e39"
+      }
+    ],
+    "variants": [
+      "6 GB / 128 GB",
+      "8 GB / 128 GB",
+      "8 GB / 256 GB"
+    ],
+    "rank": 17,
+    "source": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
+    "checked": "2026-12-23",
+    "searchAliases": "रेडमी नोट 14 5जी"
+  },
+  {
+    "id": "xiaomi-redmi-note-14-se-5g",
+    "slug": "redmi-note-14-se-5g",
+    "name": "Redmi Note 14 SE 5G",
+    "highlight": "120 Hz AMOLED display",
+    "image": "/images/redmi-note-14/redmi-note-14-se-5g-crimson-art.webp",
+    "imageAlt": "Redmi Note 14 SE 5G · Crimson Art, Xiaomi India की product तस्वीर",
+    "imageSource": "https://i03.appmifile.com/342_item_in/29/07/2025/35e25eb7aebf19901f9e83496f9379aa.png",
+    "note": "120 Hz AMOLED display के साथ यह model 6 GB RAM और 128 GB storage में आता है। 45 W charging के लिए adapter अलग मिलता है।",
+    "display": "6.67-inch AMOLED · up to 120 Hz",
+    "camera": "50 MP Sony · OIS",
+    "processor": "MediaTek Dimensity 7025-Ultra",
+    "power": "5110 mAh",
+    "software": "Xiaomi HyperOS · Android 14 (launch)",
+    "colours": [
+      {
+        "name": "Crimson Art",
+        "hex": "#672e39"
+      },
+      {
+        "name": "Mystique White",
+        "hex": "#eef3f6"
+      },
+      {
+        "name": "Titan Black",
+        "hex": "#1b1b1f"
+      }
+    ],
+    "variants": [
+      "6 GB / 128 GB"
+    ],
+    "rank": 18,
+    "source": "https://www.mi.com/in/product/redmi-note-14-se-5g/specs/",
+    "checked": "2026-12-23",
+    "searchAliases": "रेडमी नोट 14 एसई 5जी"
+  }
+]
