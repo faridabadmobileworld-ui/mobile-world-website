@@ -90,7 +90,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
           ><IconMenu /></button>
 
           <Link className="logo" href="/">
-            <i><Image src="/images/mobile-world-logo-4b86cea8.webp" alt="" width={240} height={240} sizes="40px" /></i><span>{shop.name}<s>{shop.tagline}</s></span>
+            <i><Image src="/images/mobile-world-logo-8986c6f2.webp" alt="" width={240} height={240} sizes="40px" /></i><span>{shop.name}<s>{shop.tagline}</s></span>
           </Link>
 
           <SearchBox id="q-header" index={searchIndex} />
@@ -129,7 +129,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
         <div className="panel" ref={dialogRef} role="dialog" aria-modal="true" aria-label="Mobile World menu">
           <button type="button" className="drawer-close" aria-label="Menu बंद कीजिए" onClick={() => setOpen(false)}>×</button>
           <Link className="logo" href="/" onClick={() => setOpen(false)}>
-            <i><Image src="/images/mobile-world-logo-4b86cea8.webp" alt="" width={240} height={240} sizes="40px" /></i><span>{shop.name}<s>{shop.tagline}</s></span>
+            <i><Image src="/images/mobile-world-logo-8986c6f2.webp" alt="" width={240} height={240} sizes="40px" /></i><span>{shop.name}<s>{shop.tagline}</s></span>
           </Link>
 
           <SearchBox id="q-drawer" index={searchIndex} onDone={() => setOpen(false)} />

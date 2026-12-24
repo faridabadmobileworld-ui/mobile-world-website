@@ -10,7 +10,7 @@ import { onlineOrderingEnabled } from "@/lib/commerce/availability";
 
 export function SiteFooter() {
   return <footer className="ftr mw-footer"><div className="wrap">
-    <div className="mw-footer-top"><div><Link className="logo" href="/"><i><Image src="/images/mobile-world-logo-4b86cea8.webp" alt="" width={100} height={100} sizes="40px" /></i><span>MOBILE WORLD<s>Mobile · Laptop · Electronics · Home Appliances</s></span></Link><p>आपकी ज़रूरत का सामान।<br />आपकी अपनी दुकान।</p></div>
+    <div className="mw-footer-top"><div><Link className="logo" href="/"><i><Image src="/images/mobile-world-logo-8986c6f2.webp" alt="" width={100} height={100} sizes="40px" /></i><span>MOBILE WORLD<s>Mobile · Laptop · Electronics · Home Appliances</s></span></Link><p>आपकी ज़रूरत का सामान।<br />आपकी अपनी दुकान।</p></div>
       <div><MotionHeading as="h2">Explore कीजिए</MotionHeading><Link href="/products">Products और comparison</Link>
         {onlineOrderingEnabled && <><Link href="/cart">मेरा Cart</Link><Link href="/favourites">मेरी Favourites</Link><Link href="/orders">मेरे orders</Link></>}
         <Link href="/posts">Tech Blog और Guides</Link><Link href="/about">हमारा सफ़र</Link><Link href="/team">हमारी Team</Link></div>

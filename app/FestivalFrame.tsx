@@ -42,7 +42,7 @@ export function FestivalFrame() {
       <Image className="wedding-masthead-art" src="/wedding-season/mandap-4k.webp" alt="" fill sizes="100vw" loading="eager" />
       <div className="wedding-masthead-content">
         <Link className="wedding-brand" href="/" aria-label="Mobile World का मुख्य पेज">
-          <Image src="/images/mobile-world-logo-4b86cea8.webp" alt="" width={42} height={42} sizes="42px" />
+          <Image src="/images/mobile-world-logo-8986c6f2.webp" alt="" width={42} height={42} sizes="42px" />
           <strong>{shop.name}</strong>
         </Link>
         <span className="wedding-brand-line">{shop.tagline}</span>

@@ -241,7 +241,7 @@ export function PhoneScrub() {
             {/* Owner (7 Sep 2026): "logo use karo, Red Glossy me likha ho
                 Mobile World b, aur just uske hi niche tagline b." */}
             <div className="phv-brand">
-              <Image className="phv-logo" src="/images/mobile-world-logo-4b86cea8.webp"
+              <Image className="phv-logo" src="/images/mobile-world-logo-8986c6f2.webp"
                      alt="" width={240} height={240} sizes="44px" />
               <p className="phv-name">{shop.name}</p>
               <p className="phv-tag">{shop.tagline}</p>

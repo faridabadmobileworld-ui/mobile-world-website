@@ -6,8 +6,8 @@ Schema और meta tags इन्हीं URLs को point करते है
 
 | File | क्या है | कहाँ इस्तेमाल होती है |
 |---|---|---|
-| `logo.png` | 512×512 — दुकान का portrait logo, काले background के साथ | `LocalBusiness` schema का `logo` |
-| `favicon-64.png` · `favicon-32.png` | 64px / 32px square icon | Browser tab |
+| `logo.png` | 512×512 — दुकान का गोल portrait logo, किनारे तक लाल और नीला घेरा | `LocalBusiness` schema का `logo` |
+| `favicon-64.png` · `favicon-32.png` | 64px / 32px circular icon | Browser tab |
 | `apple-touch-icon.png` | 180×180 | iPhone में "Add to Home Screen" |
 | `og-image.jpg` | 1200×630 — दुकान की रात वाली photo | WhatsApp / Facebook / Instagram पर link की preview, `og:image` |
 | `logo-source.png` | 1254×1254 — owner की भेजी असली file (काले background पर) | पुराने logo की original file |
@@ -16,7 +16,7 @@ Schema और meta tags इन्हीं URLs को point करते है
 
 ## Mobile World • Portrait icon
 
-Header, footer और menu के लिए `images/mobile-world-logo-4b86cea8.webp` इस्तेमाल करें। App और website में पूरा portrait और उसके चारों ओर काला background रखा गया है। `mobile-world.svg` और `favicon.svg` में PNG embedded है।
+Header, footer और menu के लिए `images/mobile-world-logo-8986c6f2.webp` इस्तेमाल करें। गोल logo का लाल और नीला घेरा किनारे तक है। इसके बाहर के कोने transparent हैं। `mobile-world.svg` और `favicon.svg` में PNG embedded है।
 
 App में browser tab के लिए 16, 32, 48 और 64 px वाला ICO है। Apple shortcut के लिए 180 px PNG है। Manifest के Android maskable icon में बाहर की ओर जगह रखी गई है ताकि लाल और नीला घेरा दिखाई दे। Manifest का id और start_url वही रहने दें।
 
