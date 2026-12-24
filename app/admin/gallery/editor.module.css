@@ -1,4 +1,6 @@
-body:has(.editor) > :global(.wedding-masthead) { display:none; }
+body:has(.desk) > :global(.wedding-masthead) { display:none; }
+.desk :global(.ma-login) input { font-size: 16px; min-height: 46px; }
+.desk :global(.ma-login) button { min-height: 46px; }
 .editor {
   display: grid;
   align-items: start;
