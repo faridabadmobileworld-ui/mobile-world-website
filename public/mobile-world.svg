@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Mobile World Faridabad">
+<defs>
+  <linearGradient id="phone" x1="64" y1="102" x2="266" y2="460" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#ff5109"/><stop offset=".25" stop-color="#ff1b17"/><stop offset=".63" stop-color="#ef061b"/><stop offset="1" stop-color="#c50021"/>
+  </linearGradient>
+  <linearGradient id="world" x1="240" y1="72" x2="390" y2="297" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#00a1ff"/><stop offset=".36" stop-color="#0960fa"/><stop offset=".7" stop-color="#0739e7"/><stop offset="1" stop-color="#0714ad"/>
+  </linearGradient>
+</defs>
+
+<g transform="translate(256 256) scale(1) translate(-252 -253)">
+<path fill="url(#phone)" fill-rule="evenodd" d="M122 70H227.5A144 144 0 0 0 190 116H132C115.43 116 102 129.43 102 146V367C102 383.57 115.43 397 132 397H228C244.57 397 258 383.57 258 367V312.9A144 144 0 0 0 302 325.1V396A64 64 0 0 1 238 460H122A64 64 0 0 1 58 396V134A64 64 0 0 1 122 70Z M158 419H202A9.5 9.5 0 0 1 202 438H158A9.5 9.5 0 0 1 158 419Z"/>
+<path fill="url(#world)" fill-rule="evenodd" d="M318 50A132 132 0 1 1 318 314A132 132 0 1 1 318 50Z
+M215 169A104 104 0 0 1 291.5 81.5Q263 117 259 169Z
+M421 169A104 104 0 0 0 344.5 81.5Q373 117 377 169Z
+M287 169Q291 113 318 77Q345 113 349 169Z
+M215 195A104 104 0 0 0 291.5 282.5Q263 247 259 195Z
+M421 195A104 104 0 0 1 344.5 282.5Q373 247 377 195Z
+M287 195Q291 251 318 287Q345 251 349 195Z"/>
+</g></svg>
