@@ -1,3 +1,4 @@
+import { publicGallery } from "@/lib/gallery/store";
 import { categoryGuides } from "@/data/category-guides";
 import type { MetadataRoute } from "next";
 import { shop } from "@/data/shop";
@@ -49,5 +50,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const phoneGuides: MetadataRoute.Sitemap = publicPhoneGuides().map(product => ({
     url: shop.siteUrl + '/phones/' + product.slug, images: [new URL(product.image, shop.siteUrl).href], lastModified: new Date(product.updatedAt), changeFrequency: 'monthly', priority: 0.7,
   }));
-  return [...pages, ...Object.keys(categoryGuides).map(category => ({ url: `${shop.siteUrl}/products/${category}`, lastModified: new Date("2026-10-24T00:00:00+05:30"), changeFrequency: "monthly" as const, priority: 0.8 })), ...articles, ...products, ...phoneGuides];
+  const entries = await publicGallery().catch(() => []);
+  const gallery: MetadataRoute.Sitemap = [
+    { url: shop.siteUrl + '/gallery', changeFrequency: 'daily' },
+    ...entries.map(p => ({
+      url: shop.siteUrl + '/gallery/' + p.id,
+      ...(p.updatedAt && {lastModified: new Date(p.updatedAt)}),
+      images: p.media.flatMap(m => m.kind === 'photo' ? [shop.siteUrl + m.src] : m.poster ? [shop.siteUrl + m.poster] : []),
+    })),
+  ];
+  return [...pages, ...gallery, ...Object.keys(categoryGuides).map(category => ({ url: `${shop.siteUrl}/products/${category}`, lastModified: new Date("2026-10-24T00:00:00+05:30"), changeFrequency: "monthly" as const, priority: 0.8 })), ...articles, ...products, ...phoneGuides];
 }

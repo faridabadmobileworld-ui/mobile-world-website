@@ -115,6 +115,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
       <nav className="cstrip shopping-nav" aria-label="Products और customer services">
         <div className="wrap">
           <Link className="cs-pages" href="/products"><IconGrid /> सभी products</Link>
+          <Link href="/gallery" aria-current={path.startsWith("/gallery") ? "page" : undefined}>Gallery</Link>
           {primaryCategories.map((category) => (
             <Link key={category.slug} href={`/products#${category.slug}`}>{category.shortName ?? category.name}</Link>
           ))}
@@ -170,7 +171,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
             <Link className="d" key={page.href} href={page.href} onClick={() => setOpen(false)}>{page.label}</Link>
           ))}
           <MotionHeading as="h2" className="dh">Mobile World के बारे में</MotionHeading>
-          {sitePages.filter((page) => ["/", "/about", "/team", "/posts", "/terms", "/privacy"].includes(page.href)).map((page) => (
+          {sitePages.filter((page) => ["/", "/about", "/team", "/gallery", "/posts", "/terms", "/privacy"].includes(page.href)).map((page) => (
             <Link className="d" key={page.href} href={page.href} onClick={() => setOpen(false)}>{page.label}</Link>
           ))}
 

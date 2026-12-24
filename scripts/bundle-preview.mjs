@@ -43,6 +43,7 @@ const PAGES = [
   ["/about", "about/index.html"],
   ["/contact", "contact/index.html"],
   ["/visit", "visit/index.html"],
+  ["/gallery", "gallery/index.html"],
   ["/posts", "posts/index.html"],
   ...postPages(),
   ["/team", "team/index.html"],

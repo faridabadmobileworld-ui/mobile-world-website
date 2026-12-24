@@ -60,6 +60,10 @@ export const sitePages: SitePage[] = [
     blurb: "वापसी, refund और पुराने phone के exchange के नियम।",
   },
   {
+    href: "/gallery", label: "Store Gallery", short: "Gallery", emoji: "📷", tone: "#8f1833",
+    blurb: "Mobile World की photos, videos और दुकान की ख़बरें।",
+  },
+  {
     href: "/posts", label: "Tech Blog & Guides", short: "Blog", emoji: "📝", tone: "#DD2A7B",
     blurb: "ख़रीदने से पहले काम आने वाली guide और दुकान की ख़बरें।",
   },
