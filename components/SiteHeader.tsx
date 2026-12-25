@@ -136,7 +136,6 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
             </nav>
           )}
           <nav className="drawer-tools" aria-label="Phone चुनिए">
-            <Link href="/#phone-finder" onClick={() => setOpen(false)}>Phone Finder <IconArrow /></Link>
             <Link href="/compare" onClick={() => setOpen(false)}>Compare phones <IconArrow /></Link>
           </nav>
           <MotionHeading as="h2" className="dh">सामान — category से चुनिए</MotionHeading>

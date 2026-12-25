@@ -35,10 +35,6 @@ export function FeaturedRedmi({ belowGreeting = false }: { belowGreeting?: boole
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="7" height="14" rx="2"/><rect x="15" y="5" width="7" height="14" rx="2"/><path d="M12 2v20"/></svg>
         तीनों की तुलना करें
       </Link>
-      <Link href="/#phone-finder">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="7.7"/><path d="m16.5 16.5 5 5M7.5 11h6.4M10.7 7.8v6.4"/></svg>
-        Phone Finder
-      </Link>
     </nav>
     <noscript>
       <ul className="wrap">{models.map(model => <li key={model.slug}><Link href={'/phones/' + model.slug}>{model.name}</Link></li>)}</ul>

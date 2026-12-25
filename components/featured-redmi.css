@@ -4,7 +4,7 @@
 .series[data-tone="1"] { --tone:#096555; --glow:#acd5c9; --pale:#edf7f3; --shadow:#447771; }
 .series[data-tone="2"] { --tone:#932242; --glow:#ebb2c4; --pale:#fff2f5; --shadow:#8b405a; }
 .series-stage {
-  position:relative; isolation:isolate; padding:clamp(32px,3.6vw,55px) var(--inset);
+  display:grid; grid-template-columns:minmax(0,1fr); position:relative; isolation:isolate; padding:clamp(32px,3.6vw,55px) var(--inset);
   background:radial-gradient(ellipse at 100% 100%,var(--glow),transparent 66%),linear-gradient(118deg,#f8f7f5,var(--pale) 54%,var(--glow));
   border-radius:30px; overflow:hidden; touch-action:pan-y pinch-zoom;
 }
@@ -25,7 +25,17 @@
   color:var(--tone); font-size:clamp(11px,1vw,13px); font-weight:700; line-height:1.4; letter-spacing:.015em;
 }
 .series-place::before { content:""; width:22px; height:2px; background:currentColor; }
-.series-panel[hidden] { display:none; }
+/* Overlap all panels to reserve the tallest copy on small screens. */
+.series-panel { grid-area:2/1; }
+.series-panel[aria-hidden="true"] { visibility:hidden; pointer-events:none; }
+.series-play {
+  position:absolute; right:24px; top:20px; z-index:2;
+  border:1px solid #fff; border-radius:50%; width:42px; height:42px;
+  background:#ffffffcc; color:#171923; display:grid; place-items:center;
+}
+.series-play svg { width:16px; height:16px; }
+.series-play:disabled { display:none; }
+.series-play:hover { background:white; }
 .series-copy h2 {
   margin:0; letter-spacing:-.065em; line-height:1.04; color:#171923;
   font-size:clamp(40px,5.05vw,73px); font-weight:750;
@@ -75,8 +85,11 @@
   .series-choices button:hover { border-color:var(--tone); }
 }
 @media (prefers-reduced-motion:no-preference) {
-  html:not([data-festival-motion="paused"]) .series-visual img { animation:series-appear .42s cubic-bezier(.23,.9,.37,1); }
-  @keyframes series-appear { from { transform:translateY(9px) rotate(-4deg) scale(.97); } }
+  .series-panel[aria-hidden="false"] .series-visual img { animation:series-float 6s ease-in-out infinite alternate; }
+  .series-stage[data-rotating="false"] .series-visual img { animation-play-state:paused; }
+  .series-stage[data-rotating="true"] .series-panel[aria-hidden="false"] { animation:series-arrive .48s ease-out; }
+  @keyframes series-float { to { transform:translateY(-1.4%) rotate(-1deg) scale(1.026); } }
+  @keyframes series-arrive { from { opacity:.2; } }
 }
 @media (min-width:760px) and (max-width:959px) {
   .series-choices button::after { display:none; }
@@ -101,7 +114,8 @@
   .series-actions { justify-content:center; gap:7px; margin:0; }
   .series-actions a { min-height:44px; padding:5px clamp(10px,3.5vw,18px); gap:6px; font-size:14px; }
   .series-actions a svg { width:17px; height:17px; }
-  .series-date { font-size:11px; margin-top:10px; }
+  .series-date { font-size:11px; margin-top:14px; padding-inline:32px; }
+  .series-play { right:9px; top:auto; bottom:4px; width:38px; height:38px; }
   .series-switch { justify-content:space-between; bottom:auto; top:53%; translate:0 -50%; left:9px; right:9px; pointer-events:none; }
   .series-switch span { display:none; }
   .series-switch button { pointer-events:auto; width:39px; height:39px; }
@@ -117,15 +131,13 @@
   .series-place { font-size:10px; }
 }
 
-.series-tools { display:flex; align-items:center; justify-content:center; margin-top:9px; gap:clamp(14px,4vw,42px); }
+.series-tools { display:flex; align-items:center; justify-content:center; margin-top:9px; }
 .series-tools a { display:inline-flex; align-items:center; gap:7px; min-height:44px; font-weight:650; color:#871831; font-size:14px; text-underline-offset:4px; }
 .series-tools a:hover { text-decoration:underline; }
 .series-tools svg { width:17px; height:17px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
-.series-tools a+a { color:#303442; }
 @media(max-width:759px) {
-  .series-tools { margin-top:4px; padding-inline:6px; gap:24px; }
+  .series-tools { margin-top:4px; padding-inline:6px; }
   .series-tools a { font-size:13px; gap:5px; }
   .redmi-feature { padding-bottom:10px; }
   .series-visual { height:clamp(164px,50vw,254px); }
 }
-@media(max-width:355px) { .series-tools { gap:14px; } .series-tools a { font-size:12px; } }

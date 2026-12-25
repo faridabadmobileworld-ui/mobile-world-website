@@ -2,8 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useState } from 'react';
-import { IconArrow, IconChevL, IconChevR, IconWhatsApp } from './Icons';
+import { useRef } from 'react';
+import { useSlideRotation } from './useSlideRotation';
+import { IconArrow, IconChevL, IconChevR, IconPause, IconPlay, IconWhatsApp } from './Icons';
 
 type Model = {
   slug: string; name: string; highlight: string; image: string; imageAlt: string;
@@ -12,17 +13,17 @@ type Model = {
 type Props = { belowGreeting?: boolean; models: Model[]; store: string; location: string; date: string; dateLabel: string };
 
 export function SeriesShowcase({ models, store, location, date, dateLabel, belowGreeting }: Props) {
-  const [choice, setChoice] = useState(0);
+  const { index: choice, stage, choose, playing, running, allowed, toggle } = useSlideRotation(models.length, 6000);
   const start = useRef<{ x: number; y: number } | null>(null);
   const controls = useRef<HTMLDivElement>(null);
   const pick = (index: number, focus = false) => {
     const next = (index + models.length) % models.length;
-    setChoice(next);
+    choose(next);
     if (focus) controls.current?.querySelectorAll('button')[next]?.focus({ preventScroll: true });
   };
 
   return <div className="wrap series" data-motion="off" data-tone={choice}>
-    <div className="series-stage" role="group" aria-label="तीन 5G मॉडल"
+    <div ref={stage} className="series-stage" data-rotating={running} role="group" aria-label="तीन 5G मॉडल"
       onTouchStart={event => {
         const point = event.touches[0];
         start.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
@@ -41,7 +42,7 @@ export function SeriesShowcase({ models, store, location, date, dateLabel, below
         const suffix = model.name.slice('Redmi Note 14 '.length);
         const route = '/phones/' + model.slug;
         return <div key={model.slug} className="series-panel" id={'series-' + model.slug}
-          role="tabpanel" aria-labelledby={'choose-' + model.slug} hidden={!active}>
+          role="tabpanel" aria-labelledby={'choose-' + model.slug} aria-hidden={!active} inert={!active}>
           <div className="series-copy">
             <h2 lang="en">Redmi Note 14 <span>{suffix}</span></h2>
             <p className="series-highlight">{model.highlight}</p>
@@ -57,6 +58,10 @@ export function SeriesShowcase({ models, store, location, date, dateLabel, below
           </div>
         </div>;
       })}
+      <button type="button" className="series-play" disabled={!allowed} onClick={toggle}
+        aria-pressed={allowed && playing} aria-label={allowed && playing ? 'फ़ोन की स्लाइड रोकें' : 'फ़ोन की स्लाइड चलाएँ'}>
+        {allowed && playing ? <IconPause /> : <IconPlay />}
+      </button>
       <div className="series-switch">
         <button type="button" onClick={() => pick(choice - 1)} aria-label="पिछला फ़ोन"><IconChevL /></button>
         <span aria-hidden="true">0{choice + 1} <i/> 0{models.length}</span>
@@ -83,6 +88,6 @@ export function SeriesShowcase({ models, store, location, date, dateLabel, below
         <span><strong lang="en"><span>Redmi </span>{model.name.slice(6)}</strong><small>{model.highlight}</small></span>
       </button>)}
     </div>
-    <span role="status" className="sr">{models[choice].name} · {models[choice].highlight}</span>
+    <span aria-live={running ? "off" : "polite"} className="sr">{models[choice].name} · {models[choice].highlight}</span>
   </div>;
 }

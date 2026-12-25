@@ -6,7 +6,10 @@ import { useEffect, useRef, useState } from "react";
 export function HomeProductVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const syncPlaybackRef = useRef<(() => void) | null>(null);
-  const [muted, setMuted] = useState(true);
+  // A browser's muted fallback applies only to this viewing. A visitor's
+  // explicit choice survives scrolling away and returning to the section.
+  const mutedByVisitor = useRef(false);
+  const [muted, setMuted] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -16,6 +19,8 @@ export function HomeProductVideo() {
     let pageActive = true;
     let disposed = false;
     let requestVersion = 0;
+    let inViewSession = false;
+    let playPending = false;
     let sourceAttached = false;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     function attachSource() {
@@ -28,22 +33,35 @@ export function HomeProductVideo() {
     const shouldPlay = () => visible && pageActive && !document.hidden && !disposed && !motion.matches && document.documentElement.dataset.festivalMotion !== 'paused';
 
     function syncPlayback() {
-      const version = ++requestVersion;
       if (!shouldPlay()) {
+        ++requestVersion;
+        inViewSession = false;
+        playPending = false;
         // Keep the same element, source and currentTime: pause preserves its last frame.
         video!.pause();
         return;
       }
       attachSource();
-      if (!video!.paused) return;
+      if (!inViewSession) {
+        inViewSession = true;
+        video!.muted = mutedByVisitor.current;
+        setMuted(video!.muted);
+      }
+      if (playPending || !video!.paused) return;
 
+      const version = ++requestVersion;
+      const requestedSound = !video!.muted;
+      playPending = true;
       void video!.play().then(() => {
-        if (!disposed && !shouldPlay()) video!.pause();
+        if (disposed || version !== requestVersion) return;
+        playPending = false;
+        if (!shouldPlay()) video!.pause();
       }).catch((error: unknown) => {
-        // Ignore an interrupted play after a fast scroll. If audible autoplay is
-        // restricted, continue silently and keep the sound button truthful.
-        if (disposed || version !== requestVersion || !shouldPlay()) return;
-        if (error instanceof DOMException && error.name === "NotAllowedError" && !video!.muted) {
+        // A delayed rejection must never restart a hidden player or mute a
+        // newer playback request. Retry without audio only for policy denial.
+        if (disposed || version !== requestVersion) return;
+        playPending = false;
+        if (shouldPlay() && requestedSound && error instanceof DOMException && error.name === "NotAllowedError") {
           video!.muted = true;
           setMuted(true);
           syncPlayback();
@@ -51,7 +69,8 @@ export function HomeProductVideo() {
       });
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
       visible = entry.isIntersecting && entry.intersectionRatio > 0;
       syncPlayback();
     }, { threshold: [0, 0.001] });
@@ -104,7 +123,8 @@ export function HomeProductVideo() {
   function toggleSound() {
     const video = videoRef.current;
     if (!video) return;
-    video.muted = !video.muted;
+    mutedByVisitor.current = !video.muted;
+    video.muted = mutedByVisitor.current;
     trackAction("video", video.muted ? "product video: sound off" : "product video: sound on");
     setMuted(video.muted);
     syncPlaybackRef.current?.();
@@ -141,7 +161,7 @@ export function HomeProductVideo() {
           <path d="M11 5 6 9H3v6h3l5 4V5Z" />
           {muted ? <path d="m16 9 5 6m0-6-5 6" /> : <><path d="M15 8a6 6 0 0 1 0 8" /><path d="M18 5a10 10 0 0 1 0 14" /></>}
         </svg>
-        <span>{muted ? "Sound Off" : "Sound On"}</span>
+        <span>{muted ? "आवाज़ चालू करें" : "Sound On"}</span>
       </button>
     </section>
   );

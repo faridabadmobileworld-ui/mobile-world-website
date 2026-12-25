@@ -3,40 +3,17 @@
 import { MotionHeading } from "@/components/MotionHeading";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useSlideRotation } from "./useSlideRotation";
 import { shoppingSlides, slideEnquiry } from "@/data/storefront";
 import { ShopIcon } from "./commerce/ShopIcon";
 import { IconArrow, IconChevL, IconChevR, IconPause, IconPlay, IconWhatsApp } from "./Icons";
 
 export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: string[] }) {
   const slides = shoppingSlides.filter(slide => !hiddenCampaigns.includes(slide.id));
-  const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [hovered, setHovered] = useState(false);
+  const { index, previous, stage, playing, running, allowed, choose, toggle } = useSlideRotation(slides.length, 7000);
   const tabs = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
-
-  useEffect(() => {
-    if (!playing || hovered) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let timer: ReturnType<typeof setInterval> | undefined;
-    const sync = () => {
-      clearInterval(timer);
-      if (!motion.matches && !document.hidden && document.documentElement.dataset.festivalMotion !== 'paused') {
-        timer = setInterval(() => setIndex((n) => (n + 1) % slides.length), 9000);
-      }
-    };
-    sync();
-    document.addEventListener("visibilitychange", sync);
-    window.addEventListener("mw-festival-motion", sync);
-    motion.addEventListener("change", sync);
-    return () => {
-      clearInterval(timer);
-      document.removeEventListener("visibilitychange", sync);
-      window.removeEventListener("mw-festival-motion", sync);
-      motion.removeEventListener("change", sync);
-    };
-  }, [playing, hovered, index, slides.length]);
 
   // Keep the active label in the local scroll area without moving the page.
   useEffect(() => {
@@ -49,22 +26,16 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
     }
   }, [index]);
 
-  function choose(next: number) {
-    setPlaying(false);
-    setIndex((next + slides.length) % slides.length);
-  }
-
   return (
     <section id="store-specials" className="campaign-hero" aria-label="Mobile World के प्रोडक्ट और खरीदारी की सुविधाएँ" aria-roledescription="carousel"
-      onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
-      onFocusCapture={(event) => {
-        if (!(event.target as HTMLElement).closest(".campaign-play")) setPlaying(false);
-      }}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight") { event.preventDefault(); choose(index + 1); }
         if (event.key === "ArrowLeft") { event.preventDefault(); choose(index - 1); }
       }}
-      onTouchStart={(event) => { touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
+      onTouchStart={({ target, touches }) => {
+        touch.current = touches.length === 1 && (target as Element).closest(".campaign-stage")
+          ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+      }}
       onTouchEnd={(event) => {
         if (!touch.current || !event.changedTouches.length) return;
         const dx = event.changedTouches[0].clientX - touch.current.x;
@@ -72,14 +43,16 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) choose(index + (dx < 0 ? 1 : -1));
         touch.current = null;
       }} onTouchCancel={() => { touch.current = null; }}>
-      <div className="campaign-stage" aria-live={playing ? "off" : "polite"}>
+      <div ref={stage} className="campaign-stage" data-rotating={running} aria-live={running ? "off" : "polite"}>
         {slides.map((slide, n) => (
           <div className={`campaign-slide campaign-${slide.theme}${index === n ? " is-active" : ""}`}
             key={slide.id} id={`campaign-slide-${n}`} role="group" aria-roledescription="slide"
             aria-label={`${n + 1} / ${slides.length}: ${slide.label}`}
-            aria-hidden={index !== n} inert={index !== n}>
+            data-outgoing={previous === n && index !== n} aria-hidden={index !== n} inert={index !== n}>
             <div className="campaign-art">
-              {index === n && <Image src={slide.image} alt={slide.alt} fill
+              {/* Keep the outgoing frame through the crossfade and warm just one image ahead. */}
+              {(index === n || previous === n || (running && n === (index + 1) % slides.length)) &&
+                <Image src={slide.image} alt={slide.alt} fill fetchPriority={index === n ? "auto" : "low"}
                 sizes={slide.theme === "wedding" ? "100vw" : "(max-width:767px) 160vw, 100vw"} loading="lazy" />}
             </div>
             {slide.theme === "wedding" ? <>
@@ -126,9 +99,9 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
         </div>
         <div className="campaign-arrows">
           <span className="campaign-count" aria-hidden="true">{index + 1} / {slides.length}</span>
-          <button type="button" className="campaign-play" onClick={() => setPlaying((v) => !v)}
-            aria-label={playing ? "Slides रोकिए" : "Slides चलाइए"} aria-pressed={playing} title={playing ? "Slides रोकिए" : "Slides चलाइए"}>
-            {playing ? <IconPause /> : <IconPlay />}
+          <button type="button" className="campaign-play" disabled={!allowed} onClick={toggle}
+            aria-label={allowed && playing ? "Slides रोकिए" : "Slides चलाइए"} aria-pressed={allowed && playing} title={allowed && playing ? "Slides रोकिए" : "Slides चलाइए"}>
+            {allowed && playing ? <IconPause /> : <IconPlay />}
           </button>
           <button type="button" onClick={() => choose(index - 1)} aria-label="पिछली slide" title="पिछली slide"><IconChevL /></button>
           <button type="button" onClick={() => choose(index + 1)} aria-label="अगली slide" title="अगली slide"><IconChevR /></button>

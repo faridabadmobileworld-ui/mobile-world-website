@@ -41,7 +41,6 @@ export default async function Products({ searchParams }: { searchParams: Promise
         <div className="catalogue-quick">
           <Link href="/products/laptops-tablets">नए और पुराने लैपटॉप <IconArrow /></Link>
           <Link href="/products/kitchen-appliances">घर और किचन <IconArrow /></Link>
-          <Link href="/#phone-finder">Phone Finder <IconArrow /></Link>
           <Link href="/products/smartphones">Smartphone guide <IconArrow /></Link>
         </div>
       </div>

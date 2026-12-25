@@ -118,12 +118,11 @@ test('Homepage opens a valid three-phone comparison and matching shop enquiries'
   }
 });
 
-test('Catalogue, comparison, cart summary and Phone Finder render without public amounts', async () => {
+test('Catalogue, comparison and cart summary render without public amounts', async () => {
   const { modelListing } = load('lib/commerce/model');
   const { defaultChoice } = load('lib/commerce/discovery');
   const { comparisonHref } = load('lib/commerce/comparison');
   const { ProductExplorer } = load('components/ProductExplorer');
-  const { PhoneFinder } = load('components/PhoneFinder');
   const { OrderSummary } = load('components/commerce/ShoppingLists');
   const { items, navCategories } = load('data/content');
   const listings = guides.map(g => modelListing(g, '/phones/' + g.slug));
@@ -133,13 +132,11 @@ test('Catalogue, comparison, cart summary and Phone Finder render without public
   const html = [
     renderToStaticMarkup(createElement(ProductExplorer, { categories: navCategories, items, listings })),
     renderToStaticMarkup(compare),
-    renderToStaticMarkup(createElement(PhoneFinder)),
     renderToStaticMarkup(createElement(OrderSummary, { lines: choices.map(choice => ({ ...choice, quantity: 1 })) })),
   ];
   assert.match(html[0], /Xiaomi 17T/);
   assert.match(html[1], /<table>/);
-  assert.match(html[2], /Phone Finder/i);
-  assert.match(html[3], /Shopping summary/);
+  assert.match(html[2], /Shopping summary/);
   for (const text of [...html, JSON.stringify(listings), JSON.stringify(guides)]) {
     assert.doesNotMatch(text, /Official India (price )?reference|spec_007|₹|%E2%82%B9|"prices?"|"amount"|referencePrices/i);
   }
@@ -166,7 +163,7 @@ test('Each retail range has its own real page, anchor and store enquiry without 
   const { guideSlugs, categoryHref } = load('data/category-links');
   assert.deepEqual(route.generateStaticParams().map(p => p.category).sort(), [...guideSlugs].sort());
   assert.equal(new Set(ranges.map(r => r.id)).size, 16);
-  assert.deepEqual(ranges.map(g => g.brands.length),[5,5,7,13,10,10,6,12,8,5,8,8,9,4,3,0]);
+  assert.deepEqual(ranges.map(g => g.brands.length),[5,5,7,13,10,10,6,11,8,5,8,8,9,4,3,3]);
   for (const category of guideSlugs) {
     const params = Promise.resolve({ category });
     const html = renderToStaticMarkup(await route.default({params}));
@@ -211,12 +208,46 @@ test('Header and catalogue support shop spellings without crossing departments o
     ['Eureka Forbes air purifier','air-purifiers','Eureka Forbes'],['kaff चूल्हा','cooktops','KAFF'],
     ['liveguard battery','power-backup','Livguard'],['bluestar ac','ac','Blue Star'],
     ['Sujata मिक्सर','mixer-grinders','Sujata'],['IFB microwave','ovens','IFB'],
+    ['bluestar water dispenser','water-dispensers','Blue Star'],['voltas dispensor','water-dispensers','Voltas'],
+    ['heier water dispenser','water-dispensers','Haier'],['Haier वॉटर डिस्पेंसर','water-dispensers','Haier'],
   ]) {
     const matches = findRanges('all',q);
     assert.ok(matches.some(r=>r.id===id && r.brands.length===1 && r.brands[0]===brand),q);
     assert.ok(first(q)?.endsWith('#'+id),q+' did not lead to '+id);
   }
-  assert.deepEqual(findRanges('all','water dispenser')[0].brands, []);
+  assert.deepEqual(findRanges('all','water dispenser')[0].brands, ['Blue Star','Voltas','Haier']);
+  for (const q of ['Militery','Military','Militry']) {
+    assert.equal(findRanges('all',q).length,0);
+    assert.equal(searchIn(entries,q).length,0);
+  }
   assert.equal(findRanges('all','xiaomi ultra tv').length,0);
   assert.equal(findRanges('refrigerators','Sony').length,0);
+});
+
+test('Diwali announcement points to the official channels until a confirmed owner update replaces it', () => {
+  const { DiwaliWinners, FestivalHighlights } = load('components/CampaignHighlights');
+  const html = renderToStaticMarkup(createElement(DiwaliWinners, {note:""}));
+  assert.match(html,/विजेताओं की घोषणा जल्द होगी/);
+  assert.match(html,/सोशल मीडिया पर लाइव/);
+  assert.match(html,/पूरी सूची इसी वेबसाइट पर/);
+  assert.match(html,/id="diwali-winners"/);
+  for (const channel of ['youtube','instagram','facebook','whatsappChannel']) {
+    assert.ok(html.includes('href="'+shop.social[channel]+'"'));
+  }
+  const cards = renderToStaticMarkup(createElement(FestivalHighlights));
+  assert.match(cards,/href="#diwali-winners"/);
+  assert.doesNotMatch(cards,/नतीजे पूछिए/);
+  const updated = renderToStaticMarkup(createElement(DiwaliWinners,{note:'नया संदेश'}));
+  assert.match(updated,/नया संदेश/);
+  assert.doesNotMatch(updated,/घोषणा जल्द होगी|सोशल मीडिया पर लाइव/);
+});
+
+test('Retired phone questionnaire is absent from home, navigation and catalogue', () => {
+  const html = [load('components/HomeBody').HomeBody, load('components/FeaturedRedmi').FeaturedRedmi]
+    .map(component => renderToStaticMarkup(createElement(component))).join('');
+  assert.doesNotMatch(html,/phone[ -]?finder|mw-finder/i);
+  assert.match(html,/href="\/compare/);
+  for (const file of ['app/products/page.tsx','components/SiteHeader.tsx','app/storefront.css']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(root,file),'utf8'),/phone[ -]?finder|mw-finder/i);
+  }
 });

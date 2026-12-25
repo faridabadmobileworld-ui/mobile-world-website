@@ -5,7 +5,6 @@ import { shop } from "@/data/shop";
 import { livePosts, storePhotos } from "@/data/content";
 import { homepageBrands } from "@/data/catalog";
 import "./phone-brands.css";
-import { PhoneFinder } from "./PhoneFinder";
 import { IconArrow, IconWhatsApp, IconPin, IconPhone } from "./Icons";
 import { LiveBadge } from "./StoreStatus";
 
@@ -37,7 +36,6 @@ export function HomeBody({ journey = true, section = "all" }: { current?: string
       </div>
     </section>
 
-    <PhoneFinder />
     </>}
 
     {section !== "discovery" && <>

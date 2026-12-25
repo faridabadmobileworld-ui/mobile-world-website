@@ -13,7 +13,9 @@ export function FestivalHighlights({ settings = defaultCampaigns() }: { settings
     <div className="festival-grid">
       {diwali && <article className="festival-card festival-travel">
         <div className="wedding-prizes-art" aria-hidden="true" />
-        <div className="festival-copy"><p className="shopping-overline">DIWALI OFFER</p><h3>Diwali Offer की जानकारी</h3><p>इस Diwali Offer के उपहारों में couples के लिए helicopter यात्रा, Fridge, Washing Machine, TV और Oven शामिल थे।</p><a className="mw-text-link" href={slideEnquiry("Diwali Offer के नियम, नतीजे और उपहार लेने की प्रक्रिया")} target="_blank" rel="noopener noreferrer">नियम और नतीजे पूछिए <IconArrow /></a></div>
+        <div className="festival-copy"><p className="shopping-overline">DIWALI OFFER</p><h3>दिवाली के उपहार</h3>
+          <p>इस ऑफ़र के उपहारों में जोड़ों के लिए हेलिकॉप्टर यात्रा, फ्रिज, वॉशिंग मशीन, टीवी और ओवन शामिल थे।</p>
+          <a className="mw-text-link" href="#diwali-winners">विजेताओं की घोषणा की जानकारी <IconArrow /></a></div>
       </article>}
       {gifts && <article className="festival-card">
         <div className="festival-image"><Image src="/images/mw-festival-gifts-2026.webp" alt="Trolley bag, cycle, soundbar और smartwatch का festival gift display" fill sizes="(max-width:767px) 160vw, 850px" /></div>
@@ -36,11 +38,9 @@ export function DiwaliWinners({ note }: { note: string }) {
     <section id="diwali-winners" className="campaign-social" aria-labelledby="winners-title">
       <Image className="wedding-social-art" src="/wedding-season/mandap-4k.webp" alt="" fill sizes="(min-width:1440px) 1440px, 100vw" />
       <div className="wedding-winners-copy">
-        <h2 id="winners-title">Diwali Offer के नतीजे</h2>
-        <p>{note || "अपने कूपन की जानकारी और नतीजे जानने के लिए दुकान से संपर्क करें।"}</p>
-        <a className="btn btn-w" href={slideEnquiry("Diwali Offer के नतीजे और उपहार लेने की प्रक्रिया")} target="_blank" rel="noopener noreferrer">
-          <IconWhatsApp /> WhatsApp पर पूछिए
-        </a>
+        <span className="diwali-edition" lang="en">Diwali Offer 2026</span>
+        <h2 id="winners-title">{note.trim() ? "विजेताओं की जानकारी" : "विजेताओं की घोषणा जल्द होगी"}</h2>
+        <p>{note.trim() || "हम सोशल मीडिया पर लाइव आकर विजेताओं के नाम बताएँगे। घोषणा के बाद पूरी सूची इसी वेबसाइट पर भी मिलेगी।"}</p>
       </div>
       <nav className="campaign-social-links" aria-label="Mobile World के official social channels">
         {links.map(({ name, href, Icon }) => (

@@ -40,7 +40,7 @@ const sectionKey = (value: string) => value.toLowerCase().replace(/\p{M}/gu, '')
 const sectionTitles = Object.fromEntries([
   ['mobile-world-video', 'Products का video'], ['mobile-world-rap', 'Mobile World Rap'],
   ['selected-models', 'Brands और selected models'], ['services', 'EMI, exchange और services'],
-  ['current-offers', 'Current offers'], ['spin-wheel', 'पुराने कूपन'], ['phone-finder', 'Phone Finder'],
+  ['current-offers', 'Current offers'], ['spin-wheel', 'पुराने कूपन'], ['phone-finder', 'पुराना फ़ोन चयन फ़ॉर्म'],
   ['category-products', 'Category के products'], ['buying-checklist', 'खरीदने से पहले checklist'],
   ['visit', 'दुकान की जानकारी'], ['festival-highlights', 'Festival highlights'],
   ['इस Diwali, ख़ुशियाँ घर लाइए।', 'Diwali slide'],
