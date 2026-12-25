@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation';
 import { categoryGuides, type GuideCategory } from '@/data/category-guides';
 import { shop } from '@/data/shop';
 import { items, ask } from '@/data/content';
-import { BrandRanges } from '@/components/BrandRanges';
+import { BrandMark, BrandRanges } from '@/components/BrandRanges';
 import { ranges, rangeHref } from '@/data/departments';
 import { navCategories } from '@/data/content';
 import { phoneBrands, phoneBrandEnquiry } from '@/data/catalog';
@@ -38,7 +38,7 @@ function PhoneDirectory() {
       {phoneBrands.map(brand => {
         const models = guides.filter(guide => brand.models.some(model => model.id === guide.id));
         return <article id={brand.slug} className="mw-service-card" key={brand.slug}>
-          <h3>{brand.name}
+          <h3><span className="directory-mark"><BrandMark name={brand.name} phoneSlug={brand.slug}/>{brand.name}</span>
             {models[0] && <Image src={models[0].image} alt="" width={64} height={64} sizes="64px" />}
           </h3>
           {models.length ? <ul>

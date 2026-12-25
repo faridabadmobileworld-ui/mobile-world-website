@@ -11,7 +11,7 @@ import { IconArrow, IconChevL, IconChevR, IconPause, IconPlay, IconWhatsApp } fr
 
 export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: string[] }) {
   const slides = shoppingSlides.filter(slide => !hiddenCampaigns.includes(slide.id));
-  const { index, previous, stage, playing, running, allowed, choose, toggle } = useSlideRotation(slides.length, 7000);
+  const { index, previous, stage, playing, running, choose, toggle } = useSlideRotation(slides.length, 5000);
   const tabs = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
 
@@ -99,9 +99,9 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
         </div>
         <div className="campaign-arrows">
           <span className="campaign-count" aria-hidden="true">{index + 1} / {slides.length}</span>
-          <button type="button" className="campaign-play" disabled={!allowed} onClick={toggle}
-            aria-label={allowed && playing ? "Slides रोकिए" : "Slides चलाइए"} aria-pressed={allowed && playing} title={allowed && playing ? "Slides रोकिए" : "Slides चलाइए"}>
-            {allowed && playing ? <IconPause /> : <IconPlay />}
+          <button type="button" className="campaign-play" onClick={toggle}
+            aria-label={playing ? "Slides रोकिए" : "Slides चलाइए"} aria-pressed={playing} title={playing ? "Slides रोकिए" : "Slides चलाइए"}>
+            {playing ? <IconPause /> : <IconPlay />}
           </button>
           <button type="button" onClick={() => choose(index - 1)} aria-label="पिछली slide" title="पिछली slide"><IconChevL /></button>
           <button type="button" onClick={() => choose(index + 1)} aria-label="अगली slide" title="अगली slide"><IconChevR /></button>

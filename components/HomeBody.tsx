@@ -20,7 +20,7 @@ export function HomeBody({ journey = true, section = "all" }: { current?: string
         <div><p className="shopping-overline">SMARTPHONES</p><MotionHeading as="h2">अपना फ़ोन ब्रांड चुनिए।</MotionHeading></div><Link href="/compare">Models compare कीजिए <IconArrow /></Link></div>
       <nav className="mw-brand-logo-grid" aria-label="फ़ोन ब्रांड और मॉडल की जानकारी">
         {homepageBrands.map((brand) => <Link href={`/products?brand=${brand.slug}#smartphones`} className={`mw-brand-logo mw-brand-logo-${brand.slug}`} key={brand.slug} aria-label={`${brand.name} के फ़ोन की जानकारी`}>
-          {brand.logo ? <Image src={brand.logo} alt={`${brand.name} logo`} width={180} height={70} sizes="(max-width:760px) 130px, 180px" /> : <span className="mw-brand-name">{brand.name}</span>}
+          {brand.logo ? <Image unoptimized src={brand.logo} alt={`${brand.name} logo`} width={180} height={70} sizes="(max-width:760px) 130px, 180px" /> : <span className="mw-brand-name">{brand.name}</span>}
         </Link>)}
       </nav>
     </section>

@@ -54,7 +54,7 @@ export const ranges: Range[] = [
   },
   {
     id:'speakers', category:'audio-wearables', card:'category-bluetooth-speakers', name:'Speakers',
-    brands:['Sony', 'Philips', 'JBL', 'HD Diamond', 'Infinity', 'Samsung', 'KVI', 'Zebronics', 'UBON', 'King Sound', 'Movie Star'],
+    brands:['Sony', 'Philips', 'JBL', 'HD Diamond', 'Infinity', 'Samsung', 'Swiss Military', 'KVI', 'Zebronics', 'UBON', 'King Sound', 'Movie Stars'],
     keywords:'speaker bluetooth audio sound music party स्पीकर साउंड म्यूजिक',
     tip:'टीवी के साथ चलाना है या गाने सुनने हैं? कमरे का साइज़ और Bluetooth या केबल का विकल्प बताइए।',
   },
@@ -100,7 +100,7 @@ export const ranges: Range[] = [
   },
   {
     id:'water-dispensers', category:'kitchen-appliances', name:'Water dispensers',
-    brands:['Blue Star', 'Voltas', 'Haier'],
+    brands:['Blue Star', 'Voltas', 'Haier', 'Havells', 'Atlantis'],
     keywords:'water dispensor waterdispenser वाटर वॉटर डिस्पेंसर डिस्पेन्सर पानी',
     tip:'घर या ऑफिस के लिए गर्म, सामान्य या ठंडा पानी चाहिए? जगह और रोज़ाना इस्तेमाल के हिसाब से मॉडल पूछिए।',
   },
@@ -111,8 +111,9 @@ const aliases: Record<string, string> = {
   'Mi / Xiaomi':'mi tv', 'Mi Ultra':'miultra', 'Blue Star':'bluestar', 'O General':'ogeneral',
   'Su-Kam':'sukam', 'Livguard':'liveguard', 'INALSA':'analsa इनाल्सा', 'IFB':'ibf',
   'Zebronics':'jebronics जेब्रो ज़ेब्रॉनिक्स जेब्रोनिक्स', 'Philips':'phillips phillibs', 'Whirlpool':'whirpool whirlpoo',
-  'Mitsubishi':'mitshubishi', 'Challenger':'chalenger', 'Haier':'heier',
-  'Eureka Forbes':'eurekaforbes', 'HD Diamond':'hddiamond', 'King Sound':'kingsound', 'Movie Star':'moviestar',
+  'Mitsubishi':'mitshubishi', 'Challenger':'chalenger', 'Haier':'heier heiyer',
+  'Atlantis':'atlante', 'Swiss Military':'swissmilitary swiss militery militry',
+  'Eureka Forbes':'eurekaforbes', 'HD Diamond':'hddiamond', 'King Sound':'kingsound', 'Movie Stars':'moviestar',
 };
 export function words(value:string) {
   return value.normalize('NFKC').toLowerCase().replace(/[-_/&.,()]+/g, ' ').replace(/\s+/g, ' ').trim();

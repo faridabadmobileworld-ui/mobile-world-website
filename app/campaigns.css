@@ -145,8 +145,10 @@
 @media (prefers-reduced-motion:no-preference) {
   /* Keep the outgoing photo underneath as the next panel fades in. */
   .campaign-stage .campaign-slide[data-outgoing="true"] { transition:visibility 0s .65s,opacity 0s .65s; }
-  .campaign-stage :is(.is-active,[data-outgoing="true"]) .campaign-art img { animation:campaign-drift 7s ease-in-out infinite alternate; }
+  .campaign-stage :is(.is-active,[data-outgoing="true"]) .campaign-art img { animation:campaign-drift 5s linear infinite alternate; }
   .campaign-stage [data-outgoing="true"] .campaign-art img,
   .campaign-stage[data-rotating="false"] .campaign-art img { animation-play-state:paused; }
-  @keyframes campaign-drift { to { scale:1.028; } }
+  .campaign-stage[data-rotating="true"] .campaign-slide.is-active { animation:campaign-arrive .56s ease-out; }
+  @keyframes campaign-arrive { from { translate:5% 0; } }
+  @keyframes campaign-drift { from { scale:1; } to { scale:1.065; } }
 }

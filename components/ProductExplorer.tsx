@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { phoneBrands, phoneBrandFor, phoneBrandEnquiry, phoneModels, searchPhoneModels, legacyGuideGroups, modelEnquiry, modelDisplayName, catalogueGuidePath } from "@/data/catalog";
 import { findRanges, rangeBrands, words, matchesWord } from "@/data/departments";
-import { BrandRanges } from "./BrandRanges";
+import { BrandMark, BrandRanges } from "./BrandRanges";
 import { shop } from "@/data/shop";
 import type { Item, NavCategory } from "@/data/content";
 import { ProductCard } from "./ProductCard";
@@ -198,7 +198,7 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
     <p className="mw-notice" role="status">{notice}</p>
     {onlySaved && <section className="mw-shortlist-head"><div><MotionHeading as="h2">आपकी पसंद, एक जगह।</MotionHeading><p>{saved.length ? `${saved.length} models आपकी shortlist में हैं।` : "किसी model पर ♡ दबाकर अपनी shortlist बनाइए।"}</p></div>{saved.length > 0 && <div className="btns"><button type="button" className="btn btn-o" onClick={share}>Link copy कीजिए</button><a className="btn btn-w" href={modelEnquiry(chosen)} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> पूरी list भेजिए</a></div>}{shareUrl && <label className="mw-share-field">आपकी shortlist का link<input readOnly value={shareUrl} onFocus={(e) => e.currentTarget.select()} /></label>}</section>}
     <BrandRanges groups={groups} catalogue/>
-    {results.length > 0 && <section className="mw-model-section" aria-labelledby="models-title"><div className="shopping-section-heading"><div><p className="shopping-overline">Smartphones</p><MotionHeading as="h2" id="models-title">{onlySaved ? "Shortlist के models" : "Phone models"}</MotionHeading></div><span className="mw-small">तुलना के लिए 2 या 3 models चुनिए।</span></div>
+    {results.length > 0 && <section className="mw-model-section" aria-labelledby="models-title"><div className="shopping-section-heading"><div>{enquiryBrand ? <BrandMark name={enquiryBrand.name} phoneSlug={enquiryBrand.slug}/> : <p className="shopping-overline">Smartphones</p>}<MotionHeading as="h2" id="models-title">{onlySaved ? "Shortlist के models" : "Phone models"}</MotionHeading></div><span className="mw-small">तुलना के लिए 2 या 3 models चुनिए।</span></div>
       <div className="mw-model-grid">{results.map(({id,model:p,listing}) => {
         if (listing) {
           const initial = matches.get(id) ?? defaultChoice(listing);
@@ -235,7 +235,7 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
     {!results.length && !otherCount && !onlySaved && enquiryBrand ?
       <section className="phone-brand-enquiry" aria-labelledby="phone-brand-heading">
         <div>
-          <p className="shopping-overline">Smartphones</p>
+          <BrandMark name={enquiryBrand.name} phoneSlug={enquiryBrand.slug}/>
           <MotionHeading as="h2" id="phone-brand-heading">{enquiryBrand.name} के फ़ोन</MotionHeading>
           <p>जिस मॉडल की जानकारी चाहिए, उसका नाम भेजिए। हमारी टीम से RAM, स्टोरेज, रंग और उपलब्धता पूछ सकते हैं।</p>
         </div>

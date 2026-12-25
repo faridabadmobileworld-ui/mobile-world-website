@@ -5,10 +5,10 @@
   overflow:hidden; border-radius:28px; background:#240510; color:#fff5df;
 }
 .occasion__image,.occasion__image::after { position:absolute; inset:0; }
-.occasion__image { z-index:-1; overflow:hidden; }
+.occasion__image { isolation:isolate; overflow:hidden; touch-action:pan-y pinch-zoom; }
 .occasion__image img { object-fit:cover; object-position:72% 20%; }
-.occasion__image::after { content:""; background:linear-gradient(90deg,#1b020d55 0%,#22051165 36%,transparent 62%); }
-.occasion__copy { width:48%; padding:clamp(24px,3.2vw,50px) 0; text-align:center; }
+.occasion__image::after { content:""; pointer-events:none; z-index:2; background:linear-gradient(90deg,#1b020d55 0%,#22051165 36%,transparent 62%); }
+.occasion__copy { position:relative; z-index:1; width:48%; padding:clamp(24px,3.2vw,50px) 0; text-align:center; }
 .occasion__kicker { display:flex; align-items:center; justify-content:center; gap:11px; font:650 clamp(10px,1vw,14px)/1.3 var(--font-inter),sans-serif; text-transform:uppercase; letter-spacing:.24em; color:#f6d195; }
 .occasion__copy h2 { margin:clamp(13px,1.55vw,22px) 0 0; font:italic 600 clamp(36px,5.15vw,75px)/1.04 var(--font-wedding),Georgia,serif; color:#fff5df; letter-spacing:-.046em; }
 .occasion__copy h2 span { display:flex; align-items:center; justify-content:center; gap:.24em; color:#f3cb8a; font-size:1.22em; letter-spacing:.035em; font-variant-numeric:lining-nums; }
@@ -52,11 +52,31 @@ body:has(.occasion) .store-ribbon a.store-ribbon__season { display:none; }
   .occasion__links svg { width:16px; }
 }
 
-/* The greeting stays readable while the photo moves gently behind it. */
-@media (prefers-reduced-motion:no-preference) {
-  html[data-site-motion="playing"] .occasion__image img {
-    transform-origin: 70% 38%;
-    animation: occasion-drift 11s ease-in-out infinite alternate;
-  }
+.occasion__picture { position:absolute; inset:0; visibility:hidden; opacity:0; overflow:hidden; }
+.occasion__picture[aria-hidden="false"] { visibility:visible; opacity:1; z-index:1; }
+.occasion__picture:not([data-photo="0"]) img { object-position:50% 42%; }
+.occasion__controls { position:absolute; right:18px; bottom:18px; z-index:3; display:flex; align-items:center;
+  gap:0; border-radius:28px; padding:0 2px 0 7px; background:#1b0613b8; color:white; border:1px solid #ffffff4f; }
+.occasion__controls button { color:inherit; display:grid; place-items:center; width:30px; height:40px; border:0; background:none; padding:0; }
+.occasion__dot span { background:#fff9; height:7px; width:7px; border-radius:10px; transition:width .3s; }
+.occasion__dot[aria-pressed="true"] span { background:#ffe3af; width:24px; }
+.occasion__controls .occasion__play { width:40px; }
+.occasion__play svg { width:15px; height:15px; }
+.occasion__controls button:focus-visible { outline:2px solid white; border-radius:22px; }
+@media(min-width:701px) {
+  .occasion__picture:not([data-photo="0"]) { left:38%; }
+  .occasion__picture:not([data-photo="0"])::after { position:absolute; inset:0; content:""; background:linear-gradient(90deg,#240510,#240510cc 12%,transparent 43%); }
 }
-@keyframes occasion-drift { from { transform:scale(1); } to { transform:scale(1.035); } }
+@media(max-width:700px) {
+  .occasion__controls { left:50%; right:auto; bottom:31px; translate:-50% 0; }
+  .occasion__picture[data-photo="1"] img { object-position:90% 50%; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .occasion__picture { transition:opacity .58s, visibility .58s; }
+  .occasion__picture[data-outgoing="true"] { transition:opacity 0s .58s,visibility 0s .58s; }
+  .occasion__image[data-rotating="true"] .occasion__picture[aria-hidden="false"] { animation:occasion-in .58s ease-out; }
+  .occasion__picture:is([aria-hidden="false"],[data-outgoing="true"]) img { transform-origin:68% 42%; animation:occasion-drift 4.5s linear alternate infinite; }
+  .occasion__picture[data-outgoing="true"] img,.occasion__image[data-rotating="false"] img { animation-play-state:paused; }
+  @keyframes occasion-in { from { translate:4% 0; } }
+  @keyframes occasion-drift { from { transform:scale(1); } to { transform:scale(1.075); } }
+}

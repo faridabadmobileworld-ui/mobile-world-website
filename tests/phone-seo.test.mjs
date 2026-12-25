@@ -163,7 +163,7 @@ test('Each retail range has its own real page, anchor and store enquiry without 
   const { guideSlugs, categoryHref } = load('data/category-links');
   assert.deepEqual(route.generateStaticParams().map(p => p.category).sort(), [...guideSlugs].sort());
   assert.equal(new Set(ranges.map(r => r.id)).size, 16);
-  assert.deepEqual(ranges.map(g => g.brands.length),[5,5,7,13,10,10,6,11,8,5,8,8,9,4,3,3]);
+  assert.deepEqual(ranges.map(g => g.brands.length),[5,5,7,13,10,10,6,12,8,5,8,8,9,4,3,5]);
   for (const category of guideSlugs) {
     const params = Promise.resolve({ category });
     const html = renderToStaticMarkup(await route.default({params}));
@@ -209,17 +209,16 @@ test('Header and catalogue support shop spellings without crossing departments o
     ['liveguard battery','power-backup','Livguard'],['bluestar ac','ac','Blue Star'],
     ['Sujata मिक्सर','mixer-grinders','Sujata'],['IFB microwave','ovens','IFB'],
     ['bluestar water dispenser','water-dispensers','Blue Star'],['voltas dispensor','water-dispensers','Voltas'],
+    ['Swiss Militery speaker','speakers','Swiss Military'],['movie star speaker','speakers','Movie Stars'],
+    ['heiyer water','water-dispensers','Haier'],['atlante water dispenser','water-dispensers','Atlantis'],
+    ['Havells water dispenser','water-dispensers','Havells'],
     ['heier water dispenser','water-dispensers','Haier'],['Haier वॉटर डिस्पेंसर','water-dispensers','Haier'],
   ]) {
     const matches = findRanges('all',q);
     assert.ok(matches.some(r=>r.id===id && r.brands.length===1 && r.brands[0]===brand),q);
     assert.ok(first(q)?.endsWith('#'+id),q+' did not lead to '+id);
   }
-  assert.deepEqual(findRanges('all','water dispenser')[0].brands, ['Blue Star','Voltas','Haier']);
-  for (const q of ['Militery','Military','Militry']) {
-    assert.equal(findRanges('all',q).length,0);
-    assert.equal(searchIn(entries,q).length,0);
-  }
+  assert.deepEqual(findRanges('all','water dispenser')[0].brands, ['Blue Star','Voltas','Haier','Havells','Atlantis']);
   assert.equal(findRanges('all','xiaomi ultra tv').length,0);
   assert.equal(findRanges('refrigerators','Sony').length,0);
 });
@@ -250,4 +249,36 @@ test('Retired phone questionnaire is absent from home, navigation and catalogue'
   for (const file of ['app/products/page.tsx','components/SiteHeader.tsx','app/storefront.css']) {
     assert.doesNotMatch(fs.readFileSync(path.join(root,file),'utf8'),/phone[ -]?finder|mw-finder/i);
   }
+});
+
+test('All phone logos and every confirmed department mark resolve to local artwork', () => {
+  const { phoneBrands, homepageBrands } = load('data/catalog');
+  const { departmentMarks, phoneMarks } = load('data/brand-marks');
+  const { ranges } = load('data/departments');
+  const { BrandRanges } = load('components/BrandRanges');
+  assert.deepEqual(phoneBrands.map(b=>b.slug).sort(), homepageBrands.map(b=>b.slug).sort());
+  for (const { slug, logo } of homepageBrands) {
+    assert.equal(logo,phoneMarks[slug]);
+    assert.ok(logo && fs.existsSync(path.join(root,'public',logo)), slug);
+  }
+  const brands = new Set(ranges.flatMap(g=>g.brands));
+  assert.deepEqual([...brands].filter(b=>!departmentMarks[b]).sort(), ['Forbes','KVI']);
+  const html = renderToStaticMarkup(createElement(BrandRanges,{ groups:ranges }));
+  for (const [name,mark] of Object.entries(departmentMarks)) {
+    assert.ok(brands.has(name),name);
+    assert.ok(fs.existsSync(path.join(root,'public',mark)),name);
+    assert.ok(html.includes('src="'+mark+'"'),name);
+  }
+  assert.notEqual(departmentMarks['Mi Ultra'],departmentMarks['Mi / Xiaomi']);
+  assert.equal(departmentMarks['Mi / Xiaomi'],phoneMarks.xiaomi);
+});
+
+test('New Year artwork has three selectable images and a local play control', () => {
+  const { OccasionSlides } = load('components/OccasionSlides');
+  const html = renderToStaticMarkup(createElement(OccasionSlides));
+  assert.equal((html.match(/class="occasion__dot"/g) || []).length,3);
+  assert.equal((html.match(/aria-hidden="false"/g) || []).length,1);
+  assert.ok(html.includes('class="occasion__play"'));
+  const pictures = [...html.matchAll(/data-photo="\d+"[^>]*><img[^>]+?src="([^"]+)"/g)];
+  assert.equal(new Set(pictures.map(m=>m[1])).size,3);
 });

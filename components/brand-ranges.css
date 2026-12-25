@@ -18,12 +18,22 @@
 .range-glyph { display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:15px; background:#fff0ee; color:#a11433; }
 .range-entry:nth-child(4n+2) .range-glyph, .range-entry:nth-child(4n+3) .range-glyph { background:#eff2fa; color:#364f86; }
 .range-entry p { max-width:65ch; margin-block:16px; }
-.range-entry ul { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; padding:0; list-style:none; }
+.range-entry ul { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,124px),1fr)); gap:8px; margin:0 0 20px; padding:0; list-style:none; }
 .range-entry li { padding:0; margin:0; }
 .range-entry [data-brand] {
-  display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:7px 16px; border:1px solid #dddfe5;
-  color:#232431; border-radius:12px; background:#fff; font:650 15px/1.4 var(--font-inter),sans-serif;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; width:100%; min-height:88px;
+  padding:10px; border:1px solid #e2e2e7; text-align:center; color:#363641; border-radius:13px; background:#fff;
+  font:600 13px/1.35 var(--font-inter),sans-serif;
 }
+.range-entry [data-brand] > span:only-child { font-size:16px; }
+.brand-mark { display:block; width:min(100%,106px); height:36px; }
+.brand-mark[data-mark="Sony"], .brand-mark[data-mark="Lloyd"], .brand-mark[data-mark="Hotline"] {
+  background:#171717; border-radius:6px; padding:6px 9px;
+}
+.brand-mark[data-mark="Lloyd"] { background:#0a5896; }
+.brand-mark img, .phone-directory h3 .brand-mark img { display:block; width:100%; height:100%; object-fit:contain; }
+.directory-mark { display:grid; gap:8px; width:112px; color:#515360; font-size:14px; }
+.phone-brand-enquiry .brand-mark,.shopping-section-heading .brand-mark { margin-bottom:12px; width:116px; height:44px; }
 .range-contact { margin-top:auto; border-top:1px solid #eeeef2; padding-top:9px; margin-bottom:-8px; justify-content:space-between; flex-wrap:wrap; gap:2px 10px; }
 .range-contact a { color:#126342; }
 .range-contact a+a { color:#941333; }
@@ -37,7 +47,8 @@
   .range-entry { padding:18px; border-radius:18px; }
   .range-heading { gap:10px; }
   .range-glyph { width:40px; height:40px; border-radius:12px; }
-  .range-entry [data-brand] { padding:7px 12px; font-size:14px; }
+  .range-entry ul { grid-template-columns:repeat(auto-fill,minmax(min(100%,110px),1fr)); }
+  .range-entry [data-brand] { padding:9px 7px; }
   .ranges-nav { flex-wrap:nowrap; margin-inline:-4px; padding:4px; overflow:auto; scrollbar-width:thin; }
   .ranges-nav a { flex:none; }
 }

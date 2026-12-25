@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import { departmentMarks, phoneMarks } from '@/data/brand-marks';
 import Link from 'next/link';
 import { rangeHref, type Range } from '@/data/departments';
 import { shop } from '@/data/shop';
@@ -34,6 +36,14 @@ function enquiry(group:Range, brand?:string) {
   );
 }
 
+// Each link or heading includes the brand name as accessible, searchable text.
+export function BrandMark({ name, phoneSlug }: { name: string; phoneSlug?: string }) {
+  const src = phoneSlug ? phoneMarks[phoneSlug] : departmentMarks[name];
+  return src ? <span className="brand-mark" data-mark={name} data-motion="off">
+    <Image src={src} alt="" width={112} height={38} unoptimized loading="lazy" />
+  </span> : null;
+}
+
 export function BrandRanges({ groups, catalogue = false }: {groups:Range[]; catalogue?:boolean}) {
   if (!groups.length) return null;
   return <section className="ranges" aria-labelledby="brands-heading">
@@ -56,7 +66,7 @@ export function BrandRanges({ groups, catalogue = false }: {groups:Range[]; cata
         {group.brands.length > 0 && <ul aria-label={group.name + ' के ब्रांड'}>
           {group.brands.map(brand => <li key={brand}>
             <a data-brand={brand} href={enquiry(group,brand)} aria-label={brand+' · '+group.name+' की जानकारी WhatsApp पर पूछें'}
-              target="_blank" rel="noopener noreferrer">{brand}</a>
+              target="_blank" rel="noopener noreferrer"><BrandMark name={brand}/><span>{brand}</span></a>
           </li>)}
         </ul>}
         <div className="range-contact">

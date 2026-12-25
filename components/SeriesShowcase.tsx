@@ -13,7 +13,7 @@ type Model = {
 type Props = { belowGreeting?: boolean; models: Model[]; store: string; location: string; date: string; dateLabel: string };
 
 export function SeriesShowcase({ models, store, location, date, dateLabel, belowGreeting }: Props) {
-  const { index: choice, stage, choose, playing, running, allowed, toggle } = useSlideRotation(models.length, 6000);
+  const { index: choice, stage, choose, playing, running, toggle } = useSlideRotation(models.length, 4500);
   const start = useRef<{ x: number; y: number } | null>(null);
   const controls = useRef<HTMLDivElement>(null);
   const pick = (index: number, focus = false) => {
@@ -58,9 +58,9 @@ export function SeriesShowcase({ models, store, location, date, dateLabel, below
           </div>
         </div>;
       })}
-      <button type="button" className="series-play" disabled={!allowed} onClick={toggle}
-        aria-pressed={allowed && playing} aria-label={allowed && playing ? 'फ़ोन की स्लाइड रोकें' : 'फ़ोन की स्लाइड चलाएँ'}>
-        {allowed && playing ? <IconPause /> : <IconPlay />}
+      <button type="button" className="series-play" onClick={toggle}
+        aria-pressed={playing} aria-label={playing ? 'फ़ोन की स्लाइड रोकें' : 'फ़ोन की स्लाइड चलाएँ'}>
+        {playing ? <IconPause /> : <IconPlay />}
       </button>
       <div className="series-switch">
         <button type="button" onClick={() => pick(choice - 1)} aria-label="पिछला फ़ोन"><IconChevL /></button>

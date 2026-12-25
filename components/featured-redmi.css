@@ -85,11 +85,11 @@
   .series-choices button:hover { border-color:var(--tone); }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .series-panel[aria-hidden="false"] .series-visual img { animation:series-float 6s ease-in-out infinite alternate; }
+  .series-panel[aria-hidden="false"] .series-visual img { animation:series-float 4.5s linear infinite alternate; }
   .series-stage[data-rotating="false"] .series-visual img { animation-play-state:paused; }
   .series-stage[data-rotating="true"] .series-panel[aria-hidden="false"] { animation:series-arrive .48s ease-out; }
-  @keyframes series-float { to { transform:translateY(-1.4%) rotate(-1deg) scale(1.026); } }
-  @keyframes series-arrive { from { opacity:.2; } }
+  @keyframes series-float { to { transform:translateY(-1%) rotate(-1deg) scale(1.07); } }
+  @keyframes series-arrive { from { opacity:.3; translate:5% 0; } }
 }
 @media (min-width:760px) and (max-width:959px) {
   .series-choices button::after { display:none; }

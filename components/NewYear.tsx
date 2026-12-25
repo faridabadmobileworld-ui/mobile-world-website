@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { OccasionSlides } from './OccasionSlides';
 import Link from 'next/link';
 import { shop } from '@/data/shop';
 import { IconArrow, IconWhatsApp } from './Icons';
@@ -15,11 +15,7 @@ export function NewYear() {
   );
   return <section className="wrap occasion" id="season-2027" aria-labelledby="greeting-title" data-motion="off">
     <div className="occasion__canvas">
-      <div className="occasion__image">
-        <Image src="/wedding-season/celebrate-2027.webp" fill fetchPriority="high" loading="eager"
-          sizes="(max-width: 640px) 150vw, (max-width: 1440px) 100vw, 1384px"
-          alt="आतिशबाज़ी के बीच फ़ोन पर अपनी तस्वीर देखते नवविवाहित दूल्हा-दुल्हन" />
-      </div>
+      <OccasionSlides />
       <div className="occasion__copy">
         <div className="occasion__kicker" lang="en">
           <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">

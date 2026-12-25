@@ -1,3 +1,4 @@
+import { phoneMarks } from "./brand-marks";
 import { shop } from "./shop";
 import redmiNote14India from "./india-models/redmi-note14.json";
 import samsungAIndia from "./india-models/samsung-a.json";
@@ -159,24 +160,23 @@ export function phoneBrandEnquiry(brand: Pick<PhoneBrand, "name">, query = "") {
   return shop.phone.whatsapp + "?text=" + encodeURIComponent(message);
 }
 
-// Original manufacturer logos, obtained from their official websites on 10 October 2026.
+// Share artwork across the homepage, phone directory and filtered catalogue.
 export const homepageBrands = [
-  { slug: "apple", name: "Apple", logo: "/images/brand-apple.svg" },
-  { slug: "samsung", name: "Samsung", logo: "/images/brand-samsung.svg" },
-  { slug: "xiaomi", name: "Xiaomi / Redmi", logo: "/images/brand-xiaomi.svg" },
-  { slug: "google", name: "Google", logo: "/images/brand-google.svg" },
-  { slug: "vivo", name: "vivo", logo: "/images/brand-vivo.svg" },
-  { slug: "oppo", name: "OPPO", logo: "/images/brand-oppo.svg" },
-  { slug: "motorola", name: "Motorola", logo: "/images/brand-motorola.png" },
-  { slug: "realme", name: "realme", logo: "/images/brand-realme.svg" },
-  { slug: "nothing", name: "Nothing", logo: "/images/brand-nothing.svg" },
-  { slug: "tecno", name: "TECNO", logo: "/images/brand-tecno.svg" },
-  // Keep every catalogue brand reachable even without a locally verified logo.
-  { slug: "oneplus", name: "OnePlus", logo: "" },
-  { slug: "poco", name: "POCO", logo: "" },
-  { slug: "iqoo", name: "iQOO", logo: "" },
-  ...enquiryBrands.map(({ slug, name }) => ({ slug, name, logo: "" })),
-];
+  { slug: "apple", name: "Apple" },
+  { slug: "samsung", name: "Samsung" },
+  { slug: "xiaomi", name: "Xiaomi / Redmi" },
+  { slug: "google", name: "Google" },
+  { slug: "vivo", name: "vivo" },
+  { slug: "oppo", name: "OPPO" },
+  { slug: "motorola", name: "Motorola" },
+  { slug: "realme", name: "realme" },
+  { slug: "nothing", name: "Nothing" },
+  { slug: "tecno", name: "TECNO" },
+  { slug: "oneplus", name: "OnePlus" },
+  { slug: "poco", name: "POCO" },
+  { slug: "iqoo", name: "iQOO" },
+  ...enquiryBrands.map(({ slug, name }) => ({ slug, name })),
+].map(brand => ({ ...brand, logo: phoneMarks[brand.slug] }));
 
 // Names and product photos are from motorola.in. Store availability is not implied.
 const motorolaModels: PhoneModel[] = [
