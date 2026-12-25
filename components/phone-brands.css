@@ -1,0 +1,8 @@
+/* Give verified logos and plain brand names equally prominent tap targets. */
+#selected-models .mw-brand-logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#selected-models .mw-brand-name { font-size: clamp(21px, 2vw, 27px); letter-spacing: -.025em; }
+#selected-models .mw-brand-logo:focus-visible { outline-color: #a11433; }
+@media (max-width: 760px) {
+  #selected-models .mw-brand-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #selected-models .mw-brand-logo { height: 90px; padding: 16px; }
+}

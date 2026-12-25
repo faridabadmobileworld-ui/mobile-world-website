@@ -43,7 +43,9 @@ test('Smartphones links directly to each approved guide once in the initial HTML
     const links = Array.from(html.matchAll(/href="(\/phones\/[^"]+)"/g), match => match[1]);
     const expected = category === 'smartphones' ? guides.map(p => '/phones/' + p.slug) : [];
     assert.deepEqual(links.sort(), expected.sort());
-    assert.match(html, /href="\/posts\//);
+    const article = load('data/category-guides').categoryGuides[category].article;
+    assert.match(article.href, /^\/(posts\/|visit#|contact#)/);
+    assert.ok(html.includes('href="' + article.href + '"'));
     assert.match(html, /href="\/visit"/);
   }
 });
@@ -156,4 +158,65 @@ test('New Year greeting follows IST and separates seasonal copy from prices', ()
   const offers = renderToStaticMarkup(createElement(load('app/CurrentOffers').CurrentOffers));
   assert.match(offers, /Specifications/);
   assert.doesNotMatch(offers,/offer-reference|₹|Official India reference/);
+});
+
+test('Each retail range has its own real page, anchor and store enquiry without retail offers', async () => {
+  const { ranges, rangeHref } = load('data/departments');
+  const route = load('app/products/[category]/page');
+  const { guideSlugs, categoryHref } = load('data/category-links');
+  assert.deepEqual(route.generateStaticParams().map(p => p.category).sort(), [...guideSlugs].sort());
+  assert.equal(new Set(ranges.map(r => r.id)).size, 16);
+  assert.deepEqual(ranges.map(g => g.brands.length),[5,5,7,13,10,10,6,12,8,5,8,8,9,4,3,0]);
+  for (const category of guideSlugs) {
+    const params = Promise.resolve({ category });
+    const html = renderToStaticMarkup(await route.default({params}));
+    const metadata = await route.generateMetadata({params});
+    const path = categoryHref(category);
+    assert.equal(metadata.alternates.canonical, path);
+    assert.doesNotMatch(html, /\b(?:desktop|monitor)s?\b|मॉनिटर|डेस्कटॉप|₹|priceCurrency|aggregateRating|spec_007/i);
+    const structured = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+    const list = structured.find(s=>s['@type']==='CollectionPage').mainEntity;
+    assert.equal(list.numberOfItems,list.itemListElement.length);
+    assert.ok(list.numberOfItems>0);
+    for (const row of list.itemListElement) assert.ok(html.includes('id="'+new URL(row.url).hash.slice(1)+'"'));
+    for (const group of ranges.filter(g => g.category===category)) {
+      assert.equal(rangeHref(group), path+'#'+group.id);
+      const card = html.split('id="'+group.id+'"')[1].split('</article>')[0];
+      const messages = [...card.matchAll(/href="(https:\/\/wa.me\/[^"]+)"/g)].map(m=>{
+        const target = new URL(m[1]);
+        assert.equal(target.pathname,'/919315212131');
+        return target.searchParams.get('text');
+      });
+      assert.equal(messages.length, group.brands.length+1);
+      for (const brand of group.brands) assert.ok(messages.some(m=>m.includes(brand+' '+group.name)),brand);
+    }
+  }
+});
+
+test('Header and catalogue support shop spellings without crossing departments or merging TV brands', () => {
+  const {buildSearchIndex,searchIn} = load('data/search');
+  const {findRanges} = load('data/departments');
+  const entries = buildSearchIndex();
+  const first = q=>searchIn(entries, q)[0]?.h;
+  for (const [q,key] of [['Mivi','mivi'],['Infinix','infinix'],['Ai+','ai-plus'],['AI Plus','ai-plus']]) {
+    assert.equal(first(q), '/products?brand='+key+'#smartphones', q);
+  }
+  assert.doesNotMatch(JSON.stringify(entries),/monitors?|desktops?|मॉनिटर|डेस्कटॉप/i);
+  for (const [q,id,brand] of [
+    ['hp old laptop','used-laptops','HP'],['New ASUS laptops','new-laptops','ASUS'],
+    ['mi ultra TV','smart-tv','Mi Ultra'],['mi tv','smart-tv','Mi / Xiaomi'],['xiaomi tv','smart-tv','Mi / Xiaomi'],
+    ['ibf fridge','fridges','IFB'],['IFB washing machine','washers','IFB'],
+    ['जेब्रो','speakers','Zebronics'],['jebronics speaker','speakers','Zebronics'],
+    ['analsa otg','otg','INALSA'],['Inalsa एयर फ्रायर','air-fryers','INALSA'],
+    ['Eureka Forbes air purifier','air-purifiers','Eureka Forbes'],['kaff चूल्हा','cooktops','KAFF'],
+    ['liveguard battery','power-backup','Livguard'],['bluestar ac','ac','Blue Star'],
+    ['Sujata मिक्सर','mixer-grinders','Sujata'],['IFB microwave','ovens','IFB'],
+  ]) {
+    const matches = findRanges('all',q);
+    assert.ok(matches.some(r=>r.id===id && r.brands.length===1 && r.brands[0]===brand),q);
+    assert.ok(first(q)?.endsWith('#'+id),q+' did not lead to '+id);
+  }
+  assert.deepEqual(findRanges('all','water dispenser')[0].brands, []);
+  assert.equal(findRanges('all','xiaomi ultra tv').length,0);
+  assert.equal(findRanges('refrigerators','Sony').length,0);
 });

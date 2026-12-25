@@ -113,8 +113,8 @@ export const items: Item[] = [
     id: "category-5g-smartphones",
     category: "smartphones",
     kicker: "Smartphones",
-    title: "हर बड़े brand के 5G Smartphones",
-    tags: ["5G", "सभी brands", "Exchange"],
+    title: "4G और 5G स्मार्टफ़ोन",
+    tags: ["4G", "5G", "Exchange"],
     image: "/images/mw-studio-xiaomi-xiaomi-17-ultra.webp",
     imageAlt: "Xiaomi 17 Ultra — category में दिखाया गया model",
     imageCaption: "तस्वीर: Xiaomi 17 Ultra",
@@ -143,8 +143,8 @@ export const items: Item[] = [
     id: "category-laptops",
     category: "laptops-tablets",
     kicker: "Laptops",
-    title: "पढ़ाई, office और रोज़ के Laptops",
-    tags: ["सभी brands"],
+    title: "नए और पुराने Laptops",
+    tags: ["पढ़ाई", "ऑफिस", "बैटरी और SSD"],
     image: "/images/laptop-for-study-and-office-a146b020.webp",
   },
   {
@@ -154,14 +154,6 @@ export const items: Item[] = [
     title: "पढ़ाई और काम के लिए Tablets",
     tags: ["Size और model पूछिए"],
     image: "/images/tablets-in-four-colours-9b68921c.webp",
-  },
-  {
-    id: "category-monitors",
-    category: "laptops-tablets",
-    kicker: "Monitors",
-    title: "Office और gaming के Monitors",
-    tags: ["Size और model पूछिए"],
-    image: "/images/computer-monitor-579cd6b9.webp",
   },
   {
     id: "category-smart-televisions",
@@ -199,7 +191,7 @@ export const items: Item[] = [
     id: "category-power-backup",
     category: "inverters-batteries",
     kicker: "Inverters & Batteries",
-    title: "Inverter, Battery और Stabilizer",
+    title: "Inverter और Battery",
     tags: ["Inverter + Battery"],
     image: "/images/inverter-and-battery-fbb02fc5.webp",
   },
@@ -225,7 +217,7 @@ export const items: Item[] = [
     category: "audio-wearables",
     kicker: "Wearables",
     title: "Smart Watches और Bands",
-    tags: ["सभी brands"],
+    tags: ["मॉडल और रंग पूछिए"],
     art: "a-watch",
     image: productImage("smart-watches-bands"),
   },
@@ -242,8 +234,8 @@ export const items: Item[] = [
     id: "category-kitchen-appliances",
     category: "kitchen-appliances",
     kicker: "Kitchen",
-    title: "Air Fryer, Microwave, Mixer",
-    tags: ["Stock में"],
+    title: "किचन और घर के उपकरण",
+    tags: ["Air Fryer", "OTG", "Mixer", "Hobs"],
     image: productImage("kitchen-appliances", "/images/kitchen-appliances-on-the-counter-a35bd84a.webp"),
   },
   {
@@ -259,7 +251,7 @@ export const items: Item[] = [
     category: "kitchen-appliances",
     kicker: "Home Appliances",
     title: "Water Purifier और Geyser",
-    tags: ["हर brand"],
+    tags: ["क्षमता और मॉडल पूछिए"],
     image: productImage("water-purifier-geyser", "/images/home-appliances-at-mobile-world-0f587ac6.webp"),
   },
   {
@@ -267,7 +259,7 @@ export const items: Item[] = [
     category: "accessories",
     kicker: "Accessories",
     title: "Cover, Tempered Glass, Charger",
-    tags: ["हर model का"],
+    tags: ["अपने फ़ोन का मॉडल बताइए"],
     image: productImage("mobile-accessories", "/images/mobile-accessories-at-mobile-world-55dedbfe.webp"),
   },
   {
@@ -920,7 +912,7 @@ export const posts: Post[] = [
 <h2 id="haath-mein">हाथ में लेकर देखिए</h2>
 <p>वज़न, पकड़ और screen की brightness — ये तीनों photo में कभी पूरी तरह समझ नहीं आते। दुकान पर आकर phone हाथ में लीजिए, camera चलाकर देखिए, फिर तय कीजिए।</p>
 <h2 id="lene-ke-baad">लेने के बाद क्या-क्या होता है</h2>
-<p>हर phone seal-pack, पक्के GST bill और brand की अपनी warranty के साथ मिलता है। पुराने phone का data — contacts, photos, WhatsApp — नए में डालकर ही आपको दिया जाता है।</p>
+<p>नया phone seal-pack, पक्के GST bill और brand की अपनी warranty के साथ मिलता है। पुराने phone का data — contacts, photos, WhatsApp — नए में डालकर ही आपको दिया जाता है।</p>
 <p>Exchange में पुराना phone देना हो तो <a href="/posts/phone-exchange-guide">यह guide</a> पढ़ लीजिए, और किश्तों की शर्तें <a href="/finance">Finance और EMI</a> पर लिखी हैं।</p>
 <p>Model का नाम WhatsApp कर दीजिए। चलने से पहले हम बता देंगे कि वो आज shelf पर है या नहीं।</p>`,
   },
@@ -1018,7 +1010,7 @@ export const serviceList = [
   {
     icon: "/images/icon-genuine-d7ae5712.webp",
     title: "Genuine Products",
-    body: "Original सामान, पूरी Brand Warranty के साथ।",
+    body: "चुने गए मॉडल पर लागू वारंटी की जानकारी दुकान से लें।",
     topic: "genuine products और warranty",
   },
 ];

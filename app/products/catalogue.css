@@ -113,3 +113,26 @@
   .catalogue-quick a { font-size: 13px; }
   .catalogue-shop .catalogue-lead h1 { grid-row: 2; font-size: clamp(28px, 7.8vw, 39px); }
 }
+
+.catalogue-shop #smartphones { scroll-margin-top: 80px; }
+.phone-brand-enquiry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 48px);
+  margin-top: 26px;
+  background: #fff5f4;
+  border-radius: 20px;
+}
+.phone-brand-enquiry > div:first-child { flex: 1 1 360px; }
+.phone-brand-enquiry h2 { margin: 8px 0; color: #171923; font-size: clamp(26px, 3.2vw, 42px); line-height: 1.35; }
+.phone-brand-enquiry p { max-width: 52ch; margin: 0; color: #474955; line-height: 1.75; }
+.phone-brand-enquiry .btns { margin: 0; gap: 10px; }
+.phone-brand-enquiry .btn { min-height: 48px; padding: 12px 18px; font-size: 15px; white-space: normal; }
+.phone-brand-enquiry .btn-w { color: #fff; background: #126342; }
+.phone-brand-enquiry .btn-o { color: #171923; background: #fff; border: 1px solid #d6c7ca; }
+@media (max-width: 620px) {
+  .phone-brand-enquiry :is(.btns, .btn) { width: 100%; }
+}

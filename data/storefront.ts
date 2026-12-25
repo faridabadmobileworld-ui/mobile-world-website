@@ -57,13 +57,13 @@ export const shoppingSlides = [
     cta: "Finance समझिए", href: "/finance", topic: "EMI, down payment, charges और ज़रूरी documents",
   },
   {
-    id: "exchange", label: "Exchange", eyebrow: "EXCHANGE · SECOND-HAND MOBILES",
+    id: "exchange", label: "Exchange", eyebrow: "PHONE EXCHANGE",
     heading: "पुराने phone से,\nअगली पसंद की ओर।",
-    body: "पुराना phone exchange करना हो या second-hand phone देखना हो, दुकान पर बात कीजिए। Condition की जाँच के बाद ही value तय होती है।",
+    body: "पुराना phone exchange करने के लिए मॉडल और स्टोरेज बताइए। Condition की जाँच के बाद ही value तय होती है।",
     image: "/images/mw-exchange-2026.webp",
     alt: "दुकान के counter पर पुराने phone की जाँच और नए phone की पसंद का illustrative exchange scene",
     theme: "light", detail: "Phone की condition, documents और उपलब्ध models दुकान से पूछिए।",
-    cta: "Exchange समझिए", href: "/returns", topic: "पुराने phone के exchange और second-hand mobiles",
+    cta: "Exchange समझिए", href: "/returns", topic: "पुराने phone के exchange",
   },
 ] as const;
 

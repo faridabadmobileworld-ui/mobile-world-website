@@ -80,7 +80,9 @@ export default function Returns() {
 
         <div className="prose">
           <p>
-            {shop.name} पर हर सामान seal-pack और पक्के GST bill के साथ मिलता है।
+            {shop.name} पर नया सामान लेते समय पैकिंग और GST bill जाँचिए।
+            <strong> पुराने लैपटॉप </strong>के लिए बैटरी, चार्जर और मौजूदा हालत देखकर
+            लागू वारंटी और वापसी की शर्तें खरीदने से पहले पूछिए।
           </p>
           <p>
             Electronics में वापसी और बदलने के नियम सख़्त होते हैं — वो brand बनाती है,
@@ -161,7 +163,7 @@ export default function Returns() {
 
           <MotionHeading as="h2" id="counter">5. सामान counter पर ही चेक करवा लीजिए</MotionHeading>
           <p>
-            हर सामान हम counter पर आपके सामने खोलकर, चलाकर दिखाते हैं। कोई शक हो तो
+            जहाँ संभव हो, सामान काउंटर पर चलाकर उसकी जाँच करें। कोई सवाल हो तो
             वहीं पूछ लीजिए — बाद में परेशान होने से यह हमेशा अच्छा है।
           </p>
           <p>

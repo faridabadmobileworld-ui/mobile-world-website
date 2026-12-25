@@ -104,8 +104,9 @@ export default function Terms() {
           <MotionHeading as="h2" id="warranty">4. Brand warranty और service</MotionHeading>
           <ul>
             <li>
-              दुकान पर बिकने वाले हर branded सामान पर <strong>बनाने वाली company
-              (brand) की अपनी official warranty</strong> लागू होती है।
+              नए सामान की वारंटी संबंधित ब्रांड और मॉडल की शर्तों के अनुसार होती है।
+              <strong>पुराने लैपटॉप</strong> की वारंटी हर यूनिट के लिए अलग हो सकती है या समाप्त हो चुकी हो सकती है।
+              खरीदने से पहले उसकी स्थिति और शर्तें पूछें।
             </li>
             <li>
               अगर सामान में कोई manufacturing defect आता है, तो उसका official हल
@@ -117,9 +118,8 @@ export default function Terms() {
               हमेशा counter पर मौजूद है।
             </li>
             <li>
-              <strong>Warranty कब ख़त्म हो जाती है:</strong> सामान गिरने-टूटने
-              (physical damage), पानी लगने, या किसी बाहर वाली जगह से खुलवा लेने पर
-              brand की warranty अपने आप ख़त्म हो जाती है। यह नियम brand का है।
+              टूटने, पानी लगने या बाहर मरम्मत करवाने पर कवरेज प्रभावित हो सकती है।
+              अपने मॉडल की शर्तें संबंधित ब्रांड से जाँच लें।
             </li>
             <li>
               EMI और finance की शर्तें अलग हैं — वो{" "}

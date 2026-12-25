@@ -19,8 +19,8 @@ import './catalogue.css';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = withSocialMetadata({
-  title: "Product catalogue और phone comparison",
-  description: "Mobile World पर phone models की specifications compare कीजिए। Laptop, TV, AC और Home Appliances देखिए और WhatsApp पर दुकान से जानकारी लीजिए।",
+  title: "Phones, laptops & home appliances in Faridabad",
+  description: "जवाहर कॉलोनी, फ़रीदाबाद में फोन, नए और पुराने लैपटॉप, TV, AC और घरेलू उपकरणों के ब्रांड चुनें। मॉडल की उपलब्धता Mobile World से पूछें।",
   alternates: { canonical: "/products" },
 });
 
@@ -39,6 +39,8 @@ export default async function Products({ searchParams }: { searchParams: Promise
         <MotionHeading as="h1">Product catalogue</MotionHeading>
         <p>Phone से लेकर home appliances तक, अपनी पसंद का model ढूँढ़िए। खरीदने से पहले दाम और उपलब्धता दुकान से पूछिए।</p>
         <div className="catalogue-quick">
+          <Link href="/products/laptops-tablets">नए और पुराने लैपटॉप <IconArrow /></Link>
+          <Link href="/products/kitchen-appliances">घर और किचन <IconArrow /></Link>
           <Link href="/#phone-finder">Phone Finder <IconArrow /></Link>
           <Link href="/products/smartphones">Smartphone guide <IconArrow /></Link>
         </div>

@@ -203,6 +203,8 @@ export const brands: Brand[] = [
   { slug: "realme", name: "Realme" },
   { slug: "tecno", name: "Tecno" },
   { slug: "infinix", name: "Infinix" },
+  { slug: "mivi", name: "Mivi" },
+  { slug: "ai-plus", name: "Ai+" },
   { slug: "lava", name: "Lava" },
   { slug: "nokia", name: "Nokia" },
   { slug: "philips", name: "Philips" },
@@ -405,7 +407,7 @@ export type Value = {
 export const values: Value[] = [
   { title: "लेने के बाद भी साथ", body: "Data transfer, settings या कोई दिक़्क़त — दुकान पर आकर पूछ लीजिए।" },
   { title: "भरोसा और साफ़ बात", body: "ईमानदार सौदा और पूरी जानकारी, हर बार।" },
-  { title: "Genuine Products", body: "पक्के GST Bill और पूरी Brand Warranty के साथ।" },
+  { title: "Genuine Products", body: "GST Bill और मॉडल पर लागू वारंटी की जानकारी लीजिए।" },
   { title: "सही Guidance", body: "आपकी असल ज़रूरत के हिसाब से सही product चुनने में मदद।" },
   { title: "एक ही पता", body: "कोई branch नहीं, कोई franchise नहीं।" },
 ];

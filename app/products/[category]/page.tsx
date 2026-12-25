@@ -6,7 +6,10 @@ import { notFound } from 'next/navigation';
 import { categoryGuides, type GuideCategory } from '@/data/category-guides';
 import { shop } from '@/data/shop';
 import { items, ask } from '@/data/content';
-import { phoneBrands } from '@/data/catalog';
+import { BrandRanges } from '@/components/BrandRanges';
+import { ranges, rangeHref } from '@/data/departments';
+import { navCategories } from '@/data/content';
+import { phoneBrands, phoneBrandEnquiry } from '@/data/catalog';
 import { ProductCard } from '@/components/ProductCard';
 import { withSocialMetadata } from '@/lib/page-metadata';
 import { breadcrumbSchema, jsonLdScript } from '@/data/schema';
@@ -34,7 +37,7 @@ function PhoneDirectory() {
     <div className="phone-directory">
       {phoneBrands.map(brand => {
         const models = guides.filter(guide => brand.models.some(model => model.id === guide.id));
-        return <article className="mw-service-card" key={brand.slug}>
+        return <article id={brand.slug} className="mw-service-card" key={brand.slug}>
           <h3>{brand.name}
             {models[0] && <Image src={models[0].image} alt="" width={64} height={64} sizes="64px" />}
           </h3>
@@ -42,8 +45,11 @@ function PhoneDirectory() {
             {models.map(model => <li key={model.id}>
               <Link href={'/phones/' + model.slug} prefetch={false}>{productDisplayName(model)} <IconArrow /></Link>
             </li>)}
-          </ul> : <p>{brand.models.slice(0, 3).map(model => model.name).join(' · ')}</p>}
-          <Link className="mw-text-link" href={`/products?brand=${brand.slug}#smartphones`}>{brand.name} का catalogue <IconArrow /></Link>
+          </ul> : brand.models.length ? <p>{brand.models.slice(0, 3).map(model => model.name).join(' · ')}</p> :
+            <a className="directory-enquire" data-brand={brand.name} href={phoneBrandEnquiry(brand)} target="_blank" rel="noopener noreferrer">
+              {brand.name} के मॉडल WhatsApp पर पूछें <IconArrow/>
+            </a>}
+          <Link className="mw-text-link" href={`/products?brand=${brand.slug}#smartphones`}>{brand.models.length ? brand.name + ' का catalogue' : 'फ़ोन की जानकारी'} <IconArrow /></Link>
         </article>;
       })}
     </div>
@@ -54,28 +60,45 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const { category } = await params;
   const guide = publishedCategory(category);
   const schema = breadcrumbSchema(`/products/${category}`, guide.title, [{ name: 'Products', href: '/products' }]);
-  return <div className={category === 'smartphones' ? 'wrap mw-catalog phone-category' : 'wrap mw-catalog'}>
+  const isPhone = category === 'smartphones';
+  const groups = ranges.filter(r => r.category === category);
+  const more = items.filter(item => item.category === category && !groups.some(group => group.card === item.id));
+  const hero = navCategories.find(c => c.slug === category);
+  const url = shop.siteUrl + '/products/' + category;
+  const sections = isPhone ? phoneBrands.map(b => ({name:b.name, url:url+'#'+b.slug}))
+    : groups.map(g => ({name:g.name, url:shop.siteUrl+rangeHref(g)}));
+  const collection = {
+    '@context': 'https://schema.org', '@type':'CollectionPage', url, name:guide.title, description:guide.description,
+    about: { '@id': shop.siteUrl + '/#store' },
+    mainEntity: { '@type':'ItemList', numberOfItems:sections.length,
+      itemListElement: sections.map((entry,i) => ({'@type':'ListItem', position:i+1, ...entry})) },
+  };
+  return <div className={'wrap mw-catalog phone-category' + (isPhone ? '' : ' department-page')}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(schema) }}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(collection) }}/>
     <nav aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/products">Products</Link> / <span aria-current="page">{guide.title}</span></nav>
     <header className="mw-page-heading">
       {category === 'smartphones' && <Image className="directory-hero" src="/images/flagship-phones-apple-samsung-xiaomi-vivo-c3df528a.webp"
         alt="Smartphones की range" width={900} height={900} sizes="(max-width:760px) 88vw, 44vw" loading="eager" />}
+      {!isPhone && hero?.image && <Image className="directory-hero" src={hero.image}
+        alt={hero.label + ' की सांकेतिक तस्वीर'} width={700} height={520} sizes="(max-width:760px) 70vw, 440px" loading="eager"/>}
       <p className="shopping-overline">{shop.name} · {shop.address.locality}, {shop.address.city}</p>
       <MotionHeading as="h1">{guide.heading}</MotionHeading>
       <p>{guide.intro}</p>
       <div className="btns">
-        <Link className="shopping-primary" href={category === 'smartphones' ? '#category-products' : `/products#${category}`}>
-          {category === 'smartphones' ? 'Brand और model चुनिए' : 'इस category के products देखिए'} <IconArrow />
+        <Link className="shopping-primary" href="#category-products">
+          {category === 'smartphones' ? 'Brand और model चुनिए' : 'ब्रांड और विकल्प देखिए'} <IconArrow />
         </Link>
-        <a className="shopping-secondary" href={ask(guide.title)} target="_blank" rel="noopener noreferrer">WhatsApp पर पूछिए</a>
+        <a className="shopping-secondary" href={ask(hero?.label || guide.title)} target="_blank" rel="noopener noreferrer">WhatsApp पर पूछिए</a>
       </div>
     </header>
     <section className="mw-section" id="category-products">
-      {category === 'smartphones' ? <PhoneDirectory /> : <>
-        <MotionHeading as="h2">Website पर अपनी पसंद देखिए।</MotionHeading>
-        <div className="shopping-category-grid">
-          {items.filter(p => p.category === category).map(p => <ProductCard key={p.title} item={p}/>)}
-        </div>
+      {isPhone ? <PhoneDirectory /> : <>
+        <BrandRanges groups={groups}/>
+        {more.length > 0 && <div className="department-more">
+          <h2>इन्हें भी देखिए</h2>
+          <div className="shopping-category-grid">{more.map(p => <ProductCard key={p.id} item={p}/>)}</div>
+        </div>}
       </>}
     </section>
     <section className="mw-section prose" id="buying-checklist">
@@ -84,6 +107,6 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       <Link className="mw-text-link" href={guide.article.href}>{guide.article.label} <IconArrow /></Link>
     </section>
     <section className="mw-section prose" id="category-questions"><MotionHeading as="h2">आपके काम के सवाल।</MotionHeading>{guide.faq.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
-    <section className="mw-section prose" id="local-store"><MotionHeading as="h2">Mobile World पर मिलिए।</MotionHeading><p>{shop.address.street}, {shop.address.landmark}, {shop.address.locality}, {shop.address.city}। दुकान सुबह 10 से रात 10 बजे तक खुलती है। महीने की आख़िरी तारीख़ को छुट्टी रहती है।</p><p>अपनी जरूरत, पसंद और उपलब्ध options पर बात कीजिए। Warranty संबंधित brand की शर्तों के अनुसार होती है।</p><div className="btns"><Link className="shopping-primary" href="/visit">रास्ता और दुकान की जानकारी</Link><Link className="shopping-secondary" href="/finance">EMI की जानकारी</Link><a className="shopping-secondary" href={shop.phone.tel}>Call कीजिए</a></div></section>
+    <section className="mw-section prose" id="local-store"><MotionHeading as="h2">Mobile World पर मिलिए।</MotionHeading><p>{shop.address.street}, {shop.address.landmark}, {shop.address.locality}, {shop.address.city}। दुकान सुबह 10 से रात 10 बजे तक खुलती है। महीने की आख़िरी तारीख़ को छुट्टी रहती है।</p><p>अपनी जरूरत, पसंद और उपलब्ध options पर बात कीजिए। मॉडल और उसकी हालत के अनुसार लागू वारंटी खरीदने से पहले जाँचें।</p><div className="btns"><Link className="shopping-primary" href="/visit">रास्ता और दुकान की जानकारी</Link><Link className="shopping-secondary" href="/finance">EMI की जानकारी</Link><a className="shopping-secondary" href={shop.phone.tel}>Call कीजिए</a></div></section>
   </div>;
 }

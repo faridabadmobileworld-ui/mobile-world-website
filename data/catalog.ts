@@ -3,7 +3,7 @@ import redmiNote14India from "./india-models/redmi-note14.json";
 import samsungAIndia from "./india-models/samsung-a.json";
 import oppoIndia from "./india-models/oppo-reno-f35.json";
 export type PhoneModel={id:string;brand:string;brandSlug:string;name:string;slug?:string;searchAliases?:string;image:string;imageAlt:string;imageKind?:"creative";imageCaption?:string;imageSource?:string;gallery?:{src:string;alt:string}[];note:string;display:string;camera:string;processor:string;power:string;software:string;colours:{name:string;hex:string}[];variants:string[];system:"Android"|"iOS";reasons:Record<string,string>;source:string;checked:string;rank:number;status?:"available"|"upcoming"|"prebooking"};
-export type PhoneBrand={slug:string;name:string;image:string;imageAlt:string;headline:string;note:string;models:PhoneModel[]};
+export type PhoneBrand={slug:string;name:string;aliases?:string[];image:string;imageAlt:string;headline:string;note:string;models:PhoneModel[]};
 const img={apple:"/images/iphone-display-at-the-mobile-world-counter-346d3e71.webp",samsung:"/images/flagship-phones-apple-samsung-xiaomi-vivo-c3df528a.webp",xiaomi:"/images/redmi-17-5g-colours-mobile-world-faridabad.webp",google:"/images/flagship-smartphone-e6739d50.webp",nothing:"/images/model-nothing3a.png",mid:"/images/mid-range-5g-phones-five-colours-v2-7c07be19.webp"};
 const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function p(brand: string, brandSlug: string, rank: number, name: string, image: string, variants: string[], system: "Android" | "iOS" = "Android"): PhoneModel {
@@ -129,6 +129,36 @@ for (const brand of phoneBrands) {
     brand.imageAlt = cover.title + " का Mobile World product creative";
   }
 }
+// Owner-confirmed phone brands. Display their names until model guides and
+// brand artwork are verified. A brand enquiry does not imply store inventory.
+const enquiryBrands: PhoneBrand[] = [
+  { slug: "infinix", name: "Infinix", aliases: ["Infinix Mobile", "इनफिनिक्स", "इन्फिनिक्स", "इंफिनिक्स"] },
+  { slug: "mivi", name: "Mivi", aliases: ["Mivi Mobile", "मिवी", "मीवी", "मिवि"] },
+  { slug: "ai-plus", name: "Ai+", aliases: ["Ai Plus", "AiPlus", "AI +", "Ai Plus Mobile", "एआई प्लस", "एआई+", "एआइ प्लस"] },
+].map(brand => ({
+  ...brand, image: "", imageAlt: "", models: [],
+  headline: `${brand.name} के फ़ोन`,
+  note: "अपनी पसंद का मॉडल, RAM और स्टोरेज बताकर दुकान से उपलब्धता पूछिए।",
+}));
+
+function brandKey(value: string) {
+  return value.normalize("NFKC").toLowerCase().replace(/\+/g, "plus").replace(/[\s_-]+/g, "");
+}
+
+export function phoneBrandFor(value: string | null): PhoneBrand | undefined {
+  if (!value) return;
+  // An unescaped '+' arrives as a space in URLSearchParams.
+  const key = /^ai $/i.test(value) ? "aiplus"
+    : brandKey(value.trim().replace(/\s+(?:(?:smart)?phones?|mobiles?|मोबाइल|फ़ोन|फोन)$/iu, ""));
+  return phoneBrands.find(brand => [brand.slug, brand.name, ...(brand.aliases ?? [])].some(alias => brandKey(alias) === key));
+}
+
+export function phoneBrandEnquiry(brand: Pick<PhoneBrand, "name">, query = "") {
+  const detail = query.trim() && phoneBrandFor(query)?.name !== brand.name ? ` (${query.trim()})` : "";
+  const message = `नमस्ते ${shop.name}! मुझे ${brand.name} के फ़ोन${detail} के बारे में जानकारी चाहिए। कृपया मॉडल, RAM, स्टोरेज और उपलब्धता बताइए।`;
+  return shop.phone.whatsapp + "?text=" + encodeURIComponent(message);
+}
+
 // Original manufacturer logos, obtained from their official websites on 10 October 2026.
 export const homepageBrands = [
   { slug: "apple", name: "Apple", logo: "/images/brand-apple.svg" },
@@ -145,6 +175,7 @@ export const homepageBrands = [
   { slug: "oneplus", name: "OnePlus", logo: "" },
   { slug: "poco", name: "POCO", logo: "" },
   { slug: "iqoo", name: "iQOO", logo: "" },
+  ...enquiryBrands.map(({ slug, name }) => ({ slug, name, logo: "" })),
 ];
 
 // Names and product photos are from motorola.in. Store availability is not implied.
@@ -819,6 +850,7 @@ xiaomiBrand.models.push(...redmiNote14India.map((model): PhoneModel => ({
   ...model, brand: 'Xiaomi Redmi', brandSlug: 'xiaomi', system: 'Android', status: 'available',
   reasons: { camera: model.camera, everyday: model.note, updates: model.software },
 })));
+phoneBrands.push(...enquiryBrands);
 export const phoneModels:PhoneModel[]=phoneBrands.flatMap(x=>x.models);
 export function searchPhoneModels(query: string): PhoneModel[] {
   const phrase = query.trim().toLowerCase().replace(/\s+/g, ' ');

@@ -60,3 +60,20 @@
   .phone-category .mw-page-heading .btns a { flex: 1 1 185px; }
   .phone-category .phone-directory { columns: 1; }
 }
+.department-page .directory-hero { object-fit:contain; aspect-ratio:1.58; max-height:330px; }
+.department-page .mw-page-heading { background:linear-gradient(122deg,#fff6f3,#f8f8fa 62%,#f2f4f9); }
+.department-page .mw-page-heading h1 { font-size:clamp(28px,3vw,46px); text-wrap:balance; }
+.department-page #category-products { padding-top:clamp(28px,4vw,56px); }
+.department-more { padding-top:36px; }
+.department-more h2 { margin-bottom:18px; font-size:23px; }
+.department-more .shopping-category-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),300px)); }
+.department-page .prose { max-width:940px; }
+.phone-directory .directory-enquire { color:#126342; display:flex; align-items:center; justify-content:space-between; font-size:15px; line-height:1.65; min-height:48px; gap:12px; }
+.phone-directory .directory-enquire svg { width:18px; flex:none; }
+.phone-directory article { scroll-margin-top:54px; }
+@media (max-width:760px) {
+  .department-page .directory-hero { max-height:165px; margin:10px auto 14px; }
+  .department-page .mw-page-heading { padding:20px; border-radius:18px; }
+  .department-page .btns .shopping-secondary { display:none; }
+  .department-more .shopping-category-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); }
+}

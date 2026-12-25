@@ -4,6 +4,7 @@ import Link from "next/link";
 import { shop } from "@/data/shop";
 import { livePosts, storePhotos } from "@/data/content";
 import { homepageBrands } from "@/data/catalog";
+import "./phone-brands.css";
 import { PhoneFinder } from "./PhoneFinder";
 import { IconArrow, IconWhatsApp, IconPin, IconPhone } from "./Icons";
 import { LiveBadge } from "./StoreStatus";
@@ -17,9 +18,9 @@ export function HomeBody({ journey = true, section = "all" }: { current?: string
     <section className="mw-section" id="selected-models">
       <div className="shopping-section-heading wedding-selection-heading">
         <Image src="/wedding-season/rings-4k.webp" fill sizes="(min-width:1440px) 1440px, 100vw" alt="" />
-        <div><p className="shopping-overline">करीब से देखिए · SELECTED MODELS</p><MotionHeading as="h2">आपकी अगली पसंद, यहाँ से।</MotionHeading></div><Link href="/compare">Models compare कीजिए <IconArrow /></Link></div>
-      <nav className="mw-brand-logo-grid" aria-label="Brand चुनकर उसके phones देखिए">
-        {homepageBrands.map((brand) => <Link href={`/products?brand=${brand.slug}#smartphones`} className={`mw-brand-logo mw-brand-logo-${brand.slug}`} key={brand.slug} aria-label={`${brand.name} के products देखिए`}>
+        <div><p className="shopping-overline">SMARTPHONES</p><MotionHeading as="h2">अपना फ़ोन ब्रांड चुनिए।</MotionHeading></div><Link href="/compare">Models compare कीजिए <IconArrow /></Link></div>
+      <nav className="mw-brand-logo-grid" aria-label="फ़ोन ब्रांड और मॉडल की जानकारी">
+        {homepageBrands.map((brand) => <Link href={`/products?brand=${brand.slug}#smartphones`} className={`mw-brand-logo mw-brand-logo-${brand.slug}`} key={brand.slug} aria-label={`${brand.name} के फ़ोन की जानकारी`}>
           {brand.logo ? <Image src={brand.logo} alt={`${brand.name} logo`} width={180} height={70} sizes="(max-width:760px) 130px, 180px" /> : <span className="mw-brand-name">{brand.name}</span>}
         </Link>)}
       </nav>

@@ -1,5 +1,5 @@
 import { MotionHeading } from "@/components/MotionHeading";
-import { categoryHref } from "@/data/category-guides";
+import { categoryHref } from "@/data/category-links";
 import Image from "next/image";
 import Link from "next/link";
 import { navCategories, artForCategory } from "@/data/content";

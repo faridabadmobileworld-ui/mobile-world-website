@@ -13,13 +13,14 @@
  * से अपने आप उठता है, इसलिए वहाँ बदलते ही menu भी बदल जाता है।
  */
 
+import { categoryHref } from "@/data/category-links";
 import { categories } from "@/data/shop";
 
 type GroupSpec = { label: string; emoji: string; slugs: string[] };
 
 const groups: GroupSpec[] = [
   {
-    label: "Mobile और Computer", emoji: "📱",
+    label: "फ़ोन, लैपटॉप और ऑडियो", emoji: "📱",
     slugs: ["smartphones", "laptops-tablets", "audio-wearables", "accessories"],
   },
   {
@@ -42,7 +43,7 @@ export const productMenu: MenuGroup[] = groups.map((g) => ({
   items: g.slugs
     .map((slug) => {
       const c = categories.find((x) => x.slug === slug);
-      return c ? { label: c.name, href: `/products#${c.slug}`, slug: c.slug } : null;
+      return c ? { label: c.name, href: categoryHref(c.slug), slug: c.slug } : null;
     })
     .filter((x): x is MenuLeaf => x !== null),
 }));

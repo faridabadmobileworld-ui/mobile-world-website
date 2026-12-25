@@ -1,4 +1,6 @@
-import { phoneModels } from "@/data/catalog";
+import { categoryHref } from "@/data/category-links";
+import { ranges, rangeHref, words as tokenize, findRanges } from "@/data/departments";
+import { phoneBrands, phoneModels } from "@/data/catalog";
 import { categories } from "@/data/shop";
 import { items, livePosts } from "@/data/content";
 import { sitePages } from "@/data/pages";
@@ -10,7 +12,7 @@ import { sitePages } from "@/data/pages";
  * इसे कभी सीधे client component में `import` मत कीजिए — वैसा करने पर
  * `data/content.ts` का पूरा माल (हर article का पूरा body, हज़ारों शब्द)
  * भी phone पर download होने लगेगा। अभी सिर्फ़ नाम और पते जाते हैं —
- * पूरी list ~4 KB की है।
+ * इसमें article का पूरा text शामिल नहीं होता।
  *
  * हर entry में तीन ही चीज़ें हैं: क्या दिखाना है, कहाँ भेजना है, और किन
  * शब्दों से मिलनी चाहिए।
@@ -24,6 +26,7 @@ export type SearchEntry = {
   h: string;
   /** ढूँढ़ने लायक़ शब्द, सब छोटे अक्षरों में जुड़े हुए */
   s: string;
+  range?: string;
 };
 
 /**
@@ -35,14 +38,14 @@ export type SearchEntry = {
  */
 export const categorySearchAliases: Record<string, string> = {
   "smartphones": "phone mobile फ़ोन फोन मोबाइल smartphone 5g android iphone",
-  "laptops-tablets": "laptop tablet लैपटॉप टैबलेट computer कंप्यूटर notebook ipad",
+  "laptops-tablets": "laptop tablet लैपटॉप टैबलेट notebook ipad",
   "televisions": "tv television टीवी टेलीविजन smart tv led 32 43 55 inch",
   "air-conditioners": "ac air conditioner एसी कूलिंग split window ton टन",
   "washing-machines": "washing machine वाशिंग मशीन कपड़े धोने washer front load top load",
   "refrigerators": "fridge refrigerator फ्रिज फ्रीज रेफ्रिजरेटर double door single door",
-  "inverters-batteries": "inverter battery इन्वर्टर बैटरी stabilizer बिजली backup",
+  "inverters-batteries": "inverter battery इन्वर्टर बैटरी बिजली backup",
   "audio-wearables": "earbuds speaker watch इयरबड स्पीकर घड़ी headphone smartwatch band audio",
-  "kitchen-appliances": "kitchen रसोई air fryer microwave mixer grinder toaster kettle",
+  "kitchen-appliances": "kitchen रसोई air fryer microwave mixer grinder otg hob cooktop stove oven air purifier water dispenser",
   "accessories": "cover case charger cable कवर चार्जर केबल tempered glass power bank",
 };
 
@@ -64,13 +67,28 @@ export function buildSearchIndex(): SearchEntry[] {
     s: key(p.brand, p.name, p.searchAliases, p.processor, "phone mobile मोबाइल"),
   }));
 
+  for (const brand of phoneBrands.filter(b => !b.models.length)) {
+    out.push({ t: brand.name, k: "फ़ोन के बारे में पूछें",
+      h: '/products?brand=' + brand.slug + '#smartphones',
+      s: key(brand.name, brand.slug, ...(brand.aliases ?? []), 'फोन फ़ोन मोबाइल phone smartphone mobile'),
+    });
+  }
+  // findRanges resolves brands and aliases. Do not serialize them again on every page.
+  for (const range of ranges) {
+    out.push({
+      t: range.name, k: range.brands.length ? 'ब्रांड और उपलब्धता' : 'उपलब्धता पूछें',
+      h: rangeHref(range), s: key(range.name),
+      range: range.id,
+    });
+  }
   // 1. दुकान का सामान
   for (const it of items) {
+    if (ranges.some(r => r.card === it.id)) continue;
     out.push({
       t: it.title,
       k: it.kicker,
-      h: `/products#${it.category}`,
-      s: key(it.title, it.kicker, it.tags.join(" "), categorySearchAliases[it.category]),
+      h: categoryHref(it.category),
+      s: key(it.title, it.kicker, it.tags.join(" ")),
     });
   }
 
@@ -79,7 +97,7 @@ export function buildSearchIndex(): SearchEntry[] {
     out.push({
       t: c.name,
       k: "Category",
-      h: `/products#${c.slug}`,
+      h: categoryHref(c.slug),
       s: key(c.name, categorySearchAliases[c.slug]),
     });
   }
@@ -115,7 +133,7 @@ export function buildSearchIndex(): SearchEntry[] {
  * "ac" टाइप करने पर "Air Conditioners" पहले, "AC कितने ton का" बाद में।
  */
 export function searchIn(index: SearchEntry[], term: string, limit = 8): SearchEntry[] {
-  const words = term.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const words = tokenize(term).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
 
   // ⚠️ पूरा शब्द पहले। "ac" टाइप करने पर "Accessories" ऊपर आ जाता था,
@@ -125,10 +143,15 @@ export function searchIn(index: SearchEntry[], term: string, limit = 8): SearchE
   const whole = new RegExp(`(^|\\s)${words[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`);
 
   const hits: { e: SearchEntry; rank: number }[] = [];
+  const departments = new Set(findRanges('all',term).map(r => r.id));
+  const ultraTV = /(?:^| )mi ?ultra(?: |$)/.test(words.join(' '));
   for (const e of index) {
-    if (!words.every((w) => e.s.includes(w))) continue;
+    if (e.range ? !departments.has(e.range) : !words.every((w) => e.s.includes(w))) continue;
+    if (ultraTV && e.range !== 'smart-tv') continue;
     const name = e.t.toLowerCase();
     const rank =
+      name === words.join(' ') ? -3 :
+      e.range ? -2 :
       whole.test(name) ? 0 :
       whole.test(e.s) ? 1 :
       name.startsWith(words[0]) ? 2 :

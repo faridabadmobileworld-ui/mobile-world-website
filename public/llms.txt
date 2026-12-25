@@ -13,7 +13,7 @@
 - Started: परिवार का कारोबार 1973 से; Mobile World 2016 से।
 
 ## क्या करते हैं
-Smartphones, laptops & tablets, televisions, air conditioners, washing machines,
+Smartphones, new and used laptops, tablets, televisions, air conditioners, washing machines,
 refrigerators, inverters & batteries, audio & wearables, kitchen appliances,
 accessories — सब पक्के GST bill के साथ। Mobile repairing, पुराने phone का
 exchange, EMI (paper finance और card दोनों), Faridabad में delivery (भाड़ा
@@ -21,13 +21,22 @@ exchange, EMI (paper finance और card दोनों), Faridabad में d
 
 ## क्या नहीं करते
 - Installation नहीं करते — AC/TV लगाने का काम दुकान नहीं करती।
-- Warranty दुकान से नहीं, brand के authorized service centre से मिलती है।
+- Warranty चुने हुए model की शर्तों पर निर्भर है। पुराने laptop के लिए अलग से जाँचें।
 - Camera और lens नहीं बेचते।
 - Website पर कोई दाम नहीं लिखा जाता — दाम रोज़ बदलते हैं, counter पर तय होते हैं।
 
 ## Pages
 - /: दुकान की झलक
-- /products: क्या-क्या मिलता है
+- /products: सामान और ब्रांड खोजें
+- /products/smartphones: फ़ोन और ब्रांड
+- /products/laptops-tablets: नए और पुराने लैपटॉप, टैबलेट
+- /products/televisions: TV और स्क्रीन साइज़
+- /products/air-conditioners: AC और कूलिंग क्षमता
+- /products/washing-machines: वाशिंग मशीन
+- /products/refrigerators: फ्रिज और आपकी जगह
+- /products/audio-wearables: स्पीकर, ऑडियो और वियरेबल्स
+- /products/inverters-batteries: इन्वर्टर और बैटरी
+- /products/kitchen-appliances: होम अप्लायंसेज़, किचन और एअर प्यूरीफायर
 - /repairing: Repairing services
 - /after-sales-support: सामान लेने के बाद की मदद
 - /finance: Finance और EMI, ज़रूरी documents, KYC के नियम

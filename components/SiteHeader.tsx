@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { categoryHref } from "@/data/category-links";
 import { shop } from "@/data/shop";
 import { artForCategory, whatsappGeneral } from "@/data/content";
 import { sitePages } from "@/data/pages";
@@ -106,7 +107,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
           <Link className="cs-pages" href="/products" aria-current={inCatalog(path) ? "page" : undefined}><IconGrid /> सभी Products</Link>
           <Link href="/gallery" aria-current={path.startsWith("/gallery") ? "page" : undefined}>Gallery</Link>
           {primaryCategories.map((category) => (
-            <Link key={category.slug} href={`/products#${category.slug}`}>{category.shortName ?? category.name}</Link>
+            <Link key={category.slug} href={categoryHref(category.slug)}>{category.shortName ?? category.name}</Link>
           ))}
           <Link className="shopping-nav-service" href="/finance" aria-current={path === "/finance" ? "page" : undefined}>EMI & Finance</Link>
           <Link href="/repairing" aria-current={path === "/repairing" ? "page" : undefined}>Repairing</Link>
