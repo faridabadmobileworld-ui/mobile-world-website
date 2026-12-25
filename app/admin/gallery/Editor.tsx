@@ -22,6 +22,7 @@ export function GalleryEditor({ initial }: { initial: GalleryPost[] }) {
   const [filter, setFilter] = useState<Status | 'all'>('all');
   const [search, setSearch] = useState('');
   const [dirty, setDirty] = useState(false);
+  const [privacyChecked, setPrivacyChecked] = useState(false);
   const [progress, setProgress] = useState('');
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
@@ -51,6 +52,7 @@ export function GalleryEditor({ initial }: { initial: GalleryPost[] }) {
     selections.current.forEach((_, src) => URL.revokeObjectURL(src));
     selections.current.clear();
     setPost(next);
+    setPrivacyChecked(false);
     setDirty(false);
     setError('');
     setNotice('');
@@ -65,6 +67,7 @@ export function GalleryEditor({ initial }: { initial: GalleryPost[] }) {
 
   function edit(change: Partial<Pick<EditorPost, 'title' | 'caption' | 'media'>>) {
     setPost(current => ({ ...current, ...change }));
+    setPrivacyChecked(false);
     setDirty(true);
     setError('');
     setNotice('');
@@ -104,6 +107,9 @@ export function GalleryEditor({ initial }: { initial: GalleryPost[] }) {
     setNotice('');
     if (!title) return setError('Post का title लिखें।');
     if (!caption && !post.media.length) return setError('कुछ लिखें या कोई photo या video जोड़ें।');
+    // Confirm before uploading any file for public display. A private draft stays possible.
+    if (status === 'published' && post.media.length && !privacyChecked)
+      return setError('Publish से पहले फ़ोटो और वीडियो की अनुमति की पुष्टि करें।');
     if (status === 'archived' && !window.confirm('इस post को Gallery से हटाकर Archive में रखें? बाद में वापस ला सकते हैं।')) return;
     setError('');
     setProgress('Save हो रहा है…');
@@ -128,7 +134,7 @@ export function GalleryEditor({ initial }: { initial: GalleryPost[] }) {
         media.push({ kind: item.kind, src: selected?.uploaded ?? item.src, alt: item.alt.trim() || title, ...(poster && { poster }) });
       }
       setProgress('Save हो रहा है…');
-      const result = await saveGalleryPost({ id: post.id, revision: post.revision, status, title, caption, media });
+      const result = await saveGalleryPost({ id: post.id, revision: post.revision, status, title, caption, media }, privacyChecked);
       if (!result.ok) return setError(result.error);
       const saved = result.post;
       setPosts(current => [saved, ...current.filter(p => p.id !== saved.id)]);
@@ -182,7 +188,11 @@ export function GalleryEditor({ initial }: { initial: GalleryPost[] }) {
           <span>Add photos &amp; videos <small>{post.media.length}/8</small></span>
           <small>JPG, PNG, WebP · 10 MB &nbsp; / &nbsp; MP4, WebM · 100 MB</small>
         </button>}
-        <p className={styles.hint}>Customer की photo या video उनकी अनुमति से ही डालें। Bill, IMEI और phone number छिपा दें।</p>
+        <p className={styles.hint}>Post में bill, IMEI, फ़ोन नंबर और दूसरी निजी जानकारी छिपाएँ। वीडियो की आवाज़ भी जाँचें।</p>
+        {post.media.length > 0 && <label className={styles.privacy}>
+          <input type="checkbox" checked={privacyChecked} onChange={e => setPrivacyChecked(e.target.checked)}/>
+          <span>मैंने फ़ोटो और वीडियो जाँच लिए हैं। इनमें दिखने वाले ग्राहकों की अनुमति है और निजी जानकारी हटा दी गई है।</span>
+        </label>}
         <div className={styles.actions}>
           {post.id && !archived && <button type="button" disabled={dirty} onClick={() => save('archived')}>Archive</button>}
           {!published && <button type="button" onClick={() => save('draft')}>{archived ? 'Restore to draft' : 'Save draft'}</button>}

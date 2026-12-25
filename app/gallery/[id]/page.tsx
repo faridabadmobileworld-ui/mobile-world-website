@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { shop } from '@/data/shop';
-import { jsonLdScript } from '@/data/schema';
-import { IconChevL,IconWhatsApp,IconPin } from '@/components/Icons';
+import { breadcrumbSchema, jsonLdScript } from '@/data/schema';
+import { IconChevL,IconChevR,IconWhatsApp,IconPin } from '@/components/Icons';
 import { postCover } from '@/lib/gallery/core';
 import { publicGallery } from '@/lib/gallery/store';
 import { Album,Share } from '../Interactions';
@@ -20,37 +20,49 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const title=post.title, description=(post.caption || post.media[0]?.alt || title).slice(0,155);
   const path='/gallery/'+post.id;
   const cover=postCover(post)||'/og-image.jpg';
+  const alt=post.media.find(m=>m.src===cover || m.poster===cover)?.alt || title;
   return {
     title,description,alternates:{canonical:path},
     openGraph:{type:'article',title,description,url:path,siteName:shop.name,locale:'hi_IN',
-      images:[{url:cover,alt:post.media[0]?.alt || title}],publishedTime:post.publishedAt ?? undefined},
+      images:[{url:cover,alt}],publishedTime:post.publishedAt ?? undefined,
+      modifiedTime:post.updatedAt || undefined},
     twitter:{card:'summary_large_image',title,description,images:[cover]},
   };
 }
 export default async function Page({params}:Props){
   const {id}=await params;
   const posts=await publicGallery();
-  const post=posts.find(p=>p.id===id);
+  const position=posts.findIndex(p=>p.id===id);
+  const post=posts[position];
   if (!post) notFound();
   const path='/gallery/'+post.id;
   const url=shop.siteUrl+path;
+  const breadcrumb=breadcrumbSchema(path,post.title,[{name:'Store Gallery',href:'/gallery'}]);
   const related=posts.filter(p=>p.id!==id).slice(0,3);
   const schema={
     '@context':'https://schema.org','@type':'SocialMediaPosting',headline:post.title,
     ...(post.caption && {articleBody:post.caption}),url,mainEntityOfPage:url,
     ...(post.publishedAt && {datePublished:post.publishedAt}),
     ...(post.updatedAt && {dateModified:post.updatedAt}),
-    author:{'@type':'Organization',name:shop.name,url:shop.siteUrl},
+    author:{'@type':'Organization','@id':shop.siteUrl+'/#store',name:shop.name,url:shop.siteUrl},
+    isPartOf:{'@type':'CollectionPage',url:shop.siteUrl+'/gallery',name:'Store Gallery'},
     image:post.media.filter(m=>m.kind==='photo').map(m=>({'@type':'ImageObject',contentUrl:shop.siteUrl+m.src,caption:m.alt})),
     video:post.media.filter(m=>m.kind==='video' && m.poster && post.publishedAt).map(m=>({
       '@type':'VideoObject',name:post.title,description:m.alt,contentUrl:shop.siteUrl+m.src,thumbnailUrl:shop.siteUrl+m.poster,uploadDate:post.publishedAt,
     })),
   };
   return <div className={s.shell}>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLdScript(schema)}}/>
-    <Link href="/gallery" className={s.back}><IconChevL/> Store Gallery</Link>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLdScript([schema,breadcrumb])}}/>
+    <nav className={s.postNav} aria-label="Gallery posts">
+      <Link href="/gallery" prefetch={false} className={s.back}><IconChevL/> Store Gallery</Link>
+      {posts.length>1 && <div>
+        {position>0 && <Link prefetch={false} href={'/gallery/'+posts[position-1].id} aria-label={'Previous post · '+posts[position-1].title}><IconChevL/></Link>}
+        <span>{position+1} / {posts.length}</span>
+        {position<posts.length-1 && <Link prefetch={false} href={'/gallery/'+posts[position+1].id} aria-label={'Next post · '+posts[position+1].title}><IconChevR/></Link>}
+      </div>}
+    </nav>
     <article className={s.detail}>
-      {post.media.length>0 && <Album media={post.media}/>}
+      {post.media.length>0 && <Album key={post.id} media={post.media}/>}
       <div className={s.info}>
         <div className={s.byline}>{shop.name} · Faridabad <PostDate date={post.publishedAt}/></div>
         <h1>{post.title}</h1>
@@ -62,6 +74,7 @@ export default async function Page({params}:Props){
         </div>
       </div>
     </article>
-    {related.length>0 && <section><h2 className={s.more}>More from {shop.name}</h2><div className={s.grid}>{related.map(p=><Tile key={p.id} post={p}/>)}</div></section>}
+    <p className={s.privacy}><Link href="/privacy#photos">अपनी फ़ोटो या वीडियो हटवाने का अनुरोध करें</Link></p>
+    {related.length>0 && <section><h2 className={s.more}>More from {shop.name}</h2><div className={s.grid}>{related.map(p=><Tile key={p.id} post={p} related/>)}</div></section>}
   </div>;
 }

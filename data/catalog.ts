@@ -504,7 +504,8 @@ const studioImageReferences: Record<string, { name: string; source: string; repr
   },
   "xiaomi-redmi-a7-a7-pro-4g": {
     "name": "REDMI A7 / REDMI A7 Pro 4G",
-    "source": "https://www.mi.com/bd/product/redmi-a7/specs/",
+    // The Bangladesh A7 page cannot confirm this India series or the Pro model.
+    "source": "",
     "representative": false,
     "creative": true
   },

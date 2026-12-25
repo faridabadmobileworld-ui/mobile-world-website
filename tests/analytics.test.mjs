@@ -137,6 +137,44 @@ test('Daily archive contains totals but no individual journey identifiers; faile
  const before=files.get(`analytics/archive/v1/${past}.json`).text;await archive.archiveDay(past,[],true);
  assert.equal(files.get(`analytics/archive/v1/${past}.json`).text,before);
 });
+test('Unchanged daily summaries keep their timestamp and ETag while late changes and finalization still persist', async () => {
+  const { archiveDay } = load('lib/analytics/archive');
+  const day = '2020-04-01', key = `analytics/archive/v1/${day}.json`;
+  const visit = core.normalizeVisit(input());
+  const before = writes;
+  await archiveDay(day, [visit]);
+  assert.equal(writes, before + 1);
+
+  // Simulate yesterday's snapshot so the test does not depend on wall-clock resolution.
+  const old = { ...JSON.parse(files.get(key).text), savedAt: now - 86_400_000 };
+  files.set(key, { text: JSON.stringify(old), etag: 'unchanged' });
+  assert.deepEqual(await archiveDay(day, [visit]), old);
+  assert.equal(files.get(key).etag, 'unchanged');
+  assert.equal(writes, before + 1);
+
+  const updated = { ...visit, counts: { 'call|Call store': 2 } };
+  await archiveDay(day, [updated]);
+  assert.equal(JSON.parse(files.get(key).text).totals.call, 2);
+  const changedPage = { ...updated, path: '/visit' };
+  await archiveDay(day, [changedPage]);
+  assert.equal(JSON.parse(files.get(key).text).pages[0].label, '/visit');
+  assert.equal(writes, before + 3);
+  await archiveDay(day, [changedPage], true);
+  assert.equal(JSON.parse(files.get(key).text).finalized, true);
+  await archiveDay(day, []);
+  assert.equal(JSON.parse(files.get(key).text).pageViews, 1);
+  assert.equal(writes, before + 4);
+});
+
+test('Concurrent identical archive creation retries against the winner without a second committed write', async () => {
+  const { archiveDay } = load('lib/analytics/archive');
+  const day = '2020-04-02', before = writes;
+  const [first, second] = await Promise.all([archiveDay(day, []), archiveDay(day, [])]);
+  assert.deepEqual(first, second);
+  assert.equal(writes, before + 1);
+  assert.equal(JSON.parse(files.get(`analytics/archive/v1/${day}.json`).text).pageViews, 0);
+});
+
 test('Business actions require owner; register validates PII, amounts and stale edits',async()=>{
  const business=businessActions(), bc=load('lib/business/core');
  await assert.rejects(business.businessReport(),/owner login/);

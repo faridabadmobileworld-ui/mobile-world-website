@@ -6,8 +6,9 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { IconArrow, IconWhatsApp } from "@/components/Icons";
 import { shop } from "@/data/shop";
+import { campaignIsLive, type Campaign } from "@/lib/campaigns/core";
 import { playSpin } from "./spin-actions";
-import { SPIN_CAMPAIGN, LEGACY_SPIN_CAMPAIGN, SPIN_STORAGE_KEY, spinRewards, getSpinReward, wheelStopAngle, type SpinCoupon, type SpinResponse } from "./spin-rewards";
+import { SPIN_NOTICE_VERSION, SPIN_CAMPAIGN, LEGACY_SPIN_CAMPAIGN, SPIN_STORAGE_KEY, spinRewards, getSpinReward, wheelStopAngle, type SpinCoupon, type SpinResponse } from "./spin-rewards";
 import "./spin-wheel.css";
 
 const segmentAngle = 360 / spinRewards.length;
@@ -59,7 +60,29 @@ function WheelGraphic({ rotation, moving, onEnd }: { rotation: number; moving: b
   </div>;
 }
 
-function SpinWheelContent({ enabled, note }: { enabled: boolean; note: string }) {
+// Refresh a tab left open across an IST campaign boundary without polling Blob.
+function subscribeToDayChange(refresh: () => void) {
+  let timer: ReturnType<typeof setTimeout>;
+  function schedule() {
+    const day = 86_400_000;
+    const untilMidnight = day - (Date.now() + 19_800_000) % day;
+    timer = setTimeout(() => { refresh(); schedule(); }, untilMidnight);
+  }
+  schedule();
+  document.addEventListener("visibilitychange", refresh);
+  return () => { clearTimeout(timer); document.removeEventListener("visibilitychange", refresh); };
+}
+
+function spinDates({ start, end }: Campaign) {
+  const format = (day: string) => new Date(day).toLocaleDateString("hi-IN", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata",
+  });
+  return [start && format(start) + " से", end && format(end) + " तक"].filter(Boolean).join(" ");
+}
+
+function SpinWheelContent({ campaign }: { campaign: Campaign }) {
+  const enabled = useSyncExternalStore(subscribeToDayChange, () => campaignIsLive(campaign), () => false);
+  const [accepted, setAccepted] = useState(false);
   const isDemo = useSearchParams().get("wheelPreview") === "1";
   const saved = useSyncExternalStore(subscribeToCoupon, couponSnapshot, () => null);
   const remembered = isDemo ? null : storedCoupon(saved);
@@ -94,12 +117,12 @@ function SpinWheelContent({ enabled, note }: { enabled: boolean; note: string })
 
   async function startSpin(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (requestActive.current || (!enabled && !isDemo)) return;
+    if (requestActive.current || (!isDemo && (!enabled || !accepted))) return;
     requestActive.current = true; setError(""); setCopyStatus(""); setPhase("loading");
     try {
       const response: SpinResponse = isDemo
         ? { ok: true, coupon: { campaign: "demo", code: "DEMO — claim के लिए नहीं", phoneLast4: "0000", rewardId: spinRewards[demoRound.current++ % spinRewards.length].id } }
-        : await playSpin(phone, true);
+        : await playSpin(phone, accepted, SPIN_NOTICE_VERSION);
       if (!response.ok) { setError(response.message); setPhase("idle"); requestActive.current = false; return; }
       pending.current = response.coupon;
       const index = spinRewards.findIndex(item => item.id === response.coupon.rewardId);
@@ -115,27 +138,48 @@ function SpinWheelContent({ enabled, note }: { enabled: boolean; note: string })
   function clearSaved() {
     if (busy) return;
     try { localStorage.removeItem(SPIN_STORAGE_KEY); window.dispatchEvent(new Event("mw-spin-change")); } catch { /* Storage may be disabled. */ }
-    setCoupon(null); setPhase("idle"); setPhone(""); setCopyStatus(""); setError("");
+    setAccepted(false); setCoupon(null); setPhase("idle"); setPhone(""); setCopyStatus(""); setError("");
   }
 
-  if (!enabled && !shownCoupon && !isDemo) return null;
+  if (!enabled && !shownCoupon && !isDemo && !busy) return null;
+  const dates = enabled && !isDemo && !shownCoupon ? spinDates(campaign) : "";
   return <section id="spin-wheel" className="spin-section" aria-labelledby="spin-title">
     {isDemo && <div className="spin-demo-notice" role="status">DEMO MODE · Animation की जाँच। कोई असली reward या claim code जारी नहीं होगा।</div>}
-    <div className="spin-intro"><p className="spin-eyebrow">MOBILE WORLD · DIWALI SPIN &amp; WIN</p><MotionHeading as="h2" id="spin-title">एक Spin.<br/><span>आपकी ख़ुशी का एक मौक़ा।</span></MotionHeading><p>{enabled ? "अपना number डालिए। Wheel घुमाइए। अपना reward code दुकान पर दिखाइए।" : "नए spins अभी बंद हैं। पहले जारी हुआ आपका code यहाँ सुरक्षित है।"}</p>{note && <p>{note}</p>}<div className="spin-pills"><span>Free Spin</span><span>एक number · एक reward</span><span>दुकान पर Claim</span></div></div>
+    <div className="spin-intro">
+      <p className="spin-eyebrow">MOBILE WORLD · DIWALI SPIN &amp; WIN</p>
+      <MotionHeading as="h2" id="spin-title">{shownCoupon ? "आपका Spin result" : <>एक Spin.<br/><span>आपकी ख़ुशी का एक मौक़ा।</span></>}</MotionHeading>
+      {dates && <p>नए Spin की अवधि · {dates} (IST)</p>}
+      {enabled && !shownCoupon && !isDemo && campaign.note && <p>{campaign.note}</p>}
+      {!enabled && shownCoupon && !isDemo && <p>नए Spin अभी बंद हैं। पहले जारी हुए code की मूल शर्तें लागू हैं।</p>}
+    </div>
     <div className="spin-play-area">
       <div className="spin-visual">{shownCoupon && !spinRewards.some(item => item.id === shownCoupon.rewardId) ? <div className="spin-archived"><span>✦</span><h3>आपका पहले का reward</h3><p>अपना सुरक्षित code दुकान पर दिखाइए।</p></div> : <><WheelGraphic rotation={shownCoupon ? Math.floor(rotation / 360) * 360 + ((360 - spinRewards.findIndex(item => item.id === shownCoupon.rewardId) * segmentAngle) % 360) : rotation} moving={busy} onEnd={finishSpin}/><p className="spin-wheel-caption">ऊपर का pointer आपका reward दिखाएगा।</p></>}</div>
       <div className="spin-control">
         {shownCoupon && reward ? <div className="spin-result" aria-live="polite">
-          <span className="spin-result-spark" aria-hidden="true">✦</span><p className="spin-eyebrow">{isDemo ? "DEMO RESULT" : "आपका DIWALI REWARD"}</p><h3 ref={resultHeading} tabIndex={-1}>{reward.label}</h3><p>{isDemo ? "यह सिर्फ़ preview है। इसे दुकान पर redeem नहीं किया जा सकता।" : reward.kind === "discount" ? "अपना code दुकान पर दिखाइए और ख़रीदारी पर discount पाइए।" : "अपनी ख़रीदारी के साथ gift लेने के लिए यह code दुकान पर दिखाइए।"}</p>
+          <span className="spin-result-spark" aria-hidden="true">✦</span><p className="spin-eyebrow">{isDemo ? "DEMO RESULT" : "आपका DIWALI REWARD"}</p><h3 ref={resultHeading} tabIndex={-1}>{reward.label}</h3><p>{isDemo ? "यह सिर्फ़ preview है। इसे दुकान पर redeem नहीं किया जा सकता।" : shownCoupon.campaign === LEGACY_SPIN_CAMPAIGN ? "आपके पुराने code के मूल लाभ सुरक्षित हैं। दुकान पर अपना code दिखाइए।" : "Discount या gift के लिए दुकान पर यही number और code दिखाइए। एक पात्र product की क़ीमत ₹5,000 से अधिक होनी चाहिए।"} {!isDemo && <Link href="/terms#spin-wheel-terms">पूरी शर्तें</Link>}</p>
           <div className="spin-coupon"><span>{isDemo ? "DEMO" : `Mobile number · ••••••${shownCoupon.phoneLast4}`}</span><code>{shownCoupon.code}</code><small>{isDemo ? "कोई claim code जारी नहीं हुआ" : "यह code रखें या screenshot ले लें।"}</small></div>
           {!isDemo && <div className="spin-result-actions"><button type="button" className="spin-secondary" onClick={async () => { try { await navigator.clipboard.writeText(shownCoupon.code); setCopyStatus("Code copy हो गया।"); } catch { setCopyStatus("Code select करके copy कीजिए या screenshot ले लीजिए।"); } }}>Code copy कीजिए</button><a className="spin-whatsapp" href={`${shop.phone.whatsapp}?text=${encodeURIComponent(`नमस्ते Mobile World! मेरा Diwali Spin reward ${reward.label} है।\nCode: ${shownCoupon.code}\nMobile number के आख़िरी अंक: ${shownCoupon.phoneLast4}\nमैं इसे दुकान पर claim करना चाहता/चाहती हूँ।`)}`} target="_blank" rel="noopener noreferrer"><IconWhatsApp/> WhatsApp पर दिखाइए</a></div>}
           {copyStatus && <p className="spin-small" role="status">{copyStatus}</p>}
           <button type="button" className="spin-clear" onClick={clearSaved}>{isDemo ? "अगला demo spin" : "इस browser से result हटाएँ"}</button>
         </div> : <form className="spin-form" onSubmit={startSpin}>
           <p className="spin-eyebrow">आपकी बारी</p><h3>{busy ? "आपका wheel घूम रहा है…" : "देखें, आपके लिए क्या है?"}</h3>
-          {!isDemo && <><label htmlFor="spin-phone">आपका mobile number</label><div className="spin-phone-field"><span>+91</span><input id="spin-phone" type="tel" inputMode="tel" autoComplete="tel-national" maxLength={16} placeholder="10-digit mobile number" value={phone} onChange={event => setPhone(event.target.value)} required disabled={busy} aria-describedby="spin-phone-help"/></div><p id="spin-phone-help" className="spin-small">अपना reward code इसी number से दुकान पर दिखाइए।</p><p className="spin-privacy-note">Spin करने पर आपका number और reward हमारे private store record में सुरक्षित होंगे। <Link href="/privacy#spin-wheel-privacy">Privacy</Link></p></>}
-          <button type="submit" className="spin-primary" disabled={busy || (!isDemo && (phone.replace(/\D/g, "").length < 10))}>{busy ? "थोड़ा इंतज़ार कीजिए…" : isDemo ? "Demo wheel घुमाइए" : "अपना Wheel घुमाइए"}<IconArrow/></button>
-          <p className="spin-free-note">Spin के लिए कोई payment या ख़रीदारी ज़रूरी नहीं।</p><p className="spin-progress" role="status" aria-live="polite">{phase === "loading" ? "आपका reward तय हो रहा है…" : phase === "spinning" ? "Wheel रुकने पर result दिखाई देगा।" : ""}</p>{error && <p className="spin-error" role="alert">{error}</p>}
+          {!isDemo && <>
+            <div className="spin-disclosure" id="spin-conditions">
+              <p><strong>Spin मुफ़्त है।</strong> दुकान पर discount या gift पाने के लिए एक mobile, laptop, electronics product या home appliance की क़ीमत <strong>₹5,000 से अधिक</strong> होनी चाहिए। छोटे accessories शामिल नहीं हैं।</p>
+              <p>एक number पर एक reward, एक product पर एक code। Code एक बार ही चलेगा। Wheel के हिस्से बराबर दिखते हैं, हर reward की संभावना अलग है।</p>
+              <p><Link href="/terms#spin-wheel-terms">शर्तें और हर reward की संभावना</Link> · <Link href="/privacy#spin-wheel-privacy">Privacy</Link></p>
+            </div>
+            <label htmlFor="spin-phone">आपका mobile number</label>
+            <div className="spin-phone-field"><span>+91</span>
+              <input id="spin-phone" type="tel" inputMode="tel" autoComplete="tel-national" maxLength={16} placeholder="10-digit mobile number" value={phone} onChange={event => setPhone(event.target.value)} required disabled={busy} aria-describedby="spin-conditions"/>
+            </div>
+            <label className="spin-consent">
+              <input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} required disabled={busy}/>
+              <span>मुझे शर्तें मंज़ूर हैं। Reward देने और जाँचने के लिए मेरा number और code दुकान के private record में रखने की मेरी सहमति है। Marketing के लिए अलग सहमति ली जाएगी।</span>
+            </label>
+          </>}
+          <button type="submit" className="spin-primary" disabled={busy || (!isDemo && (!accepted || phone.replace(/\D/g, "").length < 10))}>{busy ? "थोड़ा इंतज़ार कीजिए…" : isDemo ? "Demo wheel घुमाइए" : "अपना Wheel घुमाइए"}<IconArrow/></button>
+          <p className="spin-progress" role="status" aria-live="polite">{phase === "loading" ? "आपका reward तय हो रहा है…" : phase === "spinning" ? "Wheel रुकने पर result दिखाई देगा।" : ""}</p>{error && <p className="spin-error" role="alert">{error}</p>}
         </form>}
       </div>
     </div>
@@ -143,6 +187,6 @@ function SpinWheelContent({ enabled, note }: { enabled: boolean; note: string })
   </section>;
 }
 
-export function SpinWheel({ enabled = true, note = "" }: { enabled?: boolean; note?: string }) {
-  return <Suspense fallback={<section className="spin-section spin-loading" id="spin-wheel"><p className="spin-eyebrow">MOBILE WORLD · DIWALI SPIN &amp; WIN</p><MotionHeading as="h2">आपका Spin Wheel तैयार हो रहा है…</MotionHeading><p>₹100 · ₹200 · ₹500 · ₹1000 discount · Neckband · Earbuds</p></section>}><SpinWheelContent enabled={enabled} note={note}/></Suspense>;
+export function SpinWheel({ campaign }: { campaign: Campaign }) {
+  return <Suspense fallback={null}><SpinWheelContent campaign={campaign}/></Suspense>;
 }

@@ -130,7 +130,8 @@ body.wedding-season { background: var(--wedding-ivory); }
   background: linear-gradient(90deg, #fff3dd38, #fff3dfed 17%, #fff4e0e8 82%, #fff3dd28);
 }
 .wedding-winners-copy h2 { color: var(--wedding-wine); text-wrap: balance; }
-.wedding-winners-copy p { color: #46362f; }
+.wedding-winners-copy p { color: #46362f; overflow-wrap: anywhere; }
+.wedding-winners-copy .btn { margin-top: 12px; }
 .wedding-season .campaign-social-links { grid-template-columns: 1fr; gap: 6px; }
 .wedding-season .campaign-social-links a { min-height: 44px; background: #fffcf7; border-color: #e8d6bd; padding-block: 6px; box-shadow: 0 2px 5px #6742280e; }
 .wedding-season .campaign-social-links a:nth-child(1) svg { color: #b92864; }

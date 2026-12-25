@@ -3,7 +3,7 @@ import type { SpinCoupon } from './spin-rewards';
 import { LEGACY_SPIN_CAMPAIGN } from './spin-rewards';
 
 export type Sale = { bill: string; line: number; product: string; category: string; amount: number };
-export type Entry = { id: string; phone: string; coupon: SpinCoupon; createdAt: string; redeemed?: { at: string; sale: Sale; coupon: SpinCoupon } };
+export type Entry = { id: string; phone: string; coupon: SpinCoupon; createdAt: string; noticeVersion?: string; redeemed?: { at: string; sale: Sale; coupon: SpinCoupon } };
 export type Ledger = { version: 1; entries: Record<string, Entry>; products: Record<string, string> };
 export const emptyLedger = (): Ledger => ({ version: 1, entries: {}, products: {} });
 export function privateKey(secret: string, purpose: string, value: string) {

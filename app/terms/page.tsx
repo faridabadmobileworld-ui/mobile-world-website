@@ -7,7 +7,7 @@ import { TableOfContents, type TocItem } from "@/components/TableOfContents";
 import { MoreLinks } from "@/components/MoreLinks";
 import { PageFoot, Byline } from "@/components/PageFoot";
 import { FollowUs } from "@/components/FollowUs";
-import { spinRewards } from "../spin-rewards";
+import { spinChancePercent, spinRewards } from "../spin-rewards";
 
 export const metadata: Metadata = withSocialMetadata({
   title: "Terms & Conditions — दुकान के नियम",
@@ -62,10 +62,11 @@ export default function Terms() {
 
           <span id="tech-challenge-terms" />
           <MotionHeading as="h2" id="spin-wheel-terms">Diwali Spin Wheel</MotionHeading>
-          <p>Spin free है। एक mobile number पर एक reward code मिलेगा; code इसी screen पर दिखेगा। वही number दोबारा देने पर नया reward नहीं मिलेगा। ₹ वाली reward ख़रीदारी के bill पर discount है।</p>
-          <ul>{spinRewards.map(reward => <li key={reward.id}><strong>{reward.label}</strong></li>)}</ul>
-          <p>अलग-अलग rewards के chances अलग हैं। Wheel के हिस्सों का आकार बराबर chance नहीं दर्शाता।</p>
-          <p>9 October 2026 से जारी नए codes, ₹5,000 से अधिक की Mobile, Laptop, Electronics या Home Appliance की ख़रीदारी पर लागू हैं। एक product पर एक code और एक number पर एक redemption होगा। छोटे accessories शामिल नहीं हैं। पुराने valid codes के मूल benefits सुरक्षित हैं।</p>
+          <p>Spin करने के लिए कोई payment या ख़रीदारी ज़रूरी नहीं। एक mobile number से एक ही reward मिलता है। उसका code इसी screen पर दिखता है। उसी number से दोबारा Spin करने पर reward नहीं बदलता।</p>
+          <p>9 October 2026 से जारी नए codes पर discount या gift पाने के लिए एक पात्र Mobile, Laptop, Electronics या Home Appliance की क़ीमत <strong>₹5,000 से अधिक</strong> होनी चाहिए। यह सीमा एक product पर है। अलग-अलग चीज़ों के दाम जोड़कर इसे पूरा नहीं कर सकते। छोटे accessories शामिल नहीं हैं। एक product पर एक code और एक number पर एक बार ही reward मिलेगा। ₹ वाला reward bill पर discount है।</p>
+          <p>Wheel के हिस्से एक जैसे दिखते हैं। नए Spin पर हर reward मिलने की संभावना अलग है।</p>
+          <ul>{spinRewards.map(reward => <li key={reward.id}><strong>{reward.label}</strong> · {spinChancePercent[reward.id]}%</li>)}</ul>
+          <p>Spin की दिखाई गई तारीख़ें भारतीय समय (IST) में केवल नए Spin के लिए हैं। नए Spin बंद होने पर भी पहले जारी valid codes के मूल लाभ और शर्तें बरक़रार रहते हैं।</p>
           <p>दुकान की team उसी number का access और code verify करेगी तथा reward देने पर bill और product के साथ Used status दर्ज करेगी। इस्तेमाल हुए code को दोबारा redeem नहीं किया जा सकता। Gift का उपलब्ध brand, model और colour दुकान पर बताया जाएगा। Demo result redeem नहीं होता।</p>
           <p>Number और reward record की जानकारी <Link href="/privacy#spin-wheel-privacy">Privacy</Link> में है।</p>
 

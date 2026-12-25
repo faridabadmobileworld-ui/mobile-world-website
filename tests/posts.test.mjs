@@ -1,0 +1,121 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import Module, { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+// Exercise the actual post pages and share links without reading the owner's store.
+const root = fileURLToPath(new URL('../', import.meta.url));
+const modules = new Map();
+let campaigns;
+function load(name) {
+  const base = path.resolve(root, name);
+  const file = fs.existsSync(base + '.ts') ? base + '.ts' : base + '.tsx';
+  if (modules.has(file)) return modules.get(file).exports;
+  const mod = new Module(file);
+  const native = createRequire(file);
+  mod.filename = file;
+  modules.set(file, mod);
+  mod.require = id => {
+    if (id === '@/lib/campaigns/store') return { publicCampaigns: async () => campaigns };
+    if (id === 'next/navigation') return { notFound: () => { throw new Error('Not found'); } };
+    if (id === 'next/image') return () => null;
+    if (id === 'next/link') return 'a';
+    if (id.startsWith('@/')) return load(id.slice(2));
+    if (id.startsWith('.')) return load(path.resolve(path.dirname(file), id));
+    return native(id);
+  };
+  mod._compile(ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: {
+    target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true,
+  } }).outputText, file);
+  return mod.exports;
+}
+
+const { defaultCampaigns } = load('lib/campaigns/core');
+const { livePosts } = load('data/content');
+const { shop } = load('data/shop');
+const article = load('app/posts/[slug]/page');
+const params = slug => ({ params: Promise.resolve({ slug }) });
+const render = async slug => renderToStaticMarkup(await article.default(params(slug)));
+const launches = [
+  ['redmi-17c-5g-sale-offer-specifications-faridabad', 'redmi', '14 November 2026'],
+  ['vivo-v80-prebooking-offers-specifications-faridabad', 'vivo', 'October 2026'],
+  ['redmi-17-5g-price-specs-pre-booking-faridabad', null, 'September 2026'],
+];
+const misleading = /pre-booking खुली है|pre-bookings भी अभी|sale शुरू हो चुकी|sale खुलेगी|variant pre-book कीजिए|live demo दुकान पर उपलब्ध|sale offer भी जानिए|pre-booking benefits भी देखिए|₹17 Customer Processing Fee<\/strong> का offer है/i;
+
+test('Launch archives retain their URLs, dates, dated cards and WhatsApp shares', async () => {
+  campaigns = defaultCampaigns();
+  const index = renderToStaticMarkup(load('app/posts/page').default());
+  assert.doesNotMatch(index, misleading);
+  for (const [slug, , period] of launches) {
+    const post = livePosts().find(item => item.slug === slug);
+    assert.ok(article.generateStaticParams().some(item => item.slug === slug));
+    const metadata = await article.generateMetadata(params(slug));
+    assert.equal(metadata.alternates.canonical, '/posts/' + slug);
+    for (const view of [metadata, metadata.openGraph, metadata.twitter]) {
+      assert.ok(view.title.includes(period));
+      assert.doesNotMatch(view.description, misleading);
+    }
+    assert.ok(index.includes(post.title));
+    const html = await render(slug);
+    assert.ok(html.includes(encodeURIComponent(post.title + '\n' + shop.siteUrl + '/posts/' + slug)));
+    assert.doesNotMatch(html, misleading);
+    const queries = [...html.matchAll(/href="([^"]+\?text=[^"]+)"/g)]
+      .filter(([, href]) => href.startsWith(shop.phone.whatsapp))
+      .map(([, href]) => new URL(href).searchParams.get('text'));
+    assert.ok(queries.length > 0);
+    for (const query of queries) {
+      assert.ok(query.includes(post.launchArchive.model) && query.includes('आज'));
+      assert.doesNotMatch(query, /pre-?book|demo|₹17/i);
+    }
+  }
+});
+
+test('Owner settings cannot revive old terms, and launch benefits retain their original context', async () => {
+  for (const [slug, key, period] of launches) {
+    for (const enabled of [true, false]) {
+      campaigns = defaultCampaigns(enabled);
+      if (key) campaigns.items[key].note = 'Owner <notice>';
+      const html = await render(slug);
+      const banner = html.match(/<aside class="mw-offer-validity".*?<\/aside>/)?.[0];
+      assert.ok(banner?.includes(period));
+      assert.equal(banner.includes('Owner &lt;notice&gt;'), Boolean(key));
+      assert.equal(banner.includes('अभी सक्रिय नहीं'), Boolean(key && !enabled));
+      if (key === 'redmi') assert.match(banner, /₹17.*14 November 2026 को समाप्त/);
+      if (key === 'vivo') assert.match(html, /<span data-nosnippet>7 October 2026 के पुराने poster.*10%.*1 \+ 1 साल.*backpack.*₹101/);
+      if (!key) assert.match(html, /<div class="tiers" data-nosnippet>[\s\S]*7 Sep 2026 · Variant 1[\s\S]*₹23,999[\s\S]*7 Sep 2026 · Variant 2[\s\S]*₹26,999/);
+    }
+  }
+});
+
+test('Five revisions keep publication and modification dates distinct across article and social metadata', async () => {
+  for (const slug of [...launches.map(row => row[0]), 'phone-exchange-guide', 'ac-tonnage']) {
+    const html = await render(slug);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+    const { openGraph } = await article.generateMetadata(params(slug));
+    assert.equal(schema.datePublished, openGraph.publishedTime);
+    assert.ok(schema.datePublished < schema.dateModified);
+    assert.equal(schema.dateModified, openGraph.modifiedTime);
+    assert.ok(html.includes('dateTime="' + schema.dateModified + '"'));
+    if (slug === 'ac-tonnage') assert.match(html, /14 × 12 = 168 square feet.*1\.5 ton/);
+    if (slug === 'phone-exchange-guide') assert.match(html, /id="active-emi"[\s\S]*loan अपने आप बंद नहीं होता[\s\S]*OTP या PIN न भेजें/);
+  }
+});
+
+test('Only published slugs can regenerate after the owner invalidates a campaign', async t => {
+  const { posts } = load('data/content');
+  const future = { ...posts[0], slug: 'scheduled-test', publishAt: '2099-01-01T00:00:00+05:30' };
+  posts.push(future);
+  t.after(() => posts.splice(posts.indexOf(future), 1));
+  assert.equal(article.dynamic, 'force-static');
+  assert.notEqual(article.dynamicParams, false);
+  for (const slug of [future.slug, 'missing-test']) {
+    assert.ok(!article.generateStaticParams().some(row => row.slug === slug));
+    assert.deepEqual(await article.generateMetadata(params(slug)), {});
+    await assert.rejects(render(slug), /Not found/);
+  }
+});

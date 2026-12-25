@@ -1,0 +1,121 @@
+/* Keep the footer readable at both phone and desktop text sizes. */
+footer.ftr.mw-end {
+  margin-top: 0;
+  padding: 46px 0 16px;
+  background: linear-gradient(180deg, #fff8f7, #fff 78%);
+  border-top: 1px solid #eee2e3;
+  border-radius: 0;
+  box-shadow: none;
+  color: #171923;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+footer.ftr.mw-end::before { display: none; }
+footer.mw-end .mw-end-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .86fr .94fr 1.18fr;
+  align-items: start;
+  gap: clamp(22px, 3.8vw, 65px);
+  padding-bottom: 30px;
+}
+footer.mw-end .mw-end-grid > * { min-width: 0; }
+footer.mw-end .mw-end-identity .logo { display: inline-flex; }
+footer.mw-end .mw-end-identity p {
+  color: #55535f;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 16px 0;
+  font-weight: 500;
+}
+footer.mw-end .mw-networks { display: flex; flex-wrap: wrap; gap: 7px; }
+footer.mw-end .mw-networks a {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ebe1e3;
+  background: white;
+  border-radius: 13px;
+}
+footer.mw-end .mw-networks a:hover { border-color: #d4b0b7; }
+footer.mw-end .mw-networks svg { width: 20px; height: 20px; }
+footer.mw-end .mw-end-grid h2 {
+  font-size: 16px;
+  margin: 0 0 10px;
+  line-height: 1.55;
+  font-weight: 750;
+}
+footer.mw-end .mw-end-grid nav { display: grid; justify-items: start; align-content: start; }
+footer.mw-end .mw-end-grid nav a {
+  display: flex;
+  align-items: center;
+  min-height: 35px;
+  color: #504f5d;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+footer.mw-end .mw-end-visit address {
+  display: grid;
+  gap: 12px;
+  color: #504f5d;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.55;
+}
+footer.mw-end .mw-end-visit address > * {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: start;
+  gap: 9px;
+  min-height: 0;
+}
+footer.mw-end .mw-end-visit address a:first-child {
+  color: #171923;
+  font-size: 17px;
+  font-weight: 740;
+}
+footer.mw-end .mw-end-visit address svg { color: #a11433; margin-top: 3px; }
+footer.mw-end .mw-end-visit small { display: block; margin-top: 3px; font-size: 13px; }
+footer.mw-end .mw-end-legal {
+  border-top: 1px solid #e9e6e7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 13px;
+  gap: 6px 18px;
+  color: #62616a;
+  font-size: 12px;
+}
+footer.mw-end .mw-end-legal div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+footer.mw-end .mw-end-legal a { display: inline-flex; min-height: 36px; align-items: center; }
+footer.mw-end .mw-end-grid a:not(.logo):is(:hover, :focus-visible),
+footer.mw-end .mw-end-legal a:is(:hover, :focus-visible) { color: #a11433; }
+@media (max-width: 1100px) {
+  footer.mw-end .mw-end-grid { gap: 20px; grid-template-columns: 1.2fr .9fr 1fr 1.23fr; }
+  footer.mw-end .mw-end-identity .logo small { white-space: normal; }
+}
+@media (max-width: 999px) {
+  footer.ftr.mw-end { padding: 30px 0 calc(82px + env(safe-area-inset-bottom)); }
+  footer.mw-end .mw-end-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; padding-bottom: 15px; }
+  footer.mw-end .mw-end-identity { grid-row: 1; }
+  footer.mw-end .mw-end-visit { grid-row: 1; grid-column: 2; }
+  footer.mw-end .mw-end-grid nav a,
+  footer.mw-end .mw-end-legal a,
+  footer.mw-end .mw-end-visit address a { min-height: 44px; }
+  footer.mw-end .mw-end-visit address { gap: 10px; }
+  footer.mw-end .mw-end-visit address a:first-child { align-items: center; }
+}
+@media (max-width: 640px) {
+  footer.mw-end .mw-end-identity,
+  footer.mw-end .mw-end-visit { grid-column: 1 / -1; grid-row: auto; }
+  footer.mw-end .mw-end-grid { gap: 22px 12px; }
+  footer.mw-end .mw-end-grid h2 { margin-bottom: 4px; font-size: 15px; }
+  footer.mw-end .mw-end-grid nav a { font-size: 13px; }
+  footer.mw-end .mw-end-visit { padding: 18px 0 8px; border-top: 1px solid #e9e6e7; }
+  footer.mw-end .mw-end-legal div { gap: 0 15px; }
+  footer.mw-end .mw-end-legal { padding-top: 16px; }
+}

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { shop } from '@/data/shop';
 import { visibleSections, productDisplayName, selectProductVariant, type PublicProduct } from '@/lib/catalog/core';
 import { sectionNames, selectedPreference, type ReferencePrice } from '@/lib/catalog/preferences';
-import { IconWhatsApp } from './Icons';
+import { IconWhatsApp, IconPhone, IconArrow } from './Icons';
 
 import { colourPhotos } from '@/data/phone-colour-images';
 import { choiceFromHash, choicePicture, defaultChoice, modelHref } from '@/lib/commerce/discovery';
@@ -86,22 +86,27 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
         <p className="shopping-overline">{product.brand}{product.series ? ' · ' + product.series : ''}</p>
         <MotionHeading as="h1">{name}</MotionHeading>
         {stock && <p className="mp-model-summary">{product.description}</p>}
-        <nav className="mp-shortcuts" aria-label="इस model को समझिए"><a className="mw-text-link" href="#product-specifications">पूरी specifications</a>
-          <a className="mw-text-link" href={comparisonHref([choice])}>दूसरे phone से तुलना करें</a></nav>
+        <nav className="mp-shortcuts" aria-label="इस model को समझिए">
+          {sections.length > 0 && <a className="mw-text-link" href="#product-specifications">Specifications <IconArrow /></a>}
+          <a className="mw-text-link" href={comparisonHref([choice])}>Compare <IconArrow /></a>
+          <a className="mw-text-link" href="#model-enquiry">दाम पूछिए <IconArrow /></a>
+        </nav>
       </header>
       <div className="mp-gallery">
         <button type="button" className="mp-main-image" onClick={() => dialog.current?.showModal()} aria-label={name + ' की image बड़ी देखिए'}>
           <Image src={shown.src} alt={shown.alt} width={900} height={1000} sizes="(max-width:760px) 90vw, 48vw" priority />
-          <span>Image बड़ी देखिए</span>
+          <span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6M10 7v6M7 10h6" />
+          </svg>Image बड़ी देखिए</span>
         </button>
         {gallery.length > 1 && <div className="mp-thumbnails" role="group" aria-label="Product photos">{gallery.map(p => <button type="button" key={p.src} aria-label={p.alt + ' की photo देखिए'} aria-pressed={shown.src === p.src} onClick={() => setGalleryImage(p.src)}><Image src={p.src} alt="" width={80} height={90}/></button>)}</div>}
         {galleryImage && shown.src !== photo.src ? <p className="mw-small">Photo में {shown.alt}। आपकी चुनी हुई पसंद नीचे है।</p> : choice.colour && photo.src === item.image && !variant?.image && <p className="mw-small">यह model की reference photo है। चुना हुआ colour नीचे दिया है।</p>}
       </div>
       <div className="mp-intro">
         {stock && <section className="mp-local-stock" aria-label="दुकान में उपलब्धता">
-          <h2>Mobile World में उपलब्ध</h2>
+          <h2>दुकान का stock update</h2>
           <p>{shop.address.locality}, {shop.address.city} · <time dateTime={stock.checkedOn}>{stock.dateLabel}</time> को इस model के stock की पुष्टि हुई।</p>
-          <a href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer">दुकान का रास्ता देखिए →</a>
+          <a href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer">दुकान का रास्ता देखिए <IconArrow /></a>
         </section>}
         <div className="mp-variants mp-picker">
           {variant && (['ram','storage'] as const).map(field => {
@@ -110,7 +115,7 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
           })}
           {colours.length > 0 && <Options label="Colour preference" values={variantColours.length ? colours : [...colours,'']} active={choice.colour} onChoose={v => select('colour',v)}/>}
         </div>
-        <section className="mp-prices mp-buy-panel" aria-label="Official India price reference">
+        <section className="mp-prices mp-buy-panel" aria-live="polite" aria-label="Official India price reference">
           <h2>Official India price reference</h2>
           {price ? <><strong className="mp-price-amount">{rupees(price.amount)}</strong>
             <p>{preference} · <time dateTime={price.checkedAt}>{new Intl.DateTimeFormat('hi-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date(price.checkedAt+'T12:00:00+05:30'))}</time> को जाँचा गया।</p></> :
@@ -119,13 +124,20 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
           {onlineOrderingEnabled && <AddSelection key={lineKey(choice)} name={name} choice={choice}/>}
           <ShareChoice key={href} href={href} name={name}/>
         </section>
-        <div className="mp-enquiry"><MotionHeading as="h2">इस model के बारे में पूछिए</MotionHeading><p>अपनी पसंद दुकान को भेजिए। Colour और stock की पुष्टि हमारी team से होगी।</p><div className="btns"><a className="btn btn-w" href={enquiry} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> WhatsApp पर पूछिए</a><a className="btn btn-o" href={shop.phone.tel}>दुकान पर call कीजिए</a></div></div>
+        <section className="mp-enquiry" id="model-enquiry">
+          <MotionHeading as="h2">आज का दाम और उपलब्धता</MotionHeading>
+          <p>अपनी पसंद WhatsApp पर भेजिए। हमारी team से colour और stock की पुष्टि कर लीजिए।</p>
+          <div className="btns">
+            <a className="btn btn-w" href={enquiry} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> WhatsApp पर पूछिए</a>
+            <a className="btn btn-o" href={shop.phone.tel}><IconPhone /> दुकान पर call कीजिए</a>
+          </div>
+        </section>
       </div>
     </section>
     {highlights.length > 0 && <section className="mp-highlights" aria-labelledby="model-highlights"><MotionHeading as="h2" id="model-highlights">एक नज़र में</MotionHeading>
       <dl>{highlights.map(f => <div key={f.key}><dt>{featureLabels[f.key]}</dt><dd><a href={'#phone-' + f.key} onClick={() => setSpecSearch('')}>{f.value}</a></dd></div>)}</dl></section>}
     {sections.length > 0 && <section className="mp-specifications" aria-labelledby="product-specifications">
-      <div className="shopping-section-heading"><div><p className="shopping-overline">DETAILS · एक-एक ख़ूबी जानिए</p><MotionHeading as="h2" id="product-specifications">पूरी specifications</MotionHeading><p>{fields.length} specifications · हर ख़ूबी अलग देखिए।</p></div></div>
+      <div className="shopping-section-heading"><div><p className="shopping-overline">TECHNICAL DETAILS</p><MotionHeading as="h2" id="product-specifications">पूरी specifications</MotionHeading><p>{fields.length} specifications</p></div></div>
       {stock && <p className="mp-spec-source"><a className="mw-text-link" href={stock.specsUrl} target="_blank" rel="noopener noreferrer">Xiaomi India की आधिकारिक specifications ↗</a></p>}
       <div className="mp-spec-search"><label>Specification ढूँढ़िए<input type="search" value={specSearch} placeholder="जैसे battery, charging या camera" onChange={e => setSpecSearch(e.target.value)}/></label>
         {term && <span role="status">{displayed.reduce((sum,s) => sum+s.fields.length,0)} नतीजे <button type="button" className="ec-text" onClick={() => setSpecSearch('')}>सभी दिखाएँ</button></span>}</div>

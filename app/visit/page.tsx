@@ -2,6 +2,7 @@ import { MotionHeading } from "@/components/MotionHeading";
 import { withSocialMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { shop } from "@/data/shop";
 import { whatsappGeneral } from "@/data/content";
 import { IconWhatsApp, IconPin, IconPhone } from "@/components/Icons";
@@ -15,7 +16,7 @@ import { GoogleQR } from "@/components/GoogleQR";
 import { LiveBadge, NextClosure } from "@/components/StoreStatus";
 
 export const metadata: Metadata = withSocialMetadata({
-  title: "दुकान पर आइए",
+  title: "जवाहर कॉलोनी, फ़रीदाबाद में दुकान का पता, रास्ता और समय",
   description:
     // ⚠️ Google 155-160 अक्षर के बाद काट देता है — यह 210 की थी (7 Sep 2026)
     `${shop.name} — ${shop.address.street}, ` +
@@ -64,7 +65,7 @@ export default function Visit() {
       <section className="sec">
         <MotionHeading as="h1" style={{ fontSize: "clamp(1.4rem,4vw,2rem)", fontWeight: 800,
                      letterSpacing: "-.03em", margin: "0 0 6px" }}>
-          दुकान पर आइए, और हमें सेवा का मौक़ा दीजिए
+          {shop.name} तक कैसे पहुँचें
         </MotionHeading>
         <p style={{ color: "var(--ink-2)", maxWidth: "60ch", margin: "0 0 16px" }}>
           आने से पहले model का नाम WhatsApp कर दीजिए। हम बता देंगे कि वो दुकान पर
@@ -89,8 +90,8 @@ export default function Visit() {
           <p style={{ marginTop: 12, fontSize: "clamp(14px,2.1vw,15.5px)",
                       lineHeight: 1.85, color: "var(--ink)", maxWidth: "48ch",
                       marginInline: "auto" }}>
-            आपकी ज़रूरत हमारी प्राथमिकता है। हम देते हैं आपको भरोसा, गुणवत्ता
-            और बेहतरीन सेवा — हमेशा।
+            गुरुद्वारा रोड पर बड़े गुरुद्वारे और डिस्पोज़ल चौक के पास {shop.name} का बोर्ड देखिए।
+            रास्ते में मदद चाहिए तो नीचे दिए नंबर पर फ़ोन करें।
           </p>
           <p style={{ marginTop: 12 }}><LiveBadge /></p>
           <p style={{ marginTop: 6 }}>
@@ -123,8 +124,7 @@ export default function Visit() {
           <div className="panel rv in">
             <MotionHeading as="h2" id="kab-band" style={{ fontSize: "1.05rem", margin: "0 0 8px" }}>कब बंद रहती है</MotionHeading>
             <p style={{ fontSize: 14.5, color: "var(--ink-2)", margin: 0 }}>
-              हर महीने की आख़िरी तारीख़ — 28, 29, 30 या 31, जो भी हो। उस दिन
-              पूरा बाज़ार बंद रहता है।
+              हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है। अगली छुट्टी <NextClosure /> है।
             </p>
           </div>
           <div className="panel rv in">
@@ -137,9 +137,13 @@ export default function Visit() {
       </section>
 
       <section className="sec">
-        <p className="thanks rv in">
-          ❤️ आपकी संतुष्टि, हमारा संकल्प।
-        </p>
+        <div className="panel rv in">
+          <MotionHeading as="h2">आने से पहले</MotionHeading>
+          <p>नया फ़ोन देखना है तो <Link href="/products/smartphones">मॉडल और फीचर्स</Link> मिलाकर देखें।
+            पुराना फ़ोन साथ ला रहे हैं तो <Link href="/posts/phone-exchange-guide">exchange की तैयारी</Link> या{" "}
+            <Link href="/repairing">repair से पहले की सावधानियाँ</Link> पढ़ लें।</p>
+          <Link href="/gallery">दुकान की तस्वीरें और वीडियो देखिए</Link>
+        </div>
       </section>
 
       <Faq items={faq} />

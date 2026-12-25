@@ -1,9 +1,9 @@
 'use client';
 import { useLayoutEffect, useSyncExternalStore } from 'react';
-import Image from 'next/image';
+import { LiveBadge } from '@/components/StoreStatus';
 import Link from 'next/link';
 import { shop } from '@/data/shop';
-import { IconPause, IconPlay } from '@/components/Icons';
+import { IconPause, IconPlay, IconPin, IconArrow } from '@/components/Icons';
 
 const motionKey = 'mw-animation-paused';
 const motionEvent = 'mw-festival-motion';
@@ -38,25 +38,22 @@ export function FestivalFrame() {
     applyMotion(next);
   }
   return (
-    <div className="wedding-masthead">
-      <Image className="wedding-masthead-art" src="/wedding-season/mandap-4k.webp" alt="" fill sizes="100vw" loading="eager" />
-      <div className="wedding-masthead-content">
-        <Link className="wedding-brand" href="/" aria-label="Mobile World का मुख्य पेज">
-          <Image src="/images/mobile-world-logo-8986c6f2.webp" alt="" width={42} height={42} sizes="42px" />
-          <strong>{shop.name}</strong>
+    <div className="store-ribbon">
+      <div className="wrap store-ribbon__inside">
+        <a className="store-ribbon__place" href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer">
+          <IconPin /><span><span className="store-ribbon__area">{shop.address.locality}, </span>{shop.address.city}</span>
+        </a>
+        <Link href="/#store-specials" className="store-ribbon__season">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8" cy="14" r="6"/><circle cx="16" cy="14" r="6"/><path d="m5 5 3-3 3 3-3 3z"/></svg>
+          Wedding Season <span>· शादी के ऑफ़र पूछिए</span><IconArrow />
         </Link>
-        <span className="wedding-brand-line">{shop.tagline}</span>
-        <div className="wedding-seal">
-          <span className="wedding-rings" aria-hidden="true" />
-          <strong lang="en">Wedding Season</strong>
-          <span lang="en">Special Offers</span>
-        </div>
-      </div>
+        <div className="store-ribbon__hours"><LiveBadge /><Link href="/visit">समय और छुट्टी</Link></div>
       <button type="button" className="festival-motion" aria-pressed={paused}
         aria-label={paused ? 'Website animations चलाइए' : 'Website animations रोकिए'}
         title={paused ? 'Animation चलाइए' : 'Animation रोकिए'} onClick={toggleMotion}>
         {paused ? <IconPlay /> : <IconPause />}
       </button>
+      </div>
     </div>
   );
 }

@@ -10,18 +10,17 @@ import { AutoVideo } from "@/components/AutoVideo";
 import { PageFoot, Byline } from "@/components/PageFoot";
 import { TableOfContents, type TocItem } from "@/components/TableOfContents";
 import { livePosts, publishTimeLabel } from "@/data/content";
+import { modelEnquiry } from "@/data/phoneLaunchPosts";
 import { jsonLdScript } from "@/data/schema";
 import { IconWhatsApp, IconPhone, IconCal, IconClock, IconList } from "@/components/Icons";
 import { ShareRow } from "@/components/ShareRow";
 
 type Params = { params: Promise<{ slug: string }> };
 
-/**
- * जिस post का वक़्त नहीं आया, उसका URL बनता ही नहीं — और `dynamicParams`
- * बंद है, इसलिए Vercel उसे माँगने पर भी नहीं बनाता। यानी 10 बजे से पहले
- * किसी को (Google को भी) वो post किसी तरह नहीं मिल सकती।
- */
-export const dynamicParams = false;
+// ISR must be able to rebuild an invalidated article after an owner save.
+// The server checks livePosts() again for both page content and metadata.
+// Unknown and scheduled slugs never receive the article or campaign data.
+export const dynamic = 'force-static';
 export const revalidate = 60;
 
 /** हर post अपने URL पर बनती है — इसीलिए Google इन्हें अलग page मान सकता है। */
@@ -58,6 +57,10 @@ export default async function PostPage({ params }: Params) {
 
   const campaignId: CampaignId | undefined = slug.startsWith("redmi-17c-") ? "redmi" : slug.startsWith("vivo-v80-") ? "vivo" : slug.startsWith("oppo-f35-") ? "oppo" : undefined;
   const campaign = campaignId ? (await publicCampaigns()).items[campaignId] : undefined;
+  const archive = post.launchArchive;
+  const enquiry = archive
+    ? modelEnquiry(archive.model)
+    : `${shop.phone.whatsapp}?text=${encodeURIComponent(`नमस्ते Mobile World! मुझे "${post.title}" के बारे में पूछना है।`)}`;
   const others = all.filter((p) => p.slug !== post.slug);
 
   // Post ठीक किस वक़्त डाली गई — जहाँ `publishAt` लिखा है वहाँ से।
@@ -107,9 +110,16 @@ export default async function PostPage({ params }: Params) {
       <div className="readerwrap">
         <div className="wrap">
           <article className="reader" data-product-guide={post.imageFit === "contain" ? "true" : undefined}>
-            <Link className="btn btn-o btn-s rback" href="/posts">← Tech Blog &amp; Guides</Link>
+            <Link className="btn btn-o btn-s rback" href="/posts">Tech Blog &amp; Guides पर वापस जाएँ</Link>
 
-            {campaign && <aside className="mw-offer-validity" role="note"><strong>{campaignIsLive(campaign) ? "Offer और stock की पुष्टि ज़रूरी है।" : "यह launch/offer की पुरानी जानकारी है; campaign अभी चालू नहीं है।"}</strong><p>इस post की जानकारी उसके प्रकाशन समय की है। आज के दाम, eligibility और उपलब्धता दुकान से पूछिए। {campaign.note}</p></aside>}
+            {(archive || campaign) && (
+              <aside className="mw-offer-validity" role="note">
+                <strong>{archive?.notice ?? "इस लेख की जानकारी प्रकाशन के समय की है।"}</strong>
+                {campaign && !campaignIsLive(campaign) && <p>यह campaign अभी सक्रिय नहीं है।</p>}
+                {campaign?.note && <p><b>दुकान का संदेश</b> — {campaign.note}</p>}
+                <p>आज के दाम, उपलब्धता और लागू शर्तें दुकान से पूछिए।</p>
+              </aside>
+            )}
             <div className="rhead">
               <span className="k">{post.kicker}</span>
               <MotionHeading as="h1" className="rtitle">{post.title}</MotionHeading>
@@ -119,7 +129,7 @@ export default async function PostPage({ params }: Params) {
                 <span className="rmeta-p">
                   <IconCal /><time dateTime={post.dateISO}>{post.date}</time>
                 </span>
-                {post.updatedISO && <span className="rmeta-p">अपडेट: <time dateTime={post.updatedISO}>{new Date(post.updatedISO + 'T00:00:00+05:30').toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}</time></span>}
+                {post.updatedISO && <span className="rmeta-p">अपडेट · <time dateTime={post.updatedISO}>{new Date(post.updatedISO + 'T00:00:00+05:30').toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}</time></span>}
                 {time && <>
                   <i aria-hidden="true" />
                   <span className="rmeta-p"><IconClock />{time}</span>
@@ -151,13 +161,12 @@ export default async function PostPage({ params }: Params) {
             <div className="rbody" dangerouslySetInnerHTML={{ __html: post.body }} />
 
             <div className="rcta">
-              <b>इस बारे में कुछ पूछना है?</b>
-              <p>दुकान को message कीजिए — जवाब सीधे counter से मिलेगा।</p>
+              <b>{archive ? `${archive.model} की आज की उपलब्धता पूछें` : "इस बारे में कुछ पूछना है?"}</b>
+              <p>{archive ? "अपना पसंदीदा colour और RAM बताइए।" : "दुकान को message कीजिए — जवाब सीधे counter से मिलेगा।"}</p>
               <div className="btns">
-                <a className="btn btn-w" href={
-                  `${shop.phone.whatsapp}?text=${encodeURIComponent(
-                    `नमस्ते Mobile World! मुझे "${post.title}" के बारे में पूछना है।`)}`
-                } target="_blank" rel="noopener"><IconWhatsApp /> WhatsApp पर पूछिए</a>
+                <a className="btn btn-w" href={enquiry} target="_blank" rel="noopener">
+                  <IconWhatsApp /> WhatsApp पर पूछिए
+                </a>
                 <a className="btn btn-o" href={shop.phone.tel}><IconPhone /> {shop.phone.display}</a>
               </div>
             </div>
@@ -180,7 +189,7 @@ export default async function PostPage({ params }: Params) {
                       sizes="(max-width:700px) 100vw, 33vw" />
                   </div>
                   <div className="b">
-                    <span className="k">{p.kicker}</span>
+                    <span className="k">{p.kicker}<em>{p.date}</em></span>
                     <h3>{p.title}</h3>
                   </div>
                 </Link>

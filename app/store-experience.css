@@ -1,0 +1,87 @@
+/* Shared public surfaces. Keep owner tools, legacy links and genuine campaign artwork intact. */
+:root { --brand:#a11433; --brand-2:#85142c; --hot-ink:#921330; --brand-soft:#fff2f4; --ink:#171923; --ink-2:#525865; --ink-3:#626774; --line:#e6e6ea; --line-2:#eff0f2; --bg:#fff; --wedding-ivory:#fff; }
+.store-ribbon .wrap, .hdr.mw-head .wrap, .cstrip.mw-nav .wrap, .series.wrap { max-width:1440px; }
+.drawer-tools { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 20px; }
+.drawer-tools a { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:13px; min-height:44px; font-weight:650; padding-inline:9px; color:var(--brand); background:#fff1f4; border-radius:12px; flex:auto; }
+body.wedding-season { background:#fff; color:var(--ink); }
+.store-ribbon { background:#1c1d26; color:#f9f8f6; font-size:12px; font-weight:550; line-height:1.45; }
+.store-ribbon__inside { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:40px; }
+.store-ribbon a,.store-ribbon__hours,.store-ribbon .live { display:inline-flex; align-items:center; gap:7px; }
+.store-ribbon a { min-height:40px; color:inherit; }
+.store-ribbon svg { width:15px; height:15px; flex:none; }
+.store-ribbon a:hover { text-decoration:underline; text-underline-offset:3px; }
+.store-ribbon a:focus-visible,.store-ribbon button:focus-visible { outline:2px solid #ffe2b3; outline-offset:-2px; }
+.store-ribbon__place { margin-inline-end:auto; }
+.store-ribbon a.store-ribbon__season { color:#ffe4bd; }
+.store-ribbon__hours { margin-inline-start:auto; gap:18px; }
+.store-ribbon .live { color:white; font-size:inherit; background:none; padding:0; border:0; }
+.store-ribbon .live i { width:6px; height:6px; border-radius:50%; background:#76d8a6; box-shadow:0 0 0 3px #76d8a622; }
+.store-ribbon .live i.shut { background:#ffc794; box-shadow:none; }
+.store-ribbon__hours a { color:#d5d7e0; }
+.store-ribbon .festival-motion {
+  position:static; display:grid; place-items:center; color:inherit; background:none; border:0;
+  border-inline-start:1px solid #ffffff38; border-radius:0; width:40px; height:26px; padding-left:14px; flex:none;
+}
+.store-ribbon .festival-motion svg { width:15px; height:15px; }
+body .campaign-hero { background:white; max-width:calc(100% - 56px); width:1384px; margin:auto; border:0; display:flex; flex-direction:column; }
+.campaign-hero .campaign-stage { border-radius:26px; overflow:hidden; }
+.wedding-season .campaign-hero .campaign-controls { background:white; padding-inline:0; margin-block:8px 12px; border:0; }
+.wedding-season .campaign-hero .campaign-tabs { gap:6px; align-items:center; padding:3px; }
+.wedding-season .campaign-hero .campaign-tabs button { min-height:42px; font-size:14px; padding:6px 16px; border:0; border-radius:22px; color:#424752; }
+.wedding-season .campaign-hero .campaign-tabs button.is-active { background:#f9ebee; color:#911731; }
+.campaign-hero .campaign-arrows button { border-radius:50%; }
+.campaign-hero .wedding-services { width:100%; order:3; border:0; background:#f7f7f9; border-radius:20px; padding:12px; margin:2px 0 8px; }
+.campaign-hero .wedding-services a { color:var(--ink); }
+.campaign-hero .wedding-services a+a { border-color:var(--line); }
+.campaign-hero .wedding-services svg { color:var(--brand); }
+.campaign-hero .wedding-services small { color:var(--ink-2); }
+.campaign-hero .wedding-services a:hover { background:#fff; border-radius:14px; }
+.shopping-home :is(.mw-section,.shopping-categories,.current-offers,.festival-section) { padding-block:clamp(30px,3.8vw,52px); }
+.shopping-home .shopping-section-heading { margin-bottom:22px; }
+.shopping-home .shopping-section-heading h2 { font-size:clamp(24px,2.6vw,36px); font-weight:700; line-height:1.45; }
+.shopping-home .shopping-overline { color:var(--brand); font-weight:700; }
+.shopping-home .shopping-category { flex-direction:column; justify-content:flex-start; padding:15px 8px; border:0; gap:12px; text-align:center; background:#f7f7f9; font-size:15px; font-weight:650; }
+.shopping-home .shopping-category:hover { background:#f8edef; }
+.shopping-home .shopping-category-image { width:clamp(76px,9vw,124px); background:transparent; }
+.shopping-home .mw-service-card,.shopping-home .mw-guide { box-shadow:0 4px 12px #17192304; }
+.shopping-home .mw-service-card:hover { border-color:#bb8d96; }
+main > .wrap:not(.mw-catalog,.mp-page) > .sec:first-child { padding-top:clamp(24px,3vw,46px); }
+main > .wrap .sec > h1.mw-motion-heading { font-size:clamp(27px,3.2vw,44px)!important; line-height:1.4; letter-spacing:-.018em!important; color:var(--ink); }
+main .sec .toc { border:0; border-radius:20px; background:#f7f7fa; padding:18px; }
+main .sec .toc a { background:#fff; border-color:var(--line); color:var(--ink); border-radius:12px; }
+main .sec .toc a:hover { color:var(--brand); border-color:#ca9fa8; }
+main .sec .prose p,main .reader p { line-height:1.87; }
+main .reader .mw-offer-validity { border-radius:18px; }
+main .reader .rback { background:var(--brand-soft); color:var(--brand-2); border:0; }
+@media (max-width:1280px) { body .campaign-hero { margin-inline:auto; } }
+@media (max-width:950px) {
+  .store-ribbon__hours a { display:none; }
+  .campaign-hero .wedding-services a { font-size:14px; gap:8px; }
+  .campaign-hero .wedding-services small { font-size:12px; }
+}
+@media (max-width:759px) {
+  .store-ribbon__inside { gap:10px; min-height:34px; font-size:11.5px; }
+  .store-ribbon a { min-height:34px; }
+  .store-ribbon .store-ribbon__season { display:none; }
+  .store-ribbon .festival-motion { height:30px; width:33px; padding-left:9px; }
+  .store-ribbon__hours { text-align:right; }
+  .store-ribbon__hours .live { white-space:normal; }
+  .store-ribbon__place { white-space:nowrap; }
+  .store-ribbon__area { display:none; }
+  body .campaign-hero { margin-inline:auto; max-width:calc(100% - 36px); }
+  .campaign-hero .campaign-stage { border-radius:20px; }
+  .campaign-hero .wedding-services { padding:4px; }
+  .campaign-hero .wedding-services a { justify-content:flex-start; gap:8px; padding:9px; }
+  .campaign-hero .wedding-services svg { width:20px; height:20px; }
+  .wedding-season .campaign-hero .campaign-controls { gap:4px; }
+  .shopping-home .shopping-section-heading { margin-bottom:16px; }
+  .shopping-home .shopping-category { padding:11px 6px; gap:6px; font-size:14px; }
+  .shopping-home .shopping-category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .shopping-home .shopping-category-image { width:86px; }
+  main .sec .toc { padding:12px; }
+}
+@media (max-width:375px) {
+  .store-ribbon__inside { gap:7px; font-size:10.5px; }
+  .campaign-hero .wedding-services svg { display:none; }
+}
+@media print { .store-ribbon { display:none; } }

@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import ts from 'typescript';
+
+// Exercise the real site identity and sitemap without credentials or remote I/O.
+function load(name, mocks = {}) {
+  const source = readFileSync(new URL('../' + name + '.ts', import.meta.url), 'utf8');
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const out = {};
+  new Function('exports', 'require', outputText)(out, id => {
+    assert.ok(Object.hasOwn(mocks, id), id);
+    return mocks[id];
+  });
+  return out;
+}
+const shopModule = load('data/shop');
+const { shop } = shopModule;
+const { localBusinessSchema, monthlyClosureDates } = load('data/schema', { '@/data/shop': shopModule });
+
+test('Store number and WhatsApp agree while the grievance number stays separate', () => {
+  const business = localBusinessSchema(new Date('2026-12-25T08:00:00Z'));
+  assert.equal(shop.phone.whatsapp, 'https://wa.me/919315212131');
+  assert.equal(business.contactPoint.url, shop.phone.whatsapp);
+  assert.equal('tel:' + business.telephone, shop.phone.tel);
+  assert.equal(business.contactPoint.telephone, '+919315212131');
+  assert.ok(!JSON.stringify(business).includes(shop.phone.grievanceTel.slice(4)));
+  assert.equal(business.foundingDate, '2016');
+  assert.equal(business.legalName, shop.registeredName);
+  assert.equal(business.openingHoursSpecification[0].dayOfWeek.length, 7);
+  assert.deepEqual(business.specialOpeningHoursSpecification.slice(0,3).map(x => x.validThrough),
+    ['2026-12-31','2027-01-31','2027-02-28']);
+});
+
+test('Month-end closure rolls at midnight in Faridabad, including leap years', () => {
+  assert.deepEqual(monthlyClosureDates(new Date('2026-12-31T18:29:59Z'), 2), ['2026-12-31','2027-01-31']);
+  assert.deepEqual(monthlyClosureDates(new Date('2026-12-31T18:30:00Z'), 2), ['2027-01-31','2027-02-28']);
+  assert.deepEqual(monthlyClosureDates(new Date('2028-01-31T18:30:00Z'), 2), ['2028-02-29','2028-03-31']);
+});
+
+test('Sitemap advertises only genuine content dates, public URLs and published gallery covers', async () => {
+  const sitemap = load('app/sitemap', {
+    '@/data/shop': shopModule,
+    '@/lib/gallery/store': { publicGallery: async () => [
+      { id:'notice', media:[], updatedAt:'' },
+      { id:'visit', updatedAt:'2026-12-23T16:00:00.000Z', media:[{kind:'video',poster:'/cover.jpg'}] },
+    ] },
+    '@/data/category-guides': {categoryGuides:{smartphones:{}}},
+    '@/data/content': {livePosts:()=>[
+      {slug:'exchange', dateISO:'2026-09-01', updatedISO:'2026-10-26'},
+      {slug:'arrival', dateISO:'2026-11-01'},
+    ]},
+    '@/lib/catalog/sanity': { publicProducts:async()=>[] },
+    '@/lib/catalog/guides': { publicPhoneGuides:()=>[] },
+  }).default;
+  const entries = await sitemap();
+  const rows = new Map(entries.map(r => [r.url.slice(shop.siteUrl.length), r]));
+  assert.equal(rows.size, entries.length);
+  for (const path of ['/', '/visit', '/repairing', '/products/smartphones', '/gallery', '/gallery/notice']) {
+    assert.ok(rows.has(path) && !rows.get(path).lastModified);
+  }
+  assert.equal(rows.get('/posts/exchange').lastModified.toISOString().slice(0,10), '2026-10-26');
+  assert.equal(rows.get('/posts/arrival').lastModified.toISOString().slice(0,10), '2026-11-01');
+  assert.deepEqual(rows.get('/gallery/visit').images, [shop.siteUrl + '/cover.jpg']);
+  assert.ok(entries.every(e => e.url.startsWith(shop.siteUrl + '/') && !e.url.includes('/admin')));
+});

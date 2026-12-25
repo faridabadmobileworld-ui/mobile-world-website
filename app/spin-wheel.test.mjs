@@ -22,7 +22,7 @@ function load(name) {
   mod._compile(output, filename);
   return mod.exports;
 }
-const { spinRewards, wheelStopAngle } = load('spin-rewards');
+const { spinRewards, spinChancePercent, wheelStopAngle } = load('spin-rewards');
 const { rewardForRoll, normalizeSpinPhone, createSpinCoupon, verifySpinCoupon } = load('spin-core');
 const secret = 'isolated-test-secret-never-used-on-the-live-website';
 const phone = '9999900000';
@@ -31,6 +31,7 @@ test('All six advertised rewards are attainable and follow the campaign probabil
   for (let roll = 0; roll < 10000; roll++) counts[rewardForRoll(roll).id]++;
   assert.deepEqual(counts, { 'discount-100': 9800, 'discount-200': 40, 'discount-500': 20, 'discount-1000': 10, neckband: 100, buds: 30 });
   assert.equal(spinRewards.length, 6);
+  for (const { id } of spinRewards) assert.equal(counts[id] / 100, spinChancePercent[id]);
   for (const bad of [-1, 10000, NaN, 1.5]) assert.throws(() => rewardForRoll(bad));
 });
 test('Existing discount and neckband outcomes stay stable, and all older signed coupons verify', () => {

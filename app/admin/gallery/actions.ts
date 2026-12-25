@@ -1,6 +1,7 @@
 'use server';
 
 import { randomUUID } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { adminLogin, requireOwnerAccess } from '@/app/spin-admin-actions';
@@ -18,18 +19,31 @@ export async function signInToGallery(_previous: string, form: FormData) {
   redirect('/admin/gallery');
 }
 
-export async function saveGalleryPost(raw: GalleryInput): Promise<{ok:true;post:GalleryPost}|{ok:false;error:string}> {
+export async function saveGalleryPost(raw: GalleryInput, privacyChecked = false): Promise<{ok:true;post:GalleryPost}|{ok:false;error:string}> {
   try { await requireOwnerAccess(); } catch { return {ok:false,error:'Owner login फिर से कीजिए।'}; }
   try {
     const input = validatePost(raw,originalMedia);
-    const files = mediaSources(input.media).filter(s => s.startsWith('/api/'));
+    if (input.status === 'published' && input.media.length && privacyChecked !== true) {
+      throw new GalleryError('Publish से पहले फ़ोटो और वीडियो की अनुमति की पुष्टि करें।');
+    }
+    // Verify each distinct private object once per save, including video posters.
+    const files = [...new Set(mediaSources(input.media).filter(s => s.startsWith('/api/')))];
     if (!(await Promise.all(files.map(verifyMedia))).every(Boolean)) {
       throw new GalleryError('Media verify नहीं हुआ। अपनी file और connection जाँचिए।');
     }
     const id = input.id || randomUUID();
-    const post = await transactPrivate<GalleryState,GalleryPost>(galleryPath, initialGallery, state => ({
-      value:applyPost(state,input,id,new Date().toISOString()),changed:true,
-    }));
+    const post = await transactPrivate<GalleryState,GalleryPost>(galleryPath, initialGallery, state => {
+      // Compare against the fresh record on every retry. Stale revisions must
+      // still reach applyPost's conflict check even when their content matches.
+      const current = input.id && state.posts.find(p => p.id === input.id);
+      if (current && current.revision === input.revision && current.status === input.status &&
+          current.title === input.title && current.caption === input.caption &&
+          isDeepStrictEqual(current.media, input.media)) {
+        return {value:current, changed:false};
+      }
+      return {value:applyPost(state,input,id,new Date().toISOString()), changed:true};
+    });
+    if (post.revision === input.revision) return {ok:true,post};
     revalidatePath('/gallery');
     revalidatePath('/gallery/' + id);
     revalidatePath('/sitemap.xml');

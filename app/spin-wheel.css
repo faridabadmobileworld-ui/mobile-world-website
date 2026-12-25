@@ -6,3 +6,11 @@
 .spin-rules-intro{font-size:12px;line-height:1.8;margin:0 0 12px}.spin-chances{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}.spin-chances li{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:9px 0;border-bottom:1px solid #e9d7b9}.spin-chances b{color:#7d243b}.spin-archived{text-align:center;padding:45px 20px}.spin-archived>span{font-size:80px;color:#c59649}.spin-archived h3{font-size:24px;line-height:1.6}.spin-archived p{font-size:13px;line-height:1.8}@media(max-width:360px){.spin-chances{grid-template-columns:1fr}}
 
 .spin-privacy-note{font-size:10px!important;color:#8a776b;line-height:1.7;margin:10px 0 20px}.spin-privacy-note a{color:#74162c;text-decoration:underline}.spin-eligibility{max-width:780px;margin:22px auto 0;text-align:center;font-size:11px;color:#816d5e;line-height:1.8}.spin-section{background:radial-gradient(ellipse at 25% 45%,#ffe9b080,transparent 60%),linear-gradient(140deg,#fff9ec,#f4e6d1);border:1px solid #e2c797;box-shadow:0 20px 50px #6a2e1810}.spin-intro h2{letter-spacing:-.03em}.spin-control{box-shadow:0 20px 40px #7220330c}.spin-primary{box-shadow:0 6px 18px #761b3826}
+
+.spin-disclosure { margin: 0 0 18px; padding: 14px; border-radius: 12px; background: #fff6e6; color: #513329; }
+.spin-disclosure p, .spin-form .spin-consent { font-size: 14px; line-height: 1.65; }
+.spin-disclosure p { margin: 0; }
+.spin-disclosure p + p { margin-top: 9px; }
+.spin-disclosure a, .spin-result a[href^="/terms"] { color: #791b32; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.spin-form .spin-consent { cursor: pointer; }
+.spin-form .spin-consent input { width: 20px; height: 20px; }

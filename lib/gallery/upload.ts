@@ -23,7 +23,9 @@ export async function uploadMedia(file: File, onProgress: (percent: number) => v
   try {
     await put(pathname, file, {
       access: 'private', token, contentType: type, abortSignal: signal,
-      multipart: size > 5 * 1024 * 1024,
+      // Direct browser upload. Blob SDK 2.8.1 uses 8 MiB parts. For one part,
+      // a single PUT avoids both multipart initiation and completion.
+      multipart: size > 8 * 1024 * 1024,
       onUploadProgress: ({ percentage }) => onProgress(Math.round(percentage)),
     });
   } catch {

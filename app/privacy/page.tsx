@@ -27,7 +27,7 @@ const toc: TocItem[] = [
   { id: "rights", label: "आपके अधिकार" },
   { id: "retention", label: "जानकारी कब तक रखी जाती है" },
   { id: "children", label: "बच्चों की जानकारी" },
-  { id: "photos", label: "तस्वीरें और नाम" },
+  { id: "photos", label: "तस्वीरें, वीडियो और नाम" },
   { id: "updates", label: "इस policy में बदलाव" },
   { id: "contact", label: "शिकायत और संपर्क" },
 ];
@@ -122,9 +122,9 @@ export default function Privacy() {
 
           <span id="tech-challenge-privacy" />
           <MotionHeading as="h2" id="spin-wheel-privacy">Spin Wheel और reward code</MotionHeading>
-          <p>Spin करने पर आपका mobile number, reward, code और entry की तारीख़ हमारे private store record में save होते हैं। पूरा number encrypted रूप में रखा जाता है। इसे केवल owner password से खुलने वाले dashboard में हमारी अधिकृत team देख सकती है। यह data public pages या search engines को नहीं दिया जाता।</p>
+          <p>Spin करने पर आपका mobile number, reward, code और entry की तारीख़ हमारे private store record में save होते हैं। नई entry के साथ आपकी सहमति के समय लागू शर्तों और Privacy notice का version भी दर्ज होता है। पूरा number encrypted रूप में रखा जाता है। इसे केवल owner password से खुलने वाले dashboard में हमारी अधिकृत team देख सकती है। यह data public pages या search engines को नहीं दिया जाता।</p>
           <p>एक number का reward दोबारा बदलता नहीं है। Code इस्तेमाल होने पर bill number, product, bill line, amount और redemption की तारीख़ दर्ज होती है, ताकि उसी number या product पर दूसरा code न लगाया जा सके। इस form पर OTP, account password या payment नहीं माँगा जाता; code इसी screen पर दिखाई देता है।</p>
-          <p>Browser में केवल reward code और number के आख़िरी चार अंक रखे जाते हैं। “इस browser से result हटाएँ” से यह local copy हटती है; दुकान का record नहीं मिटता। अपना record देखने या हटाने की request के लिए Contact page से हमारी team से संपर्क कीजिए। आवश्यक transaction records लागू record-keeping जरूरतों के अनुसार रखे जा सकते हैं।</p>
+          <p>Browser में campaign और reward की ID, code और mobile number के आख़िरी चार अंक रखे जाते हैं। साझा phone पर यह result दूसरे लोग भी देख सकते हैं। “इस browser से result हटाएँ” से local copy हटती है। दुकान का record अलग रहता है। अपना record देखने या हटाने की request के लिए <Link href="/contact">हमारी team से संपर्क कीजिए</Link>। ज़रूरी transaction records लागू नियमों के अनुसार रखे जा सकते हैं।</p>
           <p>Private records हमारी hosting service Vercel पर सुरक्षित रखे जाते हैं। Login की सुरक्षा के लिए IP का keyed hash और सीमित समय का attempt count रखा जाता है। Customer numbers इस promotion को चलाने और claim की जाँच के लिए हैं; marketing messages के लिए अलग सहमति ली जाएगी।</p>
 
           <MotionHeading as="h2" id="third-party">5. Third-party links</MotionHeading>
@@ -208,15 +208,17 @@ export default function Privacy() {
             बता दें, तो हम वो जानकारी तुरंत हटा देंगे।
           </p>
 
-          <MotionHeading as="h2" id="photos">9. तस्वीरें और नाम</MotionHeading>
+          <MotionHeading as="h2" id="photos">9. तस्वीरें, वीडियो और नाम</MotionHeading>
           <p>
-            हमारी website पर कुछ जगह ग्राहकों की असली तस्वीरें लगी हैं। <strong>हर
-            तस्वीर उस ग्राहक से पूछकर, उनकी मर्ज़ी से ही लगाई जाती है।</strong> बिना
-            पूछे किसी की तस्वीर या नाम हम कभी नहीं डालते।
+            <Link href="/gallery">Gallery</Link> में प्रकाशित पोस्ट कोई भी देख और शेयर कर सकता है।
+            ग्राहक की तस्वीर, वीडियो या नाम उनकी अनुमति से ही प्रकाशित करें। Draft और Archive वाली
+            पोस्ट सार्वजनिक Gallery में दिखाई नहीं देतीं।
           </p>
           <p>
-            अगर आपकी तस्वीर website पर लगी है और आप उसे हटवाना चाहते हैं — तो बस एक
-            message कर दीजिए। हम बिना कोई वजह पूछे हटा देंगे।
+            अपनी तस्वीर, वीडियो या नाम हटवाने के लिए पोस्ट का लिंक{" "}
+            <a href={shop.phone.whatsapp} target="_blank" rel="noopener noreferrer">दुकान के WhatsApp</a> पर भेज दें।
+            हम बिना वजह पूछे उसे अपनी वेबसाइट से हटा देंगे। किसी ने पहले से कोई कॉपी सेव या शेयर की हो
+            तो वह हमारी वेबसाइट से हटाने के बाद भी उसके पास रह सकती है।
           </p>
 
           <MotionHeading as="h2" id="updates">10. इस policy में बदलाव</MotionHeading>

@@ -22,22 +22,17 @@ import { shop, fullAddress } from "@/data/shop";
  */
 export function monthlyClosureDates(from: Date = new Date(), months = 18): string[] {
   const out: string[] = [];
+  // Convert the instant to Faridabad calendar time, independent of server TZ.
+  const local = new Date(from.getTime() + 330 * 60_000);
 
   for (let i = 0; i < months; i++) {
     // महीने का दिन 0 = पिछले महीने का आख़िरी दिन।
-    const last = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + i + 1, 0));
-
-    // इस महीने की आख़िरी तारीख़ अगर निकल चुकी है तो उसे मत जोड़ो।
-    if (last < startOfDayUTC(from)) continue;
+    const last = new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth() + i + 1, 0));
 
     out.push(last.toISOString().slice(0, 10));
   }
 
   return out;
-}
-
-function startOfDayUTC(d: Date): Date {
-  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
 }
 
 /**
@@ -87,10 +82,15 @@ export function localBusinessSchema(now: Date = new Date()) {
     // — वो कहानी About page पर है, schema की foundingDate में नहीं।
     foundingDate: String(shop.foundingYear),
     url: `${shop.siteUrl}/`,
-    telephone: shop.phone.display,
+    telephone: shop.phone.tel.replace(/^tel:/, ""),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: shop.phone.tel.replace(/^tel:/, ""),
+      url: shop.phone.whatsapp,
+    },
     image: `${shop.siteUrl}/og-image.jpg`,
     logo: `${shop.siteUrl}/logo.png`,
-    priceRange: "$$",
     currenciesAccepted: "INR",
     paymentAccepted: shop.paymentMethods.join(", "),
     address: {

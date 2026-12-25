@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { items, navCategories } from "@/data/content";
 import { ProductExplorer } from "@/components/ProductExplorer";
 import { IconArrow } from "@/components/Icons";
@@ -13,6 +14,7 @@ import { phoneGuideLinks } from '@/lib/catalog/guides';
 import { catalogueGuidePath, phoneModels } from '@/data/catalog';
 import { shoppingCatalogue } from '@/lib/commerce/catalogue';
 import '../product-detail.css';
+import './catalogue.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,8 +32,19 @@ export default async function Products({ searchParams }: { searchParams: Promise
     if (Object.hasOwn(productPages, model)) redirect(productPages[model]);
     if (phoneModels.some(phone => phone.id === model)) redirect(catalogueGuidePath(model));
   }
-  return <div className="wrap mw-catalog">
-    <header className="mw-page-heading"><p className="shopping-overline">MOBILE WORLD · आपकी पसंद का सामान</p><MotionHeading as="h1">आपकी ज़रूरत।<br /><span>आपकी अगली पसंद।</span></MotionHeading><p>यहाँ models की specifications देखिए और उनकी तुलना कीजिए। दाम और उपलब्धता दुकान से पूछिए। खरीदारी के लिए Jawahar Colony, Faridabad में हमारी दुकान पर आइए।</p><Link className="mw-text-link" href="/#phone-finder">चुनने में मदद चाहिए? Phone Finder खोलिए <IconArrow /></Link></header>
+  return <div className="wrap mw-catalog catalogue-shop">
+    <header className="catalogue-lead">
+      <div>
+        <p className="shopping-overline">Mobile World · Jawahar Colony, Faridabad</p>
+        <MotionHeading as="h1">Product catalogue</MotionHeading>
+        <p>Phone से लेकर home appliances तक, अपनी पसंद का model ढूँढ़िए। खरीदने से पहले दाम और उपलब्धता दुकान से पूछिए।</p>
+        <div className="catalogue-quick">
+          <Link href="/#phone-finder">Phone Finder <IconArrow /></Link>
+          <Link href="/products/smartphones">Smartphone guide <IconArrow /></Link>
+        </div>
+      </div>
+      <Image width={1774} height={887} src="/images/mw-all-products-2026.webp" alt="Phones, laptop, TV और home appliances" sizes="(max-width:620px) 46vw, 54vw" loading="eager" />
+    </header>
     <Suspense fallback={<p className="mw-loading">आपके लिए product guide खुल रही है…</p>}><ProductExplorer categories={navCategories} items={items} productPages={productPages} listings={catalogue.filter(item => item.kind === 'model')} /></Suspense>
     <section className="mw-section" aria-label="Category guides"><MotionHeading as="h2">खरीदारी से पहले category समझिए।</MotionHeading><div className="mw-service-grid">{Object.entries(categoryGuides).map(([slug, guide]) => <Link className="mw-service-card" href={`/products/${slug}`} key={slug}><h3>{guide.heading}</h3><p>{guide.description}</p><b>Category guide खोलिए →</b></Link>)}</div></section>
   </div>;

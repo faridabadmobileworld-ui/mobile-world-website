@@ -41,7 +41,7 @@ export function LatestPost() {
         </span>
 
         <span className="mw-latest-copy">
-          <span className="mw-latest-kicker">नया ARTICLE · {post.kicker}</span>
+          <span className="mw-latest-kicker">{post.kicker}</span>
           <h3>{post.title}</h3>
           <span className="mw-latest-summary">{post.excerpt}</span>
 

@@ -6,7 +6,7 @@ import { createHmac } from "node:crypto";
 import { headers } from "next/headers";
 import { createSpinCoupon, normalizeSpinPhone, verifySpinCoupon } from "./spin-core";
 import { saveSpin } from "./spin-store";
-import type { SpinResponse } from "./spin-rewards";
+import { SPIN_NOTICE_VERSION, type SpinResponse } from "./spin-rewards";
 
 // Best-effort abuse throttling per running server instance. Not a global
 // redemption database. The shop must record redeemed codes at the counter.
@@ -24,16 +24,17 @@ async function withinLimit(secret: string, action: string) {
   return true;
 }
 
-export async function playSpin(rawPhone: unknown, accepted: unknown): Promise<SpinResponse> {
+export async function playSpin(rawPhone: unknown, accepted: unknown, noticeVersion: unknown): Promise<SpinResponse> {
   const secret = process.env.SPIN_WHEEL_SECRET;
   if (!secret || secret.length < 32) return { ok: false, message: "Spin अभी उपलब्ध नहीं है। थोड़ी देर बाद फिर कोशिश कीजिए।" };
   if (accepted !== true) return { ok: false, message: "Spin के लिए अपना number और Privacy की सहमति दीजिए।" };
+  if (noticeVersion !== SPIN_NOTICE_VERSION) return { ok: false, message: "पेज refresh करके नई शर्तें देखिए और फिर कोशिश कीजिए।" };
   const phone = normalizeSpinPhone(rawPhone);
   if (!phone) return { ok: false, message: "अपना सही 10-digit Indian mobile number लिखिए।" };
   if (!(await withinLimit(secret, "spin"))) return { ok: false, message: "कई requests आ चुकी हैं। एक मिनट बाद फिर कोशिश कीजिए।" };
   try {
     if (!campaignIsLive((await publicCampaigns(true)).items.spin)) return { ok: false, message: "नए spins अभी चालू नहीं हैं। पहले जारी हुए codes के benefits सुरक्षित हैं।" };
-    const coupon = await saveSpin(phone, createSpinCoupon(phone, secret));
+    const coupon = await saveSpin(phone, createSpinCoupon(phone, secret), SPIN_NOTICE_VERSION);
     return { ok: true, coupon };
   } catch {
     return { ok: false, message: "Code सुरक्षित नहीं हो पाया। उसी number से फिर कोशिश कीजिए।" };

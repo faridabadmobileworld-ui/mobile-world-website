@@ -13,7 +13,7 @@ import { TableOfContents, type TocItem } from "@/components/TableOfContents";
 import { PageFoot, Byline } from "@/components/PageFoot";
 
 export const metadata: Metadata = withSocialMetadata({
-  title: "Contact Us — सीधे Call और WhatsApp",
+  title: "फ़रीदाबाद में दुकान का फ़ोन, WhatsApp और पता",
   description:
     `${shop.address.city} में mobile, laptop या electronics के लिए सीधे contact ` +
     `कीजिए। ${shop.address.locality} की shop timing, phone number और WhatsApp यहाँ।`,
@@ -21,11 +21,11 @@ export const metadata: Metadata = withSocialMetadata({
 });
 
 const toc: TocItem[] = [
-  { id: "abhi-baat", label: "अभी बात कीजिए — हम आपके लिए खुले हैं" },
+  { id: "abhi-baat", label: "दुकान पर Call और WhatsApp" },
   { id: "pata", label: "हमारी दुकान का exact पता" },
   { id: "pehle-message", label: "पहले WhatsApp कीजिए" },
   { id: "grievance", label: "शिकायत हो तो सीधे मालिक से" },
-  { id: "google", label: "Google पर हमारी listing" },
+  { id: "google", label: "दुकान की जानकारी और Google Maps" },
 ];
 
 export default function Contact() {
@@ -34,21 +34,20 @@ export default function Contact() {
       <section className="sec">
         <MotionHeading as="h1" style={{ fontSize: "clamp(1.4rem,4vw,2rem)", fontWeight: 800,
                      letterSpacing: "-.03em", margin: "0 0 10px" }}>
-          Contact Us — सीधे counter से बात कीजिए, बिना किसी form के!
+          {`${shop.name} फ़रीदाबाद से संपर्क करें`}
         </MotionHeading>
         <TableOfContents items={toc} />
 
         <div className="prose" style={{ marginBottom: 18 }}>
-          <p>हम digital world में भी personal touch पर भरोसा करते हैं।</p>
           <p>
-            यहाँ कोई complicated contact form नहीं है। सीधे call कीजिए या WhatsApp पर
-            message भेजिए — जवाब उसी counter से मिलेगा जहाँ से सामान आपके हाथों में
-            जाता है।
+            मॉडल, रंग या स्टोरेज की उपलब्धता पूछने के लिए दुकान के नंबर{" "}
+            <a href={whatsappGeneral} target="_blank" rel="noopener noreferrer">{shop.phone.display}</a>{" "}
+            पर WhatsApp करें। किसी शिकायत के लिए <a href="#grievance">{shop.owner} जी का सीधा नंबर</a> नीचे है।
           </p>
         </div>
 
         <div className="cband rv in" id="abhi-baat">
-          <MotionHeading as="h2">अभी बात कीजिए — हम आपके लिए खुले हैं</MotionHeading>
+          <MotionHeading as="h2">दुकान पर Call और WhatsApp</MotionHeading>
           <p style={{ marginBottom: 4 }}><LiveBadge /></p>
           <p><strong>Timing:</strong> रोज़ सुबह 10:00 बजे से रात 10:00 बजे तक, सातों दिन।</p>
           <p style={{ marginTop: 2 }}>
@@ -123,8 +122,7 @@ export default function Contact() {
             बाहर से आ रहे हैं, तो निकलने से पहले WhatsApp पर product का नाम भेज दीजिए।
           </p>
           <p style={{ fontSize: 14.5, color: "var(--ink-2)", margin: 0 }}>
-            हम आपको तुरंत बता देंगे कि item shelf पर available है या नहीं — ताकि आपका
-            क़ीमती समय और चक्कर दोनों बच सकें।
+            अपना पसंदीदा रंग और स्टोरेज भी लिखें। दुकान से उपलब्धता की पुष्टि मिलने के बाद ही निकलें।
           </p>
           <div className="btns" style={{ marginTop: 14 }}>
             <a className="btn btn-h" href={whatsappGeneral} target="_blank" rel="noopener">
@@ -135,10 +133,9 @@ export default function Contact() {
       </section>
 
       <section className="sec">
-        <div className="shead"><MotionHeading as="h2" id="google">Google पर हमारी listing</MotionHeading></div>
+        <div className="shead"><MotionHeading as="h2" id="google">दुकान की जानकारी और Google Maps</MotionHeading></div>
         <p style={{ color: "var(--ink-2)", maxWidth: "62ch", margin: "0 0 14px" }}>
-          Google Maps पर जो जानकारी दिखती है, वही यहाँ भी है — ताकि आपको दो जगह
-          मिलान न करना पड़े।
+          दुकान का नाम {shop.name} है। इसका पंजीकृत नाम {shop.registeredName} है।
         </p>
 
         <dl className="gmb">
@@ -159,8 +156,12 @@ export default function Contact() {
             </dd>
           </div>
           <div>
-            <dt>Phone और WhatsApp</dt>
+            <dt>दुकान का फ़ोन</dt>
             <dd><a href={shop.phone.tel}>{shop.phone.display}</a></dd>
+          </div>
+          <div>
+            <dt>दुकान का WhatsApp</dt>
+            <dd><a href={whatsappGeneral} target="_blank" rel="noopener noreferrer">{shop.phone.display}</a></dd>
           </div>
           <div>
             <dt>खुलने का समय</dt>

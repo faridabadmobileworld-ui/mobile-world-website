@@ -13,6 +13,7 @@ import "./campaigns.css";
 import "./festival.css";
 import "./motion.css";
 import "./shopping.css";
+import "./store-experience.css";
 import { Cormorant_Garamond, DM_Sans, Noto_Sans_Devanagari } from "next/font/google";
 
 // Retain the existing font token so every shared and route-specific style updates together.

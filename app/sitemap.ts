@@ -15,9 +15,8 @@ import { publicPhoneGuides } from '@/lib/catalog/guides';
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-
-  const pages: MetadataRoute.Sitemap = ([
+  // Do not tell crawlers an unchanged page was modified on every request.
+  const pages: MetadataRoute.Sitemap = [
     { url: `${shop.siteUrl}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${shop.siteUrl}/products`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${shop.siteUrl}/visit`, changeFrequency: "monthly", priority: 0.8 },
@@ -31,13 +30,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${shop.siteUrl}/privacy`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${shop.siteUrl}/terms`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${shop.siteUrl}/returns`, changeFrequency: "yearly", priority: 0.3 },
-  ] as const).map((p) => ({ ...p, lastModified: now }));
+  ];
 
   // जिस post का वक़्त नहीं आया वो sitemap में भी नहीं जाती — वरना Google
   // ऐसा पता माँगने आता जो अभी बना ही नहीं है।
   const articles: MetadataRoute.Sitemap = livePosts().map((p) => ({
     url: `${shop.siteUrl}/posts/${p.slug}`,
-    lastModified: new Date(p.dateISO),
+    lastModified: new Date(p.updatedISO ?? p.dateISO),
     changeFrequency: "yearly",
     priority: 0.5,
   }));
@@ -59,5 +58,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       images: p.media.flatMap(m => m.kind === 'photo' ? [shop.siteUrl + m.src] : m.poster ? [shop.siteUrl + m.poster] : []),
     })),
   ];
-  return [...pages, ...gallery, ...Object.keys(categoryGuides).map(category => ({ url: `${shop.siteUrl}/products/${category}`, lastModified: new Date("2026-10-24T00:00:00+05:30"), changeFrequency: "monthly" as const, priority: 0.8 })), ...articles, ...products, ...phoneGuides];
+  const categories: MetadataRoute.Sitemap = Object.keys(categoryGuides).map(category => ({
+    url: `${shop.siteUrl}/products/${category}`, changeFrequency: "monthly", priority: 0.8,
+  }));
+  return [...pages, ...gallery, ...categories, ...articles, ...products, ...phoneGuides];
 }

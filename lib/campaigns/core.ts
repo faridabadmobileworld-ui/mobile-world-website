@@ -15,7 +15,9 @@ export function isFeaturedModel(id: CampaignId) {
   return featuredModelIds.some(modelId => modelId === id);
 }
 export function defaultCampaigns(enabled = true): CampaignSettings {
-  return { revision: 0, updatedAt: '', items: Object.fromEntries(campaignIds.map(id => [id, { enabled, start: '', end: '', note: '' }])) as CampaignSettings['items'] };
+  // Issuing a reward requires an explicit saved Spin setting. readCampaigns
+  // overlays existing settings, including intentionally open-ended campaigns.
+  return { revision: 0, updatedAt: '', items: Object.fromEntries(campaignIds.map(id => [id, { enabled: enabled && id !== 'spin', start: '', end: '', note: '' }])) as CampaignSettings['items'] };
 }
 export function campaignIsLive(c: Campaign, now = Date.now()) {
   return c.enabled && (!c.start || now >= Date.parse(`${c.start}T00:00:00+05:30`)) && (!c.end || now < Date.parse(`${c.end}T23:59:59.999+05:30`) + 1);

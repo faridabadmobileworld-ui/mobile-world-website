@@ -1,4 +1,5 @@
 import 'server-only';
+import { isDeepStrictEqual } from 'node:util';
 import { list } from '@vercel/blob';
 import { readPrivate, transactPrivate } from '@/app/spin-store';
 import { summarize, type Visit } from './core';
@@ -7,8 +8,16 @@ const prefix = 'analytics/archive/v1/';
 export async function archiveDay(day: string, visits: Visit[], finalize = false) {
   const report = summarize(visits, [day]);
   const value: DailyArchive = { version: 1, finalized: finalize, day, savedAt: Date.now(), pageViews: report.pageViews, sessions: report.sessions, visitors: report.visitors, active: report.active, engagedSessions: report.engagedSessions, totals: report.totals, pages: report.pages.map(p => ({ label: p.label, views: p.views, active: p.active })) };
-  await transactPrivate<DailyArchive, boolean>(`${prefix}${day}.json`, () => ({ ...value, finalized: false }), state => { if (state.finalized) return { value: true, changed: false }; Object.assign(state, value); return { value: true, changed: true }; });
-  return value;
+  return transactPrivate<DailyArchive, DailyArchive>(`${prefix}${day}.json`, () => value, state => {
+    // Only the initializer returns this exact object. An absent day needs its first PUT.
+    if (state === value) return { value, changed: true };
+    // Compare on each retry. Keep the last actual save time and never reopen a finalized day.
+    if (state.finalized || isDeepStrictEqual({ ...state, savedAt: value.savedAt }, value)) {
+      return { value: state, changed: false };
+    }
+    Object.assign(state, value);
+    return { value, changed: true };
+  });
 }
 export async function archives(from: string, to: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(to) || from > to || Date.parse(to) - Date.parse(from) > 366 * 86400000) throw new Error('अधिकतम एक वर्ष की सही अवधि चुनिए।');

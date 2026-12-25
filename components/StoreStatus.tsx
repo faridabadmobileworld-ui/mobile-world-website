@@ -38,7 +38,9 @@ function computeStatus(now: Date): Status {
       ? "आज बंद — महीने की आख़िरी तारीख़"
       : open
         ? "अभी खुली है · रात 10 बजे तक"
-        : "अभी बंद है · सुबह 10 बजे खुलेगी",
+        : hour >= 22 && now.getDate() + 1 === last.getDate()
+          ? "अभी बंद है · कल महीने की आख़िरी तारीख़ पर छुट्टी है"
+          : "अभी बंद है · सुबह 10 बजे खुलेगी",
     nextClosure: `${next.getDate()} ${MONTHS[next.getMonth()]}`,
   };
 }

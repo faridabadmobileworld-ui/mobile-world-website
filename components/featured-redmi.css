@@ -1,53 +1,131 @@
-.redmi-feature {
-  color: #2b1822;
-  background: linear-gradient(116deg, #f3e6e0 0%, #fff8ef 46%, #f2ece4 100%);
-  border-block: 1px solid #dfd1c8;
+/* An in-store product display. The panel, its swatch and its enquiry change together. */
+.redmi-feature { color:#191923; padding-block:clamp(14px,1.7vw,26px) clamp(20px,2.1vw,32px); }
+.series { --tone:#942c44; --glow:#edc6b6; --pale:#fbf1ea; --shadow:#9e5a4d; --inset:clamp(32px,5.1vw,80px); }
+.series[data-tone="1"] { --tone:#096555; --glow:#acd5c9; --pale:#edf7f3; --shadow:#447771; }
+.series[data-tone="2"] { --tone:#932242; --glow:#ebb2c4; --pale:#fff2f5; --shadow:#8b405a; }
+.series-stage {
+  position:relative; isolation:isolate; padding:clamp(32px,3.6vw,55px) var(--inset);
+  background:radial-gradient(ellipse at 100% 100%,var(--glow),transparent 66%),linear-gradient(118deg,#f8f7f5,var(--pale) 54%,var(--glow));
+  border-radius:30px; overflow:hidden; touch-action:pan-y pinch-zoom;
 }
-.redmi-feature__layout { display: grid; grid-template-columns: minmax(225px, .9fr) minmax(0, 2.2fr); gap: clamp(20px, 3vw, 46px); align-items: center; padding-block: clamp(26px, 3.7vw, 58px); }
-.redmi-feature__intro, .redmi-feature__models li { min-width: 0; }
-.redmi-feature__location { display: flex; align-items: center; gap: 6px; margin: 0 0 16px; color: #704957; font-size: 13px; font-weight: 650; }
-.redmi-feature__location svg { width: 16px; height: 16px; flex-shrink: 0; }
-.redmi-feature__intro h1 { margin: 0; color: #501d31; font-size: clamp(32px, 3.5vw, 58px); line-height: 1.05; letter-spacing: -.048em; font-weight: 750; }
-.redmi-feature__intro h1 span { display: block; color: #805264; }
-.redmi-feature__lead { margin: 14px 0 17px; font-size: clamp(16px, 1.4vw, 21px); line-height: 1.55; }
-.redmi-feature__links { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 16px; }
-.redmi-feature__links a { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; font-size: 14px; font-weight: 650; text-decoration: none; }
-.redmi-feature__enquiry { padding: 6px 16px; background: #571e35; color: white; border-radius: 8px; }
-.redmi-feature__map { color: #5e2438; }
-.redmi-feature__map:hover { text-decoration: underline; }
-.redmi-feature__date { color: #685961; font-size: 12px; margin: 10px 0 0; }
-.redmi-feature__models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 18px); margin: 0; padding: 0; list-style: none; }
-.redmi-feature__card { display: flex; flex-direction: column; height: 100%; border-radius: 14px; overflow: hidden; text-decoration: none; color: #2b1822; background: #fff; border: 1px solid #e1d4cd; box-shadow: 0 6px 20px #48283a09; }
-.redmi-feature__photo { padding: 10px 11px 3px; background: #f6ede9; }
-.redmi-feature__models li:nth-child(2) .redmi-feature__photo { background: #eaf1ec; }
-.redmi-feature__models li:nth-child(3) .redmi-feature__photo { background: #f3e8e9; }
-.redmi-feature__photo img { display: block; width: 100%; height: clamp(132px, 13vw, 205px); object-fit: contain; mix-blend-mode: multiply; }
-.redmi-feature__caption { display: flex; flex-direction: column; flex: 1; padding: 14px clamp(10px, 1.2vw, 20px); }
-.redmi-feature__caption h2 { margin: 0; font-size: clamp(15px, 1.36vw, 21px); line-height: 1.25; letter-spacing: -.035em; }
-.redmi-feature__caption p { color: #60535a; margin: 6px 0 12px; font-size: 13px; line-height: 1.45; }
-.redmi-feature__caption span { display: inline-flex; align-items: center; gap: 6px; color: #762c42; margin-top: auto; font-size: 13px; font-weight: 650; }
-.redmi-feature a:focus-visible { outline: 3px solid #87344e; outline-offset: 3px; }
-@media (hover: hover) {
-  .redmi-feature__card:hover { border-color: #a15d72; }
-  .redmi-feature__card:hover .redmi-feature__caption span { text-decoration: underline; }
+.series-stage::before,.series-stage::after {
+  content:""; position:absolute; border-radius:50%; z-index:-1; pointer-events:none;
 }
-@media (min-width: 720px) and (max-width: 1039px) {
-  .redmi-feature__layout { grid-template-columns: 1fr; gap: 18px; }
-  .redmi-feature__intro h1 span { display: inline; }
-  .redmi-feature__photo img { height: 145px; }
+.series-stage::before {
+  width:55%; aspect-ratio:1; right:-1%; top:50%; translate:0 -50%;
+  background:linear-gradient(135deg,#fff9,transparent 45%,#fff1),linear-gradient(305deg,var(--glow),transparent 55%);
+  box-shadow:inset 1px 1px 1px #fffc, 0 0 0 38px #fff2, 0 0 0 39px #ffffff66, 0 0 0 83px #fff1;
 }
-@media (max-width: 719px) {
-  .redmi-feature__layout { grid-template-columns: minmax(0, 1fr); padding-block: 22px; gap: 16px; }
-  .redmi-feature__location { margin-bottom: 7px; }
-  .redmi-feature__intro h1 span { display: inline; }
-  .redmi-feature__lead { margin: 8px 0 9px; }
-  .redmi-feature__models { grid-template-columns: 1fr; gap: 7px; }
-  .redmi-feature__card { flex-direction: row; align-items: stretch; border-radius: 10px; }
-  .redmi-feature__photo { display: grid; place-items: center; width: 89px; padding: 4px; flex: 0 0 89px; }
-  .redmi-feature__photo img { height: 82px; }
-  .redmi-feature__caption { padding: 9px 12px; justify-content: center; }
-  .redmi-feature__caption h2 { font-size: 17px; }
-  .redmi-feature__caption p { margin: 3px 0; }
-  .redmi-feature__caption span { margin-top: 0; }
-  .redmi-feature__date { margin-top: 6px; }
+.series-stage::after {
+  width:42%; aspect-ratio:1; right:4%; top:52%; translate:0 -50%; background:linear-gradient(136deg,transparent 32%,#fff9);
+  box-shadow:inset 1px -1px 2px #fff9, 0 30px 65px #7d272619;
 }
+.series-place {
+  display:flex; align-items:center; gap:8px; margin:0 0 clamp(20px,2.1vw,32px);
+  color:var(--tone); font-size:clamp(11px,1vw,13px); font-weight:700; line-height:1.4; letter-spacing:.015em;
+}
+.series-place::before { content:""; width:22px; height:2px; background:currentColor; }
+.series-panel[hidden] { display:none; }
+.series-copy h2 {
+  margin:0; letter-spacing:-.065em; line-height:1.04; color:#171923;
+  font-size:clamp(40px,5.05vw,73px); font-weight:750;
+}
+.series-copy h2 span { display:block; color:var(--tone); }
+.series-highlight { margin:20px 0 3px; font-size:clamp(19px,1.75vw,25px); font-weight:650; letter-spacing:-.035em; line-height:1.3; }
+.series-facts { margin:0; color:#59535a; font-size:clamp(13px,1.05vw,16px); line-height:1.5; }
+.series-facts span { padding-inline:5px; }
+.series-visual {
+  display:grid; position:absolute; inset:5% 5% 10% 53%; place-items:center;
+}
+.series-visual img {
+  display:block; width:100%; height:100%; position:absolute; object-fit:contain; rotate:8deg;
+  filter:drop-shadow(5px 19px 16px color-mix(in srgb,var(--shadow) 34%,transparent));
+}
+.series[data-tone="1"] .series-visual { mix-blend-mode:multiply; }
+.series[data-tone="1"] .series-visual img { filter:none; }
+.series-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:clamp(19px,2.1vw,32px); }
+.series-actions a {
+  display:inline-flex; justify-content:center; align-items:center; gap:10px; padding:5px 21px; min-height:48px;
+  color:#1d2229; font-weight:650; font-size:15px; line-height:1.5; border:1px solid #16202a30; border-radius:50px;
+  background:#ffffff73; text-decoration:none; transition:background-color .2s, box-shadow .2s;
+}
+.series-actions a svg { color:#087346; width:19px; height:19px; }
+.series-actions .series-detail { background:#191923; color:white; border-color:transparent; }
+.series-actions .series-detail svg { color:inherit; }
+.series-date { margin:14px 0 0; font-size:12px; line-height:1.55; color:#635d60; }
+.series-switch { display:flex; align-items:center; gap:12px; position:absolute; right:28px; bottom:20px; }
+.series-switch span { display:flex; gap:8px; align-items:center; color:#42363a; font-size:12px; font-weight:650; font-variant-numeric:tabular-nums; }
+.series-switch i { width:26px; height:1px; background:#4c3e4399; }
+.series-switch button { border-radius:50%; display:grid; place-items:center; width:42px; height:42px; background:#ffffffb8; border:1px solid #ffffffbe; color:#171923; }
+.series-switch svg { width:20px; height:20px; }
+.series-choices { margin-top:14px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.series-choices button {
+  text-align:left; display:flex; align-items:center; min-width:0; gap:clamp(10px,1.2vw,18px); padding:13px clamp(12px,1.65vw,25px);
+  border-radius:18px; border:1px solid #e4e5e9; color:#171923; line-height:1.35; background:white; transition:border-color .25s;
+}
+.series-choices button[aria-selected="true"] { background:color-mix(in srgb,var(--pale) 61%,white); border-color:var(--tone); box-shadow:inset 0 0 0 .5px var(--tone); }
+.series-choices button::after { content:""; width:10px; height:10px; flex:none; border:1px solid #d1d2d6; border-radius:50%; margin-left:auto; }
+.series-choices button[aria-selected="true"]::after { border-color:var(--tone); background:var(--tone); box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 10%,transparent); }
+.series-choices img { width:clamp(47px,4.5vw,65px); height:auto; mix-blend-mode:multiply; }
+.series-choices strong { display:block; font-size:clamp(15px,1.32vw,18px); font-weight:700; letter-spacing:-.03em; }
+.series-choices small { display:block; font-size:13px; margin-top:4px; color:#5d6069; }
+@media (hover:hover) {
+  .series-switch button:hover,.series-actions a:not(.series-detail):hover { background:white; box-shadow:0 2px 12px #20213013; }
+  .series-actions .series-detail:hover { background:var(--tone); }
+  .series-choices button:hover { border-color:var(--tone); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-festival-motion="paused"]) .series-visual img { animation:series-appear .42s cubic-bezier(.23,.9,.37,1); }
+  @keyframes series-appear { from { transform:translateY(9px) rotate(-4deg) scale(.97); } }
+}
+@media (min-width:760px) and (max-width:959px) {
+  .series-choices button::after { display:none; }
+  .series-choices strong span { display:none; }
+  .series-choices small { font-size:11px; }
+  .series-actions a { padding-inline:15px; }
+  .series-visual { inset:4% 3% 15% 55%; }
+}
+@media (max-width:759px) {
+  .series-stage { border-radius:22px; padding:21px 12px 15px; text-align:center; }
+  .series-place { justify-content:center; font-size:11px; gap:4px; margin-bottom:10px; }
+  .series-place::before { display:none; }
+  .series-copy h2 { font-size:clamp(23px,6.8vw,39px); letter-spacing:-.055em; }
+  .series-copy h2 span { display:inline; }
+  .series-copy { z-index:1; position:relative; }
+  .series-highlight { margin:7px 0 0; font-size:16px; }
+  .series-facts { font-size:12px; margin-top:2px; }
+  .series-visual { position:relative; inset:auto; height:clamp(168px,53vw,254px); margin:12px auto 16px; width:72%; }
+  .series-stage::before,.series-stage::after { right:50%; top:58%; translate:50% -50%; }
+  .series-stage::before { width:min(75%,335px); box-shadow:inset 1px 1px 1px #fffc,0 0 0 20px #fff2,0 0 0 21px #ffffff66; }
+  .series-stage::after { width:min(58%,280px); }
+  .series-actions { justify-content:center; gap:7px; margin:0; }
+  .series-actions a { min-height:44px; padding:5px clamp(10px,3.5vw,18px); gap:6px; font-size:14px; }
+  .series-actions a svg { width:17px; height:17px; }
+  .series-date { font-size:11px; margin-top:10px; }
+  .series-switch { justify-content:space-between; bottom:auto; top:53%; translate:0 -50%; left:9px; right:9px; pointer-events:none; }
+  .series-switch span { display:none; }
+  .series-switch button { pointer-events:auto; width:39px; height:39px; }
+  .series-choices { gap:7px; margin-top:9px; }
+  .series-choices button { padding:9px 3px; border-radius:14px; flex-direction:column; gap:6px; text-align:center; }
+  .series-choices button::after,.series-choices small,.series-choices strong span { display:none; }
+  .series-choices strong { font-size:clamp(12px,3.25vw,15px); text-wrap:balance; }
+  .series-choices img { width:40px; }
+}
+@media (max-width:364px) {
+  .series-actions a { font-size:13px; padding-inline:11px; }
+  .series-choices strong { font-size:11px; }
+  .series-place { font-size:10px; }
+}
+
+.series-tools { display:flex; align-items:center; justify-content:center; margin-top:9px; gap:clamp(14px,4vw,42px); }
+.series-tools a { display:inline-flex; align-items:center; gap:7px; min-height:44px; font-weight:650; color:#871831; font-size:14px; text-underline-offset:4px; }
+.series-tools a:hover { text-decoration:underline; }
+.series-tools svg { width:17px; height:17px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+.series-tools a+a { color:#303442; }
+@media(max-width:759px) {
+  .series-tools { margin-top:4px; padding-inline:6px; gap:24px; }
+  .series-tools a { font-size:13px; gap:5px; }
+  .redmi-feature { padding-bottom:10px; }
+  .series-visual { height:clamp(164px,50vw,254px); }
+}
+@media(max-width:355px) { .series-tools { gap:14px; } .series-tools a { font-size:12px; } }

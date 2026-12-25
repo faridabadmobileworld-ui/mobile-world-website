@@ -1,5 +1,5 @@
 import { BlobNotFoundError, get, head } from '@vercel/blob';
-import { ownerAccess } from '@/app/spin-admin-actions';
+import { requireOwnerAccess } from '@/app/spin-admin-actions';
 import { mediaLocation, uploadFormat } from '@/lib/gallery/media-rules';
 import { isPublishedMedia } from '@/lib/gallery/store';
 
@@ -27,7 +27,10 @@ async function serve(request: Request, context: Context) {
   const empty = (status: number) => new Response(null, { status, headers });
   if (!media) return empty(404);
   try {
-    if (!(await isPublishedMedia(src)) && (await ownerAccess()) !== 'ready') return empty(404);
+    if (!(await isPublishedMedia(src))) {
+      // No login/setup UI here. A guest without a session needs no owner lookup.
+      try { await requireOwnerAccess(); } catch { return empty(404); }
+    }
     const requested = request.headers.get('range');
     const requestHeaders: Record<string, string> = { 'accept-encoding': 'identity' };
     headers.set('Accept-Ranges', 'bytes');

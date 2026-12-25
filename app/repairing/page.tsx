@@ -1,6 +1,7 @@
 import { MotionHeading } from "@/components/MotionHeading";
 import { withSocialMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { shop } from "@/data/shop";
 import { ask } from "@/data/content";
 import { Banner } from "@/components/Banner";
@@ -12,7 +13,7 @@ import { Faq, type QA } from "@/components/Faq";
 import { IconWhatsApp, IconPhone } from "@/components/Icons";
 
 export const metadata: Metadata = withSocialMetadata({
-  title: "Mobile Repairing Services",
+  title: "Mobile Repair in Jawahar Colony, NIT Faridabad",
   description:
     `${shop.address.locality}, ${shop.address.city} में mobile repairing। Screen, ` +
     `battery, charging port और software की दिक़्क़त के लिए दुकान पर आइए।`,
@@ -21,7 +22,8 @@ export const metadata: Metadata = withSocialMetadata({
 
 const toc: TocItem[] = [
   { id: "list", label: "पूरी Services list" },
-  { id: "approach", label: "हमारा तरीक़ा" },
+  { id: "approach", label: "खर्च और वारंटी" },
+  { id: "privacy", label: "फ़ोन देने से पहले" },
   { id: "aaiye", label: "अपने phone को लेकर सीधे दुकान पर आइए" },
 ];
 
@@ -43,8 +45,7 @@ const faq: QA[] = [
   },
   {
     q: "Repair करवाने के लिए appointment लेनी पड़ती है?",
-    a: "नहीं। दुकान के खुले समय में — रोज़ सुबह 10 से रात 10 बजे तक — कभी भी " +
-       "phone लेकर आ सकते हैं। दिक़्क़त देखकर वहीं बता दिया जाता है।",
+    a: "अपॉइंटमेंट की ज़रूरत नहीं है। सुबह 10 से रात 10 बजे तक आ सकते हैं। हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है।",
   },
 ];
 
@@ -54,18 +55,15 @@ export default function Repairing() {
       <section className="sec">
         <MotionHeading as="h1" style={{ fontSize: "clamp(1.4rem,4vw,2rem)", fontWeight: 800,
                      letterSpacing: "-.03em", margin: "0 0 10px" }}>
-          Mobile Repairing Services — भरोसेमंद और expert technical solutions ❤️
+          जवाहर कॉलोनी, फ़रीदाबाद में मोबाइल रिपेयर
         </MotionHeading>
         <TableOfContents items={toc} />
 
         <div className="prose">
           <p>
-            जब आपका phone अचानक ख़राब हो जाता है, तो सिर्फ़ repairing नहीं, बल्कि एक
-            honest और reliable tech support की ज़रूरत होती है।
-          </p>
-          <p>
-            {shop.name} की दुकान पर आपको phone repairing के लिए हमेशा एक transparent
-            और professional service मिलती है।
+            स्क्रीन टूटी है, फ़ोन चार्ज नहीं हो रहा या कॉल पर आवाज़ नहीं आ रही है?
+            {shop.address.road} पर {shop.name} की दुकान में फ़ोन दिखा सकते हैं।
+            पहले WhatsApp पर मॉडल और दिक़्क़त लिख दें। पासवर्ड, OTP और निजी फ़ोटो न भेजें।
           </p>
         </div>
       </section>
@@ -117,34 +115,23 @@ export default function Repairing() {
             </li>
           </ul>
 
-          <MotionHeading as="h2" id="approach">हमारा Repairing Approach — 100% Transparency</MotionHeading>
+          <MotionHeading as="h2" id="approach">खर्च और वारंटी कैसे तय होंगी?</MotionHeading>
           <p>
-            हम कभी भी आपको hidden charges या ग़ैर-ज़रूरी repairs के बारे में mislead
-            नहीं करते:
+            फ़ोन की जाँच के बाद खर्च और समय का अनुमान बताया जाता है। आपकी सहमति के बाद ही काम शुरू होता है।
+            फ़ोन देने से पहले जाँच का कोई शुल्क है या नहीं, कौन-सा पार्ट लगेगा और उस पर क्या वारंटी मिलेगी, यह पूछ लें।
           </p>
           <p>
-            Repairing शुरू होने से पहले आपको exact issue, estimated cost और लगने वाले
-            समय की पूरी जानकारी दी जाती है।
+            ब्रांड की वारंटी में आने वाले काम के लिए उसके अधिकृत सर्विस सेंटर से संपर्क करें।
+            <Link href="/after-sales-support"> वारंटी सहायता की जानकारी देखें।</Link>
           </p>
-          <p>
-            आपकी permission के बाद ही काम शुरू होता है, ताकि आपको हमेशा complete
-            peace of mind मिले।
-          </p>
-          <p>
-            ⚠️ ध्यान दीजिए — अगर आपका device अभी <strong>brand warranty के अंदर</strong> है,
-            तो उसका warranty वाला काम brand के authorized service centre पर ही होता है।
-            वहाँ पहुँचने और बात बनवाने में हम आपकी मदद कर देंगे।
-          </p>
-
-          <MotionHeading as="h2" id="aaiye">अपने phone को लेकर सीधे दुकान पर आइए</MotionHeading>
-          <p>
-            अगर आपके smartphone में किसी भी तरह का hardware या software issue है, तो
-            ज़्यादा सोचने के बजाय सीधे {shop.address.road} वाली हमारी दुकान पर ले आइए।
-          </p>
-          <p>
-            हमारी team आपके phone को पूरी care के साथ ठीक करने के लिए हमेशा ready है!
-          </p>
-
+          <MotionHeading as="h2" id="privacy">फ़ोन देने से पहले अपना डेटा सुरक्षित रखें</MotionHeading>
+          <ul>
+            <li>अगर फ़ोन चलता है तो फ़ोटो, कॉन्टैक्ट और चैट का बैकअप लेकर उसे जाँच लें।</li>
+            <li>अपना SIM और मेमोरी कार्ड निकाल लें। फ़ोन में उपलब्ध हो तो Repair या Maintenance Mode इस्तेमाल करें।</li>
+            <li>सॉफ़्टवेयर रीसेट से पहले पूछ लें कि कौन-सा डेटा मिट सकता है। अपना UPI PIN या OTP किसी को न दें।</li>
+          </ul>
+          <MotionHeading as="h2" id="aaiye">दुकान पर कब आएँ?</MotionHeading>
+          <p>सुबह 10 से रात 10 बजे तक। हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है।</p>
           <div className="btns" style={{ marginTop: 18 }}>
             <a className="btn btn-w" href={ask("repairing")} target="_blank" rel="noopener">
               <IconWhatsApp /> Repairing के बारे में पूछिए
@@ -152,6 +139,7 @@ export default function Repairing() {
             <a className="btn btn-d" href={shop.phone.tel}>
               <IconPhone /> {shop.phone.display}
             </a>
+            <Link className="btn btn-o" href="/visit">रास्ता और समय देखिए</Link>
           </div>
         </div>
       </section>

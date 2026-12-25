@@ -34,9 +34,11 @@ export async function transactPrivate<T, R>(path: string, initial: () => T, upda
   throw new Error('एक साथ कई requests हैं। उसी number से फिर कोशिश कीजिए।');
 }
 export const LEDGER_PATH = 'spin/ledger-v2.json';
-export async function saveSpin(phone: string, coupon: SpinCoupon) {
+export async function saveSpin(phone: string, coupon: SpinCoupon, noticeVersion: string) {
   return transactPrivate(LEDGER_PATH, emptyLedger, state => {
     const { entry, changed } = addEntry(state, phone, coupon, spinSecret());
+    // Record consent with the original creation time, never backfill older entries.
+    if (changed) entry.noticeVersion = noticeVersion;
     return { value: entry.coupon, changed };
   });
 }

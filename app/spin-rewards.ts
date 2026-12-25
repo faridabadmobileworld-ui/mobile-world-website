@@ -1,6 +1,7 @@
 export const SPIN_CAMPAIGN = "mw-diwali-2026-v2";
 export const LEGACY_SPIN_CAMPAIGN = "mw-diwali-2026-v1";
 export const SPIN_STORAGE_KEY = "mw-diwali-2026-reward";
+export const SPIN_NOTICE_VERSION = "spin-terms-privacy-v1";
 
 // Display data only. Reward selection stays in the server-only crypto module.
 export const spinRewards = [
@@ -11,6 +12,13 @@ export const spinRewards = [
   { id: "neckband", label: "Neckband", wheel: "Neckband", sub: "GIFT", colour: "#65172b", ink: "#fff5dc", kind: "gift" },
   { id: "buds", label: "Earbuds", wheel: "Earbuds", sub: "GIFT", colour: "#e9bc76", ink: "#531326", kind: "gift" },
 ] as const;
+
+// Public disclosure for new draws. The wheel test checks all 10,000 server
+// outcomes against these percentages without changing any issued reward.
+export const spinChancePercent = {
+  "discount-100": 98, "discount-200": 0.4, "discount-500": 0.2,
+  "discount-1000": 0.1, neckband: 1, buds: 0.3,
+} as const satisfies Record<typeof spinRewards[number]["id"], number>;
 
 // Previously issued signed coupons retain their original label and validity.
 // These rewards are never issued or advertised in the current promotion.

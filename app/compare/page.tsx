@@ -42,12 +42,17 @@ export default async function Compare({searchParams}:{searchParams:Promise<Recor
     return {id:s.id,name:sectionNames[s.id] ?? s.title,rows};
   }).filter(s => s.rows.length);
   const url = comparisonHref(choices,different);
+  const ready = columns.length >= 2 && !invalid;
+  const picker = <ComparePicker key={url} items={items} initial={choices} different={different}/>;
   return <div className="wrap ec-page cm-page">
     <nav className="ec-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/products">Products</Link> / Compare</nav>
     <MotionHeading as="h1">Phones की तुलना</MotionHeading>
-    <p>दो या तीन models चुनिए। एक ही phone के अलग memory options भी साथ देख सकते हैं।</p>
+    {!ready && <p>दो या तीन models चुनिए। एक ही phone के अलग memory options भी साथ देख सकते हैं।</p>}
     {invalid && <p className="ec-error" role="status">पुराने link का एक विकल्प बदल गया है। नीचे मौजूदा options चुनिए।</p>}
-    <ComparePicker key={url} items={items} initial={choices} different={different}/>
+    {ready ? <details className="cm-edit" key={url}>
+      <summary>{columns.length} मॉडल चुने हैं <span>मॉडल या वेरिएंट बदलें</span></summary>
+      {picker}
+    </details> : picker}
     {columns.length >= 2 && <section aria-labelledby="compare-specs"><header className="cm-tools"><h2 id="compare-specs">Specifications साथ में</h2>
       <Link href={comparisonHref(choices,!different)} scroll={false} className="ec-button ec-secondary">{different ? 'सभी ख़ूबियाँ देखिए' : 'सिर्फ़ अंतर देखिए'}</Link>
       <ShareChoice href={url} name="Mobile World · Phone comparison"/></header>

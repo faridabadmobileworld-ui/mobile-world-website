@@ -13,19 +13,19 @@ export function FestivalHighlights({ settings = defaultCampaigns() }: { settings
     <div className="festival-grid">
       {diwali && <article className="festival-card festival-travel">
         <div className="wedding-prizes-art" aria-hidden="true" />
-        <div className="festival-copy"><p className="shopping-overline">DIWALI OFFER</p><h3>विजेताओं की घोषणा बहुत जल्द होगी।</h3><p>इस Diwali Offer के उपहारों में couples के लिए helicopter यात्रा, Fridge, Washing Machine, TV और Oven शामिल थे।</p><a className="mw-text-link" href="#diwali-winners">विजेताओं की ख़बर के लिए हमसे जुड़िए <IconArrow /></a></div>
+        <div className="festival-copy"><p className="shopping-overline">DIWALI OFFER</p><h3>Diwali Offer की जानकारी</h3><p>इस Diwali Offer के उपहारों में couples के लिए helicopter यात्रा, Fridge, Washing Machine, TV और Oven शामिल थे।</p><a className="mw-text-link" href={slideEnquiry("Diwali Offer के नियम, नतीजे और उपहार लेने की प्रक्रिया")} target="_blank" rel="noopener noreferrer">नियम और नतीजे पूछिए <IconArrow /></a></div>
       </article>}
       {gifts && <article className="festival-card">
         <div className="festival-image"><Image src="/images/mw-festival-gifts-2026.webp" alt="Trolley bag, cycle, soundbar और smartwatch का festival gift display" fill sizes="(max-width:767px) 160vw, 850px" /></div>
         <div className="festival-copy"><p className="shopping-overline">GIFTS और ACCESSORY OFFERS</p><h3>आपकी ख़रीदारी, आपकी ख़ुशी।</h3><p>Gifts, Apple/Samsung charger offers और दूसरे festival benefits की current eligibility हमारी team से समझिए।</p><a className="mw-text-link" href={slideEnquiry("मेरे चुने हुए product पर festival gifts और accessory offers की eligibility")} target="_blank" rel="noopener noreferrer">मेरे product पर क्या लागू है? <IconArrow /></a></div>
       </article>}
     </div>
-    {diwali && settings.items.diwali.note && <p className="festival-terms">{settings.items.diwali.note}</p>}{gifts && settings.items.gifts.note && <p className="festival-terms">{settings.items.gifts.note}</p>}
+    {gifts && settings.items.gifts.note && <p className="festival-terms">{settings.items.gifts.note}</p>}
     <p className="festival-terms">Campaign visuals सांकेतिक हैं। Gifts, participation, dates और stock की पुष्टि दुकान से कीजिए।</p>
   </section>;
 }
 
-export function DiwaliWinners() {
+export function DiwaliWinners({ note }: { note: string }) {
   const links = [
     { name: "Instagram", href: shop.social.instagram, Icon: IconInstagram },
     { name: "YouTube", href: shop.social.youtube, Icon: IconYouTube },
@@ -36,8 +36,11 @@ export function DiwaliWinners() {
     <section id="diwali-winners" className="campaign-social" aria-labelledby="winners-title">
       <Image className="wedding-social-art" src="/wedding-season/mandap-4k.webp" alt="" fill sizes="(min-width:1440px) 1440px, 100vw" />
       <div className="wedding-winners-copy">
-        <h2 id="winners-title">Diwali Offer के विजेताओं की घोषणा बहुत जल्द होगी।</h2>
-        <p>विजेताओं की ख़बर और Wedding Season के नए offers पाने के लिए हमारे official social media channels को follow करें।</p>
+        <h2 id="winners-title">Diwali Offer के नतीजे</h2>
+        <p>{note || "अपने कूपन की जानकारी और नतीजे जानने के लिए दुकान से संपर्क करें।"}</p>
+        <a className="btn btn-w" href={slideEnquiry("Diwali Offer के नतीजे और उपहार लेने की प्रक्रिया")} target="_blank" rel="noopener noreferrer">
+          <IconWhatsApp /> WhatsApp पर पूछिए
+        </a>
       </div>
       <nav className="campaign-social-links" aria-label="Mobile World के official social channels">
         {links.map(({ name, href, Icon }) => (

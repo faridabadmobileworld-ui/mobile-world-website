@@ -17,11 +17,11 @@ import { CurrentOffers } from "./CurrentOffers";
 /* Home page ka saara content ab `components/HomeBody.tsx` mein hai, taaki
    `/showcase` bhi bilkul wahi content dikha sake — do jagah likhe bina. */
 
-const homeTitle = 'Mobile World Faridabad · Mobiles और Home Appliances';
+const homeTitle = 'Mobile World Faridabad | मोबाइल और इलेक्ट्रॉनिक्स, जवाहर कॉलोनी';
 export const metadata = {
   ...withSocialMetadata({
     title: homeTitle,
-    description: 'Jawahar Colony, NIT Faridabad में Redmi Note 14 Pro+ 5G, Redmi Note 14 5G और Redmi Note 14 SE 5G देखिए। Mobile World पर phones, laptops और home appliances की जानकारी पाइए।',
+    description: 'गुरुद्वारा रोड, जवाहर कॉलोनी, NIT फ़रीदाबाद में मोबाइल, लैपटॉप और होम अप्लायंसेज़ देखिए। मॉडल की उपलब्धता, EMI या exchange के लिए दुकान से बात कीजिए।',
     alternates: { canonical: '/' },
   }),
   title: { absolute: homeTitle },
@@ -39,11 +39,11 @@ export default async function Home() {
       <FeaturedRedmi />
       <ShoppingHero hiddenCampaigns={live("gifts") ? [] : ["gifts"]} />
       <div className="wrap shopping-home">
-        <DiwaliWinners />
+        {live("diwali") && <DiwaliWinners note={campaigns.items.diwali.note} />}
         <ShoppingCategories />
         <HomeBody current="/" section="discovery" />
         <CurrentOffers settings={campaigns} />
-        <SpinWheel enabled={live("spin")} note={campaigns.items.spin.note} />
+        <SpinWheel campaign={campaigns.items.spin} />
       </div>
       <HomeProductVideo />
       <div className="wrap shopping-home">

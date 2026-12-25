@@ -77,3 +77,17 @@ test('Owner setup is single-use; password login controls private records', async
   const snapshot = await admin.adminSnapshot(); assert.equal(snapshot.state, 'ready'); assert.equal(snapshot.entries[0].phone, phone); assert.ok(snapshot.entries[0].redeemedAt);
   await admin.adminLogout();
 });
+
+test('Consent version is recorded with a new entry and never backfilled on retries', async () => {
+  const priorWrites = writes;
+  await store.saveSpin(phone, coupon, 'later-version');
+  assert.equal(writes, priorWrites);
+  assert.equal(Object.values((await store.getLedger()).entries)[0].noticeVersion, undefined);
+  const newPhone = '9999900012';
+  const newCoupon = core.createSpinCoupon(newPhone, secret);
+  await store.saveSpin(newPhone, newCoupon, 'test-dated-notice');
+  await store.saveSpin(newPhone, newCoupon, 'later-version');
+  const entry = Object.values((await store.getLedger()).entries).find(e => e.coupon.code === newCoupon.code);
+  assert.equal(entry.noticeVersion, 'test-dated-notice');
+  assert.equal(writes, priorWrites + 1);
+});

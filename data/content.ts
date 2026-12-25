@@ -453,6 +453,8 @@ export type Post = {
   date: string;
   dateISO: string;
   updatedISO?: string;
+  /** A later campaign can have its own note, but cannot renew historical terms. */
+  launchArchive?: { model: string; notice: string };
   /**
    * Post कब से दिखनी चाहिए (ISO, +05:30 के साथ)।
    *
@@ -521,8 +523,8 @@ export type PostGroup = {
 };
 
 const GROUPS: ReadonlyArray<Omit<PostGroup, "posts">> = [
-  { id: "tech-updates", name: "नई ख़बरें — Tech Updates",
-    note: "बाज़ार में क्या नया आ रहा है, और दुकान पर कब मिलेगा।",
+  { id: "tech-updates", name: "फ़ोन और उनके launch — Tech Updates",
+    note: "हर लेख के साथ प्रकाशन की तारीख़ दी गई है। पुराने launch के दाम और offers आज बदल सकते हैं।",
     kickers: ["Tech Update"] },
   { id: "buying-guides", name: "ख़रीदने से पहले — Buying Guides",
     note: "कौन सा model आपके काम का रहेगा — बिना उलझाए, सीधी बात।",
@@ -620,19 +622,19 @@ export const posts: Post[] = [
     dateISO: "2026-09-07",
     // 7 Sep 2026, सुबह 10 बजे से दिखेगी। उससे पहले पूरी site पर कहीं नहीं।
     publishAt: "2026-09-07T10:00:00+05:30",
-    title: "7900mAh बैटरी और Snapdragon की Power के साथ बाज़ार में तहलका मचाने आ रहा है Xiaomi का New Redmi 17 5G!",
+    updatedISO: "2026-12-25",
+    launchArchive: { model: "Redmi 17 5G", notice: "कीमतें और pre-booking का विवरण September 2026 के launch के समय के हैं।" },
+    title: "Redmi 17 5G की खूबियाँ और launch की कीमतें · September 2026",
     excerpt:
-      "Redmi 17 5G के colors, storage variants और दाम एक जगह। 7,900mAh battery, " +
-      "Snapdragon 4 Gen 5, 50MP camera — Jawahar Colony पर pre-booking खुली है।",
+      "Redmi 17 5G की 7,900mAh battery, Snapdragon 4 Gen 5, 50MP camera और RAM विकल्प जानिए। कीमतें September 2026 के पुराने लेख की हैं।",
     image: "/images/mw-studio-xiaomi-redmi-17.webp",
     imageW: 837,
     imageH: 630,
     imageFit: "contain",
     alt: "Redmi 17 5G के तीनों रंग — Eternal Orange, Endless Blue और Absolute Black",
     body: `
-<p>अगर आप एक ऐसे 5G phone की तलाश में हैं जिसमें battery को बार-बार charge करने का झंझट ही हमेशा के लिए ख़त्म हो जाए, तो आपका इंतज़ार अब पूरा होने वाला है।</p>
-<p>Xiaomi ने India में अपना बिलकुल नया <strong>Redmi 17 5G</strong> officially launch कर दिया है — कंपनी ने 16 को सीधा बाय-बाय कहकर 17 पर छलांग मार दी! इस शानदार phone की official sale <strong>10 September 2026</strong> से start होने जा रही है। Faridabad के Jawahar Colony वाले showroom — <strong>MOBILE WORLD</strong> — पर इसकी pre-bookings भी अभी से open कर दी गई हैं।</p>
-<p>आइए, बिलकुल तसल्ली और आसान भाषा में जानते हैं कि इस नए phone में ऐसा क्या ख़ास है।</p>
+<p>7 September 2026 को इस लेख में <strong>Redmi 17 5G</strong> की pre-booking की जानकारी दी गई थी। उस समय भारत में sale की घोषित तारीख़ <strong>10 September 2026</strong> थी।</p>
+<p>इस model में 7,900mAh battery, 120Hz तक का display और 50MP camera मिलता है। नीचे launch के समय बताई गई खूबियाँ और कीमतें पढ़िए।</p>
 
 <div class="specs">
 <div class="spec"><span class="spec-k">Battery</span><b class="spec-v">7,900<em>mAh</em></b></div>
@@ -645,44 +647,44 @@ export const posts: Post[] = [
 
 <h2 id="battery"><span class="hn">01</span>Battery और Charging</h2>
 <ul>
-<li><strong>7,900mAh का असली monster:</strong> भाई साहब, इस phone का सबसे बड़ा USP इसकी massive <strong>7,900mAh</strong> battery है। normal इस्तेमाल पर यह आराम से ढाई दिन तक बिना हिले-डुले चलती है।</li>
-<li><strong>Non-stop entertainment:</strong> एक बार full charge कीजिए, और <strong>146 घंटे</strong> तक लगातार music बजाइए या <strong>20+ घंटे</strong> तक video binge-watch करते रहिए।</li>
-<li><strong>45W Turbo Charging:</strong> डिब्बे के अंदर ही 45W का fast charger मिलेगा, जो इस बड़े पेट वाले phone को मात्र <strong>96 मिनट</strong> में 100% कर देगा।</li>
-<li><strong>Powerbank जैसी ताक़त:</strong> इसमें <strong>22.5W wired reverse-charging</strong> का मज़ा भी है। यानी ज़रूरत पड़ने पर आप इससे अपने earbuds या दोस्त का दूसरा phone भी charge कर सकते हैं!</li>
+<li><strong>7,900mAh battery</strong> के लिए launch के समय सामान्य इस्तेमाल में ढाई दिन तक का अनुमान बताया गया था।</li>
+<li>Music के लिए <strong>146 घंटे</strong> तक और video के लिए <strong>20+ घंटे</strong> का ज़िक्र था। असली backup screen की brightness, network और इस्तेमाल पर निर्भर करेगा।</li>
+<li><strong>45W Turbo Charging</strong> के साथ 100% charge के लिए <strong>96 मिनट</strong> का अनुमान था। समय charger, तापमान और इस्तेमाल के अनुसार बदल सकता है। Box में मिलने वाले charger की पुष्टि खरीद से पहले कीजिए।</li>
+<li><strong>22.5W तक wired reverse charging</strong> से आप सही cable लगाकर compatible earbuds या दूसरा phone charge कर सकते हैं।</li>
 </ul>
 
 <h2 id="display"><span class="hn">02</span>Display और Screen Quality</h2>
 <ul>
-<li><strong>6.9 इंच की cinema screen:</strong> movies देखने या gaming का कीड़ा है, तो इसकी <strong>17.53cm (6.9 इंच)</strong> की बड़ी HD clarity display आपका दिल जीत लेगी।</li>
-<li><strong>120Hz की चिकनाई:</strong> इसमें <strong>120Hz तक AdaptiveSync</strong> refresh rate है — scroll करते वक़्त मक्खन जैसा मज़ा आएगा।</li>
-<li><strong>मज़बूत शीशा:</strong> screen की सुरक्षा के लिए <strong>Corning Gorilla Glass 7i</strong> लगा है, ताकि ग़लती से हाथ से गिरे तो दिल की धड़कन बोरिंग तरीक़े से तेज़ न हो!</li>
+<li><strong>17.53cm (6.9 इंच)</strong> के HD+ display पर video देखने और पढ़ने के लिए बड़ी screen मिलती है।</li>
+<li><strong>120Hz तक AdaptiveSync</strong> के साथ refresh rate इस्तेमाल के अनुसार बदल सकता है।</li>
+<li>Screen पर <strong>Corning Gorilla Glass 7i</strong> है। गिरने पर फिर भी शीशा टूट सकता है।</li>
 </ul>
 
 <h2 id="performance"><span class="hn">03</span>Performance और Processor</h2>
 <ul>
-<li><strong>Snapdragon की ताक़त:</strong> इस phone के अंदर <strong>Snapdragon 4 Gen 5 Mobile Platform</strong> है — 4nm का octa-core processor, 2.4GHz तक।</li>
-<li><strong>Lag-free life:</strong> background में 10 app खुली हों या heavy gaming चल रही हो — यह बिना अटके भागता रहेगा।</li>
-<li><strong>RAM और Storage:</strong> यह <strong>6GB और 8GB RAM</strong> में मिलता है। साथ में <strong>Memory Extension</strong> का support है, जिसके ज़रिए इसे <strong>16GB RAM तक</strong> खींचा जा सकता है!</li>
+<li>इसमें <strong>Snapdragon 4 Gen 5</strong> है। यह 4nm का octa-core processor है जिसकी speed 2.4GHz तक है।</li>
+<li>एक साथ 10 apps चलाने या gaming का अनुभव settings और apps के हिसाब से बदल सकता है।</li>
+<li><strong>6GB और 8GB RAM</strong> के विकल्प हैं। Launch के समय बताई गई <strong>16GB तक</strong> की क्षमता में Memory Extension शामिल है। यह सुविधा phone के storage का एक हिस्सा इस्तेमाल करती है।</li>
 </ul>
 
 <h2 id="camera"><span class="hn">04</span>Camera और Style</h2>
 <ul>
-<li><strong>50MP AI Dual Camera:</strong> पीछे तगड़ा 50MP main camera है, जो दिन हो या रात (Night Mode के साथ) — crisp और vibrant photos खींचता है। Selfie के लिए <strong>8MP</strong> का front camera है।</li>
-<li><strong>Dynamic RGB Light</strong> (सबकी नज़रें इसी पर!): इसकी सबसे cool चीज़ है इसका नया <strong>RGB ring-light camera module</strong>। यह <strong>8 अलग-अलग रंगों</strong> में चमकता है — notification और gaming के वक़्त अलग ही vibe देता है।</li>
+<li>पीछे <strong>50MP main camera</strong> और सामने <strong>8MP selfie camera</strong> है। कम रोशनी में Night Mode आज़मा सकते हैं।</li>
+<li>Launch में <strong>RGB ring light</strong> के 8 रंगों का ज़िक्र था। Notifications और gaming के लिए इस light की settings देखिए।</li>
 </ul>
 
 <h2 id="sound"><span class="hn">05</span>Durability और Sound</h2>
 <ul>
-<li><strong>300% Volume Boost:</strong> सड़क पर कितना भी शोर हो, इसके dual stereo speakers की आवाज़ इतनी तेज़ और साफ़ है कि call कभी miss नहीं होगी।</li>
-<li><strong>IP64 rating:</strong> अचानक हल्की बारिश आ जाए या पानी के छींटे पड़ जाएँ — डरने की ज़रूरत नहीं। यह dust और water splash proof है।</li>
+<li><strong>300% Volume Boost</strong> का ज़िक्र launch के समय किया गया था। तेज़ शोर में आवाज़ कितनी सुनाई देगी, यह आसपास के माहौल पर निर्भर करता है।</li>
+<li><strong>IP64 rating</strong> धूल और पानी के छींटों से सीमित सुरक्षा देती है। Phone को पानी में न डुबोएँ।</li>
 </ul>
 
-<h2 id="colours"><span class="hn">06</span>Colours, Storage और Price</h2>
-<p>भाई, phone लेने से पहले रंग और storage का हिसाब एकदम साफ़ होना चाहिए। Xiaomi ने इसे इन options में उतारा है:</p>
+<h2 id="colours"><span class="hn">06</span>Colours, storage और launch के समय की कीमतें</h2>
+<p>Xiaomi ने इस model में तीन रंग और दो RAM विकल्प दिए थे।</p>
 
 <figure class="rvid">
 <span><img src="/images/mw-studio-xiaomi-redmi-17.webp" alt="Redmi 17 5G के तीनों रंग — Eternal Orange, Endless Blue और Absolute Black" width="837" height="630" loading="lazy" decoding="async" /></span>
-<figcaption>तीनों रंग एक साथ — Eternal Orange, Endless Blue और Absolute Black। दुकान पर तीनों सामने रखकर देखिए, असली रोशनी में और भी अच्छे लगते हैं।</figcaption>
+<figcaption>तीनों रंग एक साथ — Eternal Orange, Endless Blue और Absolute Black।</figcaption>
 </figure>
 
 <h3>तीन रंग</h3>
@@ -692,25 +694,25 @@ export const posts: Post[] = [
 <div class="sw"><span class="sw-d" style="--a:#4A4A52;--b:#111114"></span><b>Absolute Black</b></div>
 </div>
 
-<h3>Storage और Price</h3>
-<div class="tiers">
+<h3>Storage और 7 September 2026 के लेख में दर्ज कीमतें</h3>
+<p>ये उस समय की कीमतें थीं। आज की खरीद के लिए दुकान से नया दाम पूछिए।</p>
+<div class="tiers" data-nosnippet>
 <div class="tier">
-<span class="tier-k">Variant 1</span>
+<span class="tier-k">7 Sep 2026 · Variant 1</span>
 <b class="tier-s">6 GB <i>RAM</i> <s>+</s> 128 GB <i>Storage</i></b>
 <span class="tier-p">₹23,999</span>
 </div>
 <div class="tier">
-<span class="tier-k">Variant 2</span>
+<span class="tier-k">7 Sep 2026 · Variant 2</span>
 <b class="tier-s">8 GB <i>RAM</i> <s>+</s> 128 GB <i>Storage</i></b>
 <span class="tier-p">₹26,999</span>
 </div>
 </div>
 <p>कौन सा variant आपके लिए सही रहेगा — 6 GB या 8 GB — यह दुकान पर बैठकर आराम से तय कर लीजिए।</p>
 
-<h2 id="pre-booking"><span class="hn">07</span>Pre-booking क्यों ज़रूरी है?</h2>
-<p>भाई, 10 September को जब sale खुलेगी तो शुरू में stock सीमित ही आता है। बाद में पसंद का रंग (ख़ासकर Orange वाला) मिलना मुश्किल हो जाता है।</p>
-<p>Online के चक्करों और बोरिंग confusion से बचना है, तो सीधा दुकान पर आ जाइए। नीचे WhatsApp वाले बटन से message भी कर सकते हैं — जवाब सीधे counter से आएगा।</p>
-<p>किश्तों पर लेना हो तो <a href="/finance">Finance</a> भी available है। पुराना phone देना हो तो हम <a href="/posts/phone-exchange-guide">exchange</a> भी लेते हैं — साथ में बस इतना ले आइए:</p>
+<h2 id="pre-booking"><span class="hn">07</span>पुरानी pre-booking और आज की उपलब्धता</h2>
+<p>September 2026 की pre-booking का ज़िक्र उस समय के launch से जुड़ा था। अपने पसंदीदा colour और RAM की आज की उपलब्धता और दाम के लिए नीचे WhatsApp पर पूछिए।</p>
+<p>किश्तों पर लेना हो तो <a href="/finance">Finance की शर्तें</a> समझिए। पुराना phone देना हो तो <a href="/posts/phone-exchange-guide">exchange की प्रक्रिया</a> पढ़िए और ये चीज़ें साथ लाइए।</p>
 <ul>
 <li><strong>पुराना phone</strong> — उसका charger और डिब्बे का बाक़ी सामान साथ हो तो और अच्छा।</li>
 <li><strong>Bill या original डिब्बा</strong> — दोनों में से जो भी हो।</li>
@@ -718,21 +720,20 @@ export const posts: Post[] = [
 </ul>
 
 <h2 id="dukaan-se"><span class="hn">08</span>दुकान से लेने पर क्या फ़र्क़ पड़ता है</h2>
-<p>Phone हाथ में feel करके देखिए — size, वज़न, colours। Box आपके सामने खुलता है, GST bill मिलता है, और नया phone चालू करके — यहाँ तक कि आप चाहें तो आपका पुराना सारा data नए device में डालकर ही आप घर जाते हैं।</p>
+<p>अगर demo उपलब्ध है, तो phone का size, वज़न और रंग देखकर चुनिए। नए phone का GST bill सँभालकर रखिए। Data transfer के लिए पहले backup ले लें। कौन-सी files और apps transfer होंगी, यह दोनों phones पर निर्भर करता है।</p>
 <p>बाद में कुछ समझना हो या कोई दिक़्क़त आए, तो आमने-सामने कभी भी मिल सकते हैं, या call और message पर बात कर सकते हैं — ज़्यादा जानकारी के लिए <a href="/after-sales-support">After Sales Support</a> या <a href="/after-sales-support#warranty">warranty</a> वाला हिस्सा भी पढ़ सकते हैं।</p>
-<p>Mobile World 2016 से Jawahar Colony में है, और परिवार का यह काम 1973 से चला आ रहा है।</p>
-<p><strong>दुकान का पूरा पता, timing और सारे buttons ठीक नीचे दिए हैं</strong> — एक ही click में WhatsApp कीजिए, call कीजिए, या Google Maps पर रास्ता खोल लीजिए।</p>
-<p>और हाँ — <strong>नए offers, भारी discounts और gifts की ख़बर सबसे पहले वहीं मिलती है</strong>, इसलिए हमें <strong>YouTube</strong>, <strong>Instagram</strong>, <strong>Facebook</strong> और <strong>Google</strong> — चारों जगह follow करना मत भूलिएगा। सबके buttons नीचे लगे हैं।</p>`,
+<p>हमारे परिवार का कारोबार 1973 में शुरू हुआ। 2016 में हमने Mobile World की शुरुआत की।</p>
+<p><a href="/phones/redmi-17-5g">Redmi 17 5G की पूरी specifications देखिए</a> या <a href="/visit">दुकान का रास्ता और समय जानिए</a>।</p>`,
   },
   {
     slug: "phone-exchange-guide",
     kicker: "Buying Guide",
     date: "1 September 2026",
     dateISO: "2026-09-01",
-    updatedISO: "2026-10-26",
-    title: "Faridabad में पुराना phone exchange: value, documents और data की तैयारी",
+    updatedISO: "2026-12-25",
+    title: "Faridabad में पुराना phone exchange कैसे करें? कीमत, EMI और दस्तावेज़",
     excerpt:
-      "Jawahar Colony, Faridabad में phone exchange कैसे होता है? Mobile World पर value की जाँच, ज़रूरी documents और पुराने phone का data सुरक्षित रखने की तैयारी जानिए।",
+      "Jawahar Colony, Faridabad में phone exchange की value कैसे तय होती है? चल रही EMI, टूटी screen, ज़रूरी documents और data backup के बारे में जानिए।",
     image: "/images/purana-aur-naya-phone-counter-par.webp",
     imageW: 1200,
     imageH: 800,
@@ -750,6 +751,14 @@ export const posts: Post[] = [
 <li><strong>अपना Aadhaar</strong> — पुराना सामान लेते समय पहचान पत्र ज़रूरी होता है।</li>
 <li><strong>Original charger और बाक़ी सामान</strong> — साथ हो तो साथ रखिए, पूरा सामान होने पर हालत बेहतर मानी जाती है।</li>
 </ul>
+<h2 id="active-emi">पुराने phone की EMI अभी चल रही है तो क्या करें?</h2>
+<p><strong>Phone exchange करने से पुराना loan अपने आप बंद नहीं होता।</strong> सबसे पहले अपने bank या finance company से बकाया रकम और transfer की शर्तें पूछिए।</p>
+<ol>
+<li>पता कीजिए कि exchange से पहले पूरा भुगतान, लिखित अनुमति या NOC ज़रूरी है या नहीं। जल्दी loan बंद करने पर कोई charge हो तो उसकी रकम भी पूछिए।</li>
+<li>अगर phone पर finance lock है तो उसे हटाने की प्रक्रिया lender से समझिए। उसकी अनुमति और दुकान से exchange की पुष्टि मिलने तक phone अपने पास रखिए।</li>
+<li>पुराने loan की बकाया रकम, exchange value और नए phone की कीमत अलग-अलग समझिए। पुराने loan के बंद होने की पुष्टि मिलने तक देय किस्तें समय पर भरते रहिए।</li>
+</ol>
+<p>दुकान से शुरुआती जानकारी लेने के लिए model और हालत बताना काफ़ी है। WhatsApp पर Aadhaar, loan statement, OTP या PIN न भेजें। नए phone के लिए <a href="/finance">EMI की जानकारी यहाँ देखें</a>।</p>
 <h2 id="data">पहले data, फिर format</h2>
 <p>दुकान पर data transfer और settings समझने में मदद मिलती है। कौन-सा data transfer हो सकेगा, यह दोनों phones, apps और backup की स्थिति पर निर्भर है। हर app या file के अपने आप transfer होने का वादा नहीं है।</p>
 <ol><li>आने से पहले photos, contacts और ज़रूरी files का backup रखिए। WhatsApp और authenticator apps की transfer/backup settings भी जाँचिए।</li><li>नए phone में ज़रूरी data खुल रहा है, यह अपने सामने देखिए। Password और OTP खुद डालिए; message में मत भेजिए।</li><li>Account sign-out, device lock और reset की प्रक्रिया अपने सामने पूरी कराइए। Data की पुष्टि किए बिना पुराना phone reset मत कीजिए।</li><li>SIM और memory card निकालना न भूलिए; eSIM हो तो transfer की व्यवस्था पहले समझिए।</li></ol>
@@ -860,19 +869,21 @@ export const posts: Post[] = [
     kicker: "Buying Guide",
     date: "20 August 2026",
     dateISO: "2026-08-20",
-    title: "अपने कमरे के लिए सही AC tonnage कैसे चुनें",
+    updatedISO: "2026-12-25",
+    title: "कमरे के लिए AC कितने ton का लें? 12 × 14 फुट का उदाहरण",
     excerpt:
-      "बड़ा AC अपने आप बेहतर नहीं होता। हम counter पर कमरे का हिसाब कैसे लगाते हैं, वही यहाँ लिखा है।",
+      "कमरे की लंबाई और चौड़ाई से square feet निकालें। 1, 1.5 और 2 ton की तुलना करें और जानें कि धूप व छत की ऊँचाई से ज़रूरत कैसे बदलती है।",
     image: productImage("air-conditioners", "/images/split-air-conditioner-indoor-unit-24422a50.webp"),
     imageFit: "contain",
     imageW: 1200,
     imageH: 675,
     alt: "Split और Window AC — category की सांकेतिक तस्वीर",
     body: `
-<p>बड़ा AC अपने आप बेहतर नहीं होता। ज़रूरत से बड़ा AC कमरे को झट से ठंडा करके बंद हो जाता है, फिर थोड़ी देर में दोबारा चालू — इससे बिजली ज़्यादा लगती है और कमरे में नमी बनी रहती है। छोटा AC कभी बंद ही नहीं होता, और उसका compressor जल्दी थक जाता है।</p>
+<p>कमरे की ज़रूरत से बड़ी क्षमता वाला AC जल्दी-जल्दी बंद और चालू हो सकता है, जिससे नमी बनी रह सकती है। कम क्षमता वाले AC को तेज़ गर्मी में कमरा ठंडा करने में ज़्यादा समय लग सकता है।</p>
 <h2 id="ton-ka-matlab">'Ton' का मतलब वज़न नहीं होता</h2>
 <p>AC में ton उसके वज़न का नहीं, उसकी ठंडा करने की ताक़त (cooling capacity) का नाप है। इसलिए tonnage कमरे के हिसाब से चुना जाता है।</p>
 <h2 id="hisaab">कमरे के हिसाब से tonnage</h2>
+<p>लंबाई और चौड़ाई फुट में नापकर गुणा कीजिए। नीचे की तालिका से शुरुआती अंदाज़ा मिलेगा।</p>
 <table class="spectbl">
 <tbody>
 <tr><th>120 square feet तक</th><td>1 ton</td></tr>
@@ -881,7 +892,10 @@ export const posts: Post[] = [
 </tbody>
 </table>
 <h2 id="aur-baatein">सिर्फ़ size से बात नहीं बनती</h2>
-<p>यह हिसाब बदल जाता है अगर कमरा सबसे ऊपर की मंज़िल पर है, दीवार पर सीधी धूप पड़ती है, छत ऊँची है, या कमरे में तीन-चार से ज़्यादा लोग एक साथ बैठते हैं। ऐसे कमरों में एक स्तर ऊपर वाला AC लेना ठीक रहता है।</p>
+<p>सबसे ऊपर की मंज़िल, छत या खिड़की पर सीधी धूप, ऊँची छत और एक साथ कई लोगों के बैठने से ज़रूरत बढ़ सकती है। इन बातों को बताकर cooling load का आकलन कराइए।</p>
+<h2 id="room-example">12 × 14 फुट के कमरे के लिए कितने ton का AC लें?</h2>
+<p>मान लीजिए आपके कमरे की लंबाई 14 फुट और चौड़ाई 12 फुट है। दोनों को गुणा करने पर <strong>14 × 12 = 168 square feet</strong> मिलता है। ऊपर की तालिका के हिसाब से शुरुआत <strong>1.5 ton</strong> से करें।</p>
+<p>अब इसी नाप के दो कमरों की तुलना कीजिए। एक बीच की मंज़िल पर है और दिन में छाया रहती है। दूसरा खुली छत के ठीक नीचे है और उसमें दोपहर की धूप आती है। दूसरे कमरे के लिए क्षमता चुनने से पहले खिड़की का आकार, धूप के घंटे और छत की ऊँचाई भी बताइए। सिर्फ़ नाप देखकर दोनों के लिए एक जैसा AC तय करना मुश्किल है।</p>
 <h2 id="kya-lekar-aaiye">दुकान पर क्या नाप कर लाइए</h2>
 <p>कमरे की लंबाई, चौड़ाई और छत की ऊँचाई नाप कर आइए, और यह भी बता दीजिए कि कौन सी मंज़िल है और मुख्य दीवार किस दिशा में है। हम आपके सामने हिसाब लगाकर बताएँगे, अंदाज़े से नहीं।</p>
 <p>Inverter और normal AC में क्या फ़र्क़ है, यह <a href="/posts/inverter-vs-non-inverter-ac">इस guide</a> में लिखा है।</p>`,

@@ -8,23 +8,30 @@ export function PostDate({date}: {date:string|null}) {
   return date && <time dateTime={date}>{new Date(date).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'})}</time>;
 }
 
-export function Tile({post}: {post: GalleryPost}) {
+export function Tile({post, related=false}: {post: GalleryPost; related?:boolean}) {
   const src=postCover(post);
-  const hasVideo=post.media.some(m=>m.kind==='video');
+  const videos=post.media.filter(m=>m.kind==='video').length;
+  const photos=post.media.length-videos;
   const text=!post.media.length;
-  return <Link prefetch={false} href={'/gallery/'+post.id} className={s.tile} data-text={text}>
-    {src && <Image unoptimized className={s.cover} src={src} alt={post.media[0].alt} fill/>}
-    {!src && !text && <span className={s.emptyVideo}><IconPlay/></span>}
-    <div className={s.badge}>
-      {hasVideo ? <><IconPlay/>Video</> : text ? <><IconPost/>Update</> :
-        <><PhotoIcon/>{post.media.length>1 ? post.media.length+' photos' : 'Photo'}</>}
+  const count = [
+    photos ? photos + (photos===1?' photo':' photos') : '',
+    videos ? videos + (videos===1?' video':' videos') : '',
+  ].filter(Boolean).join(' · ');
+  const Heading=related?'h3':'h2';
+  return <Link prefetch={false} href={'/gallery/'+post.id} className={s.tile}>
+    <div className={s.frame} data-text={text}>
+      {src && <Image unoptimized className={s.cover} src={src} alt={post.media.find(m=>m.src===src || m.poster===src)?.alt || post.title} fill/>}
+      {text && <div className={s.update}><IconPost/><p>{post.caption}</p></div>}
+      {!text && <span className={s.badge}>{videos ? <IconPlay/> : <PhotoIcon/>}{count}</span>}
+      {videos>0 && <span aria-hidden="true" className={s.play}><IconPlay/></span>}
     </div>
     <div className={s.words}>
-      <PostDate date={post.publishedAt}/>
-      <h2>{post.title}</h2>
-      {text && <p>{post.caption}</p>}
+      <div>
+        {(text || post.publishedAt) && <div className={s.meta}>{text && <span>Store update</span>}<PostDate date={post.publishedAt}/></div>}
+        <Heading>{post.title}</Heading>
+      </div>
+      <span className={s.open}><IconArrow size={19}/></span>
     </div>
-    <span className={s.open}><IconArrow size={18}/></span>
   </Link>;
 }
 

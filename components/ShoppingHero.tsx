@@ -13,6 +13,7 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const tabs = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -37,13 +38,24 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
     };
   }, [playing, hovered, index, slides.length]);
 
+  // Keep the active label in the local scroll area without moving the page.
+  useEffect(() => {
+    const row = tabs.current;
+    const item = row?.children.item(index);
+    if (!row || !item) return;
+    const frame = row.getBoundingClientRect(), label = item.getBoundingClientRect();
+    if (label.left < frame.left || label.right > frame.right) {
+      row.scrollBy({ left: (label.left + label.right - frame.left - frame.right) / 2 });
+    }
+  }, [index]);
+
   function choose(next: number) {
     setPlaying(false);
     setIndex((next + slides.length) % slides.length);
   }
 
   return (
-    <section className="campaign-hero" aria-label="Mobile World के Wedding Season offers और products" aria-roledescription="carousel"
+    <section id="store-specials" className="campaign-hero" aria-label="Mobile World के Wedding Season offers और products" aria-roledescription="carousel"
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       onFocusCapture={(event) => {
         if (!(event.target as HTMLElement).closest(".campaign-play")) setPlaying(false);
@@ -67,8 +79,8 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
             aria-label={`${n + 1} / ${slides.length}: ${slide.label}`}
             aria-hidden={index !== n} inert={index !== n}>
             <div className="campaign-art">
-              <Image src={slide.image} alt={slide.alt} fill
-                sizes={slide.theme === "wedding" ? "100vw" : "(max-width:767px) 160vw, 100vw"} loading="lazy" />
+              {index === n && <Image src={slide.image} alt={slide.alt} fill
+                sizes={slide.theme === "wedding" ? "100vw" : "(max-width:767px) 160vw, 100vw"} loading="lazy" />}
             </div>
             {slide.theme === "wedding" ? <>
               <div className="wedding-hero-title">
@@ -99,13 +111,13 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
         ))}
       </div>
       <nav className="wedding-services" aria-label="दुकान पर खरीदारी की सुविधाएँ">
-        <Link href="/terms#delivery"><ShopIcon name="truck" /><span>Local delivery<small>शुल्क और क्षेत्र</small></span></Link>
+        <Link href="/terms#delivery"><ShopIcon name="truck" /><span>सामान भिजवाना<small>व्यवस्था और खर्च</small></span></Link>
         <Link href="/finance"><ShopIcon name="tune" /><span>EMI विकल्प<small>योजना और शर्तें</small></span></Link>
         <Link href="/posts/phone-exchange-guide"><ShopIcon name="phone" /><span>Phone exchange<small>प्रक्रिया समझिए</small></span></Link>
         <Link href="/about"><ShopIcon name="store" /><span>Mobile World<small>2016 से</small></span></Link>
       </nav>
       <div className="campaign-controls wrap">
-        <div className="campaign-tabs" role="group" aria-label="Campaign चुनिए">
+        <div ref={tabs} className="campaign-tabs" role="group" aria-label="Campaign चुनिए">
           {slides.map((slide, n) => (
             <button type="button" key={slide.id} className={index === n ? "is-active" : ""}
               aria-controls={`campaign-slide-${n}`} aria-pressed={index === n}
