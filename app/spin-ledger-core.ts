@@ -21,7 +21,9 @@ export function decryptPhone(value: string, secret: string) {
   cipher.setAuthTag(data.subarray(12, 28));
   return Buffer.concat([cipher.update(data.subarray(28)), cipher.final()]).toString('utf8');
 }
-export function addEntry(state: Ledger, phone: string, coupon: SpinCoupon, secret: string) {
+// Signed coupons from before the ledger existed are recorded only when
+// the authenticated owner completes a redemption, never on a public request.
+function entryForRedemption(state: Ledger, phone: string, coupon: SpinCoupon, secret: string) {
   const id = privateKey(secret, 'phone', phone);
   if (state.entries[id]) return { entry: state.entries[id], changed: false };
   if (Object.keys(state.entries).length >= 10000) throw new Error('Campaign entries अभी पूरी हो गई हैं। दुकान से संपर्क कीजिए।');
@@ -33,13 +35,13 @@ export function redeemEntry(state: Ledger, phone: string, coupon: SpinCoupon, ra
   const sale = { ...raw, bill: raw.bill?.trim(), product: raw.product?.trim() };
   if (!sale.bill || sale.bill.length > 80 || !sale.product || sale.product.length > 120 || !Number.isInteger(sale.line) || sale.line < 1 || sale.line > 999) throw new Error('Bill number, product और सही bill line लिखिए।');
   const legacyGift = coupon.campaign === LEGACY_SPIN_CAMPAIGN && coupon.rewardId === 'neckband';
-  if (!Number.isFinite(sale.amount) || sale.amount < 0 || (!legacyGift && coupon.campaign !== LEGACY_SPIN_CAMPAIGN && sale.amount <= 5000)) throw new Error('इस नए code के लिए product की ख़रीदारी ₹5,000 से अधिक होनी चाहिए।');
+  if (!Number.isFinite(sale.amount) || sale.amount < 0 || (!legacyGift && coupon.campaign !== LEGACY_SPIN_CAMPAIGN && sale.amount <= 5000)) throw new Error('इस code के लिए product की ख़रीदारी ₹5,000 से अधिक होनी चाहिए।');
   if (!['mobile', 'laptop', 'electronics', 'home-appliance', ...(legacyGift ? ['legacy-gift'] : [])].includes(sale.category)) throw new Error('सही product category चुनिए।');
   const id = privateKey(secret, 'phone', phone);
   if (state.entries[id]?.redeemed) throw new Error('इस number का reward पहले ही इस्तेमाल हो चुका है।');
   const productKey = privateKey(secret, 'bill-line', `${sale.bill.toUpperCase().replace(/\s+/g, '')}:${sale.line}`);
   if (state.products[productKey]) throw new Error('इस bill line पर एक code पहले ही लग चुका है।');
-  const { entry } = addEntry(state, phone, coupon, secret);
+  const { entry } = entryForRedemption(state, phone, coupon, secret);
   entry.redeemed = { at: new Date().toISOString(), sale, coupon };
   state.products[productKey] = id;
   return entry;

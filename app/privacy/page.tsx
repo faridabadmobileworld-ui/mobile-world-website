@@ -22,7 +22,7 @@ const toc: TocItem[] = [
   { id: "use", label: "हम आपके data का use कैसे करते हैं?" },
   { id: "security", label: "Data protection और security" },
   { id: "cookies", label: "Cookies और tracking" },
-  { id: "spin-wheel-privacy", label: "Spin Wheel और reward code" },
+  { id: "issued-codes", label: "पहले जारी कूपन का रिकॉर्ड" },
   { id: "third-party", label: "Third-party links" },
   { id: "rights", label: "आपके अधिकार" },
   { id: "retention", label: "जानकारी कब तक रखी जाती है" },
@@ -63,17 +63,12 @@ export default function Privacy() {
         <div className="prose">
           <MotionHeading as="h2" id="collect">1. हम कौन सी information collect करते हैं?</MotionHeading>
           <p>
-            Account बनाए बिना website देख सकते हैं। Spin Wheel खेलने या reward code
-            की जाँच करने पर आपका mobile number हमारे server को भेजा जाता है। इसकी
-            पूरी जानकारी नीचे है। Analytics में search के पहचाने गए shopping terms दर्ज होते हैं; पूरा typed text नहीं।
+            Account बनाए बिना website देख सकते हैं। Analytics में सिर्फ़ पहचाने गए shopping terms दर्ज होते हैं।
           </p>
-          <p>
-            आप Spin Wheel इस्तेमाल करें, दुकान पर ख़रीदारी करें या ख़ुद हमसे संपर्क करें,
-            तो ज़रूरत के अनुसार यह जानकारी इस्तेमाल होती है:
-          </p>
+          <p>दुकान पर खरीदारी या हमसे संपर्क करने पर ज़रूरत के अनुसार हम यह जानकारी इस्तेमाल करते हैं।</p>
           <ul>
             <li>अगर आपने पहले website से कोई request भेजी थी, तो उस record में दी गई contact details सुरक्षित रूप में रखी जाती हैं। उससे जुड़ी सहायता के लिए <Link href="/contact">दुकान से संपर्क कीजिए</Link>।</li>
-            <li><strong>Spin का mobile number और code</strong> — reward तय करने और उसकी जाँच के लिए।</li>
+            <li>पहले जारी कूपन की जाँच के लिए उससे जुड़ा mobile number और code।</li>
             <li>
               <strong>आपका नाम और mobile number</strong> — जब आप WhatsApp पर message
               भेजते हैं या call करते हैं।
@@ -97,7 +92,7 @@ export default function Privacy() {
             <li>Stock है या नहीं, यह बताने के लिए।</li>
             <li>Repairing या सामान लेने के बाद की मदद में आपसे बात करने के लिए।</li>
             <li>GST bill और warranty का record रखने के लिए।</li>
-            <li>एक mobile number का reward स्थिर रखने, code जाँचने और duplicate claim रोकने के लिए।</li>
+            <li>पहले जारी कूपन की जाँच करने और दोबारा इस्तेमाल रोकने के लिए।</li>
           </ul>
 
           <MotionHeading as="h2" id="security">3. Data protection और security</MotionHeading>
@@ -120,12 +115,11 @@ export default function Privacy() {
           <p>Analytics owner login के पीछे है। Browser का Do Not Track और Global Privacy Control माना जाता है। नीचे analytics बंद कर सकते हैं। Owner login के लिए सुरक्षित session cookie इस्तेमाल होती है।</p>
           <AnalyticsPrivacy />
 
-          <span id="tech-challenge-privacy" />
-          <MotionHeading as="h2" id="spin-wheel-privacy">Spin Wheel और reward code</MotionHeading>
-          <p>Spin करने पर आपका mobile number, reward, code और entry की तारीख़ हमारे private store record में save होते हैं। नई entry के साथ आपकी सहमति के समय लागू शर्तों और Privacy notice का version भी दर्ज होता है। पूरा number encrypted रूप में रखा जाता है। इसे केवल owner password से खुलने वाले dashboard में हमारी अधिकृत team देख सकती है। यह data public pages या search engines को नहीं दिया जाता।</p>
-          <p>एक number का reward दोबारा बदलता नहीं है। Code इस्तेमाल होने पर bill number, product, bill line, amount और redemption की तारीख़ दर्ज होती है, ताकि उसी number या product पर दूसरा code न लगाया जा सके। इस form पर OTP, account password या payment नहीं माँगा जाता; code इसी screen पर दिखाई देता है।</p>
-          <p>Browser में campaign और reward की ID, code और mobile number के आख़िरी चार अंक रखे जाते हैं। साझा phone पर यह result दूसरे लोग भी देख सकते हैं। “इस browser से result हटाएँ” से local copy हटती है। दुकान का record अलग रहता है। अपना record देखने या हटाने की request के लिए <Link href="/contact">हमारी team से संपर्क कीजिए</Link>। ज़रूरी transaction records लागू नियमों के अनुसार रखे जा सकते हैं।</p>
-          <p>Private records हमारी hosting service Vercel पर सुरक्षित रखे जाते हैं। Login की सुरक्षा के लिए IP का keyed hash और सीमित समय का attempt count रखा जाता है। Customer numbers इस promotion को चलाने और claim की जाँच के लिए हैं; marketing messages के लिए अलग सहमति ली जाएगी।</p>
+          <MotionHeading as="h2" id="issued-codes">पहले जारी कूपन का रिकॉर्ड</MotionHeading>
+          <p>बंद हो चुकी योजना के निजी रिकॉर्ड में mobile number, code, लाभ, तारीख़ और जहाँ दर्ज है, सहमति के समय लागू notice का version रहता है। पूरा नंबर encrypted रूप में रखा जाता है। रिकॉर्ड हमारी अधिकृत team ही owner login के बाद देख सकती है।</p>
+          <p>कूपन इस्तेमाल करने पर bill number, product, bill line, amount और तारीख़ दर्ज होते हैं ताकि एक ही कूपन या product पर दोबारा लाभ न मिले।</p>
+          <p>पुराने browser में योजना और लाभ की ID, code और नंबर के आख़िरी चार अंक रह सकते हैं। साझा फ़ोन पर किसी और को भी ये दिख सकते हैं। उसी browser में <Link href="/terms#issued-codes">पहले जारी कूपन</Link> खोलकर आप उसकी local copy देख या हटा सकते हैं। इससे दुकान का रिकॉर्ड नहीं हटता।</p>
+          <p>Private records हमारी hosting service Vercel पर रखे जाते हैं। Login सुरक्षा के लिए IP का keyed hash और सीमित समय का attempt count रखा जाता है। Marketing messages के लिए अलग सहमति चाहिए। अपना रिकॉर्ड देखने या हटाने का अनुरोध करने के लिए <Link href="/contact">हमारी team से संपर्क करें</Link>। ज़रूरी transaction records लागू नियमों के अनुसार रखे जा सकते हैं।</p>
 
           <MotionHeading as="h2" id="third-party">5. Third-party links</MotionHeading>
           <p>

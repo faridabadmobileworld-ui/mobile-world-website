@@ -1,4 +1,5 @@
 import { mediaLocation } from './media-rules';
+import { containsPublicPrice } from '../catalog/public-price';
 
 export type GalleryMedia = {kind: 'photo' | 'video'; src: string; alt: string; poster?: string};
 export type GalleryPost = {
@@ -23,6 +24,16 @@ function field(value: unknown, limit: number) {
   return value.trim();
 }
 
+// Gallery text is rendered literally, so even amounts enclosed in angle
+// brackets must be checked. Never alter the original private editor record.
+export function galleryPriceIssue(post: Pick<GalleryInput, 'title'|'caption'|'media'>) {
+  const priced = (value: string) => containsPublicPrice(value.replace(/[<>]/g, ' '));
+  if (priced(post.title)) return 'Publish से पहले title से product की क़ीमत हटाएँ।';
+  if (priced(post.caption)) return 'Publish से पहले caption से product की क़ीमत हटाएँ।';
+  const index = post.media.findIndex(item => priced(item.alt));
+  return index < 0 ? '' : 'Publish से पहले item ' + (index + 1) + ' के विवरण से product की क़ीमत हटाएँ।';
+}
+
 export function validatePost(input: GalleryInput, originalMedia: Set<string>): GalleryInput {
   if (!input || typeof input.id !== 'string' || (input.id && !/^[a-z0-9-]{1,85}$/.test(input.id)) ||
       !Number.isSafeInteger(input.revision) || input.revision < 0 ||
@@ -45,6 +56,10 @@ export function validatePost(input: GalleryInput, originalMedia: Set<string>): G
     if (item.kind === 'video' && item.poster) row.poster = checked(item.poster, 'photo');
     return row;
   });
+  if (input.status === 'published') {
+    const issue = galleryPriceIssue({ title, caption, media });
+    if (issue) throw new GalleryError(issue);
+  }
   return {id: input.id, revision: input.revision, title, caption, media, status: input.status};
 }
 
@@ -64,7 +79,9 @@ export function applyPost(state: GalleryState, input: GalleryInput, id: string, 
   return post;
 }
 export function publishedPosts(state: GalleryState) {
-  return state.posts.filter(p => p.status === 'published').sort((a,b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
+  // Covers older records too, including metadata, search, sitemap and the
+  // public media gate. Hidden posts remain editable on the owner dashboard.
+  return state.posts.filter(p => p.status === 'published' && !galleryPriceIssue(p)).sort((a,b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
 }
 
 export function mediaSources(media: GalleryMedia[]) {

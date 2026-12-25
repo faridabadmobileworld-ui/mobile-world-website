@@ -40,4 +40,4 @@ exchange, EMI (paper finance और card दोनों), Faridabad में d
 - /terms, /privacy: नियम और privacy
 
 ## नोट
-इस website पर कोई tracking, cookie या analytics नहीं चलता।
+Website के इस्तेमाल से जुड़ी जानकारी और privacy के लिए /privacy पढ़ें।

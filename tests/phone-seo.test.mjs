@@ -5,6 +5,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { createElement } from 'react';
 import ts from 'typescript';
 
 // Load the real route, metadata, manifest and server data. No network calls to Sanity or Blob.
@@ -21,6 +22,7 @@ function load(file) {
   modules.set(filename, mod);
   mod.require = id => {
     if (id === 'server-only' || id.endsWith('.css')) return {};
+    if (id === 'next/navigation') return { ...native(id), useRouter: () => ({}), useSearchParams: () => new URLSearchParams() };
     if (id === '@/lib/catalog/sanity') return { publicProducts: async () => [guides[0]] };
     if (id.startsWith('@/')) return load(id.slice(2));
     if (id.startsWith('.')) return load(path.resolve(path.dirname(filename), id));
@@ -65,10 +67,9 @@ test('Editorial and CMS pages describe a WebPage with a matching breadcrumb, nev
       assert.ok(html.includes(shop.phone.whatsapp + '?text='));
       assert.ok(html.includes(shop.phone.tel));
       assert.ok(!html.includes('spec_007'));
-      if (section === 'phones' && slug === 'vivo-v80-5g') {
-        assert.match(html, /Official India price reference/);
-        assert.match(html, /dateTime="2026-11-25"/i);
-      }
+      assert.doesNotMatch(html, /Official India (price )?reference|₹|%E2%82%B9|mp-price-amount|referencePrices/);
+      assert.doesNotMatch(JSON.stringify(metadata), /₹|spec_007|referencePrices/);
+      assert.match(html, /आपकी पसंद/);
       assert.equal(page.breadcrumb['@type'], 'BreadcrumbList');
       assert.deepEqual(page.breadcrumb.itemListElement.map(i => i.item),
         ['/', '/products', '/products/smartphones', href].map(p => shop.siteUrl + p));
@@ -113,4 +114,46 @@ test('Homepage opens a valid three-phone comparison and matching shop enquiries'
     assert.ok(html.includes('href="/phones/' + m.slug + '"'));
     assert.ok(html.includes(shop.phone.whatsapp + '?text=' + encodeURIComponent('नमस्ते Mobile World! मुझे ' + m.name)));
   }
+});
+
+test('Catalogue, comparison, cart summary and Phone Finder render without public amounts', async () => {
+  const { modelListing } = load('lib/commerce/model');
+  const { defaultChoice } = load('lib/commerce/discovery');
+  const { comparisonHref } = load('lib/commerce/comparison');
+  const { ProductExplorer } = load('components/ProductExplorer');
+  const { PhoneFinder } = load('components/PhoneFinder');
+  const { OrderSummary } = load('components/commerce/ShoppingLists');
+  const { items, navCategories } = load('data/content');
+  const listings = guides.map(g => modelListing(g, '/phones/' + g.slug));
+  const choices = listings.slice(0, 2).map(defaultChoice);
+  const params = Object.fromEntries(new URL(comparisonHref(choices), shop.siteUrl).searchParams);
+  const compare = await load('app/compare/page').default({ searchParams: Promise.resolve(params) });
+  const html = [
+    renderToStaticMarkup(createElement(ProductExplorer, { categories: navCategories, items, listings })),
+    renderToStaticMarkup(compare),
+    renderToStaticMarkup(createElement(PhoneFinder)),
+    renderToStaticMarkup(createElement(OrderSummary, { lines: choices.map(choice => ({ ...choice, quantity: 1 })) })),
+  ];
+  assert.match(html[0], /Xiaomi 17T/);
+  assert.match(html[1], /<table>/);
+  assert.match(html[2], /Phone Finder/i);
+  assert.match(html[3], /Shopping summary/);
+  for (const text of [...html, JSON.stringify(listings), JSON.stringify(guides)]) {
+    assert.doesNotMatch(text, /Official India (price )?reference|spec_007|₹|%E2%82%B9|"prices?"|"amount"|referencePrices/i);
+  }
+});
+
+test('New Year greeting follows IST and separates seasonal copy from prices', () => {
+  const { NewYear, showNewYear } = load('components/NewYear');
+  assert.equal(showNewYear(Date.parse('2026-12-24T18:29:59Z')), false);
+  assert.equal(showNewYear(Date.parse('2026-12-24T18:30:00Z')), true);
+  assert.equal(showNewYear(Date.parse('2027-01-07T18:29:59Z')), true);
+  assert.equal(showNewYear(Date.parse('2027-01-07T18:30:00Z')), false);
+  const html = renderToStaticMarkup(createElement(NewYear));
+  assert.match(html,/Happy New Year/);
+  assert.match(html,/919315212131/);
+  assert.doesNotMatch(html,/₹|spin|gamble|discount/i);
+  const offers = renderToStaticMarkup(createElement(load('app/CurrentOffers').CurrentOffers));
+  assert.match(offers, /Specifications/);
+  assert.doesNotMatch(offers,/offer-reference|₹|Official India reference/);
 });

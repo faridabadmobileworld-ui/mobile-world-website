@@ -139,9 +139,6 @@
 .ec-model-card .ec-card-brand { color:#6c585e; font-size:.8rem; font-weight:650; }
 .ec-card-options { display:grid; align-items:end; grid-template-columns:minmax(0,1fr); gap:8px; }
 .ec-card-options select { font-size:.88rem; width:100%; }
-.ec-card-price { min-height:46px; display:grid; align-content:center; gap:2px; }
-.ec-card-price strong { font-size:1.25rem; color:#861d30; }
-.ec-card-price small,.ec-card-price span { color:#62555a; font-size:.8rem; }
 .ec-model-card .mw-model-actions { margin-top:auto; }
 .ec-model-card .ec-button { width:100%; }
 .ec-model-card .ec-purchase { margin:0; }

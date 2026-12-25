@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { IconChevL, IconChevR } from '@/components/Icons';
 import { useEffect, useRef, useState } from 'react';
-import type { GalleryMedia, GalleryPost } from '@/lib/gallery/core';
+import { galleryPriceIssue, type GalleryMedia, type GalleryPost } from '@/lib/gallery/core';
 import { uploadMedia, uploadVideoPoster } from '@/lib/gallery/upload';
 import { uploadFormat } from '@/lib/gallery/media-rules';
 import { saveGalleryPost } from './actions';
@@ -33,6 +33,7 @@ export function GalleryEditor({ initial }: { initial: GalleryPost[] }) {
   const busy = !!progress;
   const published = post.status === 'published';
   const archived = post.status === 'archived';
+  const priceIssue = galleryPriceIssue(post);
   const results = posts.filter(p => (filter === 'all' || p.status === filter)
     && (p.title + ' ' + p.caption).toLowerCase().includes(search.trim().toLowerCase()));
 
@@ -108,8 +109,9 @@ export function GalleryEditor({ initial }: { initial: GalleryPost[] }) {
     if (!title) return setError('Post का title लिखें।');
     if (!caption && !post.media.length) return setError('कुछ लिखें या कोई photo या video जोड़ें।');
     // Confirm before uploading any file for public display. A private draft stays possible.
+    if (status === 'published' && priceIssue) return setError(priceIssue);
     if (status === 'published' && post.media.length && !privacyChecked)
-      return setError('Publish से पहले फ़ोटो और वीडियो की अनुमति की पुष्टि करें।');
+      return setError('Publish से पहले अनुमति, निजी जानकारी और product की क़ीमत की जाँच की पुष्टि करें।');
     if (status === 'archived' && !window.confirm('इस post को Gallery से हटाकर Archive में रखें? बाद में वापस ला सकते हैं।')) return;
     setError('');
     setProgress('Save हो रहा है…');
@@ -188,10 +190,10 @@ export function GalleryEditor({ initial }: { initial: GalleryPost[] }) {
           <span>Add photos &amp; videos <small>{post.media.length}/8</small></span>
           <small>JPG, PNG, WebP · 10 MB &nbsp; / &nbsp; MP4, WebM · 100 MB</small>
         </button>}
-        <p className={styles.hint}>Post में bill, IMEI, फ़ोन नंबर और दूसरी निजी जानकारी छिपाएँ। वीडियो की आवाज़ भी जाँचें।</p>
+        <p className={styles.hint}>Post में किसी product की क़ीमत न लिखें। Bill, IMEI, फ़ोन नंबर और दूसरी निजी जानकारी छिपाएँ।</p>
         {post.media.length > 0 && <label className={styles.privacy}>
           <input type="checkbox" checked={privacyChecked} onChange={e => setPrivacyChecked(e.target.checked)}/>
-          <span>मैंने फ़ोटो और वीडियो जाँच लिए हैं। इनमें दिखने वाले ग्राहकों की अनुमति है और निजी जानकारी हटा दी गई है।</span>
+          <span>दिखने वाले ग्राहकों की अनुमति है। फ़ोटो, वीडियो, cover और आवाज़ में निजी जानकारी या किसी product की क़ीमत नहीं है।</span>
         </label>}
         <div className={styles.actions}>
           {post.id && !archived && <button type="button" disabled={dirty} onClick={() => save('archived')}>Archive</button>}
@@ -202,7 +204,8 @@ export function GalleryEditor({ initial }: { initial: GalleryPost[] }) {
       {error && <p role="alert" className={styles.error}>{error}</p>}
       <div role="status" className={styles.status}>
         {progress || notice || (dirty ? 'बदलाव अभी Save नहीं हुए हैं।' : post.id ? statusNames[post.status] : '')}
-        {!busy && published && <a href={'/gallery/' + post.id} target="_blank" rel="noopener noreferrer">View post</a>}
+        {!dirty && published && priceIssue && <span className={styles.error}>यह post अभी public Gallery में छिपी है। {priceIssue}</span>}
+        {!busy && !dirty && published && !priceIssue && <a href={'/gallery/' + post.id} target="_blank" rel="noopener noreferrer">View post</a>}
       </div>
     </section>
 
@@ -220,7 +223,7 @@ export function GalleryEditor({ initial }: { initial: GalleryPost[] }) {
       <ul className={styles.library}>
         {results.map(p => <li key={p.id}>
           <button type="button" disabled={busy} onClick={() => choose(p)} aria-current={p.id === post.id}>
-            <span className={styles.label} data-status={p.status}>{statusNames[p.status]}</span>
+            <span className={styles.label} data-status={p.status}>{p.status==='published' && galleryPriceIssue(p) ? 'Hidden · price' : statusNames[p.status]}</span>
             <small>{p.updatedAt ? dateLabel.format(new Date(p.updatedAt)) : 'Website collection'}</small>
             <strong>{p.title}</strong>
             <span className={styles.edit}>Edit</span>

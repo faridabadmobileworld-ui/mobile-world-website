@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
 import { readPrivate, spinSecret, transactPrivate } from '@/app/spin-store';
 import { normalizeProduct, productId, publicProduct, revision, validatePublication, imageUrl,
+  specificationFields, extraSpecificationFields,
   type EditorRecord, type ProductDraft, type PublicProduct } from './core';
 
 type Connection = { projectId: string; dataset: string; token: string };
@@ -112,7 +113,7 @@ export async function publishProduct(id: string, draftRevision: string, publishe
   const slugId = 'mw-product-slug.' + product.slug;
   const slugOwner = await query<{ productId: string } | null>(config, '*[_id == $id][0]{productId}', { id: slugId });
   if (slugOwner && slugOwner.productId !== product.id) throw new Error('यह URL किसी दूसरे model का है। अलग slug चुनिए।');
-  const now = new Date().toISOString(), dto = publicProduct(product, now);
+  const now = new Date().toISOString(), dto = publicProduct(product, now, 'publish');
   const mutations: unknown[] = [{ patch: { id: draftId(id), ifRevisionID: expectedDraft, set: { lastPublishedAt: now } } }];
   if (!slugOwner) mutations.push({ create: { _id: slugId, _type: 'mwProductSlug', productId: product.id } });
   mutations.push(published ? { patch: { id: docId(id), ifRevisionID: expectedPublished, set: dto, unset: ['sources', 'values.spec_007'] } } :
@@ -131,7 +132,12 @@ export async function unpublishProduct(id: string, expectedRevision: string) {
   await mutate(config, [{ delete: { id: docId(id), ifRevisionID: expected } }]);
   return refreshCatalogSnapshot(config, generation);
 }
-const projection = '{id,slug,brand,series,name,description,image,imageAlt,imageVerified,verified,verifiedAt,values,extraValues,variants,updatedAt}';
+// Select the same public keys at the CMS boundary, including nested records.
+const publicKeys = specificationFields.filter(field => field.id !== 7).map(field => field.key);
+const extraKeys = extraSpecificationFields.map(field => field.key);
+const projection = `{id,slug,brand,series,name,description,image,imageAlt,imageVerified,verified,verifiedAt,
+  values{${publicKeys.join(',')}},extraValues{${extraKeys.join(',')}},
+  variants[]{_key,ram,storage,colour,image,imageVerified},updatedAt}`;
 function sanitize(products: unknown[]): PublicProduct[] {
   return products.flatMap(input => {
     try {

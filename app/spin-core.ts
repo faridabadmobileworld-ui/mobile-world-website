@@ -1,17 +1,16 @@
-// Server cryptography only. The secret is supplied by spin-actions, never by a client.
+// Compatibility checks for previously signed receipts. Keep the original
+// validity rules, including historical variants, behind the owner login.
+import 'server-only';
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { SPIN_CAMPAIGN, LEGACY_SPIN_CAMPAIGN, spinRewards, type SpinCoupon, type SpinRewardId } from "./spin-rewards";
+import { SPIN_CAMPAIGN, LEGACY_SPIN_CAMPAIGN, type SpinCoupon, type SpinRewardId } from "./spin-rewards";
 
-export function rewardForRoll(roll: number) {
-  if (!Number.isInteger(roll) || roll < 0 || roll >= 10000) throw new Error("Invalid reward roll");
-  // 99% combined for ₹100 / Neckband; the other four rewards share 1%.
-  // Keep the existing ₹100 and Neckband ranges stable.
-  if (roll < 9800) return spinRewards[0];
-  if (roll < 9900) return spinRewards[4];
-  if (roll < 9940) return spinRewards[1];
-  if (roll < 9970) return spinRewards[5];
-  if (roll < 9990) return spinRewards[2];
-  return spinRewards[3];
+function historicalBenefit(roll: number): SpinRewardId {
+  if (roll < 9800) return "discount-100";
+  if (roll < 9900) return "neckband";
+  if (roll < 9940) return "discount-200";
+  if (roll < 9970) return "buds";
+  if (roll < 9990) return "discount-500";
+  return "discount-1000";
 }
 
 function previousRewardsForRoll(roll: number): SpinRewardId[] {
@@ -30,7 +29,7 @@ export function normalizeSpinPhone(input: unknown): string | null {
 }
 
 function digest(secret: string, purpose: string, value: string, campaign: string = LEGACY_SPIN_CAMPAIGN) {
-  if (secret.length < 32) throw new Error("Wheel signing secret is unavailable");
+  if (secret.length < 32) throw new Error("Receipt verification is unavailable");
   return createHmac("sha256", secret).update(`${campaign}:${purpose}:${value}`).digest();
 }
 
@@ -47,33 +46,24 @@ function drawForPhone(phone: string, secret: string) {
   return value % 10000;
 }
 
-function signCoupon(phone: string, rewardId: SpinRewardId, secret: string, campaign: string = SPIN_CAMPAIGN): SpinCoupon {
-  const signature = digest(secret, "coupon", `${phone}:${rewardId}`, campaign).toString("hex").slice(0, 24).toUpperCase();
-  return { campaign, rewardId, code: `MW26-${signature.match(/.{6}/g)!.join("-")}`, phoneLast4: phone.slice(-4) };
-}
-
-export function createSpinCoupon(phone: string, secret: string): SpinCoupon {
-  return signCoupon(phone, rewardForRoll(drawForPhone(phone, secret)).id, secret);
-}
-
 export function verifySpinCoupon(code: unknown, phone: string, secret: string): SpinCoupon | null {
   if (typeof code !== "string" || code.length > 70) return null;
   const normalized = code.trim().toUpperCase();
   if (!/^MW26-(?:[A-F0-9]{6}-){3}[A-F0-9]{6}$/.test(normalized)) return null;
-  const expected = createSpinCoupon(phone, secret);
-  if (timingSafeEqual(Buffer.from(normalized), Buffer.from(expected.code))) return expected;
-  // The previous two-reward version issued ₹100 for the last 1% of draws.
-  // Those genuinely signed codes remain valid after restoring all six rewards.
   const roll = drawForPhone(phone, secret);
-  if (roll >= 9900) {
-    const previous = signCoupon(phone, "discount-100", secret);
-    if (timingSafeEqual(Buffer.from(normalized), Buffer.from(previous.code))) return previous;
+  const benefit = historicalBenefit(roll);
+  const candidates: [string, SpinRewardId][] = [[SPIN_CAMPAIGN, benefit]];
+  // An earlier revision awarded a ₹100 discount for the last 1% of outcomes.
+  if (roll >= 9900) candidates.push([SPIN_CAMPAIGN, "discount-100"]);
+  for (const reward of [benefit, ...previousRewardsForRoll(roll)]) {
+    candidates.push([LEGACY_SPIN_CAMPAIGN, reward]);
   }
-  // Preserve authenticity checks for codes genuinely signed before the reward
-  // was retired. This path cannot issue a new coupon or redeem an existing one.
-  for (const rewardId of [expected.rewardId, ...previousRewardsForRoll(roll)]) {
-    const legacy = signCoupon(phone, rewardId, secret, LEGACY_SPIN_CAMPAIGN);
-    if (timingSafeEqual(Buffer.from(normalized), Buffer.from(legacy.code))) return legacy;
+  const supplied = Buffer.from(normalized.slice(5).replaceAll("-", ""), "hex");
+  for (const [campaign, rewardId] of candidates) {
+    const expected = digest(secret, "coupon", `${phone}:${rewardId}`, campaign).subarray(0, 12);
+    if (timingSafeEqual(supplied, expected)) {
+      return { campaign, rewardId, code: normalized, phoneLast4: phone.slice(-4) };
+    }
   }
   return null;
 }

@@ -69,16 +69,16 @@ export const redmi17CPost: Post = {
   slug: "redmi-17c-5g-sale-offer-specifications-faridabad",
   kicker: "Tech Update", date: "7 October 2026", dateISO: "2026-10-07",
   updatedISO: "2026-12-25",
-  launchArchive: { model: "REDMI 17C 5G", notice: "₹17 Processing Fee का offer 14 November 2026 को समाप्त हो गया।" },
-  title: "REDMI 17C 5G · ₹17 Processing Fee offer समाप्त, 14 November 2026",
-  excerpt: "IDFC FIRST Bank की ₹17 Processing Fee का offer 14 November 2026 तक था। REDMI 17C की battery, display, camera, RAM और colours जानिए।",
+  launchArchive: { model: "REDMI 17C 5G", notice: "Processing Fee का offer 14 November 2026 को समाप्त हो गया।" },
+  title: "REDMI 17C 5G की खूबियाँ · पुराना ऑफ़र समाप्त, 14 November 2026",
+  excerpt: "IDFC FIRST Bank की Processing Fee का offer 14 November 2026 तक था। REDMI 17C की battery, display, camera, RAM और colours जानिए।",
   image: "/images/mw-studio-xiaomi-redmi-17c-5g.webp", imageW: 643, imageH: 530, imageFit: "contain",
   alt: "REDMI 17C 5G — official Xiaomi India colour lineup",
   body: `
 <p><a href="/phones/redmi-17c-5g">REDMI 17C 5G</a> की 6.9-inch screen, 6000mAh battery और दोनों RAM options की जानकारी नीचे है।</p>
 
-<h2 id="sale-offer">₹17 Processing Fee का offer समाप्त हो चुका है</h2>
-<p>IDFC FIRST Bank की 8|0 scheme में ₹17 Customer Processing Fee का offer <strong>14 November 2026</strong> तक था।</p>
+<h2 id="sale-offer">Processing Fee का offer समाप्त हो चुका है</h2>
+<p>IDFC FIRST Bank की 8|0 scheme में Customer Processing Fee का offer <strong>14 November 2026</strong> तक था।</p>
 <p><a href="#store-visit">आज के finance विकल्प पूछिए ↓</a></p>
 
 <div class="specs">
@@ -132,7 +132,7 @@ export const vivoV80Post: Post = {
 <p><a href="/phones/vivo-v80-5g">vivo V80 5G</a> में portraits के लिए 3× optical zoom और group selfies के लिए autofocus है। नीचे इसके camera, battery और storage की जानकारी है।</p>
 
 <h2 id="prebooking-benefits">October 2026 की pre-booking में क्या था?</h2>
-<p><span data-nosnippet>7 October 2026 के पुराने poster में 10% credit card cashback, 1 + 1 साल की warranty, मुफ़्त premium backpack और ₹101 down payment का ज़िक्र था।</span> आज की खरीद पर कौन से लाभ लागू हैं, इसकी पुष्टि दुकान से कीजिए।</p>
+<p><span data-nosnippet>7 October 2026 के पुराने poster में 10% credit card cashback, 1 + 1 साल की warranty, मुफ़्त premium backpack और down payment का ज़िक्र था।</span> आज की खरीद पर कौन से लाभ लागू हैं, इसकी पुष्टि दुकान से कीजिए।</p>
 <p><a href="#store-visit">आज की उपलब्धता पूछिए ↓</a></p>
 
 <h2 id="camera">Photos और portraits के लिए क्या मिलता है?</h2>
@@ -164,7 +164,7 @@ export const vivoV80Post: Post = {
 ${storeVisit("vivo V80 5G")}
 
 <h2 id="offer-notes">पुरानी pre-booking की शर्तें</h2>
-<p><span data-nosnippet>Cashback के लिए कार्ड की eligibility और limit तय थीं। ₹101 down payment के लिए finance approval ज़रूरी था। Gift उपलब्धता पर और 1+1 साल की warranty उस programme की शर्तों पर निर्भर थी।</span> आज की खरीद के लिए warranty की अवधि अलग से पूछिए।</p>
+<p><span data-nosnippet>Cashback के लिए कार्ड की eligibility और limit तय थीं। down payment के लिए finance approval ज़रूरी था। Gift उपलब्धता पर और 1+1 साल की warranty उस programme की शर्तों पर निर्भर थी।</span> आज की खरीद के लिए warranty की अवधि अलग से पूछिए।</p>
 <p>7 October 2026 को <a href="https://www.vivo.com/in/products/param/v80">vivo India की specifications</a> जाँची गई थीं। Peak brightness पूरे display की लगातार brightness नहीं है। Battery backup और charging इस्तेमाल पर निर्भर हैं। IP ratings हर परिस्थिति में water damage से सुरक्षा की guarantee नहीं हैं।</p>
 <p><a href="/posts/redmi-17c-5g-sale-offer-specifications-faridabad">REDMI 17C की specifications और पुराने offer की जानकारी →</a></p>`,
 };

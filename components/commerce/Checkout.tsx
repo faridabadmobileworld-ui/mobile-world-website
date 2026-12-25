@@ -71,5 +71,5 @@ export function Checkout({ catalogue, direct }: { catalogue: Listing[]; direct: 
     {!available && <p className="ec-error">एक selection बदल गया है। <Link href="/cart">Cart जाँचिए।</Link></p>}
     <button disabled={busy || !available} className="ec-button" type="submit">{busy ? 'Request भेजी जा रही है…' : 'दुकान को order request भेजें'} <ShopIcon name="arrow"/></button>
     {error && <p className="ec-error" role="alert">{error} <a href={shop.phone.tel}>दुकान को call करें</a></p>}</section>
-  </fieldset></form><OrderSummary lines={cart} catalogue={catalogue}/></div>}</div>;
+  </fieldset></form><OrderSummary lines={cart}/></div>}</div>;
 }

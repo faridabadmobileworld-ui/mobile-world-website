@@ -7,12 +7,12 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
 
-// Use only in-memory data and a mock action boundary. Exercise the real JSX,
-// campaign predicates and disclosure checks without issuing any live rewards.
+// All tests run offline with synthetic settings and browser data.
 function load(name, dependencies = {}) {
   const file = fileURLToPath(new URL(name, import.meta.url));
   const mod = new Module(file);
   const native = createRequire(file);
+  if (name.includes('campaigns/')) dependencies['@/lib/catalog/public-price'] = load('../lib/catalog/public-price.ts');
   mod.require = id => Object.hasOwn(dependencies, id) ? dependencies[id] : native(id);
   const { outputText } = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
@@ -23,70 +23,62 @@ function load(name, dependencies = {}) {
 }
 const core = load('../lib/campaigns/core.ts');
 const rewards = load('./spin-rewards.ts');
-const inactive = core.defaultCampaigns().items.spin;
-const active = { ...inactive, enabled: true };
-const render = (campaign, saved = null, demo = false) => {
-  const { SpinWheel } = load('./SpinWheel.tsx', {
-    'react': { ...React, useSyncExternalStore: (subscribe, read) =>
-      subscribe.name === 'subscribeToCoupon' ? JSON.stringify(saved) : read() },
-    'next/navigation': { useSearchParams: () => new URLSearchParams(demo ? 'wheelPreview=1' : '') },
-    'next/link': { default: 'a' },
-    '@/components/MotionHeading': { MotionHeading: 'h2' },
-    '@/components/Icons': { IconArrow: () => null, IconWhatsApp: () => null },
-    '@/data/shop': { shop: { phone: { whatsapp: 'https://example.invalid/' } } },
-    '@/lib/campaigns/core': core,
-    './spin-actions': {}, './spin-rewards': rewards, './spin-wheel.css': {},
-  });
-  return renderToStaticMarkup(React.createElement(SpinWheel, { campaign }));
-};
-test('Active Spin discloses eligibility, odds and privacy before the first field and requires opt-in', () => {
-  const html = render({ ...active, start: '2000-01-01', end: '2099-01-01' });
-  const before = html.slice(0, html.indexOf('id="spin-phone"'));
-  for (const text of ['₹5,000 से अधिक', 'एक product पर एक code', 'छोटे accessories', 'संभावना अलग', '/terms#spin-wheel-terms', '/privacy#spin-wheel-privacy', '(IST)']) {
-    assert.ok(before.includes(text), text);
+const source = name => fs.readFileSync(new URL(name, import.meta.url), 'utf8');
+test('Public game, preview, issuance and former dashboard routes are absent', () => {
+  for (const path of ['./SpinWheel.tsx', './spin-actions.ts', './spin-wheel.css', './admin/spin/page.tsx']) {
+    assert.equal(fs.existsSync(new URL(path, import.meta.url)), false);
   }
-  assert.match(html, /type="checkbox"[^>]*required/);
-  assert.doesNotMatch(html, / checked/);
-  assert.match(html, /type="submit"[^>]*disabled/);
-  assert.match(html, /Marketing के लिए अलग सहमति/);
-});
-test('Missing or closed campaign hides the offer, preserves old benefits and allows harmless demo', () => {
-  assert.equal(inactive.enabled, false);
-  for (const config of [inactive, { ...active, start: '2099-01-01' }, { ...active, end: '2000-01-01' }]) {
-    assert.equal(render(config), '');
-    const coupon = { campaign: rewards.LEGACY_SPIN_CAMPAIGN, rewardId: 'mini-speaker', phoneLast4: '0000', code: 'MW26-AAAAAA-BBBBBB-CCCCCC-DDDDDD' };
-    const html = render(config, coupon);
-    assert.ok(html.includes(coupon.code));
-    assert.match(html, /Mini Speaker/);
-    assert.doesNotMatch(html, /5,000|spin-phone/);
+  for (const path of ['./page.tsx', './privacy/page.tsx', './terms/page.tsx', './admin/campaigns/CampaignEditor.tsx',
+    './admin/analytics/AnalyticsDashboard.tsx', './admin/business/BusinessDashboard.tsx']) {
+    assert.doesNotMatch(source(path), /wheelPreview|spin-wheel|playSpin|SpinWheel|items\.spin|Spin Wheel|\/admin\/spin/);
   }
-  const demo = render(inactive, null, true);
-  assert.match(demo, /DEMO MODE/);
-  assert.doesNotMatch(demo, /spin-phone/);
+  const route = source('./admin/issued-codes/page.tsx');
+  assert.match(route, /index: false/);
+  assert.match(route, /force-dynamic/);
+  assert.match(route, /await adminSnapshot\(\)/);
 });
-test('Server refuses missing consent, stale notice and inactive campaign before issuing rewards', async t => {
-  const previous = process.env.SPIN_WHEEL_SECRET;
-  t.after(() => {
-    if (previous === undefined) delete process.env.SPIN_WHEEL_SECRET;
-    else process.env.SPIN_WHEEL_SECRET = previous;
+test('Persisted settings, old forms, cached reads and storage failure cannot re-enable issuance', async () => {
+  const saved = core.defaultCampaigns();
+  saved.items.spin = { enabled: true, start: '', end: '', note: 'obsolete' };
+  saved.items.gifts.enabled = false;
+  saved.revision = 9;
+  let fail = false;
+  const store = load('../lib/campaigns/store.ts', {
+    'server-only': {}, './core': core, 'next/cache': { unstable_cache: f => f },
+    '@/app/spin-store': { readPrivate: async () => { if (fail) throw new Error('offline'); return { value: saved }; } },
   });
-  process.env.SPIN_WHEEL_SECRET = 'test-secret-only-never-used-in-production';
-  const notice = rewards.SPIN_NOTICE_VERSION;
-  let issued = 0;
-  let spin = inactive;
-  const { playSpin } = load('./spin-actions.ts', {
-    '@/lib/campaigns/core': core,
-    '@/lib/campaigns/store': { publicCampaigns: async fresh => { assert.equal(fresh, true); return { items: { spin } }; } },
-    'next/headers': { headers: async () => new Headers() },
-    './spin-core': { normalizeSpinPhone: () => '9999900000', createSpinCoupon: () => ({}) },
-    './spin-store': { saveSpin: async (_phone, coupon, version) => { assert.equal(version, notice); issued++; return coupon; } },
-    './spin-rewards': rewards,
-  });
-  assert.equal((await playSpin('9999900000', true, notice)).ok, false);
-  spin = active;
-  assert.equal((await playSpin('9999900000', false, notice)).ok, false);
-  assert.equal((await playSpin('9999900000', true, 'outdated')).ok, false);
-  assert.equal(issued, 0);
-  assert.equal((await playSpin('9999900000', true, notice)).ok, true);
-  assert.equal(issued, 1);
+  for (const items of [
+    core.defaultCampaigns().items, core.validateCampaigns(saved.items, saved.items),
+    (await store.readCampaigns()).items, (await store.publicCampaigns()).items, (await store.publicCampaigns(true)).items,
+  ]) {
+    assert.equal(Object.hasOwn(items, 'spin'), false);
+    assert.equal(JSON.stringify(items).includes('obsolete'), false);
+  }
+  assert.equal((await store.readCampaigns()).revision, 9);
+  assert.equal((await store.publicCampaigns()).items.gifts.enabled, false);
+  assert.equal(saved.items.spin.enabled, true);
+  saved.items.gifts.note = 'Galaxy A56 38999';
+  assert.equal((await store.publicCampaigns()).items.gifts.note, '');
+  assert.equal((await store.readCampaigns()).items.gifts.note, 'Galaxy A56 38999');
+  fail = true;
+  assert.equal(Object.hasOwn((await store.publicCampaigns()).items, 'spin'), false);
+});
+test('Browser copy appears only for an existing receipt without a form, demo, new grant or network request', () => {
+  const render = raw => {
+    const { SavedReceipt } = load('./terms/SavedReceipt.tsx', {
+      'react': { ...React, useSyncExternalStore: () => raw },
+      '../spin-rewards': rewards,
+    });
+    return renderToStaticMarkup(React.createElement(SavedReceipt));
+  };
+  const old = { campaign: rewards.LEGACY_SPIN_CAMPAIGN, rewardId: 'mini-speaker', phoneLast4: '0000', code: 'MW26-AAAAAA-BBBBBB-CCCCCC-DDDDDD' };
+  for (const input of [null, 'invalid', JSON.stringify({ ...old, code: 'DEMO' }), JSON.stringify({ ...old, campaign: 'unknown' })]) {
+    assert.equal(render(input), '');
+  }
+  const html = render(JSON.stringify(old));
+  assert.ok(html.includes(old.code));
+  assert.match(html, /Mini Speaker/);
+  assert.doesNotMatch(html, /<form|<input|<a |<details open|spin|wheel/i);
+  assert.doesNotMatch(source('./terms/SavedReceipt.tsx'), /fetch\(|setItem\(|spin-actions/);
+  assert.match(source('./terms/page.tsx'), /₹5,000 से अधिक/);
 });

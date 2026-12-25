@@ -7,7 +7,7 @@ import { TableOfContents, type TocItem } from "@/components/TableOfContents";
 import { MoreLinks } from "@/components/MoreLinks";
 import { PageFoot, Byline } from "@/components/PageFoot";
 import { FollowUs } from "@/components/FollowUs";
-import { spinChancePercent, spinRewards } from "../spin-rewards";
+import { SavedReceipt } from "./SavedReceipt";
 
 export const metadata: Metadata = withSocialMetadata({
   title: "Terms & Conditions — दुकान के नियम",
@@ -19,7 +19,7 @@ export const metadata: Metadata = withSocialMetadata({
 
 const toc: TocItem[] = [
   { id: "website", label: "Website और दुकान पर खरीदारी" },
-  { id: "spin-wheel-terms", label: "Diwali Spin Wheel के नियम" },
+  { id: "issued-codes", label: "पहले जारी कूपन" },
   { id: "price", label: "दाम, offer और stock" },
   { id: "bill", label: "पक्का bill और genuine सामान" },
   { id: "warranty", label: "Brand warranty और service" },
@@ -60,15 +60,13 @@ export default function Terms() {
           <MotionHeading as="h2" id="website">1. Website और दुकान पर खरीदारी</MotionHeading>
           <p>Website पर product की specifications, colours और variants देख सकते हैं और models की तुलना कर सकते हैं। खरीदारी के लिए <Link href="/visit">हमारी दुकान पर आइए</Link>। आने से पहले दाम और stock पूछने के लिए <a href={shop.phone.tel}>{shop.phone.display}</a> पर बात कीजिए।</p>
 
-          <span id="tech-challenge-terms" />
-          <MotionHeading as="h2" id="spin-wheel-terms">Diwali Spin Wheel</MotionHeading>
-          <p>Spin करने के लिए कोई payment या ख़रीदारी ज़रूरी नहीं। एक mobile number से एक ही reward मिलता है। उसका code इसी screen पर दिखता है। उसी number से दोबारा Spin करने पर reward नहीं बदलता।</p>
-          <p>9 October 2026 से जारी नए codes पर discount या gift पाने के लिए एक पात्र Mobile, Laptop, Electronics या Home Appliance की क़ीमत <strong>₹5,000 से अधिक</strong> होनी चाहिए। यह सीमा एक product पर है। अलग-अलग चीज़ों के दाम जोड़कर इसे पूरा नहीं कर सकते। छोटे accessories शामिल नहीं हैं। एक product पर एक code और एक number पर एक बार ही reward मिलेगा। ₹ वाला reward bill पर discount है।</p>
-          <p>Wheel के हिस्से एक जैसे दिखते हैं। नए Spin पर हर reward मिलने की संभावना अलग है।</p>
-          <ul>{spinRewards.map(reward => <li key={reward.id}><strong>{reward.label}</strong> · {spinChancePercent[reward.id]}%</li>)}</ul>
-          <p>Spin की दिखाई गई तारीख़ें भारतीय समय (IST) में केवल नए Spin के लिए हैं। नए Spin बंद होने पर भी पहले जारी valid codes के मूल लाभ और शर्तें बरक़रार रहते हैं।</p>
-          <p>दुकान की team उसी number का access और code verify करेगी तथा reward देने पर bill और product के साथ Used status दर्ज करेगी। इस्तेमाल हुए code को दोबारा redeem नहीं किया जा सकता। Gift का उपलब्ध brand, model और colour दुकान पर बताया जाएगा। Demo result redeem नहीं होता।</p>
-          <p>Number और reward record की जानकारी <Link href="/privacy#spin-wheel-privacy">Privacy</Link> में है।</p>
+          <MotionHeading as="h2" id="issued-codes">पहले जारी कूपन</MotionHeading>
+          <p>यह योजना समाप्त हो गई है। पहले जारी वैध कूपन पर उसकी मूल शर्तें और लाभ बरक़रार हैं। कूपन और उससे जुड़ा mobile number लेकर दुकान पर आइए।</p>
+          <SavedReceipt />
+          <p>9 October 2026 से जारी कूपन के लिए एक पात्र Mobile, Laptop, Electronics या Home Appliance की कीमत <strong>₹5,000 से अधिक</strong> होनी चाहिए। अलग-अलग चीज़ों की कीमतें जोड़कर यह सीमा पूरी नहीं होती। छोटे accessories शामिल नहीं हैं। इससे पहले के कूपन पर उस समय की शर्तें लागू हैं।</p>
+          <p>एक product पर एक code और एक number पर एक बार ही लाभ मिलेगा। रुपये में दर्ज राशि bill पर discount है। Gift का उपलब्ध brand, model और colour दुकान पर बताया जाएगा।</p>
+          <p>दुकान की team कूपन और उससे जुड़े नंबर पर आपका अधिकार जाँचेगी। इस्तेमाल होने पर bill और product के साथ कूपन का record दर्ज होगा। इस्तेमाल हो चुके और demo codes पर लाभ नहीं मिलता।</p>
+          <p>कूपन के रिकॉर्ड के बारे में <Link href="/privacy#issued-codes">Privacy Policy</Link> पढ़िए।</p>
 
           <MotionHeading as="h2" id="price">2. दाम, offer और stock</MotionHeading>
           <ul>

@@ -55,7 +55,7 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
   }
 
   return (
-    <section id="store-specials" className="campaign-hero" aria-label="Mobile World के Wedding Season offers और products" aria-roledescription="carousel"
+    <section id="store-specials" className="campaign-hero" aria-label="Mobile World के प्रोडक्ट और खरीदारी की सुविधाएँ" aria-roledescription="carousel"
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       onFocusCapture={(event) => {
         if (!(event.target as HTMLElement).closest(".campaign-play")) setPlaying(false);

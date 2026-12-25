@@ -55,7 +55,7 @@ b("tecno","Tecno",img.mid,"Phantom, Camon, Pova और Spark series देखि
 const redmi17C:PhoneModel={
   ...p("Xiaomi Redmi","xiaomi",8,"REDMI 17C 5G","/images/redmi-17c-official-colours.png",["4GB / 128GB","6GB / 128GB"]),
   status:"available", imageAlt:"REDMI 17C 5G Dark Night, Coffee Brew और Purple Dawn — official Xiaomi India product image",
-  note:"Sale शुरू हो चुकी है। ₹17 Customer PF offer की eligibility और variant का stock दुकान से पूछिए।",
+  note:"अपनी पसंद के variant की उपलब्धता और मौजूदा offers के बारे में दुकान से पूछिए।",
   display:"6.9-inch HD+ · up to 120Hz", camera:"50MP main camera · 8MP front camera",
   processor:"MediaTek Dimensity 6300 5G", power:"6000mAh · 33W charging · 33W charger in box",
   software:"Xiaomi HyperOS 3", colours:[{name:"Dark Night",hex:"#2c2b30"},{name:"Coffee Brew",hex:"#b79070"},{name:"Purple Dawn",hex:"#b8a0cd"}],

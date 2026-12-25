@@ -4,19 +4,18 @@ import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { shop } from '@/data/shop';
 import { visibleSections, productDisplayName, selectProductVariant, type PublicProduct } from '@/lib/catalog/core';
-import { sectionNames, selectedPreference, type ReferencePrice } from '@/lib/catalog/preferences';
+import { sectionNames, selectedPreference } from '@/lib/catalog/preferences';
 import { IconWhatsApp, IconPhone, IconArrow } from './Icons';
 
 import { colourPhotos } from '@/data/phone-colour-images';
 import { choiceFromHash, choicePicture, defaultChoice, modelHref } from '@/lib/commerce/discovery';
-import { exactPrice, lineKey, rupees } from '@/lib/commerce/core';
+import { lineKey } from '@/lib/commerce/core';
 import { modelListing } from '@/lib/commerce/model';
 import { comparisonHref } from '@/lib/commerce/comparison';
 import { ShareChoice } from './commerce/ShareChoice';
 import { AddSelection } from './commerce/ShoppingControls';
 import { onlineOrderingEnabled } from '@/lib/commerce/availability';
 
-const noPrices: ReferencePrice[] = [];
 const mainFeatures = ['spec_016','spec_022','spec_032','spec_046','spec_049'];
 const featureLabels: Record<string,string> = {spec_016:'Display का आकार',spec_022:'Processor',spec_032:'मुख्य camera',spec_046:'Battery capacity',spec_049:'Wired charging'};
 
@@ -26,11 +25,11 @@ function Options({ label, values, active, onChoose }: {label:string; values:stri
       <span>{value || 'बाद में चुनें'}</span></label>)}</div></fieldset>;
 }
 
-export function DetailedProduct({ product, productPath = '/catalog/' + product.slug, referencePrices = noPrices, stock }: {
-  product: PublicProduct; productPath?: string; referencePrices?: ReferencePrice[];
+export function DetailedProduct({ product, productPath = '/catalog/' + product.slug, stock }: {
+  product: PublicProduct; productPath?: string;
   stock?: { checkedOn: string; dateLabel: string; specsUrl: string };
 }) {
-  const item = useMemo(() => modelListing(product,productPath,referencePrices),[product,productPath,referencePrices]);
+  const item = useMemo(() => modelListing(product,productPath),[product,productPath]);
   const [choice,setChoice] = useState(() => defaultChoice(item));
   const [galleryImage,setGalleryImage] = useState('');
   const [specSearch,setSpecSearch] = useState('');
@@ -59,7 +58,6 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
   const displayed = !term ? sections : sections.map(s => ({...s,fields:s.fields.filter(f =>
     [sectionNames[s.id],f.label,featureLabels[f.key],f.value].join(' ').toLowerCase().includes(term)
   )})).filter(s => s.fields.length);
-  const price = exactPrice(item,choice);
   const preference = selectedPreference(variant,choice.colour);
   const name = productDisplayName(product);
   const href = modelHref(item,choice);
@@ -115,12 +113,9 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
           })}
           {colours.length > 0 && <Options label="Colour preference" values={variantColours.length ? colours : [...colours,'']} active={choice.colour} onChoose={v => select('colour',v)}/>}
         </div>
-        <section className="mp-prices mp-buy-panel" aria-live="polite" aria-label="Official India price reference">
-          <h2>Official India price reference</h2>
-          {price ? <><strong className="mp-price-amount">{rupees(price.amount)}</strong>
-            <p>{preference} · <time dateTime={price.checkedAt}>{new Intl.DateTimeFormat('hi-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date(price.checkedAt+'T12:00:00+05:30'))}</time> को जाँचा गया।</p></> :
-            <p>इस पसंद का official India price अभी उपलब्ध नहीं है।</p>}
-          <p>{stock ? 'यह Xiaomi India का online price reference है। चुने हुए variant का आज का दाम और उपलब्धता दुकान से पूछिए।' : 'दुकान का मौजूदा दाम और stock जानने के लिए Mobile World से पूछिए।'}</p>
+        <section className="mp-buy-panel" aria-label="आपकी पसंद">
+          <h2>आपकी पसंद</h2>
+          <p aria-live="polite">{preference || name}</p>
           {onlineOrderingEnabled && <AddSelection key={lineKey(choice)} name={name} choice={choice}/>}
           <ShareChoice key={href} href={href} name={name}/>
         </section>

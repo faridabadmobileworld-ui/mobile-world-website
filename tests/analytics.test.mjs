@@ -92,12 +92,15 @@ test('Featured model links have independent visibility with saved and older offe
 test('Owner login unlocks reports; campaign expiry is enforced without invalidating issued codes',async()=>{
  assert.equal((await admin.setupAdmin(setupKey,'test-password-for-owner-only')).ok,true);
  const report=await actions.analyticsReport(today,today);assert.equal(report.pageViews,2);
- const camp=load('lib/campaigns/core');let config=camp.defaultCampaigns();config.items.spin.enabled=false;
+ const camp=load('lib/campaigns/core');let config=camp.defaultCampaigns();
+ // A stale owner tab can still send an enabled row from a previous release.
+ config.items.spin={enabled:true,start:'',end:'',note:'retired'};
  config=await load('app/admin/campaigns/actions').saveCampaigns(config.items,0);assert.equal(config.revision,1);
  await assert.rejects(load('app/admin/campaigns/actions').saveCampaigns(config.items,0),/दूसरे tab/);
- assert.equal((await load('app/spin-actions').playSpin('9999900000',true)).ok,false);
- const coupon=load('app/spin-core').createSpinCoupon('9999900000',process.env.SPIN_WHEEL_SECRET);
- assert.equal((await load('app/spin-actions').verifySpin(coupon.code,'9999900000')).ok,true);
+ assert.equal(Object.hasOwn(config.items,'spin'),false);
+ assert.equal(Object.hasOwn((await load('lib/campaigns/store').readCampaigns()).items,'spin'),false);
+ const code='MW26-8AFED6-C62487-6B48F7-12C6EE'; // Signed with this test's isolated fixture key.
+ assert.equal((await admin.inspectAdminCoupon(code,'9999900000')).ok,true);
  assert.equal(camp.campaignIsLive({enabled:true,start:'2026-10-24',end:'2026-10-24',note:''},Date.parse('2026-10-24T23:59:59.999+05:30')),true);
  assert.equal(camp.campaignIsLive({enabled:true,start:'2026-10-24',end:'2026-10-24',note:''},Date.parse('2026-10-25T00:00:00+05:30')),false);
  await admin.adminLogout();await assert.rejects(actions.analyticsReport(today,today));

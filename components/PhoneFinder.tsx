@@ -24,7 +24,7 @@ export function PhoneFinder() {
       <div className="mw-finder-form">
         <form onSubmit={(event) => { event.preventDefault(); trackAction("finder", `${system} · ${priority} · ${budget}`); setDone(true); }}>
           <label>आपका budget<select value={budget} onChange={(e) => {setBudget(e.target.value);setDone(false);}}>
-            {["अभी तय नहीं", "₹15,000 तक", "₹15,000–₹25,000", "₹25,000–₹40,000", "₹40,000 से ज़्यादा"].map((v) => <option key={v}>{v}</option>)}
+            {["अभी तय नहीं", "किफ़ायती phone", "मध्यम बजट", "Premium phone"].map((v) => <option key={v}>{v}</option>)}
           </select></label>
           <div className="mw-form-row">
             <label>आपके लिए ज़रूरी<select value={priority} onChange={(e) => {setPriority(e.target.value);setDone(false);}}>

@@ -74,7 +74,7 @@ export default function Visit() {
 
         <TableOfContents items={toc} />
 
-        <Banner src="/images/visit-mobile-world-store-gurudwara-road-3656c82d.webp"
+        <Banner src="/shop-exterior.webp" w={720} h={340}
           alt={`${shop.name} — ${shop.address.road}, ${shop.address.locality}, ${shop.address.city}`} />
 
         <div className="cband rv in">

@@ -88,8 +88,6 @@
 .catalogue-shop .ec-model-card .ec-card-brand { font-size: 12px; color: var(--catalogue-accent); text-transform: uppercase; letter-spacing: .075em; }
 .catalogue-shop .ec-card-options select { border-radius: 10px; border-color: #d8dae0; font-size: 16px; min-width: 0; }
 .catalogue-shop .ec-card-options label { min-width: 0; color: #474955; }
-.catalogue-shop .ec-card-price { margin-top: 5px; }
-.catalogue-shop .ec-card-price strong { font-size: 23px; color: var(--catalogue-ink); }
 .catalogue-shop .mw-model-actions { margin-top: auto; flex-wrap: wrap; padding-top: 10px; }
 .catalogue-shop .mw-model-actions :is(a, label) { min-height: 44px; font-size: 14px; }
 .catalogue-shop .mw-model-actions a { color: var(--catalogue-accent); }

@@ -6,7 +6,7 @@ import { jsonLdScript } from '@/data/schema';
 import { shop } from '@/data/shop';
 import './featured-redmi.css';
 
-export function FeaturedRedmi() {
+export function FeaturedRedmi({ belowGreeting = false }: { belowGreeting?: boolean } = {}) {
   const collection = {
     '@context': 'https://schema.org', '@type': 'ItemList',
     '@id': shop.siteUrl + '/#redmi-note-14', name: 'Redmi Note 14 Series · Mobile World Faridabad',
@@ -28,7 +28,7 @@ export function FeaturedRedmi() {
   })));
   return <section className="redmi-feature" id="redmi-note-14" aria-label="Redmi Note 14 Series">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(collection) }} />
-    <SeriesShowcase models={models} store={shop.name} location={shop.address.locality + ', ' + shop.address.city}
+    <SeriesShowcase belowGreeting={belowGreeting} models={models} store={shop.name} location={shop.address.locality + ', ' + shop.address.city}
       date={redmiStock.checkedOn} dateLabel={redmiStockDate}/>
     <nav className="wrap series-tools" aria-label="फ़ोन चुनने में मदद">
       <Link href={compare} prefetch={false}>

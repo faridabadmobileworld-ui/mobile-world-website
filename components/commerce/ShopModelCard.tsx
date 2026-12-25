@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { AddSelection } from './ShoppingControls';
 import { onlineOrderingEnabled } from '@/lib/commerce/availability';
-import { exactPrice, lineKey, rupees, type Choice, type Listing } from '@/lib/commerce/core';
+import { lineKey, type Choice, type Listing } from '@/lib/commerce/core';
 import { choicePicture, coloursFor, modelHref } from '@/lib/commerce/discovery';
 import { IconArrow } from '../Icons';
 
@@ -15,7 +15,6 @@ export function ShopModelCard({ item, initial, saved, compared, onSave, onCompar
   const variant = item.variants.find(v => v.key === choice.variant);
   const colours = coloursFor(item,variant);
   const photo = choicePicture(item,choice);
-  const price = exactPrice(item,choice);
   const href = modelHref(item,choice);
   function choose(next:Choice) { setChoice(next); if (compared) onChoice?.(next); }
   function selectMemory(key: string) {
@@ -43,7 +42,6 @@ export function ShopModelCard({ item, initial, saved, compared, onSave, onCompar
           {colours.map(colour => <option key={colour}>{colour}</option>)}
         </select></label>}
       </div>
-      <div className="ec-card-price" aria-live="polite">{price ? <><strong>{rupees(price.amount)}</strong><small>Official India reference · <time dateTime={price.checkedAt}>{new Intl.DateTimeFormat('hi-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date(price.checkedAt+'T12:00:00+05:30'))}</time></small></> : <span>इस पसंद का दाम दुकान से पूछिए</span>}</div>
       {onlineOrderingEnabled && <AddSelection key={lineKey(choice)} choice={choice} name={item.name} quick/>}
       <div className="mw-model-actions"><a className="mw-text-link" href={href} onClick={onOpen}>Specifications <IconArrow/></a>
         {onCompare && <label className="mw-compare-check"><input type="checkbox" checked={compared} onChange={() => onCompare(choice)}/>Compare</label>}</div>

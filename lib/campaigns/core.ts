@@ -1,3 +1,5 @@
+import { containsPublicPrice } from '@/lib/catalog/public-price';
+
 export const featuredModelIds = ['xiaomi-xiaomi-17t', 'vivo-vivo-v80-5g', 'oppo-f35-pro-5g'] as const;
 export const campaignLabels = {
   diwali: 'Diwali यात्रा campaign', gifts: 'Festival gifts',
@@ -5,7 +7,7 @@ export const campaignLabels = {
   'vivo-vivo-v80-5g': 'vivo V80 5G · Home',
   'oppo-f35-pro-5g': 'OPPO F35 Pro 5G · Home',
   redmi: 'REDMI 17C · पुराना offer article', vivo: 'vivo V80 · पुराना offer article',
-  oppo: 'OPPO F35 Pro · पुराना offer article', spin: 'नए Spin rewards',
+  oppo: 'OPPO F35 Pro · पुराना offer article',
 } as const;
 export type CampaignId = keyof typeof campaignLabels;
 export type Campaign = { enabled: boolean; start: string; end: string; note: string };
@@ -15,9 +17,7 @@ export function isFeaturedModel(id: CampaignId) {
   return featuredModelIds.some(modelId => modelId === id);
 }
 export function defaultCampaigns(enabled = true): CampaignSettings {
-  // Issuing a reward requires an explicit saved Spin setting. readCampaigns
-  // overlays existing settings, including intentionally open-ended campaigns.
-  return { revision: 0, updatedAt: '', items: Object.fromEntries(campaignIds.map(id => [id, { enabled: enabled && id !== 'spin', start: '', end: '', note: '' }])) as CampaignSettings['items'] };
+  return { revision: 0, updatedAt: '', items: Object.fromEntries(campaignIds.map(id => [id, { enabled, start: '', end: '', note: '' }])) as CampaignSettings['items'] };
 }
 export function campaignIsLive(c: Campaign, now = Date.now()) {
   return c.enabled && (!c.start || now >= Date.parse(`${c.start}T00:00:00+05:30`)) && (!c.end || now < Date.parse(`${c.end}T23:59:59.999+05:30`) + 1);
@@ -37,6 +37,7 @@ export function validateCampaigns(value: unknown, saved?: Partial<CampaignSettin
     if (!row || typeof row !== 'object') throw new Error('सभी campaigns की settings भेजिए।');
     const c = row as Record<string, unknown>, start = date(c.start), end = date(c.end);
     if (typeof c.enabled !== 'boolean' || typeof c.note !== 'string' || c.note.length > 180 || (start && end && start > end)) throw new Error('Campaign की dates या note सही नहीं हैं।');
+    if (containsPublicPrice(c.note)) throw new Error('Public note में रकम न लिखें। दाम के लिए ग्राहक को दुकान से संपर्क करने को कहें।');
     return [id, { enabled: c.enabled, start, end, note: c.note.replace(/[\u0000-\u001f]/g, ' ').trim() }];
   })) as CampaignSettings['items'];
 }

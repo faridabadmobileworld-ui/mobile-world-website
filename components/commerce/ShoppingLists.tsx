@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
-import { changeQuantity, choiceText, exactPrice, lineKey, maxUnits, moveLine, rupees, selectCartLines, selectedLines, validChoice, type Basket, type Line, type List, type Listing } from '@/lib/commerce/core';
+import { changeQuantity, choiceText, lineKey, maxUnits, moveLine, selectCartLines, selectedLines, validChoice, type Basket, type Line, type List, type Listing } from '@/lib/commerce/core';
 import { updateBasket, useBasket } from './basket';
 import { AddSelection, FavouriteButton, ShopTabs } from './ShoppingControls';
 import { ShopIcon, type IconName } from './ShopIcon';
@@ -17,17 +17,9 @@ export function ProductPicture({ item, line }: { item?: Listing; line?: Line }) 
   const picture = item && choicePicture(item,line);
   return <div className="ec-picture">{picture?.src ? <Image src={picture.src} alt={picture.alt} width={130} height={145} sizes="(max-width: 700px) 70px, 105px" /> : <ShopIcon name="box" />}</div>;
 }
-export function Reference({ item, line }: { item: Listing; line: Line }) {
-  const price = exactPrice(item, line);
-  if (!price) return null;
-  return <p className="ec-reference">Official India reference <b>{rupees(price.amount)}</b> प्रति item · {new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date(price.checkedAt + 'T12:00:00+05:30'))}</p>;
-}
-export function OrderSummary({ lines, catalogue, children }: { lines: Line[]; catalogue: Listing[]; children?: React.ReactNode }) {
-  const byId = new Map(catalogue.map(item => [item.id, item]));
-  const values = lines.map(line => { const item = byId.get(line.productId); return item && validChoice(item,line) ? exactPrice(item,line)?.amount : undefined; });
+export function OrderSummary({ lines, children }: { lines: Line[]; children?: React.ReactNode }) {
   const units = lines.reduce((sum, line) => sum + line.quantity, 0);
   return <aside className="ec-summary"><div className="ec-summary-head"><ShopIcon name="bag" /><h2>Shopping summary</h2></div><dl><div><dt>चुने हुए items की quantity</dt><dd>{units}</dd></div>
-    {lines.length > 0 && values.every((v): v is number => v !== undefined) && <div><dt>Official India references का जोड़</dt><dd>{rupees(values.reduce((sum,v,i) => sum + v * lines[i].quantity,0))}</dd></div>}
     <div className="ec-total"><dt>दुकान का कुल दाम</dt><dd>पुष्टि के बाद</dd></div></dl>
     <p>Mobile World आपकी पसंद का stock, दुकान का दाम और लागू delivery charge भेजेगा। आप पूरा दाम देखकर मंज़ूर कर सकेंगे।</p>{children}</aside>;
 }
@@ -51,7 +43,7 @@ function BasketRow({ item, line, list, selected, onNotice }: { item?: Listing; l
     <ProductPicture item={item} line={line}/><div className="ec-line-content">
     <small>{item?.kind === 'category' ? 'Category की ज़रूरत' : item?.group}</small>
     <h3>{item ? <Link href={modelHref(item,line)}>{item.name}</Link> : 'पुराना selection'}</h3>
-    {item && <p>{choiceText(item,line)}</p>}{item && available && <Reference item={item} line={line}/>}
+    {item && <p>{choiceText(item,line)}</p>}
     {!available && <p className="ec-error">यह option बदल गया है। {item && <Link href={item.href}>मौजूदा options देखिए।</Link>}</p>}
     <div className="ec-row-actions"><div className="ec-quantity" role="group" aria-label={(item?.name ?? 'Item') + ' की quantity'}><button type="button" aria-label="Quantity घटाइए" disabled={busy || line.quantity === 1} onClick={() => adjust(-1)}><ShopIcon name="minus"/></button><span>{line.quantity}</span><button type="button" aria-label="Quantity बढ़ाइए" disabled={busy || line.quantity >= maxUnits} onClick={() => adjust(1)}><ShopIcon name="plus"/></button></div>
       <button type="button" className="ec-text" disabled={busy || (list === 'saved' && !available)} onClick={() => change(s => moveLine(s,list,line),list === 'cart' ? 'Save for later में रख दिया।' : 'वापस Cart में रख दिया।')}>{list === 'cart' ? 'Save for later' : 'Cart में वापस रखें'}</button>
@@ -73,7 +65,7 @@ export function ShoppingLists({ catalogue, page }: { catalogue: Listing[]; page:
         <button type="button" className="ec-text" onClick={() => updateBasket(s => selectCartLines(s, selectedLines(s).length !== s.cart.length))}>{selected.length === cart.length ? 'सभी का चुनाव हटाएँ' : 'सभी चुनें'}</button></header>
       {rows('cart',cart)}</> : <EmptySelection icon="bag" text="आपका Cart अभी खाली है" hint="अपना model खोलिए और अपनी पसंद का variant जोड़िए।"/>}</section>
       <section id="saved" className="ec-panel ec-saved"><h2><ShopIcon name="clock"/> Save for later <small>{saved.length}</small></h2>{saved.length ? rows('saved',saved) : <p>Cart में किसी item पर “Save for later” चुनेंगे तो वह यहाँ मिलेगा।</p>}</section></div>
-      <OrderSummary lines={selected} catalogue={catalogue}>{cart.length > 0 ? selected.length > 0 && valid ? <Link className="ec-button" href="/checkout">चुने हुए items का Checkout <ShopIcon name="arrow"/></Link> : <p className="ec-hint">{selected.length ? 'बदले हुए option को हटाएँ या उसका चुनाव हटाकर आगे बढ़ें।' : 'Checkout के लिए ऊपर कोई item चुनिए।'}</p> : <Link className="ec-button ec-secondary" href="/products">Shopping जारी रखें</Link>}</OrderSummary></div> :
+      <OrderSummary lines={selected}>{cart.length > 0 ? selected.length > 0 && valid ? <Link className="ec-button" href="/checkout">चुने हुए items का Checkout <ShopIcon name="arrow"/></Link> : <p className="ec-hint">{selected.length ? 'बदले हुए option को हटाएँ या उसका चुनाव हटाकर आगे बढ़ें।' : 'Checkout के लिए ऊपर कोई item चुनिए।'}</p> : <Link className="ec-button ec-secondary" href="/products">Shopping जारी रखें</Link>}</OrderSummary></div> :
       <section className="ec-panel ec-favourites">{favourites.length ? favourites.map(id => {
         const item = map.get(id);
         return <article key={id} className="ec-line"><ProductPicture item={item}/><div className="ec-line-content"><small>{item?.group}</small><h3>{item ? <Link href={item.href}>{item.name}</Link> : 'पुरानी पसंद'}</h3>

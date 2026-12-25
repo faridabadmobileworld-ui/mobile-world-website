@@ -27,11 +27,6 @@ export function choicePicture(item: Listing, choice?: Choice) {
 }
 
 export function defaultChoice(item: Listing): Choice {
-  for (const price of item.prices) {
-    const variant = item.variants.find(v => v.ram === price.ram && v.storage === price.storage && (!v.colour || v.colour === price.colour));
-    const choice = { productId:item.id, variant:variant?.key ?? '', colour:price.colour };
-    if (validChoice(item,choice)) return choice;
-  }
   const variant = item.variants[0];
   return { productId:item.id, variant:variant?.key ?? '', colour:variant?.colour ?? '' };
 }

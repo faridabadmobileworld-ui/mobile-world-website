@@ -623,10 +623,10 @@ export const posts: Post[] = [
     // 7 Sep 2026, सुबह 10 बजे से दिखेगी। उससे पहले पूरी site पर कहीं नहीं।
     publishAt: "2026-09-07T10:00:00+05:30",
     updatedISO: "2026-12-25",
-    launchArchive: { model: "Redmi 17 5G", notice: "कीमतें और pre-booking का विवरण September 2026 के launch के समय के हैं।" },
-    title: "Redmi 17 5G की खूबियाँ और launch की कीमतें · September 2026",
+    launchArchive: { model: "Redmi 17 5G", notice: "यह September 2026 के launch का लेख है। उस समय की pre-booking समाप्त हो चुकी है।" },
+    title: "Redmi 17 5G के रंग, RAM और खूबियाँ · September 2026",
     excerpt:
-      "Redmi 17 5G की 7,900mAh battery, Snapdragon 4 Gen 5, 50MP camera और RAM विकल्प जानिए। कीमतें September 2026 के पुराने लेख की हैं।",
+      "Redmi 17 5G की 7,900mAh battery, Snapdragon 4 Gen 5, 50MP camera और RAM विकल्प जानिए।",
     image: "/images/mw-studio-xiaomi-redmi-17.webp",
     imageW: 837,
     imageH: 630,
@@ -634,7 +634,7 @@ export const posts: Post[] = [
     alt: "Redmi 17 5G के तीनों रंग — Eternal Orange, Endless Blue और Absolute Black",
     body: `
 <p>7 September 2026 को इस लेख में <strong>Redmi 17 5G</strong> की pre-booking की जानकारी दी गई थी। उस समय भारत में sale की घोषित तारीख़ <strong>10 September 2026</strong> थी।</p>
-<p>इस model में 7,900mAh battery, 120Hz तक का display और 50MP camera मिलता है। नीचे launch के समय बताई गई खूबियाँ और कीमतें पढ़िए।</p>
+<p>इस model में 7,900mAh battery, 120Hz तक का display और 50MP camera मिलता है। नीचे इसके रंग और storage के विकल्प देखिए।</p>
 
 <div class="specs">
 <div class="spec"><span class="spec-k">Battery</span><b class="spec-v">7,900<em>mAh</em></b></div>
@@ -679,7 +679,7 @@ export const posts: Post[] = [
 <li><strong>IP64 rating</strong> धूल और पानी के छींटों से सीमित सुरक्षा देती है। Phone को पानी में न डुबोएँ।</li>
 </ul>
 
-<h2 id="colours"><span class="hn">06</span>Colours, storage और launch के समय की कीमतें</h2>
+<h2 id="colours"><span class="hn">06</span>Colours और storage</h2>
 <p>Xiaomi ने इस model में तीन रंग और दो RAM विकल्प दिए थे।</p>
 
 <figure class="rvid">
@@ -694,18 +694,15 @@ export const posts: Post[] = [
 <div class="sw"><span class="sw-d" style="--a:#4A4A52;--b:#111114"></span><b>Absolute Black</b></div>
 </div>
 
-<h3>Storage और 7 September 2026 के लेख में दर्ज कीमतें</h3>
-<p>ये उस समय की कीमतें थीं। आज की खरीद के लिए दुकान से नया दाम पूछिए।</p>
+<h3>RAM और storage के विकल्प</h3>
 <div class="tiers" data-nosnippet>
 <div class="tier">
 <span class="tier-k">7 Sep 2026 · Variant 1</span>
 <b class="tier-s">6 GB <i>RAM</i> <s>+</s> 128 GB <i>Storage</i></b>
-<span class="tier-p">₹23,999</span>
 </div>
 <div class="tier">
 <span class="tier-k">7 Sep 2026 · Variant 2</span>
 <b class="tier-s">8 GB <i>RAM</i> <s>+</s> 128 GB <i>Storage</i></b>
-<span class="tier-p">₹26,999</span>
 </div>
 </div>
 <p>कौन सा variant आपके लिए सही रहेगा — 6 GB या 8 GB — यह दुकान पर बैठकर आराम से तय कर लीजिए।</p>

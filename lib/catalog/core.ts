@@ -1,4 +1,5 @@
 import master from '@/data/mobile-specification-master.json';
+import { containsPublicPrice } from './public-price';
 import { extraSpecificationFields } from './extra-fields';
 export { extraSpecificationFields } from './extra-fields';
 
@@ -109,16 +110,40 @@ export function validatePublication(product: ProductDraft) {
   if (product.verifiedAt > new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })) throw new Error('Verification date भविष्य की नहीं हो सकती।');
   if (product.variants.some(v => v.image && !v.imageVerified)) throw new Error('हर variant image का model और colour verify कीजिए।');
 }
-export function publicProduct(product: ProductDraft, updatedAt: string): PublicProduct {
-  // Explicit allowlist: neither internal prices nor source/admin metadata crosses this boundary.
-  const values = Object.fromEntries(specificationFields.filter(field => field.id !== 7)
-    .filter(field => product.values[field.key] !== '').map(field => [field.key, product.values[field.key]]));
-  return { id: product.id, slug: product.slug, brand: product.brand, series: product.series, name: product.name,
-    description: product.description, image: product.image, imageAlt: product.imageAlt, imageVerified: product.imageVerified,
-    verified: product.verified, verifiedAt: product.verifiedAt, values,
-    extraValues: Object.fromEntries(extraSpecificationFields.filter(field => product.extraValues?.[field.key] !== undefined && product.extraValues[field.key] !== '').map(field => [field.key, product.extraValues![field.key]])),
-    variants: product.variants.map(v => ({ _key: v._key, ram: v.ram, storage: v.storage, colour: v.colour,
-      image: v.image, imageVerified: v.imageVerified })), updatedAt };
+export function publicProduct(product: ProductDraft, updatedAt: string, mode: 'read' | 'publish' = 'read'): PublicProduct {
+  // Only the allowlisted fields below enter a page, the catalogue or the fallback snapshot.
+  // Never inspect the private price field as part of public copy. The draft preserves it.
+  const priceMessage = 'दाम केवल private Price field में रखें। Public text और variants से रकम हटाकर publish कीजिए।';
+  const clean = (value: string) => {
+    if (!containsPublicPrice(value)) return value;
+    if (mode === 'publish') throw new Error(priceMessage);
+    return '';
+  };
+  // Skip an unsafe identity instead of inventing a different model or changing a URL.
+  if ([product.id, product.slug, product.brand, product.name, product.image].some(containsPublicPrice)) {
+    throw new Error(priceMessage);
+  }
+  const fields = (definitions: { key: string }[], data: Record<string, string> = {}) =>
+    Object.fromEntries(definitions.flatMap(({ key }) => {
+      const value = data[key] && clean(data[key]);
+      return value ? [[key, value]] : [];
+    }));
+  const variants = product.variants.flatMap(({ _key, ram, storage, colour, image, imageVerified }) => {
+    if ([_key, ram, storage, colour, image].some(containsPublicPrice)) {
+      if (mode === 'publish') throw new Error(priceMessage);
+      return [];
+    }
+    return [{ _key, ram, storage, colour, image, imageVerified }];
+  });
+  return {
+    id: product.id, slug: product.slug, brand: product.brand, series: clean(product.series), name: product.name,
+    description: clean(product.description), image: product.image,
+    imageAlt: clean(product.imageAlt) || productDisplayName(product), imageVerified: product.imageVerified,
+    verified: product.verified, verifiedAt: product.verifiedAt,
+    values: fields(specificationFields.filter(field => field.id !== 7), product.values),
+    extraValues: fields(extraSpecificationFields, product.extraValues),
+    variants, updatedAt: clean(updatedAt),
+  };
 }
 export function visibleSections(product: PublicProduct, variant?: Variant) {
   const values = { ...product.values };

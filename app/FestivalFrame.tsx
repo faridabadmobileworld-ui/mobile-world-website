@@ -43,9 +43,12 @@ export function FestivalFrame() {
         <a className="store-ribbon__place" href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer">
           <IconPin /><span><span className="store-ribbon__area">{shop.address.locality}, </span>{shop.address.city}</span>
         </a>
+        <Link href="/#season-2027" className="store-ribbon__year" lang="en">
+          Wedding Season <span aria-hidden="true">✦</span> New Year 2027 <IconArrow />
+        </Link>
         <Link href="/#store-specials" className="store-ribbon__season">
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8" cy="14" r="6"/><circle cx="16" cy="14" r="6"/><path d="m5 5 3-3 3 3-3 3z"/></svg>
-          Wedding Season <span>· शादी के ऑफ़र पूछिए</span><IconArrow />
+          शादी की ख़रीदारी <span>· गिफ़्ट और प्रोडक्ट्स</span><IconArrow />
         </Link>
         <div className="store-ribbon__hours"><LiveBadge /><Link href="/visit">समय और छुट्टी</Link></div>
       <button type="button" className="festival-motion" aria-pressed={paused}

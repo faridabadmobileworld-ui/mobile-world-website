@@ -56,6 +56,8 @@ global.fetch = async (url, init) => {
     else if (q.includes('[_id in [$draft')) result = [documents.get(parameter('draft')), documents.get(parameter('published'))].filter(Boolean);
     else if (q.includes('[_id == $id]')) result = documents.get(parameter('id')) ?? null;
     else if (parsed.searchParams.get('perspective') === 'published') {
+      assert.doesNotMatch(q, /spec_007|prices|privatePrice/);
+      assert.match(q, /variants\[\]\{_key,ram,storage,colour,image,imageVerified\}/);
       if (failRefresh) return Response.json({}, { status: 503 });
       result = [...documents.values()].filter(doc => doc._id.startsWith('mw-product.') && doc.verified && doc.imageVerified);
     } else result = [...documents.values()].filter(doc => doc._type === 'mwProduct');
@@ -446,7 +448,7 @@ test('Xiaomi full guides separate battery, charging, in-box charger, cameras and
   assert.equal(miRows.get('processor_process'), '3 nm');
 });
 
-test('Model colour preferences and official price references never invent sellable SKU combinations', () => {
+test('Private reference archive remains intact and never invents sellable SKU combinations', () => {
   const { productColours, selectedPreference } = load('lib/catalog/preferences');
   const guides = load('lib/catalog/guides').publicPhoneGuides();
   const prices = load('data/phone-reference-prices.json');
@@ -574,13 +576,12 @@ test('Shopping catalogue keeps orderable models separate from family guides and 
   assert.equal(catalogue.find(v => v.id === 'vivo-vivo-v-series-2026').kind, 'guide');
   for (const item of catalogue) {
     assert.ok(c.validId(item.id));
-    assert.doesNotMatch(JSON.stringify(item), /spec_007|sealedContact|privatePrice/);
+    assert.doesNotMatch(JSON.stringify(item), /spec_007|sealedContact|privatePrice|"prices?"|"amount"|"checkedAt"|₹/);
   }
   const variant = xiaomi.variants.find(v => v.ram === '12 GB' && v.storage === '256 GB');
   const choice = { productId:xiaomi.id,variant:variant.key,colour:'Violet' };
   assert.equal(c.validChoice(xiaomi,choice),true);
-  assert.equal(c.exactPrice(xiaomi,choice).amount,69999);
-  assert.equal(c.exactPrice(xiaomi,{...choice,colour:'unlisted'}),undefined);
+  assert.equal(c.validChoice(xiaomi,{...choice,colour:'unlisted'}),false);
   assert.equal(c.validChoice(xiaomi,{...choice,variant:'unlisted'}),false);
 });
 
@@ -644,7 +645,7 @@ test('Direct checkout resolves one public variant independently of a browser car
   }
 });
 
-test('Memory and colour searches preserve a real configuration, its photo and exact dated reference', async () => {
+test('Memory and colour searches preserve a real configuration and photo without consulting a price', async () => {
   const catalogue = await load('lib/commerce/catalogue').shoppingCatalogue();
   const c = load('lib/commerce/core'), d = load('lib/commerce/discovery');
   const redmi = catalogue.find(item => item.id === 'xiaomi-redmi-note-17-pro-max');
@@ -653,14 +654,14 @@ test('Memory and colour searches preserve a real configuration, its photo and ex
   assert.equal(redmi.variants.find(v => v.key === green.variant).ram,'12 GB');
   assert.equal(green.colour,'Matcha Green');
   assert.match(d.choicePicture(redmi,green).src,/green-official/);
-  assert.equal(c.exactPrice(redmi,green),undefined);
-  const price = c.exactPrice(redmi,d.defaultChoice(redmi));
-  assert.equal(price.colour,'Secret Sunrise');
-  assert.equal(price.amount,52999);
+  const initial = d.defaultChoice(redmi);
+  assert.equal(initial.variant,redmi.variants[0].key);
+  assert.equal(initial.colour,redmi.variants[0].colour);
+  assert.deepEqual(d.defaultChoice({...redmi,prices:[{ram:'12 GB',storage:'256 GB',colour:'Matcha Green'}]}),initial);
   assert.equal(d.findChoice(redmi,'redmi 8 GB 512 GB'),null);
   assert.deepEqual(d.choiceFromHash(redmi,new URL(d.modelHref(redmi,green),'https://example.test').hash),green);
   assert.equal(d.choiceFromHash(redmi,'#variant=bad&colour=Green'),null);
-  const restricted = {...redmi,colours:['Green','Blue'],prices:[],variants:[
+  const restricted = {...redmi,colours:['Green','Blue'],variants:[
     {key:'a',ram:'8 GB',storage:'128 GB',colour:'Blue'},
     {key:'b',ram:'12 GB',storage:'512 GB',colour:'Green'},
   ]};
@@ -739,4 +740,39 @@ test('Order retries, owner quotes, customer consent and fulfilment operate on pr
   const cancellable=await o.placeRequest(fresh(),[line],{...contact,fulfilment:'pickup'},'fixture-network');
   await assert.rejects(o.setQuote(cancellable.receipt.id,'received','',[900],50,['']));
   assert.equal((await o.customerDecision(cancellable.receipt,'cancel','')).status,'cancelled');
+});
+
+test('Public price checks recognise common Indian formats without hiding numeric phone specifications', () => {
+  const { containsPublicPrice } = load('lib/catalog/public-price');
+  for (const text of [
+    'A56 38999', '15999', '8999', '₹ 9,999', '₹२६९९९', 'Rs. 45990', 'INR 69999', '1,79,900', '29999/-', 'MRP 39999',
+    'दाम 25000', 'कीमत: २५९९९', 'Price starts at ₹31k', '29999 रुपये', 'Only 45999', '26,999 only',
+    '<b>&#8377;</b> 39999', '₹<b>12999</b>', '<₹19999>', 'MRP:- 19999', 'Price: 12k', 'MOP = 44999',
+  ]) assert.equal(containsPublicPrice(text), true, text);
+  for (const text of [
+    '10000 mAh', '12000 cycles', '10,000mAh', '10,000 mAh', '2,400 x 1,080 pixels', '5,000,000:1', '2,000 nits',
+    '8 GB / 256 GB', '168 Hz', '120 W', '10,000 cycles', 'Xiaomi 17T', 'दाम पूछिए',
+    'Mobile World 93152 12131', 'Haryana 121005', 'only 5G', 'INR', '5000 mAh',
+  ]) assert.equal(containsPublicPrice(text), false, text);
+});
+
+test('Draft prices stay private, marked amounts in public fields block publication, and legacy snapshots are sanitized', () => {
+  const draft = core.normalizeProduct(product());
+  const dto = core.publicProduct(draft, '2026-12-25', 'publish');
+  assert.ok(!Object.hasOwn(dto.values, 'spec_007'));
+  assert.equal(draft.values.spec_007, 'PRIVATE-PRICE-456');
+  const unsafe = core.normalizeProduct({
+    ...product(), description: '₹49,999', imageAlt: 'Rs. 49999', series: 'Price 49999',
+    values: { spec_007: 'PRIVATE-PRICE-456', spec_046: '10,000 mAh', spec_006: 'Blue ₹49,999' },
+    extraValues: { contrast_ratio: '5,000,000:1', ram_speed: 'INR49999' },
+    variants: [{ ...product().variants[0], colour: 'Blue 49,999' }, product().variants[1]],
+  });
+  assert.throws(() => core.publicProduct(unsafe, '2026-12-25', 'publish'), /private Price/);
+  const publicCopy = core.publicProduct(unsafe, '2026-12-25');
+  assert.doesNotMatch(JSON.stringify(publicCopy), /49999|49,999|PRIVATE-PRICE|₹/);
+  assert.equal(publicCopy.variants.length, 1);
+  assert.equal(publicCopy.values.spec_046, '10,000 mAh');
+  assert.equal(publicCopy.extraValues.contrast_ratio, '5,000,000:1');
+  assert.equal(unsafe.variants.length, 2);
+  assert.equal(unsafe.description, '₹49,999');
 });

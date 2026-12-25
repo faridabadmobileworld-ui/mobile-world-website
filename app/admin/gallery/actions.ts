@@ -24,7 +24,7 @@ export async function saveGalleryPost(raw: GalleryInput, privacyChecked = false)
   try {
     const input = validatePost(raw,originalMedia);
     if (input.status === 'published' && input.media.length && privacyChecked !== true) {
-      throw new GalleryError('Publish से पहले फ़ोटो और वीडियो की अनुमति की पुष्टि करें।');
+      throw new GalleryError('Publish से पहले अनुमति, निजी जानकारी और product की क़ीमत की जाँच की पुष्टि करें।');
     }
     // Verify each distinct private object once per save, including video posters.
     const files = [...new Set(mediaSources(input.media).filter(s => s.startsWith('/api/')))];

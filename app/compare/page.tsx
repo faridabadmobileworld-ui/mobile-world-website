@@ -10,7 +10,7 @@ import { sectionNames } from '@/lib/catalog/preferences';
 import { visibleSections, specificationSections, extraSpecificationFields } from '@/lib/catalog/core';
 import { shoppingCatalogue } from '@/lib/commerce/catalogue';
 import { comparisonChoices, comparisonHref } from '@/lib/commerce/comparison';
-import { choiceText, exactPrice, lineKey, rupees } from '@/lib/commerce/core';
+import { choiceText, lineKey } from '@/lib/commerce/core';
 import { choicePicture, modelHref } from '@/lib/commerce/discovery';
 import './compare.css';
 
@@ -27,7 +27,7 @@ export default async function Compare({searchParams}:{searchParams:Promise<Recor
     const p = products.get(item.id)!;
     const sections = visibleSections(p,p.variants.find(v => v._key === choice.variant));
     const fields = new Map(sections.flatMap(s => s.fields).map(f => [f.key,f]));
-    return {item,choice,fields,price:exactPrice(item,choice),picture:choicePicture(item,choice)};
+    return {item,choice,fields,picture:choicePicture(item,choice)};
   });
   const groups = specificationSections.map(s => {
     const keys = s.fields.flatMap(f => [f.key, ...extraSpecificationFields.filter(extra => extra.after === f.key && extra.sectionId === s.id).map(e => e.key)]);
@@ -59,10 +59,9 @@ export default async function Compare({searchParams}:{searchParams:Promise<Recor
       <p className="mw-small">खाली जानकारी के लिए “—” दिया है। छोटे screen पर table को दाएँ-बाएँ खिसकाएँ।</p>
       <div className="cm-scroll" tabIndex={0} role="region" aria-label="चुने हुए phones की specification table"><table>
         <caption className="sr">चुने हुए models, variants और उनकी verified specifications</caption>
-        <thead><tr><th scope="col">ख़ूबी</th>{columns.map(({item,choice,picture,price}) => <th scope="col" key={lineKey(choice)}>
+        <thead><tr><th scope="col">ख़ूबी</th>{columns.map(({item,choice,picture}) => <th scope="col" key={lineKey(choice)}>
           <a href={modelHref(item,choice)}><Image src={picture.src} alt={picture.alt} width={160} height={135}/><strong>{item.name}</strong></a>
           <small>{choiceText(item,choice)}</small>
-          {price && <small>Official India reference · {rupees(price.amount)} · {price.checkedAt}</small>}
         </th>)}</tr></thead>
         {groups.map(s => <tbody key={s.id}><tr className="cm-group"><th scope="rowgroup" colSpan={columns.length+1}>{s.name}</th></tr>
           {s.rows.map(row => <tr key={row.key}><th scope="row">{row.label}</th>{row.values.map((value,i) => <td key={i}>{value || '—'}</td>)}</tr>)}

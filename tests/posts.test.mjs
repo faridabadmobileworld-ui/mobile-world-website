@@ -61,6 +61,8 @@ test('Launch archives retain their URLs, dates, dated cards and WhatsApp shares'
       assert.doesNotMatch(view.description, misleading);
     }
     assert.ok(index.includes(post.title));
+    assert.doesNotMatch(JSON.stringify(metadata), /₹|%E2%82%B9|23,999|26,999/);
+    assert.doesNotMatch(await render(slug), /₹|%E2%82%B9|23,999|26,999/);
     const html = await render(slug);
     assert.ok(html.includes(encodeURIComponent(post.title + '\n' + shop.siteUrl + '/posts/' + slug)));
     assert.doesNotMatch(html, misleading);
@@ -85,9 +87,9 @@ test('Owner settings cannot revive old terms, and launch benefits retain their o
       assert.ok(banner?.includes(period));
       assert.equal(banner.includes('Owner &lt;notice&gt;'), Boolean(key));
       assert.equal(banner.includes('अभी सक्रिय नहीं'), Boolean(key && !enabled));
-      if (key === 'redmi') assert.match(banner, /₹17.*14 November 2026 को समाप्त/);
-      if (key === 'vivo') assert.match(html, /<span data-nosnippet>7 October 2026 के पुराने poster.*10%.*1 \+ 1 साल.*backpack.*₹101/);
-      if (!key) assert.match(html, /<div class="tiers" data-nosnippet>[\s\S]*7 Sep 2026 · Variant 1[\s\S]*₹23,999[\s\S]*7 Sep 2026 · Variant 2[\s\S]*₹26,999/);
+      if (key === 'redmi') assert.match(banner, /Processing Fee.*14 November 2026 को समाप्त/);
+      if (key === 'vivo') assert.match(html, /<span data-nosnippet>7 October 2026 के पुराने poster.*10%.*1 \+ 1 साल.*backpack.*down payment/);
+      if (!key) assert.match(html, /<div class="tiers" data-nosnippet>[\s\S]*7 Sep 2026 · Variant 1[\s\S]*6 GB[\s\S]*7 Sep 2026 · Variant 2[\s\S]*8 GB/);
     }
   }
 });
@@ -117,5 +119,16 @@ test('Only published slugs can regenerate after the owner invalidates a campaign
     assert.ok(!article.generateStaticParams().some(row => row.slug === slug));
     assert.deepEqual(await article.generateMetadata(params(slug)), {});
     await assert.rejects(render(slug), /Not found/);
+  }
+});
+
+test('Campaign notes reject public amounts but preserve real specifications', () => {
+  const {validateCampaigns} = load('lib/campaigns/core');
+  const {items} = defaultCampaigns();
+  items.redmi.note='10,000 mAh battery';
+  assert.equal(validateCampaigns(items).redmi.note, items.redmi.note);
+  for (const note of ['₹45,999','Price 45999','Rs 4999']) {
+    items.redmi.note = note;
+    assert.throws(() => validateCampaigns(items),/Public note/);
   }
 });

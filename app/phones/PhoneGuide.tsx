@@ -39,7 +39,7 @@ export function PhoneGuide({ product, path, children }: {
 }) {
   const name = productDisplayName(product);
   const url = shop.siteUrl + path;
-  // A dated manufacturer reference is not a store offer. These pages are guides.
+  // This page is a model guide. All shopping enquiries go directly to the shop.
   const page = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',

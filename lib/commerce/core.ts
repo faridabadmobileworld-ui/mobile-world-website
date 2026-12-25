@@ -1,5 +1,3 @@
-import type { ReferencePrice } from '@/lib/catalog/preferences';
-
 export type Choice = { productId: string; variant: string; colour: string };
 export type Line = Choice & { quantity: number };
 export type List = 'cart' | 'saved';
@@ -8,7 +6,7 @@ export type Basket = { version: 1; cart: Line[]; excluded: string[]; saved: Line
 export type Listing = {
   id: string; name: string; group: string; kind: 'model' | 'guide' | 'category'; href: string;
   image: string; imageAlt: string; colours: string[];
-  variants: { key: string; ram: string; storage: string; colour: string; image?: string }[]; prices: ReferencePrice[];
+  variants: { key: string; ram: string; storage: string; colour: string; image?: string }[];
 };
 export const emptyBasket = (): Basket => ({ version: 1, cart: [], excluded: [], saved: [], favourites: [], receipts: [] });
 export const maxUnits = 99;
@@ -115,10 +113,6 @@ export function validChoice(item: Listing, choice: Choice) {
 export function choiceText(item: Listing, line: Choice) {
   const v = item.variants.find(v => v.key === line.variant);
   return [v?.ram && v.ram + ' RAM', v?.storage && v.storage + ' storage', line.colour].filter(Boolean).join(' · ');
-}
-export function exactPrice(item: Listing, line: Choice) {
-  const v = item.variants.find(v => v.key === line.variant);
-  return item.prices.find(p => p.ram === (v?.ram ?? '') && p.storage === (v?.storage ?? '') && p.colour === line.colour);
 }
 export type Contact = { name: string; phone: string; fulfilment: 'pickup' | 'delivery'; pin: string; address: string };
 export function cleanContact(raw: unknown): Contact | null {

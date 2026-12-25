@@ -125,14 +125,9 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
     ...models.map(model => ({id:model.id, name:modelDisplayName(model), model, listing:byId.get(model.id)})),
     ...additional.map(listing => ({id:listing.id, name:listing.name, model:undefined, listing})),
   ];
-  const reference = (id: string) => Math.min(...(byId.get(id)?.prices.map(p => p.amount) ?? []));
   const priority = (id: string) => id === 'xiaomi-xiaomi-17t' ? 0 : byId.has(id) ? 1 : 2;
   results.sort((a,b) => {
     if (sort === 'name') return a.name.localeCompare(b.name,'en-IN');
-    if (sort === 'price') {
-      const low = reference(a.id), high = reference(b.id);
-      if (low !== high) return low < high ? -1 : 1;
-    }
     return priority(a.id) - priority(b.id);
   });
   const generic = onlySaved || brand !== "all" ? [] : items.filter((p) => (category === "all" || category === p.category) && terms.every((w) => `${p.title} ${p.kicker} ${p.tags.join(" ")} ${categorySearchAliases[p.category] ?? ""} ${categories.find((c) => c.slug === p.category)?.label ?? ""}`.toLowerCase().includes(w)));
@@ -145,7 +140,7 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
     <div className="mw-catalog-toolbar">
       <label className="mw-catalog-search"><span className="sr">Product या brand ढूँढ़िए</span><IconSearch /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Model, brand या सामान का नाम…" type="search" /></label>
       <label><span className="sr">Brand चुनिए</span><select value={brand} onChange={(e) => { trackAction("brand", e.target.value); setBrand(e.target.value); setCategory("all"); }}><option value="all">सभी brands / सामान</option>{phoneBrands.map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}</select></label>
-      <label><span className="sr">Models का क्रम</span><select value={sort} onChange={e => setSort(e.target.value)}><option value="relevance">सुझाया गया क्रम</option><option value="name">Model का नाम · A–Z</option><option value="price">सबसे कम दर्ज India reference पहले</option></select></label>
+      <label><span className="sr">Models का क्रम</span><select value={sort} onChange={e => setSort(e.target.value)}><option value="relevance">सुझाया गया क्रम</option><option value="name">Model का नाम · A–Z</option></select></label>
       {onlineOrderingEnabled && <button className={`mw-filter ${onlySaved ? "active" : ""}`} type="button" aria-pressed={onlySaved} onClick={() => {setOnlySaved(!onlySaved);setCategory("all");setQuery("");setBrand("all");}}>♡ मेरी Favourites <span>{saved.length}</span></button>}
     </div>
     <div className="mw-filter-row" role="group" aria-label="Product category"><button type="button" className={`mw-filter ${category === "all" ? "active" : ""}`} aria-pressed={category === "all"} onClick={() => chooseCategory("all")}>सभी products</button>{categories.map((c) => <button type="button" key={c.slug} className={`mw-filter ${category === c.slug ? "active" : ""}`} aria-pressed={category === c.slug} onClick={() => chooseCategory(c.slug)}>{c.label}</button>)}</div>

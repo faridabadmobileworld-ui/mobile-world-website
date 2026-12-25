@@ -8,5 +8,5 @@ export const metadata: Metadata = { title: 'Campaigns · Owner Dashboard', robot
 export const dynamic = 'force-dynamic';
 export default async function Page() {
   const access = await ownerAccess();
-  return <div className="mw-analytics"><header className="ma-heading"><h1>Offers और campaigns</h1><Link href="/admin/analytics">← Analytics</Link></header>{access !== 'ready' ? <section className="ma-card"><h2>Owner login ज़रूरी है।</h2><p>Analytics, offers और rewards का एक ही private login है।</p><Link className="btn btn-d" href="/admin/analytics">Owner dashboard खोलिए</Link></section> : <CampaignEditor initial={await readCampaigns()}/>}</div>;
+  return <div className="mw-analytics"><header className="ma-heading"><h1>Offers और campaigns</h1><Link href="/admin/analytics">← Analytics</Link></header>{access !== 'ready' ? <section className="ma-card"><h2>Owner login ज़रूरी है।</h2><p>Analytics और offers का एक ही private login है।</p><Link className="btn btn-d" href="/admin/analytics">Owner dashboard खोलिए</Link></section> : <CampaignEditor initial={await readCampaigns()}/>}</div>;
 }

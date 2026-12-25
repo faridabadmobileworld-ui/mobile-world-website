@@ -6,8 +6,6 @@ import { DetailedProduct } from '@/components/DetailedProduct';
 import { PhoneGuide, phoneMetadata } from '@/app/phones/PhoneGuide';
 import { redmiStock, redmiStockDate } from '@/data/redmi-stock';
 import '../../product-detail.css';
-import priceReferences from '@/data/phone-reference-prices.json';
-import type { ReferencePrice } from '@/lib/catalog/preferences';
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -28,9 +26,8 @@ export default async function PhonePage({ params }: Props) {
   if (!product) notFound();
   const productPath = '/phones/' + product.slug;
   const featured = redmiStock.models.find(model => model.slug === slug);
-  const referencePrices: ReferencePrice[] = (priceReferences[product.slug as keyof typeof priceReferences] ?? []).map(({ amount, ram, storage, colour, checkedAt }) => ({ amount, ram, storage, colour, checkedAt }));
   return <PhoneGuide product={product} path={productPath}>
-    <DetailedProduct product={product} productPath={productPath} referencePrices={referencePrices}
+    <DetailedProduct product={product} productPath={productPath}
       stock={featured ? { checkedOn: redmiStock.checkedOn, dateLabel: redmiStockDate, specsUrl: featured.source } : undefined} />
     <RelatedPhones current={product} options={products.map(p => ({product:p,href:'/phones/' + p.slug}))}/>
   </PhoneGuide>;

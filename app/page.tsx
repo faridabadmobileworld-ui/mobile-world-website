@@ -4,6 +4,7 @@ import { publicCampaigns } from "@/lib/campaigns/store";
 import { campaignIsLive } from "@/lib/campaigns/core";
 import Link from "next/link";
 import { localBusinessSchema, jsonLdScript } from "@/data/schema";
+import { NewYear, showNewYear } from "@/components/NewYear";
 import { FeaturedRedmi } from "@/components/FeaturedRedmi";
 import { ShoppingHero } from "@/components/ShoppingHero";
 import { HomeProductVideo } from "@/components/HomeProductVideo";
@@ -11,7 +12,6 @@ import { ShoppingCategories } from "@/components/ShoppingCategories";
 import { HomeBody } from "@/components/HomeBody";
 import { LatestPost } from "@/components/LatestPost";
 import { DiwaliWinners, FestivalHighlights } from "@/components/CampaignHighlights";
-import { SpinWheel } from "./SpinWheel";
 import { CurrentOffers } from "./CurrentOffers";
 
 /* Home page ka saara content ab `components/HomeBody.tsx` mein hai, taaki
@@ -30,20 +30,21 @@ export const metadata = {
 export const revalidate = 60;
 export default async function Home() {
   const campaigns = await publicCampaigns();
+  const festive = showNewYear();
   const live = (id: keyof typeof campaigns.items) => campaignIsLive(campaigns.items[id]);
   return (
     <>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(localBusinessSchema()) }} />
 
-      <FeaturedRedmi />
-      <ShoppingHero hiddenCampaigns={live("gifts") ? [] : ["gifts"]} />
+      {festive && <NewYear />}
+      <FeaturedRedmi belowGreeting={festive} />
+      <ShoppingHero hiddenCampaigns={[...(!live("gifts") ? ["gifts"] : []), ...(festive ? ["wedding"] : [])]} />
       <div className="wrap shopping-home">
         {live("diwali") && <DiwaliWinners note={campaigns.items.diwali.note} />}
         <ShoppingCategories />
         <HomeBody current="/" section="discovery" />
         <CurrentOffers settings={campaigns} />
-        <SpinWheel campaign={campaigns.items.spin} />
       </div>
       <HomeProductVideo />
       <div className="wrap shopping-home">

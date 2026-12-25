@@ -5,7 +5,7 @@ import { saveCampaigns } from './actions';
 export function CampaignEditor({ initial }: { initial: CampaignSettings }) {
   const [data, setData] = useState(initial), [busy, setBusy] = useState(false), [message, setMessage] = useState('');
   return <form onSubmit={async e => { e.preventDefault(); setBusy(true); setMessage(''); try { setData(await saveCampaigns(data.items, data.revision)); setMessage('Settings save हो गई हैं। Homepage पर बदलाव लागू है।'); } catch (error) { setMessage(error instanceof Error ? error.message : 'Settings save नहीं हुईं।'); } finally { setBusy(false); } }}>
-    <div className="ma-notes" style={{margin:'24px 0'}}><p>हर offer को चालू/बंद कीजिए और उसकी पुष्टि की हुई dates डालिए। सभी dates India time की हैं; end date की रात 11:59:59 तक campaign दिखेगा। खाली date का मतलब कोई समय सीमा तय नहीं है। Homepage अगली refresh पर बदलेगा; scheduled बदलाव लगभग एक मिनट में दिख सकते हैं।</p><p>Spin बंद करने से केवल नए spins रुकते हैं। पहले से जारी rewards के benefits और redemption records सुरक्षित रहते हैं। Home वाले controls से model cards दिखाएँ या छिपाएँ। पुराने offer articles की dates और notes अलग हैं।</p></div>
+    <div className="ma-notes" style={{margin:'24px 0'}}><p>हर offer को चालू/बंद कीजिए और उसकी पुष्टि की हुई dates डालिए। सभी dates India time की हैं। End date की रात 11:59:59 तक campaign दिखेगा। खाली date का मतलब कोई समय सीमा तय नहीं है। Homepage अगली refresh पर बदलेगा; scheduled बदलाव लगभग एक मिनट में दिख सकते हैं।</p><p>Home वाले controls से model cards दिखाएँ या छिपाएँ। पुराने offer articles की dates और notes अलग हैं।</p></div>
     {message && <p className="ma-card" role="status">{message}</p>}
     <div className="ma-two">{campaignIds.map(id => {
       const item = data.items[id];

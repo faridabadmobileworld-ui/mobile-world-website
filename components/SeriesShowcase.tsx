@@ -9,9 +9,9 @@ type Model = {
   slug: string; name: string; highlight: string; image: string; imageAlt: string;
   camera: string; battery: string; enquiry: string;
 };
-type Props = { models: Model[]; store: string; location: string; date: string; dateLabel: string };
+type Props = { belowGreeting?: boolean; models: Model[]; store: string; location: string; date: string; dateLabel: string };
 
-export function SeriesShowcase({ models, store, location, date, dateLabel }: Props) {
+export function SeriesShowcase({ models, store, location, date, dateLabel, belowGreeting }: Props) {
   const [choice, setChoice] = useState(0);
   const start = useRef<{ x: number; y: number } | null>(null);
   const controls = useRef<HTMLDivElement>(null);
@@ -49,7 +49,7 @@ export function SeriesShowcase({ models, store, location, date, dateLabel }: Pro
           </div>
           <Link className="series-visual" href={route} aria-label={model.name + ' की पूरी जानकारी'} tabIndex={-1}>
             <Image src={model.image} alt={model.imageAlt} width={640} height={640} sizes="(max-width: 759px) 64vw, (max-width: 1200px) 38vw, 440px"
-              loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined}/>
+              loading={i === 0 && !belowGreeting ? 'eager' : 'lazy'} fetchPriority={i === 0 && !belowGreeting ? 'high' : undefined}/>
           </Link>
           <div className="series-actions">
             <Link href={route} className="series-detail" aria-label={model.name + " की specifications देखिए"}>मॉडल देखिए <IconArrow size={17}/></Link>

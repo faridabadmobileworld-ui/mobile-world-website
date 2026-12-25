@@ -1,11 +1,10 @@
 import 'server-only';
 import { BlobError, BlobPreconditionFailedError, get, put } from '@vercel/blob';
-import { addEntry, emptyLedger, privateKey, type Ledger } from './spin-ledger-core';
-import type { SpinCoupon } from './spin-rewards';
+import { emptyLedger, privateKey, type Ledger } from './spin-ledger-core';
 
 export function spinSecret() {
   const secret = process.env.SPIN_WHEEL_SECRET;
-  if (!secret || secret.length < 32) throw new Error('Spin service अभी उपलब्ध नहीं है।');
+  if (!secret || secret.length < 32) throw new Error('Private storage अभी उपलब्ध नहीं है।');
   return secret;
 }
 export async function readPrivate<T>(path: string): Promise<{ value: T; etag: string } | null> {
@@ -34,14 +33,6 @@ export async function transactPrivate<T, R>(path: string, initial: () => T, upda
   throw new Error('एक साथ कई requests हैं। उसी number से फिर कोशिश कीजिए।');
 }
 export const LEDGER_PATH = 'spin/ledger-v2.json';
-export async function saveSpin(phone: string, coupon: SpinCoupon, noticeVersion: string) {
-  return transactPrivate(LEDGER_PATH, emptyLedger, state => {
-    const { entry, changed } = addEntry(state, phone, coupon, spinSecret());
-    // Record consent with the original creation time, never backfill older entries.
-    if (changed) entry.noticeVersion = noticeVersion;
-    return { value: entry.coupon, changed };
-  });
-}
 export async function getLedger() { return (await readPrivate<Ledger>(LEDGER_PATH))?.value ?? emptyLedger(); }
 export async function adminRateLimit(ip: string) {
   const key = privateKey(spinSecret(), 'admin-ip', ip);
