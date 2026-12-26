@@ -13,18 +13,18 @@ import { TableOfContents, type TocItem } from "@/components/TableOfContents";
 import { PageFoot, Byline } from "@/components/PageFoot";
 
 export const metadata: Metadata = withSocialMetadata({
-  title: "फ़रीदाबाद में दुकान का फ़ोन, WhatsApp और पता",
+  title: "फ़रीदाबाद में दुकान का Phone Number, WhatsApp और पता",
   description:
-    `${shop.address.city} में mobile, laptop या electronics के लिए सीधे contact ` +
-    `कीजिए। ${shop.address.locality} की shop timing, phone number और WhatsApp यहाँ।`,
+    `${shop.address.city} में Phone, Laptop या Electronics के बारे में पूछना है? ` +
+    `${shop.address.locality} की दुकान का पता, Timing और WhatsApp नंबर यहाँ देखिए।`,
   alternates: { canonical: "/contact" },
 });
 
 const toc: TocItem[] = [
   { id: "abhi-baat", label: "दुकान पर Call और WhatsApp" },
-  { id: "pata", label: "हमारी दुकान का exact पता" },
+  { id: "pata", label: "Mobile World का पूरा पता" },
   { id: "pehle-message", label: "पहले WhatsApp कीजिए" },
-  { id: "grievance", label: "शिकायत हो तो सीधे मालिक से" },
+  { id: "grievance", label: "शिकायत के लिए सीधे Call करें" },
   { id: "google", label: "दुकान की जानकारी और Google Maps" },
 ];
 
@@ -40,19 +40,18 @@ export default function Contact() {
 
         <div className="prose" style={{ marginBottom: 18 }}>
           <p>
-            मॉडल, रंग या स्टोरेज की उपलब्धता पूछने के लिए दुकान के नंबर{" "}
+            अपनी पसंद का model, रंग और storage बताने के लिए दुकान के नंबर{" "}
             <a href={whatsappGeneral} target="_blank" rel="noopener noreferrer">{shop.phone.display}</a>{" "}
-            पर WhatsApp करें। किसी शिकायत के लिए <a href="#grievance">{shop.owner} जी का सीधा नंबर</a> नीचे है।
+            पर WhatsApp कीजिए। हम बता देंगे कि वह variant दुकान पर है या नहीं। शिकायत के लिए <a href="#grievance">{shop.owner} जी का सीधा नंबर</a> नीचे है।
           </p>
         </div>
 
         <div className="cband rv in" id="abhi-baat">
           <MotionHeading as="h2">दुकान पर Call और WhatsApp</MotionHeading>
           <p style={{ marginBottom: 4 }}><LiveBadge /></p>
-          <p><strong>Timing:</strong> रोज़ सुबह 10:00 बजे से रात 10:00 बजे तक, सातों दिन।</p>
+          <p>दुकान की <strong>Timing</strong> सुबह 10:00 बजे से रात 10:00 बजे तक है।</p>
           <p style={{ marginTop: 2 }}>
-            <strong>Note:</strong> दुकान हर महीने की आख़िरी तारीख़ को बंद रहती है —
-            अगली छुट्टी <NextClosure />।
+            हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है। अगली छुट्टी <NextClosure /> को है।
           </p>
           <div className="btns" style={{ justifyContent: "center" }}>
             <a className="btn btn-w" href={whatsappGeneral} target="_blank" rel="noopener">
@@ -60,7 +59,7 @@ export default function Contact() {
             </a>
             <a className="btn btn-d" href={shop.phone.tel}><IconPhone /> {shop.phone.display}</a>
             <a className="btn btn-o" href={shop.social.googleMaps} target="_blank" rel="noopener">
-              <IconPin /> रास्ता देखिए
+              <IconPin /> Maps पर रास्ता देखिए
             </a>
           </div>
         </div>
@@ -68,14 +67,13 @@ export default function Contact() {
         <div className="panel rv in" id="grievance"
              style={{ maxWidth: "var(--measure)", marginTop: 10 }}>
           <MotionHeading as="h2" style={{ fontSize: "1.05rem", margin: "0 0 8px" }}>
-            ⚠️ शिकायत हो तो सीधे मालिक से बात कीजिए
+            शिकायत हो तो दुकान के मालिक को सीधे Call कीजिए
           </MotionHeading>
           <p style={{ fontSize: 14.5, color: "var(--ink-2)", margin: "0 0 10px" }}>
-            कोई बात counter पर हल न हो, या कोई शिकायत हो — तो {shop.owner} जी से
-            सीधे बात कर लीजिए। बीच में कोई नहीं है।
+            अगर counter पर आपकी परेशानी दूर न हो या कोई और शिकायत हो, तो {shop.owner} जी से सीधे बात कर लीजिए।
           </p>
           <p style={{ fontSize: 15, margin: 0 }}>
-            <strong>Grievance / Direct Contact ({shop.owner} जी):</strong>{" "}
+            <strong>{shop.owner} जी का सीधा नंबर</strong>{" "}
             <a href={shop.phone.grievanceTel}
                style={{ color: "var(--brand)", fontWeight: 800 }}>
               {shop.phone.grievanceDisplay}
@@ -93,7 +91,7 @@ export default function Contact() {
       <section className="sec">
         <div className="panel rv in" style={{ maxWidth: "var(--measure)" }}>
           <MotionHeading as="h2" id="pata" style={{ fontSize: "1.1rem", margin: "0 0 10px" }}>
-            हमारी दुकान का exact पता
+            Mobile World का पूरा पता
           </MotionHeading>
           <address style={{ fontStyle: "normal", fontSize: 14.5, lineHeight: 1.85,
                             color: "var(--ink-2)", margin: 0 }}>
@@ -105,7 +103,7 @@ export default function Contact() {
           </address>
           <div className="btns" style={{ marginTop: 14 }}>
             <a className="btn btn-o" href={shop.social.googleMaps} target="_blank" rel="noopener">
-              <IconPin /> रास्ता देखिए
+              <IconPin /> Maps पर रास्ता देखिए
             </a>
           </div>
         </div>
@@ -116,13 +114,13 @@ export default function Contact() {
       <section className="sec">
         <div className="panel rv in" style={{ maxWidth: "var(--measure)" }}>
           <MotionHeading as="h2" id="pehle-message" style={{ fontSize: "1.1rem", margin: "0 0 10px" }}>
-            आने से पहले एक छोटा सा WhatsApp message कर दीजिए
+            दुकान आने से पहले WhatsApp पर क्या भेजें?
           </MotionHeading>
           <p style={{ fontSize: 14.5, color: "var(--ink-2)", margin: "0 0 10px" }}>
-            बाहर से आ रहे हैं, तो निकलने से पहले WhatsApp पर product का नाम भेज दीजिए।
+            हमें product का नाम और पूरा model लिखकर भेजिए। Phone लेना है तो अपनी पसंद का रंग और storage भी बता दीजिए।
           </p>
           <p style={{ fontSize: 14.5, color: "var(--ink-2)", margin: 0 }}>
-            अपना पसंदीदा रंग और स्टोरेज भी लिखें। दुकान से उपलब्धता की पुष्टि मिलने के बाद ही निकलें।
+            दूर से आ रहे हैं तो निकलने से पहले हमारा जवाब देख लीजिए कि वही variant दुकान पर है या नहीं।
           </p>
           <div className="btns" style={{ marginTop: 14 }}>
             <a className="btn btn-h" href={whatsappGeneral} target="_blank" rel="noopener">
@@ -135,7 +133,7 @@ export default function Contact() {
       <section className="sec">
         <div className="shead"><MotionHeading as="h2" id="google">दुकान की जानकारी और Google Maps</MotionHeading></div>
         <p style={{ color: "var(--ink-2)", maxWidth: "62ch", margin: "0 0 14px" }}>
-          दुकान का नाम {shop.name} है। इसका पंजीकृत नाम {shop.registeredName} है।
+          हमारी दुकान का नाम {shop.name} है। यह {shop.registeredName} के नाम से registered है।
         </p>
 
         <dl className="gmb">
@@ -144,11 +142,11 @@ export default function Contact() {
             <dd>{shop.name}</dd>
           </div>
           <div>
-            <dt>क्या-क्या है</dt>
+            <dt>कौन से Products हैं</dt>
             <dd>{shop.tagline}</dd>
           </div>
           <div>
-            <dt>पूरा पता</dt>
+            <dt>Store का पता</dt>
             <dd>
               {shop.address.street}, {shop.address.landmark},<br />
               {shop.address.locality}, {shop.address.city}, {shop.address.state},
@@ -156,7 +154,7 @@ export default function Contact() {
             </dd>
           </div>
           <div>
-            <dt>दुकान का फ़ोन</dt>
+            <dt>दुकान का Phone नंबर</dt>
             <dd><a href={shop.phone.tel}>{shop.phone.display}</a></dd>
           </div>
           <div>
@@ -164,12 +162,12 @@ export default function Contact() {
             <dd><a href={whatsappGeneral} target="_blank" rel="noopener noreferrer">{shop.phone.display}</a></dd>
           </div>
           <div>
-            <dt>खुलने का समय</dt>
-            <dd>रोज़ सुबह 10:00 से रात 10:00 बजे तक, सातों दिन।</dd>
+            <dt>दुकान की Timing</dt>
+            <dd>सुबह 10:00 से रात 10:00 बजे तक।</dd>
           </div>
           <div>
             <dt>छुट्टी</dt>
-            <dd>हर महीने की आख़िरी तारीख़ — अगली <NextClosure />।</dd>
+            <dd>हर महीने की आख़िरी तारीख़। अगली छुट्टी <NextClosure />।</dd>
           </div>
           <div>
             <dt>Payment के तरीक़े</dt>

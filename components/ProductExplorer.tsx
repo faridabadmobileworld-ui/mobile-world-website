@@ -177,11 +177,11 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
           if (!selection.startsWith('range:') && selection !== 'all') setCategory('smartphones');
           if (selection === 'all' && category === 'smartphones') setCategory('all');
         }}>
-          <option value="all">सभी ब्रांड</option>
-          {(category === 'all' || category === 'smartphones') && <optgroup label="फ़ोन">
+          <option value="all">सभी brands</option>
+          {(category === 'all' || category === 'smartphones') && <optgroup label="Phones">
             {phoneBrands.map(b => <option key={b.slug} value={b.slug}>{b.name}</option>)}
           </optgroup>}
-          {brandChoices.length > 0 && <optgroup label="लैपटॉप, इलेक्ट्रॉनिक्स और घर">
+          {brandChoices.length > 0 && <optgroup label="Laptops, Electronics और घर का सामान">
             {brandChoices.map(name => <option key={name} value={'range:'+name}>{name}</option>)}
           </optgroup>}
         </select>
@@ -191,7 +191,7 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
     </div>
     <div className="mw-filter-row" role="group" aria-label="Product category"><button type="button" className={`mw-filter ${category === "all" ? "active" : ""}`} aria-pressed={category === "all"} onClick={() => chooseCategory("all")}>सभी products</button>{categories.map((c) => <button type="button" key={c.slug} className={`mw-filter ${category === c.slug ? "active" : ""}`} aria-pressed={category === c.slug} onClick={() => chooseCategory(c.slug)}>{c.label}</button>)}</div>
     <div className="catalogue-count">
-      <p role="status"><b>{results.length}</b> फ़ोन और सीरीज़ <span>·</span> <b>{otherCount}</b> अन्य विकल्प</p>
+      <p role="status"><b>{results.length}</b> Phones और series <span>·</span> <b>{otherCount}</b> अन्य विकल्प</p>
       {filtersActive && <button type="button" onClick={resetFilters}>Filters हटाएँ <span aria-hidden="true">×</span></button>}
     </div>
     </section>
@@ -236,14 +236,14 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
       <section className="phone-brand-enquiry" aria-labelledby="phone-brand-heading">
         <div>
           <BrandMark name={enquiryBrand.name} phoneSlug={enquiryBrand.slug}/>
-          <MotionHeading as="h2" id="phone-brand-heading">{enquiryBrand.name} के फ़ोन</MotionHeading>
-          <p>जिस मॉडल की जानकारी चाहिए, उसका नाम भेजिए। हमारी टीम से RAM, स्टोरेज, रंग और उपलब्धता पूछ सकते हैं।</p>
+          <MotionHeading as="h2" id="phone-brand-heading">{enquiryBrand.name} के Phones</MotionHeading>
+          <p>अपनी पसंद के model का नाम भेजिए। हमारी team से RAM, storage, रंग और stock के बारे में पूछ सकते हैं।</p>
         </div>
         <div className="btns">
           <a className="btn btn-w" href={phoneBrandEnquiry(enquiryBrand, query)} target="_blank" rel="noopener noreferrer">
             <IconWhatsApp /> {enquiryBrand.name} के बारे में पूछिए
           </a>
-          <a className="btn btn-o" href={shop.phone.tel}>दुकान पर कॉल करें</a>
+          <a className="btn btn-o" href={shop.phone.tel}>दुकान पर call करें</a>
         </div>
       </section>
     : !results.length && !otherCount && <div className="mw-empty"><MotionHeading as="h2">{onlySaved ? "आपकी shortlist अभी खाली है।" : "यहाँ match नहीं मिला।"}</MotionHeading><p>आपकी ज़रूरत का सामान list में न दिखे तो हमारी team से पूछिए।</p><div className="btns"><button className="btn btn-d" type="button" onClick={resetFilters}>सभी products देखिए</button><a className="btn btn-o" target="_blank" rel="noopener noreferrer" href={`${shop.phone.whatsapp}?text=${encodeURIComponent(`नमस्ते Mobile World! मुझे ${query || "एक product"} के बारे में जानकारी चाहिए।`)}`}>WhatsApp पर पूछिए</a></div></div>}

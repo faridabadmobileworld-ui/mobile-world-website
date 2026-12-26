@@ -27,7 +27,7 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
   }, [index]);
 
   return (
-    <section id="store-specials" className="campaign-hero" aria-label="Mobile World के प्रोडक्ट और खरीदारी की सुविधाएँ" aria-roledescription="carousel"
+    <section id="store-specials" className="campaign-hero" aria-label="Mobile World के products और ख़रीदारी की सुविधाएँ" aria-roledescription="carousel"
       onKeyDown={(event) => {
         if (event.key === "ArrowRight") { event.preventDefault(); choose(index + 1); }
         if (event.key === "ArrowLeft") { event.preventDefault(); choose(index - 1); }
@@ -84,9 +84,9 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
         ))}
       </div>
       <nav className="wedding-services" aria-label="दुकान पर खरीदारी की सुविधाएँ">
-        <Link href="/visit"><ShopIcon name="pin" /><span>दुकान पर आइए<small>रास्ता और समय</small></span></Link>
-        <Link href="/finance"><ShopIcon name="tune" /><span>EMI विकल्प<small>योजना और शर्तें</small></span></Link>
-        <Link href="/posts/phone-exchange-guide"><ShopIcon name="phone" /><span>Phone exchange<small>प्रक्रिया समझिए</small></span></Link>
+        <Link href="/visit"><ShopIcon name="pin" /><span>दुकान पर आइए<small>Map और समय</small></span></Link>
+        <Link href="/finance"><ShopIcon name="tune" /><span>EMI के विकल्प<small>Plan और शर्तें</small></span></Link>
+        <Link href="/posts/phone-exchange-guide"><ShopIcon name="phone" /><span>Phone exchange<small>तरीक़ा जानिए</small></span></Link>
         <Link href="/about"><ShopIcon name="store" /><span>Mobile World<small>2016 से</small></span></Link>
       </nav>
       <div className="campaign-controls wrap">

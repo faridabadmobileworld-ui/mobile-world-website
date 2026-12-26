@@ -136,9 +136,9 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
             </nav>
           )}
           <nav className="drawer-tools" aria-label="Phone चुनिए">
-            <Link href="/compare" onClick={() => setOpen(false)}>Compare phones <IconArrow /></Link>
+            <Link href="/compare" onClick={() => setOpen(false)}>Phones की तुलना कीजिए <IconArrow /></Link>
           </nav>
-          <MotionHeading as="h2" className="dh">सामान — category से चुनिए</MotionHeading>
+          <MotionHeading as="h2" className="dh">अपनी category चुनिए</MotionHeading>
           {productMenu.map((g) => (
             <details className="dsub" key={g.label} open>
               <summary>
@@ -159,7 +159,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
             </details>
           ))}
 
-          <MotionHeading as="h2" className="dh">Customer services</MotionHeading>
+          <MotionHeading as="h2" className="dh">हमारी Services</MotionHeading>
           {sitePages.filter((page) => ["/products", "/finance", "/returns", "/repairing", "/after-sales-support", "/visit", "/contact"].includes(page.href)).map((page) => (
             <Link className="d" key={page.href} href={page.href} aria-current={path === page.href ? "page" : undefined} onClick={() => setOpen(false)}>{page.label}</Link>
           ))}
@@ -303,7 +303,7 @@ function SearchBox({ id, index, onDone }:
               target="_blank" rel="noopener" onMouseDown={(e) => e.preventDefault()}
               onClick={() => { setShut(true); onDone?.(); }}>
               <b>“{q.trim()}” यहाँ नहीं मिला</b>
-              <i>WhatsApp पर पूछ लीजिए — दुकान पर हो सकता है</i>
+              <i>WhatsApp पर पूछ लीजिए। हो सकता है दुकान पर stock हो।</i>
             </a>
           </li>
         </ul>

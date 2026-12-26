@@ -404,7 +404,7 @@ export type Value = {
 export const values: Value[] = [
   { title: "लेने के बाद भी साथ", body: "Data transfer, settings या कोई दिक़्क़त — दुकान पर आकर पूछ लीजिए।" },
   { title: "भरोसा और साफ़ बात", body: "ईमानदार सौदा और पूरी जानकारी, हर बार।" },
-  { title: "Genuine Products", body: "GST Bill और मॉडल पर लागू वारंटी की जानकारी लीजिए।" },
+  { title: "Genuine Products", body: "GST Bill और अपने model की warranty के बारे में पूछिए।" },
   { title: "सही Guidance", body: "आपकी असल ज़रूरत के हिसाब से सही product चुनने में मदद।" },
   { title: "एक ही पता", body: "कोई branch नहीं, कोई franchise नहीं।" },
 ];

@@ -19,8 +19,8 @@ import './catalogue.css';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = withSocialMetadata({
-  title: "Phones, laptops & home appliances in Faridabad",
-  description: "जवाहर कॉलोनी, फ़रीदाबाद में फोन, नए और पुराने लैपटॉप, TV, AC और घरेलू उपकरणों के ब्रांड चुनें। मॉडल की उपलब्धता Mobile World से पूछें।",
+  title: "Faridabad में Phones, Laptops और Home Appliances",
+  description: "जवाहर कॉलोनी, फ़रीदाबाद में Phones, नए और पुराने Laptops, TV, AC और Home Appliances के brands देखिए। अपनी पसंद के model का stock Mobile World से पूछिए।",
   alternates: { canonical: "/products" },
 });
 
@@ -35,18 +35,18 @@ export default async function Products({ searchParams }: { searchParams: Promise
   return <div className="wrap mw-catalog catalogue-shop">
     <header className="catalogue-lead">
       <div>
-        <p className="shopping-overline">Mobile World · Jawahar Colony, Faridabad</p>
-        <MotionHeading as="h1">Product catalogue</MotionHeading>
-        <p>Phone से लेकर home appliances तक, अपनी पसंद का model ढूँढ़िए। खरीदने से पहले दाम और उपलब्धता दुकान से पूछिए।</p>
+        <p className="shopping-overline">Mobile World · जवाहर कॉलोनी, फ़रीदाबाद</p>
+        <MotionHeading as="h1">अपना Product चुनिए</MotionHeading>
+        <p>Phone हो या घर के लिए कोई Appliance, पहले अपनी पसंद का model देखिए। दुकान आने से पहले हमसे पूछ लीजिए कि वही model मौजूद है या नहीं।</p>
         <div className="catalogue-quick">
-          <Link href="/products/laptops-tablets">नए और पुराने लैपटॉप <IconArrow /></Link>
-          <Link href="/products/kitchen-appliances">घर और किचन <IconArrow /></Link>
-          <Link href="/products/smartphones">Smartphone guide <IconArrow /></Link>
+          <Link href="/products/laptops-tablets">नए और पुराने Laptops <IconArrow /></Link>
+          <Link href="/products/kitchen-appliances">Kitchen के उपकरण <IconArrow /></Link>
+          <Link href="/products/smartphones">Smartphone कैसे चुनें? <IconArrow /></Link>
         </div>
       </div>
-      <Image width={1774} height={887} src="/images/mw-all-products-2026.webp" alt="Phones, laptop, TV और home appliances" sizes="(max-width:620px) 46vw, 54vw" loading="eager" />
+      <Image width={1774} height={887} src="/images/mw-all-products-2026.webp" alt="एक साथ रखे Phones, Laptop, TV और Home Appliances" sizes="(max-width:620px) 46vw, 54vw" loading="eager" />
     </header>
     <Suspense fallback={<p className="mw-loading">आपके लिए product guide खुल रही है…</p>}><ProductExplorer categories={navCategories} items={items} productPages={productPages} listings={catalogue.filter(item => item.kind === 'model')} /></Suspense>
-    <section className="mw-section" aria-label="Category guides"><MotionHeading as="h2">खरीदारी से पहले category समझिए।</MotionHeading><div className="mw-service-grid">{Object.entries(categoryGuides).map(([slug, guide]) => <Link className="mw-service-card" href={`/products/${slug}`} key={slug}><h3>{guide.heading}</h3><p>{guide.description}</p><b>Category guide खोलिए →</b></Link>)}</div></section>
+    <section className="mw-section" aria-label="हर Category की Guide"><MotionHeading as="h2">अपनी Category की Buying Guide पढ़िए</MotionHeading><div className="mw-service-grid">{Object.entries(categoryGuides).map(([slug, guide]) => <Link className="mw-service-card" href={`/products/${slug}`} key={slug}><h3>{guide.heading}</h3><p>{guide.description}</p><b>पूरी Guide पढ़िए →</b></Link>)}</div></section>
   </div>;
 }

@@ -37,7 +37,7 @@ export type SitePage = {
 export const sitePages: SitePage[] = [
   {
     href: "/", label: "Home", short: "Home", emoji: "🏠", tone: "#5B3FD9",
-    blurb: "दुकान पर क्या-क्या है, एक नज़र में।",
+    blurb: "Mobile World में क्या-क्या मिलता है, एक नज़र में।",
   },
   {
     href: "/products", label: "सारा सामान", short: "सामान", emoji: "🛍️", tone: "#2563EB",
@@ -57,7 +57,7 @@ export const sitePages: SitePage[] = [
   },
   {
     href: "/returns", label: "Return और Exchange", short: "Return", emoji: "♻️", tone: "#0E9488",
-    blurb: "वापसी, exchange और सेकंड हैंड फ़ोन खरीदने से पहले जाँच के नियम।",
+    blurb: "वापसी, exchange और second-hand Phone खरीदने से पहले जाँच के नियम।",
   },
   {
     href: "/gallery", label: "Store Gallery", short: "Gallery", emoji: "📷", tone: "#8f1833",
@@ -77,7 +77,7 @@ export const sitePages: SitePage[] = [
   },
   {
     href: "/contact", label: "Contact Us", short: "Contact", emoji: "📞", tone: "#1877F2",
-    blurb: "फ़ोन, WhatsApp, पता और Google पर हमारी listing।",
+    blurb: "Phone, WhatsApp, पता और Google पर हमारी listing।",
   },
   {
     href: "/visit", label: "दुकान पर आइए", short: "आइए", emoji: "📍", tone: "#C13584",
@@ -85,11 +85,11 @@ export const sitePages: SitePage[] = [
   },
   {
     href: "/terms", label: "Terms & Conditions", short: "Terms", emoji: "📜", tone: "#5A5A72",
-    blurb: "दुकान के नियम — दुकान पर खरीदारी, बिल, वारंटी और खुलने का समय।",
+    blurb: "दुकान के नियम — दुकान पर खरीदारी, bill, warranty और खुलने का समय।",
   },
   {
     href: "/privacy", label: "Privacy Policy", short: "Privacy", emoji: "🔒", tone: "#3F4A66",
-    blurb: "आपकी कौन सी जानकारी हम रखते हैं और कौन सी नहीं।",
+    blurb: "हम आपका कौन सा data रखते हैं और क्यों।",
   },
 ];
 

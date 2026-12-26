@@ -40,7 +40,7 @@ export default async function Page({params}:Props){
   if (!post) notFound();
   const path='/gallery/'+post.id;
   const url=shop.siteUrl+path;
-  const breadcrumb=breadcrumbSchema(path,post.title,[{name:'Store Gallery',href:'/gallery'}]);
+  const breadcrumb=breadcrumbSchema(path,post.title,[{name:'दुकान की Gallery',href:'/gallery'}]);
   const related=posts.filter(p=>p.id!==id).slice(0,3);
   const schema={
     '@context':'https://schema.org','@type':'SocialMediaPosting',headline:post.title,
@@ -48,7 +48,7 @@ export default async function Page({params}:Props){
     ...(post.publishedAt && {datePublished:post.publishedAt}),
     ...(post.updatedAt && {dateModified:post.updatedAt}),
     author:{'@type':'Organization','@id':shop.siteUrl+'/#store',name:shop.name,url:shop.siteUrl},
-    isPartOf:{'@type':'CollectionPage',url:shop.siteUrl+'/gallery',name:'Store Gallery'},
+    isPartOf:{'@type':'CollectionPage',url:shop.siteUrl+'/gallery',name:'दुकान की Gallery'},
     image:post.media.filter(m=>m.kind==='photo').map(m=>({'@type':'ImageObject',contentUrl:shop.siteUrl+m.src,caption:m.alt})),
     video:post.media.filter(m=>m.kind==='video' && m.poster && post.publishedAt).map(m=>({
       '@type':'VideoObject',name:post.title,description:m.alt,contentUrl:shop.siteUrl+m.src,thumbnailUrl:shop.siteUrl+m.poster,uploadDate:post.publishedAt,
@@ -56,28 +56,28 @@ export default async function Page({params}:Props){
   };
   return <div className={s.shell}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLdScript([schema,breadcrumb])}}/>
-    <nav className={s.postNav} aria-label="Gallery posts">
-      <Link href="/gallery" prefetch={false} className={s.back}><IconChevL/> Store Gallery</Link>
+    <nav className={s.postNav} aria-label="Gallery की posts">
+      <Link href="/gallery" prefetch={false} className={s.back}><IconChevL/> दुकान की Gallery</Link>
       {posts.length>1 && <div>
-        {position>0 && <Link prefetch={false} href={'/gallery/'+posts[position-1].id} aria-label={'Previous post · '+posts[position-1].title}><IconChevL/></Link>}
+        {position>0 && <Link prefetch={false} href={'/gallery/'+posts[position-1].id} aria-label={'पिछली post · '+posts[position-1].title}><IconChevL/></Link>}
         <span>{position+1} / {posts.length}</span>
-        {position<posts.length-1 && <Link prefetch={false} href={'/gallery/'+posts[position+1].id} aria-label={'Next post · '+posts[position+1].title}><IconChevR/></Link>}
+        {position<posts.length-1 && <Link prefetch={false} href={'/gallery/'+posts[position+1].id} aria-label={'अगली post · '+posts[position+1].title}><IconChevR/></Link>}
       </div>}
     </nav>
     <article className={s.detail}>
       {post.media.length>0 && <Album key={post.id} media={post.media}/>}
       <div className={s.info}>
-        <div className={s.byline}>{shop.name} · Faridabad <PostDate date={post.publishedAt}/></div>
+        <div className={s.byline}>{shop.name} · फ़रीदाबाद <PostDate date={post.publishedAt}/></div>
         <h1>{post.title}</h1>
         {post.caption && <p>{post.caption}</p>}
         <div className={s.actions}>
           <a href={shop.phone.whatsapp+'?text='+encodeURIComponent('नमस्ते, इस post के बारे में जानकारी चाहिए। '+url)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/>WhatsApp</a>
-          <Link href="/visit"><IconPin/>Directions</Link>
+          <Link href="/visit"><IconPin/>Store का रास्ता</Link>
           <Share title={post.title} path={path}/>
         </div>
       </div>
     </article>
-    <p className={s.privacy}><Link href="/privacy#photos">अपनी फ़ोटो या वीडियो हटवाने का अनुरोध करें</Link></p>
-    {related.length>0 && <section><h2 className={s.more}>More from {shop.name}</h2><div className={s.grid}>{related.map(p=><Tile key={p.id} post={p} related/>)}</div></section>}
+    <p className={s.privacy}><Link href="/privacy#photos">अपनी Photo या Video हटवाने के लिए अनुरोध कीजिए</Link></p>
+    {related.length>0 && <section><h2 className={s.more}>{shop.name} की और posts</h2><div className={s.grid}>{related.map(p=><Tile key={p.id} post={p} related/>)}</div></section>}
   </div>;
 }

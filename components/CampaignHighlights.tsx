@@ -13,17 +13,17 @@ export function FestivalHighlights({ settings = defaultCampaigns() }: { settings
     <div className="festival-grid">
       {diwali && <article className="festival-card festival-travel">
         <div className="wedding-prizes-art" aria-hidden="true" />
-        <div className="festival-copy"><p className="shopping-overline">DIWALI OFFER</p><h3>दिवाली के उपहार</h3>
-          <p>इस ऑफ़र के उपहारों में जोड़ों के लिए हेलिकॉप्टर यात्रा, फ्रिज, वॉशिंग मशीन, टीवी और ओवन शामिल थे।</p>
-          <a className="mw-text-link" href="#diwali-winners">विजेताओं की घोषणा की जानकारी <IconArrow /></a></div>
+        <div className="festival-copy"><p className="shopping-overline">DIWALI OFFER</p><h3>दिवाली के Gifts</h3>
+          <p>इस Offer के इनामों में जोड़ों के लिए Helicopter यात्रा, Fridge, Washing Machine, TV और Oven शामिल थे।</p>
+          <a className="mw-text-link" href="#diwali-winners">Winners के बारे में जानिए <IconArrow /></a></div>
       </article>}
       {gifts && <article className="festival-card">
         <div className="festival-image"><Image src="/images/mw-festival-gifts-2026.webp" alt="Trolley bag, cycle, soundbar और smartwatch का festival gift display" fill sizes="(max-width:767px) 160vw, 850px" /></div>
-        <div className="festival-copy"><p className="shopping-overline">GIFTS और ACCESSORY OFFERS</p><h3>आपकी ख़रीदारी, आपकी ख़ुशी।</h3><p>Gifts, Apple/Samsung charger offers और दूसरे festival benefits की current eligibility हमारी team से समझिए।</p><a className="mw-text-link" href={slideEnquiry("मेरे चुने हुए product पर festival gifts और accessory offers की eligibility")} target="_blank" rel="noopener noreferrer">मेरे product पर क्या लागू है? <IconArrow /></a></div>
+        <div className="festival-copy"><p className="shopping-overline">GIFTS और ACCESSORY OFFERS</p><h3>आपके product पर कौन सा Offer है?</h3><p>Apple या Samsung का charger ले रहे हैं? हमारी team से पूछिए कि आपकी ख़रीदारी पर कोई Gift या festival offer लागू है या नहीं।</p><a className="mw-text-link" href={slideEnquiry("मेरे चुने हुए product पर festival gifts और accessory offers की eligibility")} target="_blank" rel="noopener noreferrer">मेरे product पर क्या लागू है? <IconArrow /></a></div>
       </article>}
     </div>
     {gifts && settings.items.gifts.note && <p className="festival-terms">{settings.items.gifts.note}</p>}
-    <p className="festival-terms">Campaign visuals सांकेतिक हैं। Gifts, participation, dates और stock की पुष्टि दुकान से कीजिए।</p>
+    <p className="festival-terms">Photos सिर्फ़ उदाहरण हैं। Gifts, शर्तों, तारीख़ों और stock की पुष्टि दुकान से कीजिए।</p>
   </section>;
 }
 
@@ -40,7 +40,7 @@ export function DiwaliWinners({ note }: { note: string }) {
       <div className="wedding-winners-copy">
         <span className="diwali-edition" lang="en">Diwali Offer 2026</span>
         <h2 id="winners-title">{note.trim() ? "विजेताओं की जानकारी" : "विजेताओं की घोषणा जल्द होगी"}</h2>
-        <p>{note.trim() || "हम सोशल मीडिया पर लाइव आकर विजेताओं के नाम बताएँगे। घोषणा के बाद पूरी सूची इसी वेबसाइट पर भी मिलेगी।"}</p>
+        <p>{note.trim() || "हम Social Media पर Live आकर विजेताओं के नाम बताएँगे। घोषणा के बाद पूरी list इसी website पर भी मिलेगी।"}</p>
       </div>
       <nav className="campaign-social-links" aria-label="Mobile World के official social channels">
         {links.map(({ name, href, Icon }) => (

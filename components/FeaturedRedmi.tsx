@@ -20,7 +20,7 @@ export function FeaturedRedmi({ belowGreeting = false }: { belowGreeting?: boole
   const models = redmiStock.models.map(({ slug, name, highlight, image, imageAlt, camera, power }) => ({
     slug, name, highlight, image, imageAlt, camera, battery: power.split(' (')[0],
     enquiry: shop.phone.whatsapp + '?text=' + encodeURIComponent(
-      `नमस्ते Mobile World! मुझे ${name} के दाम और उपलब्ध रंग व स्टोरेज की जानकारी चाहिए।`
+      `नमस्ते Mobile World! मुझे ${name} के दाम और उपलब्ध colour व storage की जानकारी चाहिए।`
     ),
   }));
   const compare = comparisonHref(redmiStock.models.map(model => ({
@@ -30,10 +30,10 @@ export function FeaturedRedmi({ belowGreeting = false }: { belowGreeting?: boole
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(collection) }} />
     <SeriesShowcase belowGreeting={belowGreeting} models={models}
       date={redmiStock.checkedOn} dateLabel={redmiStockDate}/>
-    <nav className="wrap series-tools" aria-label="फ़ोन चुनने में मदद">
+    <nav className="wrap series-tools" aria-label="Phone चुनने में मदद">
       <Link href={compare} prefetch={false}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="7" height="14" rx="2"/><rect x="15" y="5" width="7" height="14" rx="2"/><path d="M12 2v20"/></svg>
-        तीनों की तुलना करें
+        तीनों models की तुलना करें
       </Link>
     </nav>
     <noscript>

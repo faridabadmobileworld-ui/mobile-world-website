@@ -16,17 +16,17 @@ export const metadata: Metadata = withSocialMetadata({
   title: "Return, Refund और Exchange के नियम",
   description:
     `${shop.name} ${shop.address.locality}, ${shop.address.city} के return, refund ` +
-    `और exchange के नियम। सेकंड हैंड फ़ोन की जाँच और वारंटी की जानकारी।`,
+    `और exchange के नियम। Second-hand Phone की जाँच और warranty की जानकारी।`,
   alternates: { canonical: "/returns" },
 });
 
 const toc: TocItem[] = [
-  { id: "used-phones", label: "सेकंड हैंड फ़ोन की जाँच" },
+  { id: "used-phones", label: "Second-hand Phone की जाँच" },
   { id: "return", label: "Return और refund के नियम" },
   { id: "doa", label: "डिब्बा खोलते ही ख़राबी निकले तो" },
   { id: "exchange", label: "पुराने phone के Exchange की शर्तें" },
   { id: "accessories", label: "Accessories और छोटा सामान" },
-  { id: "counter", label: "सामान counter पर ही चेक करवा लीजिए" },
+  { id: "counter", label: "सामान counter पर ही check करवा लीजिए" },
 ];
 
 /**
@@ -36,7 +36,7 @@ const toc: TocItem[] = [
 const faq: QA[] = [
   {
     q: "पुराने phone की exchange value कैसे तय होती है?",
-    a: "Phone आपके सामने counter पर ही चेक होता है — screen, battery और चलने की " +
+    a: "Phone आपके सामने counter पर ही check होता है — screen, battery और चलने की " +
        "हालत। उसी हालत के हिसाब से value बनती है और वहीं बता दी जाती है। यही " +
        "value नए phone के दाम में से कम हो जाती है।",
   },
@@ -81,9 +81,9 @@ export default function Returns() {
 
         <div className="prose">
           <p>
-            {shop.name} पर नया सामान लेते समय पैकिंग और GST bill जाँचिए।
-            <strong> पुराने लैपटॉप </strong>के लिए बैटरी, चार्जर और मौजूदा हालत देखकर
-            लागू वारंटी और वापसी की शर्तें खरीदने से पहले पूछिए।
+            {shop.name} पर नया सामान लेते समय packing और GST bill जाँचिए।
+            <strong> पुराने Laptop </strong>के लिए battery, charger और मौजूदा हालत देखकर
+            लागू warranty और वापसी की शर्तें खरीदने से पहले पूछिए।
           </p>
           <p>
             नए इलेक्ट्रॉनिक सामान की वापसी और उसे बदलने के नियम सख़्त होते हैं — वो brand बनाती है,
@@ -95,14 +95,14 @@ export default function Returns() {
 
       <section className="sec">
         <div className="prose">
-          <MotionHeading as="h2" id="used-phones">सेकंड हैंड फ़ोन खरीदने से पहले</MotionHeading>
-          <p><strong>सेकंड हैंड फ़ोन पर कोई गारंटी या वारंटी नहीं मिलती।</strong>{" "}
-            दुकान पर जितना समय चाहिए, लीजिए। पूरी तसल्ली होने के बाद ही फ़ोन खरीदिए।</p>
+          <MotionHeading as="h2" id="used-phones">Second-hand Phone खरीदने से पहले</MotionHeading>
+          <p><strong>Second-hand Phone पर कोई guarantee या warranty नहीं मिलती।</strong>{" "}
+            दुकान पर जितना समय चाहिए, लीजिए। पूरी तसल्ली होने के बाद ही Phone खरीदिए।</p>
           <ul>
-            <li>स्क्रीन, टच, बटन और दोनों कैमरे चलाकर देखिए।</li>
-            <li>SIM लगाकर कॉल कीजिए। नेटवर्क, माइक और स्पीकर जाँचिए।</li>
-            <li>बैटरी की हालत और चार्जिंग जाँचिए। साथ मिलने वाले सामान की पुष्टि कर लीजिए।</li>
-            <li>देख लीजिए कि पिछले मालिक का अकाउंट लॉक हटा हुआ है और आप फ़ोन सेट कर सकते हैं।</li>
+            <li>Screen, touch, buttons और दोनों Camera चलाकर देखिए।</li>
+            <li>SIM लगाकर call कीजिए। Network, mic और speaker जाँचिए।</li>
+            <li>Battery की हालत और charging जाँचिए। साथ मिलने वाले सामान की पुष्टि कर लीजिए।</li>
+            <li>देख लीजिए कि पिछले मालिक का account lock हटा हुआ है और आप Phone का setup कर सकते हैं।</li>
           </ul>
 
           <MotionHeading as="h2" id="return">1. Return और refund के नियम</MotionHeading>
@@ -144,7 +144,7 @@ export default function Returns() {
           <ul>
             <li>
               नया phone लेते समय पुराना phone exchange में दिया जा सकता है।
-              <strong> Phone चेक करके, उसकी हालत के हिसाब से value लगती है</strong> —
+              <strong> Phone check करके, उसकी हालत के हिसाब से value लगती है</strong> —
               वो value नए के दाम में से कम हो जाती है और बचे हुए पैसे आप देते हैं।
             </li>
             <li>
@@ -172,9 +172,9 @@ export default function Returns() {
             </li>
           </ul>
 
-          <MotionHeading as="h2" id="counter">5. सामान counter पर ही चेक करवा लीजिए</MotionHeading>
+          <MotionHeading as="h2" id="counter">5. सामान counter पर ही check करवा लीजिए</MotionHeading>
           <p>
-            जहाँ संभव हो, सामान काउंटर पर चलाकर उसकी जाँच करें। कोई सवाल हो तो
+            जहाँ संभव हो, सामान counter पर चलाकर उसकी जाँच करें। कोई सवाल हो तो
             वहीं पूछ लीजिए — बाद में परेशान होने से यह हमेशा अच्छा है।
           </p>
           <p>
@@ -191,7 +191,7 @@ export default function Returns() {
           </div>
 
           <p style={{ marginTop: 14 }}>
-            दुकान के बाक़ी नियम — बिल, वारंटी और खुलने का समय —{" "}
+            दुकान के बाक़ी नियम — bill, warranty और खुलने का समय —{" "}
             <Link href="/terms" style={{ color: "var(--brand)", fontWeight: 700 }}>
               Terms &amp; Conditions
             </Link>{" "}

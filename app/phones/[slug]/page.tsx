@@ -33,10 +33,10 @@ export default async function PhonePage({ params }: Props) {
     <DetailedProduct product={product} productPath={productPath}
       stock={featured ? { checkedOn: redmiStock.checkedOn, dateLabel: redmiStockDate, specsUrl: featured.source } : undefined} />
     {slug === 'vivo-v80-fe' && <p className="mp-spec-source">
-      <Link className="mw-text-link" href="/posts/vivo-v80-fe-camera-guide">vivo V80 FE में किस फ़ोटो के लिए कौन सा कैमरा चुनें? फ़्रेम बदलकर देखिए →</Link>
+      <Link className="mw-text-link" href="/posts/vivo-v80-fe-camera-guide">vivo V80 FE में किस photo के लिए कौन सा Camera चुनें? Frame बदलकर देखिए →</Link>
     </p>}
     {aura && <p className="mp-spec-source">
-      <Link className="mw-text-link" href={'/posts/' + aura.slug}>REDMI Note 17 5G और Aura Edition के कैमरों में क्या फ़र्क़ है? →</Link>
+      <Link className="mw-text-link" href={'/posts/' + aura.slug}>REDMI Note 17 5G और Aura Edition के Camera में क्या फ़र्क़ है? →</Link>
     </p>}
     <RelatedPhones current={product} options={products.map(p => ({product:p,href:'/phones/' + p.slug}))}/>
   </PhoneGuide>;

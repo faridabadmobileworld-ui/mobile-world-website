@@ -6,9 +6,9 @@ import { IconPause, IconPlay } from './Icons';
 import { useSlideRotation } from './useSlideRotation';
 
 const pictures = [
-  { file: '/wedding-season/celebrate-2027.webp', alt: 'आतिशबाज़ी के बीच फ़ोन पर अपनी तस्वीर देखते नवविवाहित दूल्हा-दुल्हन' },
-  { file: '/wedding-season/wedding-hero-4k.webp', alt: 'शादी के लिए टीवी, फ्रिज और वॉशिंग मशीन' },
-  { file: '/images/hero-showroom-e594f39c.webp', alt: 'मोबाइल और होम अप्लायंसेज़ का डिस्प्ले' },
+  { file: '/wedding-season/celebrate-2027.webp', alt: 'आतिशबाज़ी के बीच Phone पर अपनी Photo देखते नवविवाहित दूल्हा-दुल्हन' },
+  { file: '/wedding-season/wedding-hero-4k.webp', alt: 'शादी के लिए TV, Fridge और Washing Machine' },
+  { file: '/images/hero-showroom-e594f39c.webp', alt: 'Phones और Home Appliances का display' },
 ];
 
 export function OccasionSlides() {

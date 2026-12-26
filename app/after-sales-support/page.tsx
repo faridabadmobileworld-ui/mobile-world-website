@@ -14,15 +14,14 @@ import { IconWhatsApp } from "@/components/Icons";
 export const metadata: Metadata = withSocialMetadata({
   title: "After Sales Service और Support",
   description:
-    `${shop.name} ${shop.address.locality} में सामान लेने के बाद भी पूरा support ` +
-    `मिलता है। Data transfer, settings और honest guidance के लिए दुकान पर आइए।`,
+    `${shop.name}, ${shop.address.locality} में नया Phone लेने के बाद data transfer और settings की मदद कैसे मिलेगी? जानिए brand के Service Centre से कब बात करनी है।`,
   alternates: { canonical: "/after-sales-support" },
 });
 
 const toc: TocItem[] = [
-  { id: "madad", label: "सामान लेने के बाद हम किस तरह मदद करते हैं" },
+  { id: "madad", label: "ख़रीदारी के बाद हमारी team से क्या पूछें?" },
   { id: "warranty", label: "Warranty और Service Centre" },
-  { id: "vaada", label: "हमारा वादा — honest guidance" },
+  { id: "vaada", label: "Support के लिए कहाँ आएँ?" },
 ];
 
 export default function AfterSalesSupport() {
@@ -31,19 +30,19 @@ export default function AfterSalesSupport() {
       <section className="sec">
         <MotionHeading as="h1" style={{ fontSize: "clamp(1.4rem,4vw,2rem)", fontWeight: 800,
                      letterSpacing: "-.03em", margin: "0 0 10px" }}>
-          After Sales Service और Support — सामान बिकने के बाद भी, हमारा साथ आपके साथ ❤️
+          ख़रीदारी के बाद Mobile World कैसे मदद करती है?
         </MotionHeading>
         <TableOfContents items={toc} />
 
         <div className="prose">
-          <MotionHeading as="h2">Best Mobile Store in Jawahar Colony, Faridabad चुनते समय सर्विस के बारे में क्या पूछें?</MotionHeading>
+          <MotionHeading as="h2">Best Mobile Store in Jawahar Colony, Faridabad चुनते समय Service के बारे में क्या पूछें?</MotionHeading>
           <p>
-            फ़ोन बदलने से पहले दो बातें साफ़ कर लें। पुराने फ़ोन की फ़ोटो और चैट नए में लाने में कौन मदद करेगा?
-            अगर बाद में कैमरा या चार्जिंग में दिक्कत आए तो दुकान और ब्रांड के सर्विस सेंटर की क्या भूमिका होगी?
+            Phone बदलने से पहले दो बातें पूछ लीजिए। पुराने Phone से Photos और WhatsApp chats नए में लाने में कौन मदद करेगा?
+            बाद में Camera या charging में दिक्कत आए तो दुकान पर बात करें या सीधे brand के Service Centre जाएँ?
           </p>
           <p>
-            Mobile World में हमारी टीम नए फ़ोन का सेटअप समझाती है। पुराना फ़ोन एक्सचेंज में देने से पहले
-            नए फ़ोन में कुछ पुराने कॉन्टैक्ट, फ़ोटो और ज़रूरी चैट खोलकर ख़ुद देख लें। अपना पासवर्ड और OTP अपने पास रखें।
+            Mobile World में हमारी team आपको नए Phone का setup समझाती है। पुराना Phone exchange में देने से पहले
+            नए Phone पर कुछ पुराने contacts, Photos और ज़रूरी chats खोलकर ख़ुद देख लीजिए। Password और OTP हमेशा ख़ुद डालिए।
           </p>
         </div>
       </section>
@@ -56,58 +55,39 @@ export default function AfterSalesSupport() {
 
       <section className="sec">
         <div className="prose">
-          <MotionHeading as="h2" id="madad">सामान लेने के बाद, हम आपकी किस तरह मदद करते हैं?</MotionHeading>
+          <MotionHeading as="h2" id="madad">ख़रीदारी के बाद हमारी team से क्या पूछें?</MotionHeading>
           <p>
-            जब आप {shop.address.locality} की हमारी दुकान से कोई product ख़रीदते हैं,
-            तो हमारी team इन सभी चीज़ों में आपकी पूरी assistance करती है:
+            {shop.address.locality} की हमारी दुकान से कोई product लिया है, तो इन कामों के लिए हमसे बात कर सकते हैं।
           </p>
           <ul>
             <li>
-              <strong>Data Transfer और Setup:</strong> पुराने phone से नए phone में
-              contacts, photos, WhatsApp chats और सारा data safely transfer करने की
-              complete guidance।
+              <strong>Data Transfer</strong> के लिए हम बताते हैं कि पुराने Phone के contacts, Photos और WhatsApp chats नए Phone में कैसे लाएँ।
             </li>
             <li>
-              <strong>Device Settings और Features की मदद:</strong> नए smartphone,
-              laptop या home appliance को operate करने और उसकी settings समझने में
-              पूरी मदद।
+              <strong>Settings</strong> में कोई option समझ नहीं आ रहा? अपने Phone, Laptop या Home Appliance का model बताइए और वह काम समझाइए जो आप करना चाहते हैं।
             </li>
             <li>
-              <strong>Accessories और Protection:</strong> Screen guard, tempered glass
-              और cover की proper fitting, ताकि आपका product पूरी तरह secure रहे।
-            </li>
-            <li>
-              <strong>Friendly Consultation:</strong> product को लेकर आपके मन में कोई
-              भी सवाल या confusion हो, तो counter पर आकर honest advice ले सकते हैं।
+              <strong>Accessories</strong> लेते समय screen guard, tempered glass या cover की fitting दुकान पर ही जाँच लीजिए। हमारी team इसमें मदद करेगी।
             </li>
           </ul>
 
-          <MotionHeading as="h2" id="warranty">वारंटी और सर्विस सेंटर</MotionHeading>
-          <p><strong>सेकंड हैंड फ़ोन पर कोई गारंटी या वारंटी नहीं मिलती।</strong>{" "}खरीदने से पहले दुकान पर <Link href="/returns#used-phones">फ़ोन की पूरी जाँच कर लीजिए</Link>।</p>
+          <MotionHeading as="h2" id="warranty">Warranty के लिए Service Centre कब जाएँ?</MotionHeading>
+          <p><strong>Second-hand Phone पर कोई guarantee या warranty नहीं मिलती।</strong>{" "}ख़रीदने से पहले दुकान पर <Link href="/returns#used-phones">Phone की पूरी जाँच कर लीजिए</Link>।</p>
           <p>
-            अगर आपका नया प्रोडक्ट brand warranty के अंदर है और उसमें hardware या
-            software से जुड़ा कोई गंभीर issue आता है, तो उसका official solution
-            {" "}<strong>brand के authorized service centre से ही मिलता है</strong>।
+            नए product में hardware या software की दिक्कत हो और brand warranty लागू हो, तो
+            {" "}<strong>brand के authorized Service Centre</strong> से बात कीजिए। Warranty की शर्तों के हिसाब से वही तय करेगा कि क्या काम होगा।
           </p>
           <p>
-            लेकिन हमारी तरफ़ से यह पक्का वादा है कि service centre पर भी अगर आपको कोई
-            issue आता है, तो हम अपनी तरफ़ से आपकी best possible support करवाने और
-            मामला हल कराने की पूरी कोशिश करेंगे।
+            Service Centre पर कोई परेशानी आए तो हमें बताइए। हमारी team आपको बताएगी कि आगे किससे बात करें।
           </p>
 
-          <MotionHeading as="h2" id="vaada">हमारा वादा — honest guidance और पक्का भरोसा</MotionHeading>
-          <p>हम कभी भी आपको false promises नहीं करते।</p>
+          <MotionHeading as="h2" id="vaada">Support के लिए कहाँ आएँ?</MotionHeading>
           <p>
-            जो support और guidance हमारी दुकान से पूरी honesty के साथ दी जा सकती है,
-            उसके लिए हमारी team हमेशा ready है।
-          </p>
-          <p>
-            सामान लेने के बाद किसी भी तरह के support या guidance के लिए सीधे
-            {" "}{shop.address.road} वाली हमारी दुकान पर आइए!
+            {shop.address.road} वाली हमारी दुकान पर आकर बात कीजिए। आप चाहें तो पहले WhatsApp पर अपना model और दिक्कत लिखकर भेज सकते हैं।
           </p>
 
           <div className="btns" style={{ marginTop: 18 }}>
-            <a className="btn btn-w" href={ask("सामान लेने के बाद की support")}
+            <a className="btn btn-w" href={ask("ख़रीदारी के बाद मिलने वाले Support")}
                target="_blank" rel="noopener">
               <IconWhatsApp /> Support के बारे में पूछिए
             </a>

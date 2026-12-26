@@ -240,3 +240,23 @@ test('Article topics track the visible guide and keep the scheduled metadata pri
     }
   }
 });
+
+test('Store guides use conversational Hindi and English in visible copy, independent of HTML and links', () => {
+  const posts = load('data/editorial').publishedPosts(new Date('2100-01-01T00:00:00Z'));
+  const text = html => html.replace(/<[^>]*>/g, ' ').replace(/https?:\/\/\S+|&[\w#]+;/g, ' ');
+  const mixed = (s, where) => {
+    assert.match(s, /[अ-ह]/u, where + ' needs conversational Hindi');
+    assert.match(s, /[a-z]{3,}/i, where + ' needs everyday English terms');
+  };
+  for (const post of posts) {
+    const body = text(post.body);
+    mixed(body, post.slug);
+    assert.doesNotMatch(body, /(?:फ़ोन|फ़ोटो|क्रॉप|डेमो|फ़ाइल|कैमरा ऐप)/u, post.slug);
+    if (post.aiAssisted) mixed(post.excerpt, post.slug + ' excerpt');
+  }
+  const aura = posts.find(p => p.slug === 'redmi-note-17-5g-aura-edition-india');
+  const crop = text(aura.body.split('id="camera-check">')[1].split('<h2')[0]);
+  for (const term of ['2× Crop', 'pixels', 'file', 'Camera App', 'Details', 'Demo', 'Card']) {
+    assert.ok(crop.includes(term), term);
+  }
+});

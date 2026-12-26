@@ -115,7 +115,7 @@ export const items: Item[] = [
     id: "category-5g-smartphones",
     category: "smartphones",
     kicker: "Smartphones",
-    title: "4G और 5G स्मार्टफ़ोन",
+    title: "4G और 5G Smartphones",
     tags: ["4G", "5G", "Exchange"],
     image: "/images/mw-studio-xiaomi-xiaomi-17-ultra.webp",
     imageAlt: "Xiaomi 17 Ultra — category में दिखाया गया model",
@@ -219,7 +219,7 @@ export const items: Item[] = [
     category: "audio-wearables",
     kicker: "Wearables",
     title: "Smart Watches और Bands",
-    tags: ["मॉडल और रंग पूछिए"],
+    tags: ["Model और रंग पूछिए"],
     art: "a-watch",
     image: productImage("smart-watches-bands"),
   },
@@ -253,7 +253,7 @@ export const items: Item[] = [
     category: "kitchen-appliances",
     kicker: "Home Appliances",
     title: "Water Purifier और Geyser",
-    tags: ["क्षमता और मॉडल पूछिए"],
+    tags: ["क्षमता और model पूछिए"],
     image: productImage("water-purifier-geyser", "/images/home-appliances-at-mobile-world-0f587ac6.webp"),
   },
   {
@@ -261,7 +261,7 @@ export const items: Item[] = [
     category: "accessories",
     kicker: "Accessories",
     title: "Cover, Tempered Glass, Charger",
-    tags: ["अपने फ़ोन का मॉडल बताइए"],
+    tags: ["अपने Phone का model बताइए"],
     image: productImage("mobile-accessories", "/images/mobile-accessories-at-mobile-world-55dedbfe.webp"),
   },
   {
@@ -507,14 +507,14 @@ export type PostGroup = {
 };
 
 const GROUPS: ReadonlyArray<Omit<PostGroup, "posts">> = [
-  { id: "tech-updates", name: "फ़ोन और उनके launch — Tech Updates",
-    note: "हर लेख के साथ प्रकाशन की तारीख़ दी गई है। पुराने ऑफ़र की जानकारी उस समय के संदर्भ में पढ़ें।",
+  { id: "tech-updates", name: "नए Phones और उनके Tech Updates",
+    note: "हर post पर तारीख़ देख लीजिए। उसमें दिए गए offers उस समय के हैं।",
     kickers: ["Tech Update"] },
   { id: "buying-guides", name: "ख़रीदने से पहले — Buying Guides",
     note: "कौन सा model आपके काम का रहेगा — बिना उलझाए, सीधी बात।",
     kickers: ["Buying Guide", "ख़रीदने से पहले"] },
   { id: "store-updates", name: "दुकान की ख़बरें — Store Updates",
-    note: "छुट्टी, समय और दुकान से जुड़ी बाक़ी जानकारी।",
+    note: "छुट्टी, timing और दुकान की बाक़ी ख़बरें।",
     kickers: ["Store Update"] },
 ];
 
@@ -582,7 +582,7 @@ export const posts: Post[] = [
 <iframe src="https://www.youtube-nocookie.com/embed/OhNIewPYwuY?rel=0&amp;playsinline=1" title="Mobile World Faridabad Official Rap Song" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
-<h2 id="family-journey">इस कहानी के चार पड़ाव</h2>
+<h2 id="family-journey">हमारे family business के चार पड़ाव</h2>
 <ul>
 <li><strong>1973:</strong> स्व. श्री बाबू लाल जी ने Aggarwal Kiryana Store की नींव रखी। यह हमारे परिवार के business की शुरुआत थी।</li>
 <li><strong>1996:</strong> Tarun Gupta जी अपने आदरणीय पिताजी के साथ इस पारिवारिक व्यापार से जुड़े और उसे आगे बढ़ाया।</li>
@@ -591,9 +591,9 @@ export const posts: Post[] = [
 </ul>
 <p>नाम और products बदलते गए, लेकिन अपने ग्राहकों के साथ रिश्ता इस सफ़र का हिस्सा बना रहा। आज Mobile World में Mobile, Laptop, Electronics और Home Appliances के लिए आप हमसे मिल सकते हैं।</p>
 
-<h2 id="thank-you">यह गाना आप सबके नाम</h2>
+<h2 id="thank-you">ये Rap आप सबके नाम</h2>
 <p>हमारे साथ जुड़े हर ग्राहक और परिवार का दिल से धन्यवाद। आपका भरोसा, आपकी सलाह और दुकान पर होने वाली छोटी-छोटी मुलाक़ातें हमारी कहानी को आगे बढ़ाती हैं। इस Rap के ज़रिए हम उसी रिश्ते को याद कर रहे हैं।</p>
-<p>गाना सुनिए और अपने परिवार के साथ हमारी कहानी साझा कीजिए। पूरे सफ़र के बारे में <a href="/about">हमारी कहानी</a> पढ़िए, या <a href="/visit">दुकान पर मिलने आइए</a>।</p>
+<p>ये गाना आप अपने परिवार के साथ भी share कर सकते हैं। हमारे सफ़र के बारे में जानने के लिए <a href="/about">हमारी कहानी</a> पढ़िए, या <a href="/visit">दुकान पर मिलने आइए</a>।</p>
 `,
   },
   oppoF35ProPost,
@@ -672,7 +672,7 @@ export const posts: Post[] = [
 <figcaption>तीनों रंग एक साथ — Eternal Orange, Endless Blue और Absolute Black।</figcaption>
 </figure>
 
-<h3>तीन रंग</h3>
+<h3>Redmi 17 के तीन रंग</h3>
 <div class="swz">
 <div class="sw"><span class="sw-d" style="--a:#F2814F;--b:#BE441C"></span><b>Eternal Orange</b></div>
 <div class="sw"><span class="sw-d" style="--a:#3E7BE4;--b:#152F8C"></span><b>Endless Blue</b></div>
@@ -701,7 +701,7 @@ export const posts: Post[] = [
 <li><strong>अपना Aadhaar</strong>।</li>
 </ul>
 
-<h2 id="dukaan-se"><span class="hn">08</span>दुकान से लेने पर क्या फ़र्क़ पड़ता है</h2>
+<h2 id="dukaan-se"><span class="hn">08</span>दुकान पर Phone लेते समय क्या देखें?</h2>
 <p>अगर demo उपलब्ध है, तो phone का size, वज़न और रंग देखकर चुनिए। नए phone का GST bill सँभालकर रखिए। Data transfer के लिए पहले backup ले लें। कौन-सी files और apps transfer होंगी, यह दोनों phones पर निर्भर करता है।</p>
 <p>बाद में कुछ समझना हो या कोई दिक़्क़त आए, तो आमने-सामने कभी भी मिल सकते हैं, या call और message पर बात कर सकते हैं — ज़्यादा जानकारी के लिए <a href="/after-sales-support">After Sales Support</a> या <a href="/after-sales-support#warranty">warranty</a> वाला हिस्सा भी पढ़ सकते हैं।</p>
 <p>हमारे परिवार का कारोबार 1973 में शुरू हुआ। 2016 में हमने Mobile World की शुरुआत की।</p>
@@ -713,7 +713,7 @@ export const posts: Post[] = [
     date: "1 September 2026",
     dateISO: "2026-09-01",
     updatedISO: "2026-12-25",
-    title: "Faridabad में पुराना phone exchange कैसे करें? कीमत, EMI और दस्तावेज़",
+    title: "Faridabad में पुराना phone exchange कैसे करें? Exchange value, EMI और ज़रूरी कागज़ात",
     excerpt:
       "Jawahar Colony, Faridabad में phone exchange की value कैसे तय होती है? चल रही EMI, टूटी screen, ज़रूरी documents और data backup के बारे में जानिए।",
     image: "/images/purana-aur-naya-phone-counter-par.webp",
@@ -721,15 +721,15 @@ export const posts: Post[] = [
     imageH: 800,
     alt: "दुकान के counter पर पुराना phone और उसके बग़ल में नया phone",
     body: `
-<p><strong>Faridabad में पुराना phone exchange करना है?</strong> Mobile World, Jawahar Colony पर phone की हालत देखकर exchange value बताई जाती है। सौदा तय होने पर यह value नए phone की कीमत से कम होती है; बाकी रकम आप देते हैं। Website पर अनुमानित exchange price को पक्के दाम की तरह नहीं दिखाया जाता।</p>
+<p><strong>Faridabad में पुराना phone exchange करना है?</strong> Mobile World, Jawahar Colony पर पहले हम आपका Phone देखकर उसकी exchange value बताते हैं। आप सहमत हों तो ये रकम नए Phone के दाम से घट जाती है। आपको सिर्फ़ बाक़ी रकम देनी होती है।</p>
 <p><a href="${shop.phone.whatsapp}?text=${encodeURIComponent('नमस्ते Mobile World, phone exchange के बारे में जानना है। मेरा पुराना model: __। RAM/storage: __। हालत: __। नया phone: __। Website की exchange guide से आया हूँ।')}">अपने model के बारे में WhatsApp पर पूछिए</a> · <a href="${shop.phone.tel}">दुकान पर call कीजिए</a></p>
 <p>Model, storage और phone की हालत बताने से बातचीत शुरू हो जाती है। Final exchange value phone की जाँच के बाद ही तय होगी।</p>
 <h2 id="value-kaise">Value कैसे तय होती है</h2>
-<p>Phone आपके सामने counter पर ही चेक होता है — screen, battery, चलने की हालत, सब। उसी हालत के हिसाब से value बनती है और वहीं बता दी जाती है।</p>
+<p>हम आपके सामने counter पर Phone की screen और battery जाँचते हैं। Phone कितनी अच्छी तरह काम करता है, ये भी देखते हैं। इसके बाद आपको exchange value बताते हैं।</p>
 <p>इसीलिए हम website पर exchange का कोई दाम नहीं लिखते। हर phone की हालत अलग होती है, और अंदाज़े से बताया गया दाम बाद में बदलना पड़े — यह हमें ठीक नहीं लगता।</p>
-<h2 id="saath-kya">साथ में क्या लाना है</h2>
+<h2 id="saath-kya">Exchange के लिए साथ में क्या लाएँ?</h2>
 <ul>
-<li><strong>Bill या original डिब्बा — दोनों में से एक ज़रूरी है।</strong> दोनों में से कुछ भी न हो तो हम phone नहीं ले पाएँगे।</li>
+<li><strong>Bill या original box — दोनों में से एक ज़रूरी है।</strong> दोनों में से कुछ भी न हो तो हम phone नहीं ले पाएँगे।</li>
 <li><strong>अपना Aadhaar</strong> — पुराना सामान लेते समय पहचान पत्र ज़रूरी होता है।</li>
 <li><strong>Original charger और बाक़ी सामान</strong> — साथ हो तो साथ रखिए, पूरा सामान होने पर हालत बेहतर मानी जाती है।</li>
 </ul>
@@ -743,15 +743,15 @@ export const posts: Post[] = [
 <p>दुकान से शुरुआती जानकारी लेने के लिए model और हालत बताना काफ़ी है। WhatsApp पर Aadhaar, loan statement, OTP या PIN न भेजें। नए phone के लिए <a href="/finance">EMI की जानकारी यहाँ देखें</a>।</p>
 <h2 id="data">पहले data, फिर format</h2>
 <p>दुकान पर data transfer और settings समझने में मदद मिलती है। कौन-सा data transfer हो सकेगा, यह दोनों phones, apps और backup की स्थिति पर निर्भर है। हर app या file के अपने आप transfer होने का वादा नहीं है।</p>
-<ol><li>आने से पहले photos, contacts और ज़रूरी files का backup रखिए। WhatsApp और authenticator apps की transfer/backup settings भी जाँचिए।</li><li>नए phone में ज़रूरी data खुल रहा है, यह अपने सामने देखिए। Password और OTP खुद डालिए; message में मत भेजिए।</li><li>Account sign-out, device lock और reset की प्रक्रिया अपने सामने पूरी कराइए। Data की पुष्टि किए बिना पुराना phone reset मत कीजिए।</li><li>SIM और memory card निकालना न भूलिए; eSIM हो तो transfer की व्यवस्था पहले समझिए।</li></ol>
+<ol><li>आने से पहले photos, contacts और ज़रूरी files का backup रखिए। WhatsApp और authenticator apps की transfer/backup settings भी जाँचिए।</li><li>नए phone में ज़रूरी data खुल रहा है, यह अपने सामने देखिए। Password और OTP ख़ुद डालिए। इन्हें message में मत भेजिए।</li><li>Account sign-out, device lock और reset की प्रक्रिया अपने सामने पूरी कराइए। Data की पुष्टि किए बिना पुराना phone reset मत कीजिए।</li><li>SIM और memory card निकालना न भूलिए। eSIM हो तो transfer की व्यवस्था पहले समझिए।</li></ol>
 <h2 id="kaise-hoga">दुकान पर exchange के चार कदम</h2>
 <ol><li>पुराना phone, bill या original box और पहचान पत्र साथ लाइए।</li><li>Phone की हालत की जाँच और बताई गई value समझिए।</li><li>नए model का आज का price, उपलब्धता और बाकी भुगतान स्पष्ट कर लीजिए।</li><li>Data और account की तैयारी पूरी करने के बाद ही पुराना phone दीजिए।</li></ol>
 <h2 id="sawal">Exchange के आम सवाल</h2>
 <h3>मेरे phone की कितनी value मिलेगी?</h3><p>सिर्फ़ model के नाम से पक्का दाम नहीं बताया जा सकता। Screen, battery और काम करने की हालत देखकर value तय होती है।</p>
 <h3>टूटी screen या खराब phone लिया जाएगा?</h3><p>ऐसे phone की eligibility पहले दुकान से पूछिए। सभी हालत और सभी models के लिए exchange का वादा नहीं है।</p>
 <h3>Bill और box दोनों नहीं हैं तो?</h3><p>दुकान के नियम के अनुसार bill या original box में से एक ज़रूरी है। दोनों में से कुछ भी न हो तो phone नहीं लिया जा सकेगा।</p>
-<h3>दुकान कहाँ है और कब आ सकते हैं?</h3><p>Mobile World, Gurudwara Road, Jawahar Colony, NIT Faridabad में है। समय सुबह 10 बजे से रात 10 बजे तक; हर महीने की आख़िरी तारीख़ को छुट्टी रहती है। <a href="/visit">पूरा पता और रास्ता देखिए</a>।</p>
-<h2 id="niyam">पूरे नियम कहाँ लिखे हैं</h2>
+<h3>Mobile World कहाँ है और कब आ सकते हैं?</h3><p>Mobile World, Gurudwara Road, Jawahar Colony, NIT Faridabad में है। समय सुबह 10 बजे से रात 10 बजे तक है। हर महीने की आख़िरी तारीख़ को छुट्टी रहती है। <a href="/visit">पूरा पता और रास्ता देखिए</a>।</p>
+<h2 id="niyam">Exchange की पूरी शर्तें कहाँ पढ़ें?</h2>
 <p>Exchange, return और refund की पूरी शर्तें <a href="/returns">Return और Exchange</a> वाले page पर एक जगह लिखी हैं।</p>
 <p>अपना पुराना phone लेकर आ जाइए। हालत देखकर उसी वक़्त बता देंगे कि कितनी value बनती है।</p>`,
   },
@@ -762,25 +762,25 @@ export const posts: Post[] = [
     dateISO: "2026-09-01",
     title: "पढ़ाई के लिए laptop — इन चार बातों पर ध्यान दीजिए",
     excerpt:
-      "Processor, RAM, storage और battery — बच्चे की पढ़ाई के लिए laptop लेते समय असल में यही चार बातें मायने रखती हैं।",
+      "पढ़ाई के लिए laptop लेते समय processor, RAM और storage, battery और वज़न के साथ screen भी जाँचिए। जानिए दुकान पर इन्हें कैसे परखें।",
     image: "/images/laptop-for-study-and-office-a146b020.webp",
     imageW: 900,
     imageH: 900,
     alt: "पढ़ाई और office के काम आने वाला laptop",
     body: `
-<p>School के project हों या college की पढ़ाई — laptop अब ज़रूरत बन चुका है। पर online पर लिखी लंबी-चौड़ी specifications देखकर ज़्यादातर लोग उलझ जाते हैं।</p>
-<p>असल में देखने वाली बातें सिर्फ़ चार हैं।</p>
-<h2 id="processor">Processor — laptop की जान</h2>
-<p>सिर्फ़ typing, notes, presentation और internet का काम है, तो Core i3 या Ryzen 3 वाला laptop पूरा पड़ जाता है। Coding, editing या भारी software चलाना है, तो i5 या Ryzen 5 से नीचे मत जाइए।</p>
+<p>School के project बनाने हैं या college में coding करनी है? Laptop की लंबी specifications पढ़ने से पहले ये तय कीजिए कि उस पर कौन से काम रोज़ करने हैं।</p>
+<p>अब इन चार बातों पर अपने पसंदीदा models की तुलना कीजिए।</p>
+<h2 id="processor">आपके काम के लिए कौन सा processor चुनें?</h2>
+<p>Typing, notes, presentation और internet के लिए Core i3 या Ryzen 3 वाले laptop से शुरुआत कर सकते हैं। Coding या editing करनी है तो Core i5 या Ryzen 5 भी देखिए। अपने software की ज़रूरतों से processor का पूरा model और generation मिलाइए।</p>
 <h2 id="ram-storage">RAM और storage</h2>
-<p>कम से कम 8GB RAM लीजिए। 4GB वाला laptop आज सस्ता लगता है, पर दो-तीन tab और एक software एक साथ चलते ही अटकने लगता है।</p>
-<p>Storage में SSD देखिए, hard disk नहीं। 512GB SSD आजकल का ठीक-ठाक हिसाब है — laptop चालू होने में सेकंड लगते हैं, मिनट नहीं।</p>
+<p>8GB RAM से शुरुआत कीजिए। 4GB वाले laptop पर एक साथ कई browser tabs और दूसरे apps खोलने पर काम धीमा पड़ सकता है।</p>
+<p>Storage के लिए 512GB SSD एक अच्छा शुरुआती विकल्प है। आम तौर पर hard disk के मुक़ाबले SSD पर laptop और apps जल्दी खुलते हैं।</p>
 <h2 id="battery">Battery और वज़न</h2>
 <p>Laptop रोज़ बस्ते में जाएगा, इसलिए वज़न और battery दोनों देखिए। एक-डेढ़ किलो का laptop और अच्छी battery — यही रोज़ काम आती है।</p>
 <h2 id="screen">Screen कैसी हो</h2>
 <p>घंटों पढ़ाई करनी है तो screen ठीक होनी चाहिए। कम से कम Full HD और matte (चमक कम करने वाली) screen आँखों पर हल्की पड़ती है।</p>
-<h2 id="dukaan-par">दुकान पर आकर देखना क्यों बेहतर है</h2>
-<p>Keyboard कैसा लगता है, screen कितनी साफ़ है, laptop कितना गरम होता है — ये तीनों बातें photo में कभी पता नहीं चलतीं। दुकान पर आकर चलाकर देखिए, और अपने बजट और काम के हिसाब से हमसे सलाह ले लीजिए।</p>
+<h2 id="dukaan-par">दुकान पर laptop कैसे जाँचें?</h2>
+<p>अपना नाम type करके keyboard जाँचिए। फिर कोई PDF खोलकर देखिए कि screen पर छोटे अक्षर कितने साफ़ दिखते हैं। Laptop चलाकर देखें कि वो कितना गर्म होता है। अपने काम और budget के बारे में बताकर हमारी टीम से सलाह भी ले सकते हैं।</p>
 <p>किश्तों में लेना हो तो <a href="/finance">Finance और EMI</a> वाला page पढ़ लीजिए — वहाँ पूरी शर्तें साफ़ लिखी हैं। नया laptop पहली बार चालू करके, basic settings समझाकर ही हम आपको देते हैं।</p>`,
   },
   {
@@ -795,27 +795,27 @@ export const posts: Post[] = [
     image: "/images/smart-television-on-white-4b38b4f8.webp",
     imageW: 900,
     imageH: 900,
-    alt: "Smart television",
+    alt: "Smart TV की तस्वीर",
     body: `
 <p>पूरे परिवार के साथ बड़ी screen पर देखने का मज़ा अलग है। पर 4K, QLED, Android, WebOS — इतने शब्द सुनकर उलझन हो जाती है। तीन बातें समझ लीजिए, बाक़ी अपने आप आसान हो जाएगा।</p>
-<h2 id="size">Size — कमरे की दूरी से तय होता है</h2>
-<p>TV का size कमरे के हिसाब से चुना जाता है, शौक़ से नहीं। मोटा-मोटी हिसाब यह है:</p>
+<h2 id="size">सोफ़े से दूरी के हिसाब से TV का size कैसे चुनें?</h2>
+<p>जहाँ आप रोज़ बैठते हैं वहाँ से TV की screen तक की दूरी नापिए। नीचे दिए size से आप शुरुआत कर सकते हैं।</p>
 <table class="spectbl">
 <tbody>
-<tr><th>4 से 6 फ़ीट की दूरी</th><td>32 inch</td></tr>
-<tr><th>6 से 8 फ़ीट की दूरी</th><td>43 inch</td></tr>
-<tr><th>8 फ़ीट से ज़्यादा</th><td>50 या 55 inch</td></tr>
+<tr><th>4 से 6 feet की दूरी</th><td>32 inch</td></tr>
+<tr><th>6 से 8 feet की दूरी</th><td>43 inch</td></tr>
+<tr><th>8 feet से ज़्यादा</th><td>50 या 55 inch</td></tr>
 </tbody>
 </table>
-<p>छोटे कमरे में बहुत बड़ा TV लगवाने पर आँखें थकती हैं, और बड़े कमरे में छोटा TV लेने पर बाद में अफ़सोस होता है।</p>
+<p>दुकान पर उतनी ही दूरी से दो अलग size के TV देखिए। क्या आप बिना सिर घुमाए पूरी screen देख पा रहे हैं और subtitles आसानी से पढ़ पा रहे हैं?</p>
 <h2 id="picture">Picture — 4K कब ज़रूरी है</h2>
-<p>43 inch या उससे बड़ा TV ले रहे हैं तो <strong>4K</strong> ही लीजिए — इतनी बड़ी screen पर कम resolution साफ़ दिखता है। 32 inch में HD Ready या Full HD ठीक काम करता है।</p>
+<p>43 इंच या उससे बड़ा TV देख रहे हैं तो <strong>4K</strong> पर अपनी पसंद का video चलाकर देखिए। बड़ी screen पर कम resolution वाली तस्वीर की बारीकियाँ धुँधली लग सकती हैं। 32 इंच में HD Ready या Full HD भी आपके काम आ सकता है।</p>
 <h2 id="software">Software — रोज़ का फ़र्क़ यहीं पड़ता है</h2>
-<p>Android या Google TV वाले set में Play Store मिलता है, यानी अपनी पसंद की app डाल सकते हैं। कुछ companies अपना ख़ुद का software देती हैं — उनमें app कम मिलती हैं, पर चलने में हल्के और तेज़ रहते हैं।</p>
-<p>जो app आप रोज़ देखते हैं, वो TV में पहले से है या नहीं — दुकान पर यही एक चीज़ चेक करवा लीजिए।</p>
-<h2 id="dekh-kar">देखकर लीजिए</h2>
+<p>Android TV या Google TV पर आप Play Store से TV के लिए बने apps install कर सकते हैं। दूसरे brands के अपने software और app store हो सकते हैं। हर TV पर एक जैसे apps नहीं मिलते।</p>
+<p>दुकान पर पूछिए कि जो app आप रोज़ इस्तेमाल करते हैं, वो इस TV पर पहले से है या उसे install किया जा सकता है।</p>
+<h2 id="dekh-kar">TV का Demo लेते समय क्या जाँचें?</h2>
 <p>Picture और आवाज़ — दोनों photo में कभी समझ नहीं आते। दुकान पर चलाकर देखिए, अपनी आँखों से मिलाइए, फिर तय कीजिए।</p>
-<p>किश्तों में लेना हो तो शर्तें <a href="/finance">Finance और EMI</a> पर लिखी हैं। TV दुकान से ही लीजिए। <strong>हम दीवार पर TV लगाने की सेवा नहीं देते।</strong> ब्रांड से installation की शर्तें पहले पूछ लीजिए।</p>`,
+<p>किश्तों में लेना हो तो शर्तें <a href="/finance">Finance और EMI</a> पर लिखी हैं। TV दुकान से ही लीजिए। <strong>हम दीवार पर TV लगाने की सेवा नहीं देते।</strong> Brand से installation की शर्तें पहले पूछ लीजिए।</p>`,
   },
   {
     slug: "inverter-vs-non-inverter-ac",
@@ -825,7 +825,7 @@ export const posts: Post[] = [
     updatedISO: "2026-12-26",
     title: "Inverter AC और normal AC में फ़र्क़ क्या है?",
     excerpt:
-      "नाम से लगता है कि यह घर के inverter पर चलेगा — ऐसा नहीं है। फ़र्क़ compressor का है, और उसी से बिजली का बिल तय होता है।",
+      "Inverter AC का नाम उसके compressor के काम करने के तरीक़े से जुड़ा है। जानिए ये आपके कमरे की ठंडक और बिजली के bill पर कैसे असर डालता है।",
     image: productImage("air-conditioners", "/images/split-air-conditioner-indoor-unit-24422a50.webp"),
     imageFit: "contain",
     imageW: 900,
@@ -834,19 +834,19 @@ export const posts: Post[] = [
     body: `
 <p>पहले एक ग़लतफ़हमी दूर कर लीजिए — <strong>Inverter AC का मतलब यह नहीं कि वो घर के inverter (battery) पर चलेगा।</strong> यह नाम उसके compressor की वजह से है।</p>
 <h2 id="normal-ac">Normal (non-inverter) AC कैसे चलता है</h2>
-<p>इसका compressor दो ही हाल जानता है — या तो पूरी ताक़त से चालू, या बिलकुल बंद। कमरा ठंडा हुआ, बंद; थोड़ी गर्मी बढ़ी, फिर पूरी ताक़त से चालू। बार-बार चालू होने में ही बिजली सबसे ज़्यादा लगती है।</p>
+<p>इसका compressor एक तय speed पर चलता है। कमरा आपके तय किए तापमान तक ठंडा हो तो compressor बंद हो जाता है। गर्मी बढ़ती है तो फिर से चालू हो जाता है।</p>
 <h2 id="inverter-ac">Inverter AC में क्या अलग है</h2>
-<p>इसका compressor गाड़ी के accelerator की तरह काम करता है। कमरा ठंडा होने पर बंद नहीं होता, बस धीमा हो जाता है। इसलिए ठंडक एक जैसी बनी रहती है, आवाज़ कम आती है और बिजली भी कम लगती है।</p>
-<h2 id="kaunsa-lein">आपके लिए कौन सा ठीक रहेगा</h2>
+<p>इसका compressor ज़रूरत के हिसाब से अपनी speed घटा या बढ़ा सकता है। कमरा ठंडा होने पर ये धीमा चल सकता है। इससे तापमान एक जैसा रखने में मदद मिलती है और बिजली की खपत भी घट सकती है।</p>
+<h2 id="kaunsa-lein">आपके कमरे के लिए कौन सा AC सही रहेगा?</h2>
 <ul>
-<li>AC दिन में सिर्फ़ दो-तीन घंटे चलता है — normal AC से भी काम चल जाता है, और वो सस्ता पड़ता है।</li>
-<li>AC रात भर या रोज़ पाँच-छह घंटे से ज़्यादा चलता है — inverter ही लीजिए। शुरू में महँगा लगता है, पर बिजली के बिल में वो फ़र्क़ धीरे-धीरे वापस आ जाता है।</li>
+<li>अगर AC सिर्फ़ दो-तीन घंटे चलता है तो normal AC भी आपके काम आ सकता है।</li>
+<li>अगर AC रात भर या रोज़ पाँच-छह घंटे से ज़्यादा चलता है, तो inverter AC पर भी विचार कीजिए। दोनों की cooling capacity और बिजली की खपत मिलाकर देखिए।</li>
 </ul>
-<p>कितनी बचत होगी, यह आपके इस्तेमाल, कमरे और बिजली की दर पर तय होता है — इसलिए कोई पक्का आँकड़ा हम नहीं लिखते।</p>
+<p>बिजली के bill में कितनी बचत होगी, ये आपके इस्तेमाल, कमरे और बिजली की दर पर निर्भर करेगा।</p>
 <h2 id="tonnage">Tonnage भी उतना ही ज़रूरी है</h2>
 <p>Inverter हो या normal, अगर AC कमरे के हिसाब से छोटा या बड़ा है तो दोनों में दिक़्क़त आएगी। कमरे के हिसाब से सही tonnage निकालने का तरीक़ा <a href="/posts/ac-tonnage">इस guide</a> में लिखा है।</p>
-<h2 id="dukaan-se">दुकान से लेने पर क्या-क्या होता है</h2>
-<p>AC दुकान पर देखकर और समझकर लीजिए। <strong>हम AC लगाने की सेवा नहीं देते।</strong> खरीदने से पहले ब्रांड से installation की शर्तें और अलग से लगने वाले खर्च पूछ लीजिए।</p>`,
+<h2 id="dukaan-se">AC की installation कौन करेगा?</h2>
+<p>AC दुकान पर देखकर और समझकर लीजिए। <strong>हम AC लगाने की सेवा नहीं देते।</strong> खरीदने से पहले brand से installation की शर्तें और अलग से लगने वाले खर्च पूछ लीजिए।</p>`,
   },
   {
     slug: "ac-tonnage",
@@ -867,7 +867,7 @@ export const posts: Post[] = [
 <h2 id="ton-ka-matlab">'Ton' का मतलब वज़न नहीं होता</h2>
 <p>AC में ton उसके वज़न का नहीं, उसकी ठंडा करने की ताक़त (cooling capacity) का नाप है। इसलिए tonnage कमरे के हिसाब से चुना जाता है।</p>
 <h2 id="hisaab">कमरे के हिसाब से tonnage</h2>
-<p>लंबाई और चौड़ाई फुट में नापकर गुणा कीजिए। नीचे की तालिका से शुरुआती अंदाज़ा मिलेगा।</p>
+<p>कमरे की लंबाई और चौड़ाई feet में नापकर दोनों को गुणा कीजिए। नीचे दिए size से शुरुआती अंदाज़ा मिलेगा।</p>
 <table class="spectbl">
 <tbody>
 <tr><th>120 square feet तक</th><td>1 ton</td></tr>
@@ -879,9 +879,9 @@ export const posts: Post[] = [
 <p>सबसे ऊपर की मंज़िल, छत या खिड़की पर सीधी धूप, ऊँची छत और एक साथ कई लोगों के बैठने से ज़रूरत बढ़ सकती है। इन बातों को बताकर cooling load का आकलन कराइए।</p>
 <h2 id="room-example">12 × 14 फुट के कमरे के लिए कितने ton का AC लें?</h2>
 <p>मान लीजिए आपके कमरे की लंबाई 14 फुट और चौड़ाई 12 फुट है। दोनों को गुणा करने पर <strong>14 × 12 = 168 square feet</strong> मिलता है। ऊपर की तालिका के हिसाब से शुरुआत <strong>1.5 ton</strong> से करें।</p>
-<p>अब इसी नाप के दो कमरों की तुलना कीजिए। एक बीच की मंज़िल पर है और दिन में छाया रहती है। दूसरा खुली छत के ठीक नीचे है और उसमें दोपहर की धूप आती है। दूसरे कमरे के लिए क्षमता चुनने से पहले खिड़की का आकार, धूप के घंटे और छत की ऊँचाई भी बताइए। सिर्फ़ नाप देखकर दोनों के लिए एक जैसा AC तय करना मुश्किल है।</p>
-<h2 id="kya-lekar-aaiye">दुकान पर क्या नाप कर लाइए</h2>
-<p>कमरे की लंबाई, चौड़ाई और छत की ऊँचाई नाप कर आइए, और यह भी बता दीजिए कि कौन सी मंज़िल है और मुख्य दीवार किस दिशा में है। हम आपके सामने हिसाब लगाकर बताएँगे, अंदाज़े से नहीं।</p>
+<p>अब इसी नाप के दो कमरों की तुलना कीजिए। एक बीच की मंज़िल पर है और दिन में छाया रहती है। दूसरा खुली छत के ठीक नीचे है और उसमें दोपहर की धूप आती है। दूसरे कमरे के लिए cooling capacity चुनने से पहले खिड़की का आकार, धूप के घंटे और छत की ऊँचाई भी बताइए। सिर्फ़ नाप देखकर दोनों के लिए एक जैसा AC तय करना मुश्किल है।</p>
+<h2 id="kya-lekar-aaiye">AC लेने से पहले कमरे में क्या नापें?</h2>
+<p>कमरे की लंबाई, चौड़ाई और छत की ऊँचाई नाप लीजिए। दुकान पर बताइए कि आपका कमरा किस मंज़िल पर है और मुख्य दीवार किस दिशा में है। इससे हमें आपके कमरे के लिए AC की सही capacity समझने में मदद मिलेगी।</p>
 <p>Inverter और normal AC में क्या फ़र्क़ है, यह <a href="/posts/inverter-vs-non-inverter-ac">इस guide</a> में लिखा है।</p>`,
   },
   {
@@ -891,25 +891,25 @@ export const posts: Post[] = [
     dateISO: "2026-08-14",
     title: "नया Smartphone लेना है? पहले ये तीन बातें देख लीजिए",
     excerpt:
-      "Stock हर हफ़्ते बदलता है, इसलिए model के नाम गिनाने की जगह यह समझिए कि लोग असल में किन तीन तरह के phones लेते हैं।",
+      "पढ़ाई, gaming या तीन-चार साल तक रोज़ के इस्तेमाल के लिए Phone चुनते समय battery, display, processor और software updates कैसे जाँचें?",
     image: "/images/a-customer-collecting-a-redmi-note-17-at-mob-c8b22cc4.webp",
     imageW: 900,
     imageH: 1125,
     alt: "Mobile World पर नया phone लेते हुए एक ग्राहक",
     body: `
-<p>Stock हर हफ़्ते बदलता है। इसलिए ऐसे model के नाम गिनाने का कोई फ़ायदा नहीं जो अगले हफ़्ते बदल जाएँ। इसकी जगह यह समझ लीजिए कि लोग असल में किन तीन तरह के phones में से चुनते हैं।</p>
+<p>आप नया Phone किस काम के लिए ले रहे हैं? पढ़ाई के लिए, कई साल तक रोज़ इस्तेमाल करने के लिए या gaming के लिए? जवाब के हिसाब से तय कीजिए कि दो models में सबसे पहले क्या जाँचना है।</p>
 <h2 id="pehla-phone">पहला phone या पढ़ाई के लिए</h2>
 <p>पहला phone हो, या बच्चे की पढ़ाई के लिए हो — तो battery और screen डिब्बे पर छपे camera के megapixel से कहीं ज़्यादा मायने रखते हैं। जो phone पूरा दिन चल जाए और धूप में भी साफ़ दिखे, वो रोज़ ज़्यादा अच्छा लगेगा, चाहे उसका camera कितने भी megapixel का हो।</p>
-<p>अगर बैटरी को लेकर फ़ैसला मुश्किल है, तो <a href="/posts/phone-battery-mah-vs-fast-charging">बड़ी बैटरी और Fast Charging की तुलना</a> दो उदाहरणों से समझिए।</p>
-<h2 id="teen-chaar-saal">तीन-चार साल चलाना है तो</h2>
-<p>अगर phone तीन-चार साल चलाने का इरादा है तो processor देखिए, और यह भी कि company कितने साल software update देने का वादा कर रही है। साल तीन में phone अच्छा लगेगा या नहीं — फ़र्क़ बस यही एक बात डालती है।</p>
+<p>अगर battery को लेकर फ़ैसला मुश्किल है, तो <a href="/posts/phone-battery-mah-vs-fast-charging">बड़ी battery और Fast Charging की तुलना</a> दो उदाहरणों से समझिए।</p>
+<h2 id="teen-chaar-saal">Phone तीन-चार साल चलाना है तो क्या देखें?</h2>
+<p>Processor के साथ ये भी देखिए कि company इस model को कब तक software और security updates देगी। अगर Phone पहले launch हो चुका है तो पता कीजिए कि ख़रीदते समय कितने साल का support बचा है।</p>
 <h2 id="gaming">Gaming के लिए</h2>
-<p>Gaming के लिए सिर्फ़ RAM मत देखिए। Processor और cooling भी उतने ही important हैं।</p>
-<h2 id="haath-mein">हाथ में लेकर देखिए</h2>
+<p>Gaming के लिए सिर्फ़ RAM मत देखिए। Processor और cooling भी उतने ही ज़रूरी हैं।</p>
+<h2 id="haath-mein">Phone हाथ में लेकर देखिए</h2>
 <p>वज़न, पकड़ और screen की brightness — ये तीनों photo में कभी पूरी तरह समझ नहीं आते। दुकान पर आकर phone हाथ में लीजिए, camera चलाकर देखिए, फिर तय कीजिए।</p>
-<p>अगर आप ज़्यादातर परिवार की फ़ोटो लेते हैं, तो <a href="/posts/vivo-v80-fe-camera-guide">vivo V80 FE के उदाहरण से तीन कैमरों का फ़र्क़ देखिए</a>।</p>
-<h2 id="lene-ke-baad">लेने के बाद क्या-क्या होता है</h2>
-<p>नया phone seal-pack, पक्के GST bill और brand की अपनी warranty के साथ मिलता है। पुराने phone का data — contacts, photos, WhatsApp — नए में डालकर ही आपको दिया जाता है।</p>
+<p>अगर आप ज़्यादातर परिवार की photos लेते हैं, तो <a href="/posts/vivo-v80-fe-camera-guide">vivo V80 FE के उदाहरण से तीनों camera का फ़र्क़ देखिए</a>।</p>
+<h2 id="lene-ke-baad">नया Phone लेने पर क्या मदद मिलेगी?</h2>
+<p>नया Phone seal-pack, पक्के GST bill और लागू brand warranty के साथ मिलता है। हम पुराने Phone से contacts, photos और WhatsApp chats transfer करने में मदद करते हैं। कौन सा data आ पाएगा, ये दोनों Phone और आपके backup पर निर्भर है।</p>
 <p>Exchange में पुराना phone देना हो तो <a href="/posts/phone-exchange-guide">यह guide</a> पढ़ लीजिए, और किश्तों की शर्तें <a href="/finance">Finance और EMI</a> पर लिखी हैं।</p>
 <p>Model का नाम WhatsApp कर दीजिए। चलने से पहले हम बता देंगे कि वो आज shelf पर है या नहीं।</p>`,
   },
@@ -918,19 +918,19 @@ export const posts: Post[] = [
     kicker: "Store Update",
     date: "1 August 2026",
     dateISO: "2026-08-01",
-    title: "हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है",
+    title: "Mobile World हर महीने की आख़िरी तारीख़ को बंद रहता है",
     excerpt:
-      "यानी 28, 29, 30 या 31 — जो भी उस महीने की आख़िरी हो। बाक़ी हर दिन हम 10 से 10 खुले हैं।",
+      "छुट्टी 28, 29, 30 या 31 को होगी? महीने का आख़िरी दिन देखिए। बाक़ी हर दिन Store सुबह 10 बजे से रात 10 बजे तक खुला रहता है।",
     image: "/images/customers-at-the-mobile-world-counter-aa76e06b.webp",
     imageW: 800,
     imageH: 450,
     alt: "Mobile World के counter पर ग्राहक",
     body: `
-<p>दुकान और आस-पास का पूरा बाज़ार हर महीने की आख़िरी तारीख़ को बंद रहता है। यानी 28, 29, 30 या 31 — जो भी उस महीने की आख़िरी तारीख़ हो।</p>
-<h2 id="live-status">Website ख़ुद बता देती है</h2>
-<p>इस website पर ऊपर जो live status दिखता है, वो यह ख़ुद गिन लेता है — इसलिए अगली छुट्टी की तारीख़ हमेशा सही दिखेगी।</p>
-<h2 id="baaki-din">बाक़ी हर दिन</h2>
-<p>साल के बाक़ी हर दिन हम सुबह 10 बजे से रात 10 बजे तक खुले रहते हैं, रविवार को भी।</p>
+<p>Mobile World और आसपास का बाज़ार हर महीने की आख़िरी तारीख़ को बंद रहता है। यानी 28, 29, 30 या 31 — जो भी उस महीने की आख़िरी तारीख़ हो।</p>
+<h2 id="live-status">Website पर अगली छुट्टी कैसे देखें?</h2>
+<p>Website के ऊपर live status देखिए। अगली छुट्टी की तारीख़ उस महीने के आख़िरी दिन के हिसाब से अपने आप तय होती है।</p>
+<h2 id="baaki-din">बाक़ी दिनों में Store कितने बजे खुलता है?</h2>
+<p>महीने के बाक़ी हर दिन हमारा Store सुबह 10 बजे से रात 10 बजे तक खुला रहता है, रविवार को भी।</p>
 <h2 id="band-ke-din">बंद वाले दिन भी WhatsApp चालू रहता है</h2>
 <p>शटर गिरा हो, तब भी message का जवाब मिल जाता है। किसी चीज़ का stock पूछना हो, EMI की बात करनी हो या यह जानना हो कि कल किस समय आना ठीक रहेगा — WhatsApp कर दीजिए, हम बता देंगे।</p>
 <p>अगर आप ${shop.address.locality} से बाहर से आ रहे हैं तो निकलने से पहले एक message कर दीजिए। हम दोनों बातें confirm कर देंगे — दुकान खुली है, और जो चाहिए वो मौजूद है।</p>`,
@@ -1000,14 +1000,14 @@ export const serviceList = [
   },
   {
     icon: "/images/icon-support-0ba4e4a1.webp",
-    title: "सीधे दुकान से बात",
-    body: "किसी भी जानकारी के लिए हमसे सीधे संपर्क कीजिए।",
+    title: "हमारी team से बात कीजिए",
+    body: "कोई सवाल हो तो हमें WhatsApp पर लिखिए।",
     topic: "एक product",
   },
   {
     icon: "/images/icon-genuine-d7ae5712.webp",
     title: "Genuine Products",
-    body: "चुने गए मॉडल पर लागू वारंटी की जानकारी दुकान से लें।",
+    body: "अपने model की warranty के बारे में दुकान से पूछिए।",
     topic: "genuine products और warranty",
   },
 ];

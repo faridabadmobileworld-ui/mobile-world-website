@@ -32,7 +32,7 @@ function RangeIcon({id}:{id:string}) {
 function enquiry(group:Range, brand?:string) {
   const subject = [brand, group.name].filter(Boolean).join(' ');
   return shop.phone.whatsapp + '?text=' + encodeURIComponent(
-    'नमस्ते Mobile World! मुझे ' + subject + ' के बारे में जानना है। कृपया आज उपलब्ध मॉडल और उनके विकल्प बताइए।'
+    'नमस्ते Mobile World! मुझे ' + subject + ' के बारे में जानना है। कृपया अभी कौन से models उपलब्ध हैं और उनके कौन से विकल्प हैं, यह बताइए।'
   );
 }
 
@@ -48,12 +48,12 @@ export function BrandRanges({ groups, catalogue = false }: {groups:Range[]; cata
   if (!groups.length) return null;
   return <section className="ranges" aria-labelledby="brands-heading">
     <div className="ranges-header">
-      <div><h2 id="brands-heading">{catalogue ? 'आपके लिए ब्रांड और प्रोडक्ट्स' : 'अपनी पसंद का ब्रांड चुनें'}</h2>
-        <p>ब्रांड पर टैप करके WhatsApp पर आज के मॉडल और उपलब्धता पूछें।</p>
+      <div><h2 id="brands-heading">{catalogue ? 'आपके लिए brands और products' : 'अपनी पसंद का brand चुनिए'}</h2>
+        <p>Brand पर tap करके WhatsApp पर पूछिए कि कौन से models अभी दुकान पर हैं।</p>
       </div>
       <a className="ranges-wa" target="_blank" rel="noopener noreferrer" href={shop.phone.whatsapp}><IconWhatsApp/> {shop.phone.display}</a>
     </div>
-    {groups.length > 3 && <nav className="ranges-nav" aria-label="सीधे प्रोडक्ट पर जाएँ">
+    {groups.length > 3 && <nav className="ranges-nav" aria-label="सीधे product पर जाएँ">
       {groups.map(group => <a key={group.id} href={'#' + group.id}><RangeIcon id={group.id}/>{group.name}</a>)}
     </nav>}
     <div className="ranges-grid">
@@ -63,15 +63,15 @@ export function BrandRanges({ groups, catalogue = false }: {groups:Range[]; cata
           <h3>{group.name}</h3>
         </div>
         <p>{group.tip}</p>
-        {group.brands.length > 0 && <ul aria-label={group.name + ' के ब्रांड'}>
+        {group.brands.length > 0 && <ul aria-label={group.name + ' के brands'}>
           {group.brands.map(brand => <li key={brand}>
             <a data-brand={brand} href={enquiry(group,brand)} aria-label={brand+' · '+group.name+' की जानकारी WhatsApp पर पूछें'}
               target="_blank" rel="noopener noreferrer"><BrandMark name={brand}/><span>{brand}</span></a>
           </li>)}
         </ul>}
         <div className="range-contact">
-          <a href={enquiry(group)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/>{group.brands.length ? 'चुनने में मदद लें' : 'ब्रांड और मॉडल पूछें'}</a>
-          {catalogue && <Link href={rangeHref(group)} prefetch={false}>गाइड पढ़ें <IconArrow/></Link>}
+          <a href={enquiry(group)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/>{group.brands.length ? 'चुनने में मदद लें' : 'Brand और model पूछिए'}</a>
+          {catalogue && <Link href={rangeHref(group)} prefetch={false}>Guide पढ़िए <IconArrow/></Link>}
         </div>
       </article>)}
     </div>

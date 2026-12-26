@@ -21,7 +21,7 @@ const homeTitle = 'Mobile World Faridabad | मोबाइल और इले�
 export const metadata = {
   ...withSocialMetadata({
     title: homeTitle,
-    description: 'गुरुद्वारा रोड, जवाहर कॉलोनी, NIT फ़रीदाबाद में मोबाइल, लैपटॉप और होम अप्लायंसेज़ देखिए। मॉडल की उपलब्धता, EMI या exchange के लिए दुकान से बात कीजिए।',
+    description: 'गुरुद्वारा रोड, जवाहर कॉलोनी, NIT फ़रीदाबाद में Phones, Laptops और Home Appliances देखिए। पसंद का model, stock, EMI और exchange के बारे में हमसे पूछिए।',
     alternates: { canonical: '/' },
   }),
   title: { absolute: homeTitle },
@@ -53,9 +53,9 @@ export default async function Home() {
           <div className="mw-rap-heading">
             <p className="mw-rap-kicker">MOBILE WORLD ORIGINAL · OFFICIAL RAP</p>
             <MotionHeading as="h2" id="mw-rap-title">अपनी कहानी। अपना Rap।</MotionHeading>
-            <p>1973 की छोटी Kiryana Store से आज की Mobile World तक—परिवार की मेहनत और आपके भरोसे का सफ़र, अब एक गाने में।</p>
+            <p>1973 में परिवार ने एक छोटी सी किराना दुकान से शुरुआत की थी। उस दिन से आज की Mobile World तक का सफ़र सुनिए हमारे Rap में।</p>
             <span className="mw-rap-hint">पूरा गाना इसी player में सुनिए और देखिए।</span>
-            <Link className="mw-rap-story" href="/posts/mobile-world-faridabad-official-rap-song">इस गाने के पीछे की कहानी पढ़िए →</Link>
+            <Link className="mw-rap-story" href="/posts/mobile-world-faridabad-official-rap-song">इस Rap के पीछे की कहानी पढ़िए →</Link>
           </div>
           <div className="mw-rap-embed">
             <iframe

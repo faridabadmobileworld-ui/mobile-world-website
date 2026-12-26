@@ -84,7 +84,7 @@ const vivoV80Fe: PhoneModel = {
     { src: "/images/vivo-v80-fe-mist-green.webp", alt: "vivo V80 FE · Mist Green" },
     { src: "/images/vivo-v80-fe-space-black.webp", alt: "vivo V80 FE · Space Black" },
   ],
-  note: "ग्रुप फ़ोटो के लिए 50 MP का ZEISS अल्ट्रा-वाइड कैमरा है। अपने पसंदीदा रंग और स्टोरेज की उपलब्धता दुकान से पूछिए।",
+  note: "Group photo के लिए 50 MP का ZEISS ultra-wide Camera है। अपना पसंदीदा रंग और storage दुकान से पूछिए।",
   display: "6.59-inch AMOLED · 2750 × 1260 · up to 120 Hz",
   camera: "50 MP ZEISS OIS main + 50 MP ultra-wide · 50 MP autofocus selfie",
   processor: "MediaTek Dimensity 7400-Turbo · LPDDR4X · UFS 3.1",
@@ -92,9 +92,9 @@ const vivoV80Fe: PhoneModel = {
   colours: [{ name: "Canyon Red", hex: "#B06166" }, { name: "Mist Green", hex: "#C1D7BF" }, { name: "Space Black", hex: "#5B5B67" }],
   source: "https://www.vivo.com/in/products/param/v80-fe", checked: "2026-12-26",
   reasons: {
-    camera: "मुख्य और अल्ट्रा-वाइड कैमरों में एक ही जगह से फ़ोटो खींचकर फ़्रेम का फ़र्क देखिए।",
-    everyday: "7000 mAh की बैटरी और 6.59 इंच का AMOLED डिस्प्ले।",
-    updates: "vivo के अनुसार लॉन्च से चार OS अपग्रेड और छह साल के सुरक्षा अपडेट मिलेंगे।",
+    camera: "एक ही जगह से पहले Main Camera और फिर Ultra Wide से photo लीजिए। दोनों में कितना हिस्सा दिखता है?",
+    everyday: "7000 mAh की Battery और 6.59 इंच का AMOLED display।",
+    updates: "vivo के अनुसार launch से चार OS upgrades और छह साल के security updates मिलेंगे।",
   },
 };
 phoneBrands.find(brand=>brand.slug==="xiaomi")?.models.push(redmi17C);
@@ -162,8 +162,8 @@ const enquiryBrands: PhoneBrand[] = [
   { slug: "ai-plus", name: "Ai+", aliases: ["Ai Plus", "AiPlus", "AI +", "Ai Plus Mobile", "एआई प्लस", "एआई+", "एआइ प्लस"] },
 ].map(brand => ({
   ...brand, image: "", imageAlt: "", models: [],
-  headline: `${brand.name} के फ़ोन`,
-  note: "अपनी पसंद का मॉडल, RAM और स्टोरेज बताकर दुकान से उपलब्धता पूछिए।",
+  headline: `${brand.name} के Phones`,
+  note: "अपनी पसंद का model, RAM और storage बताकर दुकान से उपलब्धता पूछिए।",
 }));
 
 function brandKey(value: string) {
@@ -180,7 +180,7 @@ export function phoneBrandFor(value: string | null): PhoneBrand | undefined {
 
 export function phoneBrandEnquiry(brand: Pick<PhoneBrand, "name">, query = "") {
   const detail = query.trim() && phoneBrandFor(query)?.name !== brand.name ? ` (${query.trim()})` : "";
-  const message = `नमस्ते ${shop.name}! मुझे ${brand.name} के फ़ोन${detail} के बारे में जानकारी चाहिए। कृपया मॉडल, RAM, स्टोरेज और उपलब्धता बताइए।`;
+  const message = `नमस्ते ${shop.name}! मुझे ${brand.name} के Phones${detail} के बारे में जानकारी चाहिए। कृपया model, RAM, storage और उपलब्धता बताइए।`;
   return shop.phone.whatsapp + "?text=" + encodeURIComponent(message);
 }
 

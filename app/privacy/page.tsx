@@ -27,7 +27,7 @@ const toc: TocItem[] = [
   { id: "rights", label: "आपके अधिकार" },
   { id: "retention", label: "जानकारी कब तक रखी जाती है" },
   { id: "children", label: "बच्चों की जानकारी" },
-  { id: "photos", label: "तस्वीरें, वीडियो और नाम" },
+  { id: "photos", label: "Photos, videos और नाम" },
   { id: "updates", label: "इस policy में बदलाव" },
   { id: "contact", label: "शिकायत और संपर्क" },
 ];
@@ -118,7 +118,7 @@ export default function Privacy() {
           <MotionHeading as="h2" id="issued-codes">पहले जारी कूपन का रिकॉर्ड</MotionHeading>
           <p>बंद हो चुकी योजना के निजी रिकॉर्ड में mobile number, code, लाभ, तारीख़ और जहाँ दर्ज है, सहमति के समय लागू notice का version रहता है। पूरा नंबर encrypted रूप में रखा जाता है। रिकॉर्ड हमारी अधिकृत team ही owner login के बाद देख सकती है।</p>
           <p>कूपन इस्तेमाल करने पर bill number, product, bill line, amount और तारीख़ दर्ज होते हैं ताकि एक ही कूपन या product पर दोबारा लाभ न मिले।</p>
-          <p>पुराने browser में योजना और लाभ की ID, code और नंबर के आख़िरी चार अंक रह सकते हैं। साझा फ़ोन पर किसी और को भी ये दिख सकते हैं। उसी browser में <Link href="/terms#issued-codes">पहले जारी कूपन</Link> खोलकर आप उसकी local copy देख या हटा सकते हैं। इससे दुकान का रिकॉर्ड नहीं हटता।</p>
+          <p>पुराने browser में योजना और लाभ की ID, code और नंबर के आख़िरी चार अंक रह सकते हैं। साझा Phone पर किसी और को भी ये दिख सकते हैं। उसी browser में <Link href="/terms#issued-codes">पहले जारी कूपन</Link> खोलकर आप उसकी local copy देख या हटा सकते हैं। इससे दुकान का रिकॉर्ड नहीं हटता।</p>
           <p>Private records हमारी hosting service Vercel पर रखे जाते हैं। Login सुरक्षा के लिए IP का keyed hash और सीमित समय का attempt count रखा जाता है। Marketing messages के लिए अलग सहमति चाहिए। अपना रिकॉर्ड देखने या हटाने का अनुरोध करने के लिए <Link href="/contact">हमारी team से संपर्क करें</Link>। ज़रूरी transaction records लागू नियमों के अनुसार रखे जा सकते हैं।</p>
 
           <MotionHeading as="h2" id="third-party">5. Third-party links</MotionHeading>
@@ -202,17 +202,17 @@ export default function Privacy() {
             बता दें, तो हम वो जानकारी तुरंत हटा देंगे।
           </p>
 
-          <MotionHeading as="h2" id="photos">9. तस्वीरें, वीडियो और नाम</MotionHeading>
+          <MotionHeading as="h2" id="photos">9. Photos, videos और नाम</MotionHeading>
           <p>
-            <Link href="/gallery">Gallery</Link> में प्रकाशित पोस्ट कोई भी देख और शेयर कर सकता है।
-            ग्राहक की तस्वीर, वीडियो या नाम उनकी अनुमति से ही प्रकाशित करें। Draft और Archive वाली
-            पोस्ट सार्वजनिक Gallery में दिखाई नहीं देतीं।
+            <Link href="/gallery">Gallery</Link> में publish हुई post कोई भी देख और share कर सकता है।
+            ग्राहक की photo, video या नाम उनकी अनुमति से ही प्रकाशित करें। Draft और Archive वाली
+            posts सार्वजनिक Gallery में दिखाई नहीं देतीं।
           </p>
           <p>
-            अपनी तस्वीर, वीडियो या नाम हटवाने के लिए पोस्ट का लिंक{" "}
+            अपनी photo, video या नाम हटवाने के लिए post का link{" "}
             <a href={shop.phone.whatsapp} target="_blank" rel="noopener noreferrer">दुकान के WhatsApp</a> पर भेज दें।
-            हम बिना वजह पूछे उसे अपनी वेबसाइट से हटा देंगे। किसी ने पहले से कोई कॉपी सेव या शेयर की हो
-            तो वह हमारी वेबसाइट से हटाने के बाद भी उसके पास रह सकती है।
+            हम बिना वजह पूछे उसे अपनी website से हटा देंगे। किसी ने पहले से कोई copy save या share की हो
+            तो वह हमारी website से हटाने के बाद भी उसके पास रह सकती है।
           </p>
 
           <MotionHeading as="h2" id="updates">10. इस policy में बदलाव</MotionHeading>

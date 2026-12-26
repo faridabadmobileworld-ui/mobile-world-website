@@ -122,10 +122,10 @@ export default async function PostPage({ params }: Params) {
 
             {(archive || campaign) && (
               <aside className="mw-offer-validity" role="note">
-                <strong>{archive?.notice ?? "इस लेख की जानकारी प्रकाशन के समय की है।"}</strong>
+                <strong>{archive?.notice ?? "इस post में उस वक़्त की जानकारी है जब यह publish हुई थी।"}</strong>
                 {campaign && !campaignIsLive(campaign) && <p>यह campaign अभी सक्रिय नहीं है।</p>}
                 {campaign?.note && <p><b>दुकान का संदेश</b> — {campaign.note}</p>}
-                <p>आज के दाम, उपलब्धता और लागू शर्तें दुकान से पूछिए।</p>
+                <p>अपने model का stock और आज लागू होने वाली शर्तें दुकान से पूछिए।</p>
               </aside>
             )}
             <div className="rhead">
@@ -137,7 +137,7 @@ export default async function PostPage({ params }: Params) {
                 <span className="rmeta-p">
                   <IconCal /><time dateTime={post.publishAt ?? post.dateISO}>{post.date}</time>
                 </span>
-                {post.updatedISO && <span className="rmeta-p">अपडेट · <time dateTime={post.updatedISO}>{new Date(post.updatedISO).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}</time></span>}
+                {post.updatedISO && <span className="rmeta-p">Update · <time dateTime={post.updatedISO}>{new Date(post.updatedISO).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}</time></span>}
                 {time && <>
                   <i aria-hidden="true" />
                   <span className="rmeta-p"><IconClock />{time}</span>
@@ -169,7 +169,7 @@ export default async function PostPage({ params }: Params) {
             <div className="rbody" dangerouslySetInnerHTML={{ __html: post.body }} />
 
             <div className="rcta">
-              <b>{archive ? `${archive.model} की आज की उपलब्धता पूछें` : "इस बारे में कुछ पूछना है?"}</b>
+              <b>{archive ? `${archive.model} की आज की उपलब्धता पूछें` : "इस post के बारे में कुछ पूछना है?"}</b>
               <p>{archive ? "अपना पसंदीदा colour और RAM बताइए।" : "दुकान को message कीजिए — जवाब सीधे counter से मिलेगा।"}</p>
               <div className="btns">
                 <a className="btn btn-w" href={enquiry} target="_blank" rel="noopener">
@@ -188,7 +188,7 @@ export default async function PostPage({ params }: Params) {
             <PageFoot />
             <Byline aiAssisted={post.aiAssisted} date={post.date} dateISO={post.dateISO} time={time} />
 
-            <div className="shead" style={{ marginTop: 26 }}><MotionHeading as="h2">और भी पढ़िए</MotionHeading></div>
+            <div className="shead" style={{ marginTop: 26 }}><MotionHeading as="h2">ये posts भी पढ़िए</MotionHeading></div>
             <div className="posts">
               {others.map((p) => (
                 <Link className="post" key={p.slug} href={`/posts/${p.slug}`}>

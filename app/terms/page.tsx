@@ -13,7 +13,7 @@ export const metadata: Metadata = withSocialMetadata({
   title: "Terms & Conditions — दुकान के नियम",
   description:
     `${shop.name} ${shop.address.locality} के नियम और शर्तें — bill, brand ` +
-    `warranty, सेकंड हैंड फ़ोन, exchange और खुलने के समय की जानकारी।`,
+    `warranty, Second-hand Phone, exchange और खुलने के समय की जानकारी।`,
   alternates: { canonical: "/terms" },
 });
 
@@ -24,7 +24,7 @@ const toc: TocItem[] = [
   { id: "bill", label: "पक्का bill और genuine सामान" },
   { id: "warranty", label: "Brand warranty और service" },
   { id: "exchange", label: "Return, Refund और Exchange" },
-  { id: "used-phones", label: "सेकंड हैंड फ़ोन" },
+  { id: "used-phones", label: "Second-hand Phone" },
   { id: "timing", label: "खुलने और बंद होने का समय" },
   { id: "ipr", label: "Content किसका है" },
   { id: "jaankari", label: "जानकारी में ग़लती या बदलाव" },
@@ -74,7 +74,7 @@ export default function Terms() {
           <MotionHeading as="h2" id="price">2. दाम, offer और stock</MotionHeading>
           <ul>
             <li>
-              वेबसाइट पर प्रोडक्ट के दाम प्रकाशित नहीं किए जाते। अपने मॉडल का दाम, लागू टैक्स, फाइनेंस की शर्तें और उपलब्धता खरीदने से पहले दुकान पर पूछ लीजिए।
+              हम website पर products के दाम नहीं दिखाते। ख़रीदने से पहले दुकान पर अपने model का दाम, tax, finance की शर्तें और stock पूछ लीजिए।
             </li>
             <li>
               आने से पहले WhatsApp पर product का नाम भेज दीजिए — हम बता देंगे कि वो
@@ -106,8 +106,8 @@ export default function Terms() {
           <MotionHeading as="h2" id="warranty">4. Brand warranty और service</MotionHeading>
           <ul>
             <li>
-              नए सामान की वारंटी संबंधित ब्रांड और मॉडल की शर्तों के अनुसार होती है।
-              <strong>पुराने लैपटॉप</strong> की वारंटी हर यूनिट के लिए अलग हो सकती है या समाप्त हो चुकी हो सकती है।
+              नए सामान की warranty संबंधित brand और model की शर्तों के अनुसार होती है।
+              <strong>पुराने Laptop</strong> की warranty हर unit के लिए अलग हो सकती है या समाप्त हो चुकी हो सकती है।
               खरीदने से पहले उसकी स्थिति और शर्तें पूछें।
             </li>
             <li>
@@ -120,8 +120,8 @@ export default function Terms() {
               हमेशा counter पर मौजूद है।
             </li>
             <li>
-              टूटने, पानी लगने या बाहर मरम्मत करवाने पर कवरेज प्रभावित हो सकती है।
-              अपने मॉडल की शर्तें संबंधित ब्रांड से जाँच लें।
+              टूटने, पानी लगने या बाहर मरम्मत करवाने पर warranty coverage प्रभावित हो सकती है।
+              अपने model की शर्तें संबंधित brand से पूछ लीजिए।
             </li>
             <li>
               EMI और finance की शर्तें अलग हैं — वो{" "}
@@ -144,12 +144,12 @@ export default function Terms() {
             </Link>
           </p>
 
-          <MotionHeading as="h2" id="used-phones">6. सेकंड हैंड फ़ोन</MotionHeading>
+          <MotionHeading as="h2" id="used-phones">6. Second-hand Phone</MotionHeading>
           <p>
-            <strong>सेकंड हैंड फ़ोन पर कोई गारंटी या वारंटी नहीं मिलती।</strong>{" "}
-            खरीदने से पहले दुकान पर फ़ोन आराम से चलाकर देखिए।{" "}
-            <Link href="/returns#used-phones">क्या-क्या जाँचें</Link>, इसकी सूची भी देख सकते हैं।
-            पूरी तसल्ली होने पर ही फ़ोन लीजिए।
+            <strong>Second-hand Phone पर कोई guarantee या warranty नहीं मिलती।</strong>{" "}
+            खरीदने से पहले दुकान पर Phone आराम से चलाकर देखिए।{" "}
+            <Link href="/returns#used-phones">क्या-क्या जाँचें</Link>, इसकी checklist भी देख सकते हैं।
+            पूरी तसल्ली होने पर ही Phone लीजिए।
           </p>
 
           <MotionHeading as="h2" id="timing">7. खुलने और बंद होने का समय</MotionHeading>

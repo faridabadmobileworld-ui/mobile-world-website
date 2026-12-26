@@ -11,7 +11,7 @@ export function showNewYear(now: number = Date.now()) {
 
 export function NewYear() {
   const enquiry = shop.phone.whatsapp + '?text=' + encodeURIComponent(
-    'नमस्ते Mobile World! शादी या नए साल के लिए तोहफ़ा चुनने में मदद चाहिए। कौन से फ़ोन और होम अप्लायंसेज़ देख सकता हूँ?'
+    'नमस्ते Mobile World! शादी या नए साल के लिए तोहफ़ा चुनने में मदद चाहिए। कौन से Phones और Home Appliances देख सकता हूँ?'
   );
   return <section className="wrap occasion" id="season-2027" aria-labelledby="greeting-title" data-motion="off">
     <div className="occasion__canvas">
@@ -24,10 +24,10 @@ export function NewYear() {
           Wedding Season
         </div>
         <h2 id="greeting-title" lang="en">Happy New Year <span>2027</span></h2>
-        <p>शादी का तोहफ़ा हो या नए घर की तैयारी, अपनी पसंद के फ़ोन और होम अप्लायंसेज़ चुनिए।</p>
+        <p>शादी का तोहफ़ा हो या नए घर की तैयारी, अपनी पसंद के Phones और Home Appliances चुनिए।</p>
         <div className="occasion__links">
           <Link href="/products">Products देखें <IconArrow /></Link>
-          <a href={enquiry} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> गिफ़्ट पूछें</a>
+          <a href={enquiry} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> Gift पूछें</a>
         </div>
       </div>
     </div>

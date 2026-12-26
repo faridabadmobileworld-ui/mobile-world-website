@@ -227,8 +227,8 @@ test('Diwali announcement points to the official channels until a confirmed owne
   const { DiwaliWinners, FestivalHighlights } = load('components/CampaignHighlights');
   const html = renderToStaticMarkup(createElement(DiwaliWinners, {note:""}));
   assert.match(html,/विजेताओं की घोषणा जल्द होगी/);
-  assert.match(html,/सोशल मीडिया पर लाइव/);
-  assert.match(html,/पूरी सूची इसी वेबसाइट पर/);
+  assert.match(html,/Social Media पर Live/);
+  assert.match(html,/पूरी list इसी website पर/);
   assert.match(html,/id="diwali-winners"/);
   for (const channel of ['youtube','instagram','facebook','whatsappChannel']) {
     assert.ok(html.includes('href="'+shop.social[channel]+'"'));
@@ -238,7 +238,7 @@ test('Diwali announcement points to the official channels until a confirmed owne
   assert.doesNotMatch(cards,/नतीजे पूछिए/);
   const updated = renderToStaticMarkup(createElement(DiwaliWinners,{note:'नया संदेश'}));
   assert.match(updated,/नया संदेश/);
-  assert.doesNotMatch(updated,/घोषणा जल्द होगी|सोशल मीडिया पर लाइव/);
+  assert.doesNotMatch(updated,/घोषणा जल्द होगी|Social Media पर Live/);
 });
 
 test('Retired phone questionnaire is absent from home, navigation and catalogue', () => {
@@ -305,7 +305,7 @@ test('Useful links lead to canonical department and store pages before any brows
 
 test('Shopping is in-store and used-phone warranty is distinct from exchange and used laptops', async () => {
   const { serviceCards, livePosts } = load('data/content');
-  const policy = /सेकंड हैंड फ़ोन पर कोई गारंटी या वारंटी नहीं मिलती/;
+  const policy = /Second-hand Phone पर कोई guarantee या warranty नहीं मिलती/;
   const retired = /delivery|भाड़ा|भिजवाना|डिलीवरी|डिलिवरी|घर तक पहुँचाने/i;
   assert.equal(load('lib/commerce/availability').onlineOrderingEnabled, false);
   assert.doesNotMatch(JSON.stringify([shop.services, serviceCards, livePosts()]), retired);
@@ -317,7 +317,7 @@ test('Shopping is in-store and used-phone warranty is distinct from exchange and
     else assert.match(html, policy);
     if (route === 'returns') {
       assert.match(html, /id="used-phones"/);
-      assert.match(html, /पुराने लैपटॉप/);
+      assert.match(html, /पुराने Laptop/);
       assert.match(html, /id="exchange"/);
     }
   }

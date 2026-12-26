@@ -5,22 +5,22 @@ import { shop } from "./shop";
 export const oppoF35ProPost: Post = {
   slug: "oppo-f35-pro-5g-launch-specifications-faridabad",
   kicker: "Tech Update", date: "11 October 2026", dateISO: "2026-10-11",
-  title: "OPPO F35 Pro 5G: group selfies, बड़ी battery और नए colours को जानिए।",
+  title: "OPPO F35 Pro 5G में group selfie और battery के लिए क्या ख़ास है?",
   excerpt: "OPPO F35 Pro के 50MP selfie camera, 8000mAh battery, 80W charging, AMOLED display, colours और RAM/storage options की जानकारी।",
   image: "/images/oppo-f35-pro-colours-official.png", imageW: 1042, imageH: 720, imageFit: "contain",
-  alt: "OPPO F35 Pro 5G के Twilight Brown, Wave Blue, Sunrise Orange और front views — official OPPO India image",
+  alt: "OPPO India की तस्वीर में F35 Pro 5G सामने से और Twilight Brown, Wave Blue व Sunrise Orange रंगों में",
   body: `
-<p>दोस्तों के साथ एक group selfie हो या परिवार के छोटे-छोटे पल—phone चुनते समय camera और battery दोनों मायने रखते हैं। <strong>OPPO F35 Pro 5G</strong> की नई पेशकश में इन्हीं बातों पर ध्यान है। अपनी अगली पसंद बनाने से पहले इसके highlights, colours और variants समझिए।</p>
+<p>दोस्तों के साथ group selfie लेते समय किनारे खड़े लोग छूट जाते हैं? या बाहर निकलते ही battery की चिंता होने लगती है? <strong>OPPO F35 Pro 5G</strong> लेने से पहले समझिए कि इसका front camera कितना चौड़ा frame देता है और battery से जुड़े दावों का क्या मतलब है।</p>
 
 <h2 id="camera">Group selfie में सबको साथ रखिए</h2>
-<p>इसमें <strong>50MP front camera, autofocus और 100° field of view</strong> है। पीछे <strong>50MP main camera with OIS</strong> तथा 8MP ultra-wide मिलता है। Front और rear, दोनों से 4K video 30fps तक record हो सकती है।</p>
-<p>अपनी photos में आप किसे ज़्यादा इस्तेमाल करते हैं—selfie, portraits या video? Colour और face detail का अपना अनुभव लेकर phone चुनना बेहतर रहेगा।</p>
+<p>इसमें <strong>50MP front camera, autofocus और 100° field of view</strong> है। पीछे <strong>OIS वाला 50MP main camera</strong> और 8MP ultra-wide camera है। Front और rear दोनों से आप 30fps तक 4K video बना सकते हैं।</p>
+<p>Demo मिले तो एक group selfie लेकर देखिए कि बीच और किनारे पर खड़े लोगों के चेहरे कितने साफ़ दिखते हैं। Portrait या video ज़्यादा बनाते हैं तो उसमें भी चेहरे का रंग और बारीकियाँ जाँचिए।</p>
 
 <h2 id="battery">बड़ी battery, तेज़ charging</h2>
-<p><strong>8000mAh typical battery और 80W SUPERVOOC charging</strong> इसके मुख्य highlights हैं। असली backup और charging time, इस्तेमाल तथा परिस्थितियों के अनुसार बदलते हैं। OPPO का छह साल battery durability वाला दावा laboratory testing पर आधारित है; इसका मतलब छह साल की battery warranty नहीं है।</p>
+<p>Phone में <strong>8000mAh की battery (typical) और 80W SUPERVOOC charging</strong> है। असली backup और charging time आपके इस्तेमाल और आसपास के तापमान से बदल सकते हैं। OPPO ने छह साल की battery durability का दावा lab test के आधार पर किया है। इसे छह साल की battery warranty न मानें।</p>
 
 <h2 id="display-performance">Screen और performance एक नज़र में</h2>
-<table class="guide-spec-table"><caption>OPPO F35 Pro 5G · India specifications</caption><tbody>
+<table class="guide-spec-table"><caption>OPPO F35 Pro 5G के India model की specifications</caption><tbody>
 <tr><th scope="row">Display</th><td>17.22cm AMOLED · 2772 × 1272 pixels</td></tr>
 <tr><th scope="row">Refresh rate</th><td>60/90/120Hz adaptive · maximum 144Hz</td></tr>
 <tr><th scope="row">Processor</th><td>MediaTek Dimensity 7360 MAX</td></tr>
@@ -32,18 +32,18 @@ export const oppoF35ProPost: Post = {
 <p>144Hz हर app में लगातार लागू नहीं होता। Display का refresh rate, supported content और settings पर निर्भर करता है।</p>
 
 <h2 id="colours-variants">आपका colour, आपका storage</h2>
-<p>तीन colours हैं: <strong>Sunrise Orange, Wave Blue और Twilight Brown</strong>। RAM/storage options: <strong>6GB + 128GB, 8GB + 128GB और 8GB + 256GB</strong>। लगभग 210g weight और 8.4mm thickness वाले phone की grip भी अपनी पसंद के अनुसार देखिए। Memory card support नहीं है, इसलिए photos और videos के लिए पर्याप्त storage चुनिए।</p>
+<p>इसके तीन रंग हैं, <strong>Sunrise Orange, Wave Blue और Twilight Brown</strong>। RAM और storage में <strong>6GB + 128GB, 8GB + 128GB और 8GB + 256GB</strong> के विकल्प हैं। वज़न क़रीब 210g और मोटाई 8.4mm है। फ़ैसला करने से पहले इसे हाथ में पकड़कर देखिए। Memory card नहीं लगेगा, इसलिए अपनी photos और videos के हिसाब से storage चुनिए।</p>
 <p>Box में phone, charger, USB cable, protective case, SIM ejector और quick guide दिए गए हैं। अपने colour और variant की उपलब्धता हमारी team से पूछिए।</p>
 
 <h2 id="durability">Durability की बात भी समझिए</h2>
-<p>OPPO ने IP69K resistance और 360° Armour Body को highlight किया है। Water resistance और drop testing की अपनी शर्तें हैं; phone को जानबूझकर पानी में डालना या गिराना ठीक नहीं है। छह साल Smoothness Protection वाला दावा 8GB + 256GB variant के लिए है—यह lag कभी नहीं होगा या उतने साल OS updates मिलेंगे, ऐसी guarantee नहीं है।</p>
+<p>OPPO ने IP69K rating और 360° Armour Body का ज़िक्र किया है। पानी और गिरने से बचाव के test तय शर्तों में होते हैं। Phone को जानबूझकर पानी में न डालें और न गिराएँ। छह साल का Smoothness Protection वाला दावा 8GB + 256GB variant के लिए है। इससे छह साल तक OS updates मिलने या Phone कभी धीमा न पड़ने की guarantee नहीं मिलती।</p>
 
 <h2 id="store-visit">Mobile World पर अपनी पसंद बताइए</h2>
-<p>F35 Pro पसंद आया? अपना colour और storage बताइए। हमारी team आपको दुकान की availability, demo और लागू offers की जानकारी देगी। OPPO online store के bank discounts या free gifts, दुकान के offers से अलग हो सकते हैं; booking से पहले अपने benefit की पुष्टि कर लीजिए।</p>
+<p>F35 Pro पसंद आया? अपना colour और storage बताकर दुकान पर stock और Demo की पुष्टि कर लीजिए। किसी bank discount या gift की जानकारी मिली है तो पहले पूछ लें कि उस दिन आपकी ख़रीद पर कौन सी शर्तें लागू हैं।</p>
 <p><a href="/products?brand=oppo#smartphones">OPPO के products देखिए →</a> · <a href="/visit">दुकान का रास्ता और timings देखिए →</a></p>
 
-<h2 id="official-sources">जानकारी कहाँ से ली गई है?</h2>
-<p>Specifications और product image: OPPO India, 10 October 2026 को जाँची गई जानकारी। <a href="https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/" target="_blank" rel="noopener noreferrer">Official specifications</a> · <a href="https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/" target="_blank" rel="noopener noreferrer">Features और testing conditions</a> · <a href="https://www.oppo.com/in/product/f35-pro-5g.P.P1110180" target="_blank" rel="noopener noreferrer">OPPO product page</a></p>
+<h2 id="official-sources">Phone की जानकारी कहाँ से ली गई है?</h2>
+<p>10 October 2026 को OPPO India की website पर specifications और product image जाँची गई थीं। <a href="https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/" target="_blank" rel="noopener noreferrer">Official specifications</a> · <a href="https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/" target="_blank" rel="noopener noreferrer">Features और testing conditions</a> · <a href="https://www.oppo.com/in/product/f35-pro-5g.P.P1110180" target="_blank" rel="noopener noreferrer">OPPO product page</a></p>
 <p><a href="/posts/redmi-17c-5g-sale-offer-specifications-faridabad">REDMI 17C का article पढ़िए →</a> · <a href="/posts/vivo-v80-prebooking-offers-specifications-faridabad">vivo V80 को जानिए →</a></p>`,
 };
 
@@ -57,12 +57,12 @@ export function modelEnquiry(model: string) {
 
 function storeVisit(model: string) {
   const whatsapp = modelEnquiry(model);
-  return `<h2 id="store-visit">आज दुकान पर क्या उपलब्ध है?</h2>
+  return `<h2 id="store-visit">आज दुकान पर कौन से variants हैं?</h2>
 <p>अपना पसंदीदा colour और storage बताइए। ${model} का दाम, उपलब्धता और लागू finance विकल्प हमारी team से पूछिए।</p>
 <div class="rcta"><b>आपकी अपनी Mobile World · ${shop.address.city}</b>
 <p>${shop.address.street}, ${shop.address.landmark}, ${shop.address.locality}, ${shop.address.city}, ${shop.address.state} – ${shop.address.postalCode}</p>
-<p>सुबह 10:00 बजे से रात 10:00 बजे तक। हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है।</p>
-<div class="btns"><a class="btn btn-d" href="${shop.social.googleMaps}" target="_blank" rel="noopener noreferrer">Google Maps पर रास्ता देखिए ↗</a><a class="btn btn-w" href="${whatsapp}" target="_blank" rel="noopener noreferrer">आज की उपलब्धता पूछिए</a></div></div>`;
+<p>Store सुबह 10:00 बजे से रात 10:00 बजे तक खुला है। हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है।</p>
+<div class="btns"><a class="btn btn-d" href="${shop.social.googleMaps}" target="_blank" rel="noopener noreferrer">Google Maps पर रास्ता देखिए ↗</a><a class="btn btn-w" href="${whatsapp}" target="_blank" rel="noopener noreferrer">आज का stock पूछिए</a></div></div>`;
 }
 
 export const redmi17CPost: Post = {
@@ -70,10 +70,10 @@ export const redmi17CPost: Post = {
   kicker: "Tech Update", date: "7 October 2026", dateISO: "2026-10-07",
   updatedISO: "2026-12-25",
   launchArchive: { model: "REDMI 17C 5G", notice: "Processing Fee का offer 14 November 2026 को समाप्त हो गया।" },
-  title: "REDMI 17C 5G की खूबियाँ · पुराना ऑफ़र समाप्त, 14 November 2026",
+  title: "REDMI 17C 5G की खूबियाँ · पुराना offer 14 November 2026 को ख़त्म हुआ",
   excerpt: "IDFC FIRST Bank की Processing Fee का offer 14 November 2026 तक था। REDMI 17C की battery, display, camera, RAM और colours जानिए।",
   image: "/images/mw-studio-xiaomi-redmi-17c-5g.webp", imageW: 643, imageH: 530, imageFit: "contain",
-  alt: "REDMI 17C 5G — official Xiaomi India colour lineup",
+  alt: "Xiaomi India की तस्वीर में REDMI 17C 5G के अलग-अलग रंग",
   body: `
 <p><a href="/phones/redmi-17c-5g">REDMI 17C 5G</a> की 6.9-inch screen, 6000mAh battery और दोनों RAM options की जानकारी नीचे है।</p>
 
@@ -89,7 +89,7 @@ export const redmi17CPost: Post = {
 </div>
 
 <h2 id="display-battery">बड़ी screen और battery</h2>
-<p>6.9-inch display, up to 120Hz refresh rate और 6000mAh battery इस phone के मुख्य highlights हैं। 33W charging support और box में 33W charger मिलता है। Videos, messages और रोज़ के इस्तेमाल के लिए screen का size हाथ में लेकर देखना अच्छा रहेगा।</p>
+<p>इस Phone में 6.9 इंच का display, 120Hz तक refresh rate और 6000mAh की battery है। ये 33W charging को support करता है और box में 33W का charger मिलता है। Demo मिले तो एक हाथ से message लिखकर देखिए कि इतनी बड़ी screen आपके लिए सुविधाजनक है या नहीं।</p>
 
 <h2 id="specifications">REDMI 17C की specifications</h2>
 <table class="guide-spec-table"><caption>India model · मुख्य specifications</caption><tbody>
@@ -108,7 +108,7 @@ export const redmi17CPost: Post = {
 </tbody></table>
 
 <h2 id="variants-colours">RAM, storage और colours चुनिए</h2>
-<p><strong>4GB + 128GB</strong> और <strong>6GB + 128GB</strong> options हैं। Colours: <strong>Dark Night, Coffee Brew और Purple Dawn</strong>। Memory extension, physical RAM से अलग है।</p>
+<p><strong>4GB + 128GB</strong> और <strong>6GB + 128GB</strong> के विकल्प हैं। आप <strong>Dark Night, Coffee Brew और Purple Dawn</strong> में से रंग चुन सकते हैं। Memory extension, physical RAM से अलग है।</p>
 <p>आप कई apps के बीच switch करते हैं या ज़्यादा photos सँभालते हैं? दुकान पर अपना इस्तेमाल बताइए। आपकी ज़रूरत के अनुसार variant चुनना आसान हो जाएगा।</p>
 
 ${storeVisit("REDMI 17C 5G")}
@@ -116,7 +116,7 @@ ${storeVisit("REDMI 17C 5G")}
 <h2 id="offer-notes">EMI लेते समय क्या पूछें?</h2>
 <p>आज लागू processing fee, down payment, EMI, बाकी charges और कुल भुगतान की जानकारी लें। Approval और eligibility bank तय करता है।</p>
 <p>7 October 2026 को <a href="https://www.mi.com/in/product/redmi-17c-5g/specs/">Xiaomi India की specifications</a> जाँची गई थीं। Battery backup और charging इस्तेमाल पर निर्भर हैं। IP64 rating पानी से पूरी सुरक्षा की guarantee नहीं देती।</p>
-<p><a href="/posts/vivo-v80-prebooking-offers-specifications-faridabad">vivo V80 के कैमरे और पुराने launch की जानकारी →</a></p>`,
+<p><a href="/posts/vivo-v80-prebooking-offers-specifications-faridabad">vivo V80 के camera और पुराने launch की जानकारी →</a></p>`,
 };
 
 export const vivoV80Post: Post = {
@@ -124,22 +124,22 @@ export const vivoV80Post: Post = {
   kicker: "Tech Update", date: "7 October 2026", dateISO: "2026-10-07",
   updatedISO: "2026-12-25",
   launchArchive: { model: "vivo V80 5G", notice: "यह October 2026 की पुरानी pre-booking की जानकारी है।" },
-  title: "vivo V80 5G के कैमरे और variants · October 2026 का launch",
-  excerpt: "vivo V80 5G का ZEISS camera, 7200mAh battery और colours जानिए। पुराने poster के pre-booking लाभों की आज के लिए पुष्टि नहीं है।",
+  title: "vivo V80 5G का camera setup और variants · October 2026 का launch",
+  excerpt: "vivo V80 5G का ZEISS camera, 7200mAh battery और colours जानिए। पुराने poster के pre-booking offers आज भी लागू हैं या नहीं, इसकी पुष्टि दुकान से करें।",
   image: "/images/mw-studio-vivo-vivo-v80-5g.webp", imageW: 640, imageH: 640, imageFit: "contain",
-  alt: "vivo V80 5G, Sunrise Anthem — official vivo product image",
+  alt: "Sunrise Anthem रंग में vivo V80 5G की कंपनी की ओर से जारी तस्वीर",
   body: `
 <p><a href="/phones/vivo-v80-5g">vivo V80 5G</a> में portraits के लिए 3× optical zoom और group selfies के लिए autofocus है। नीचे इसके camera, battery और storage की जानकारी है।</p>
 
 <h2 id="prebooking-benefits">October 2026 की pre-booking में क्या था?</h2>
-<p><span data-nosnippet>7 October 2026 के पुराने poster में 10% credit card cashback, 1 + 1 साल की warranty, मुफ़्त premium backpack और down payment का ज़िक्र था।</span> आज की खरीद पर कौन से लाभ लागू हैं, इसकी पुष्टि दुकान से कीजिए।</p>
-<p><a href="#store-visit">आज की उपलब्धता पूछिए ↓</a></p>
+<p><span data-nosnippet>7 October 2026 के पुराने poster में 10% credit card cashback, 1 + 1 साल की warranty, मुफ़्त premium backpack और down payment का ज़िक्र था।</span> आज की ख़रीद पर कौन से offers लागू हैं, इसकी पुष्टि दुकान से कीजिए।</p>
+<p><a href="#store-visit">आज का stock पूछिए ↓</a></p>
 
 <h2 id="camera">Photos और portraits के लिए क्या मिलता है?</h2>
 <p>V80 में <strong>50MP ZEISS main camera with OIS</strong>, <strong>50MP ZEISS telephoto with OIS और 3× optical zoom</strong>, 8MP ultra-wide तथा 50MP autofocus selfie camera मिलता है। Demo देखना हो तो आने से पहले दुकान से पूछ लीजिए।</p>
 
 <h2 id="display-performance">Display, battery और performance</h2>
-<p>6.59-inch AMOLED में up to 144Hz refresh rate है। Snapdragon 7 Gen 4 processor, 7200mAh battery और 90W FlashCharge दिए गए हैं। एक ही phone में camera, screen और grip का अपना experience लेकर फ़ैसला कीजिए।</p>
+<p>6.59-inch AMOLED में 144Hz तक refresh rate है। Snapdragon 7 Gen 4 processor, 7200mAh battery और 90W FlashCharge दिए गए हैं। Demo मिले तो एक हाथ से Camera App खोलकर देखिए। Phone की पकड़ और screen का अंदाज़ा भी हो जाएगा।</p>
 
 <h2 id="specifications">vivo V80 की specifications</h2>
 <table class="guide-spec-table"><caption>India model · मुख्य specifications</caption><tbody>
@@ -164,7 +164,7 @@ export const vivoV80Post: Post = {
 ${storeVisit("vivo V80 5G")}
 
 <h2 id="offer-notes">पुरानी pre-booking की शर्तें</h2>
-<p><span data-nosnippet>Cashback के लिए कार्ड की eligibility और limit तय थीं। down payment के लिए finance approval ज़रूरी था। Gift उपलब्धता पर और 1+1 साल की warranty उस programme की शर्तों पर निर्भर थी।</span> आज की खरीद के लिए warranty की अवधि अलग से पूछिए।</p>
+<p><span data-nosnippet>Cashback के लिए card की eligibility और limit तय थीं। Down payment के लिए finance approval ज़रूरी था। Gift मिलना stock पर और 1+1 साल की warranty उस समय की शर्तों पर निर्भर थी।</span> आज की ख़रीद पर कितनी warranty मिलेगी, ये अलग से पूछिए।</p>
 <p>7 October 2026 को <a href="https://www.vivo.com/in/products/param/v80">vivo India की specifications</a> जाँची गई थीं। Peak brightness पूरे display की लगातार brightness नहीं है। Battery backup और charging इस्तेमाल पर निर्भर हैं। IP ratings हर परिस्थिति में water damage से सुरक्षा की guarantee नहीं हैं।</p>
 <p><a href="/posts/redmi-17c-5g-sale-offer-specifications-faridabad">REDMI 17C की specifications और पुराने offer की जानकारी →</a></p>`,
 };

@@ -26,7 +26,7 @@ export function SiteFooter() {
               <i><Image src="/images/mobile-world-logo-8986c6f2.webp" alt="" width={100} height={100} sizes="44px" /></i>
               <span>{shop.name}<small>{shop.tagline}</small></span>
             </Link>
-            <p>आपकी ज़रूरत का सामान।<br />आपकी अपनी दुकान।</p>
+            <p>आपकी अपनी दुकान<br />जवाहर कॉलोनी, NIT Faridabad में</p>
             <div className="mw-networks">
               {channels.map(({ href, name, Icon }) => (
                 <a key={href} href={href} target="_blank" rel="noopener noreferrer"
@@ -35,11 +35,11 @@ export function SiteFooter() {
             </div>
           </div>
           <nav aria-label="Mobile World">
-            <MotionHeading as="h2">Explore</MotionHeading>
+            <MotionHeading as="h2">Mobile World को जानिए</MotionHeading>
             <Link href="/products">सभी Products</Link>
-            <Link href="/compare">Phone Comparison</Link>
+            <Link href="/compare">Phones की तुलना</Link>
             {onlineOrderingEnabled && <><Link href="/cart">मेरा Cart</Link><Link href="/favourites">मेरी Favourites</Link><Link href="/orders">मेरे orders</Link></>}
-            <Link href="/gallery">Store Gallery</Link>
+            <Link href="/gallery">दुकान की Gallery</Link>
             <Link href="/posts">Tech Blog और Guides</Link>
             <Link href="/about">हमारा सफ़र</Link>
             <Link href="/team">हमारी Team</Link>
@@ -48,8 +48,8 @@ export function SiteFooter() {
             <MotionHeading as="h2">आपकी मदद के लिए</MotionHeading>
             <Link href="/finance">EMI और Finance</Link>
             <Link href="/returns">Return और Exchange</Link>
-            <Link href="/repairing">Mobile Repairing</Link>
-            <Link href="/after-sales-support">खरीद के बाद Support</Link>
+            <Link href="/repairing">Phone की मरम्मत</Link>
+            <Link href="/after-sales-support">ख़रीदारी के बाद Support</Link>
             <Link href="/contact">Contact और शिकायत</Link>
           </nav>
           <div className="mw-end-visit">

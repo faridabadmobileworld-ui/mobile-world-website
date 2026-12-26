@@ -16,7 +16,7 @@ import { GoogleQR } from "@/components/GoogleQR";
 import { LiveBadge, NextClosure } from "@/components/StoreStatus";
 
 export const metadata: Metadata = withSocialMetadata({
-  title: "जवाहर कॉलोनी, फ़रीदाबाद में दुकान का पता, रास्ता और समय",
+  title: "जवाहर कॉलोनी, फ़रीदाबाद में Mobile World का पता और समय",
   description:
     // ⚠️ Google 155-160 अक्षर के बाद काट देता है — यह 210 की थी (7 Sep 2026)
     `${shop.name} — ${shop.address.street}, ` +
@@ -26,7 +26,7 @@ export const metadata: Metadata = withSocialMetadata({
 });
 
 const toc: TocItem[] = [
-  { id: "pata", label: "दुकान का पता और नक़्शा" },
+  { id: "pata", label: "दुकान का पता और Google Maps" },
   { id: "kab-khuli", label: "कब खुली रहती है" },
   { id: "kab-band", label: "कब बंद रहती है" },
   { id: "pehchan", label: "पहचान" },
@@ -38,8 +38,8 @@ const toc: TocItem[] = [
  */
 const faq: QA[] = [
   {
-    q: "Best Mobile Shop in Jawahar Colony Faridabad की तलाश है। डेमो के लिए जाने से पहले क्या पूछूँ?",
-    a: "मॉडल, रैम, स्टोरेज और रंग लिखकर पूछें कि वही वेरिएंट मौजूद है या नहीं। डेमो देखना है तो उसकी पुष्टि अलग से करें। Mobile World आने के लिए इसी पेज के ‘रास्ता देखिए’ बटन से गुरुद्वारा रोड का रास्ता खोलें।",
+    q: "Best Mobile Shop in Jawahar Colony Faridabad की तलाश है। Demo के लिए जाने से पहले क्या पूछूँ?",
+    a: "WhatsApp पर model का नाम, RAM, storage और रंग भेजकर पूछिए कि वही variant दुकान पर है या नहीं। उस Phone का Demo भी देखना है तो अलग से पूछ लीजिए। आने के लिए ‘रास्ता देखिए’ दबाएँ। Google Maps में गुरुद्वारा रोड की हमारी दुकान का रास्ता खुल जाएगा।",
   },
   {
     q: "Mobile World कितने बजे से कितने बजे तक खुली रहती है?",
@@ -48,17 +48,17 @@ const faq: QA[] = [
        "जो भी उस महीने की आख़िरी तारीख़ हो।",
   },
   {
-    q: "दुकान का पता क्या है?",
+    q: "Mobile World का पता क्या है?",
     a: "Shop No. 3896/661/29, गुरुद्वारा रोड, Block F, बड़े गुरुद्वारे और Disposal " +
        "Chowk के पास, जवाहर कॉलोनी, NIT फ़रीदाबाद, हरियाणा – 121005।",
   },
   {
     q: "Payment के कौन-कौन से तरीक़े चलते हैं?",
-    a: "पाँचों — Cash, UPI, Credit Card, Debit Card और EMI।",
+    a: "आप Cash, UPI, Credit Card या Debit Card से payment कर सकते हैं। EMI के लिए पहले अपनी eligibility पूछ लीजिए।",
   },
   {
-    q: "क्या वेबसाइट पर फ़ोन ऑर्डर कर सकते हैं?",
-    a: "अभी खरीदारी सिर्फ़ दुकान पर होती है। वेबसाइट पर मॉडल की तुलना कीजिए, फिर दुकान आकर फ़ोन जाँचिए और अपने साथ ले जाइए।",
+    q: "क्या website से Phone ख़रीद सकते हैं?",
+    a: "अभी खरीदारी सिर्फ़ दुकान पर होती है। Website पर models की तुलना कीजिए। फिर दुकान पर आकर अपना Phone जाँचिए और साथ ले जाइए।",
   },
 ];
 
@@ -71,7 +71,7 @@ export default function Visit() {
           {shop.name} तक कैसे पहुँचें
         </MotionHeading>
         <p style={{ color: "var(--ink-2)", maxWidth: "60ch", margin: "0 0 16px" }}>
-          खरीदारी दुकान पर ही होती है। आने से पहले मॉडल और स्टोरेज WhatsApp पर भेजकर उपलब्धता पूछ लीजिए।
+          दुकान पर आने से पहले WhatsApp पर model और storage लिखकर भेज दीजिए। हम बता देंगे कि आपकी पसंद का Phone अभी stock में है या नहीं।
         </p>
 
         <TableOfContents items={toc} />
@@ -92,8 +92,8 @@ export default function Visit() {
           <p style={{ marginTop: 12, fontSize: "clamp(14px,2.1vw,15.5px)",
                       lineHeight: 1.85, color: "var(--ink)", maxWidth: "48ch",
                       marginInline: "auto" }}>
-            गुरुद्वारा रोड पर बड़े गुरुद्वारे और डिस्पोज़ल चौक के पास {shop.name} का बोर्ड देखिए।
-            रास्ते में मदद चाहिए तो नीचे दिए नंबर पर फ़ोन करें।
+            गुरुद्वारा रोड पर बड़े गुरुद्वारे और डिस्पोज़ल चौक के पास {shop.name} का board देखिए।
+            रास्ते में मदद चाहिए तो नीचे दिए नंबर पर Call कीजिए।
           </p>
           <p style={{ marginTop: 12 }}><LiveBadge /></p>
           <p style={{ marginTop: 6 }}>
@@ -126,7 +126,7 @@ export default function Visit() {
           <div className="panel rv in">
             <MotionHeading as="h2" id="kab-band" style={{ fontSize: "1.05rem", margin: "0 0 8px" }}>कब बंद रहती है</MotionHeading>
             <p style={{ fontSize: 14.5, color: "var(--ink-2)", margin: 0 }}>
-              हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है। अगली छुट्टी <NextClosure /> है।
+              हर महीने की आख़िरी तारीख़ को Mobile World बंद रहती है। अगली छुट्टी <NextClosure /> है।
             </p>
           </div>
           <div className="panel rv in">
@@ -141,10 +141,10 @@ export default function Visit() {
       <section className="sec">
         <div className="panel rv in">
           <MotionHeading as="h2">आने से पहले</MotionHeading>
-          <p>नया फ़ोन देखना है तो <Link href="/products/smartphones">मॉडल और फीचर्स</Link> मिलाकर देखें।
-            पुराना फ़ोन साथ ला रहे हैं तो <Link href="/posts/phone-exchange-guide">exchange की तैयारी</Link> या{" "}
+          <p>नया Phone देखना है तो <Link href="/products/smartphones">अलग-अलग models के features</Link> मिलाकर देखिए।
+            पुराना Phone साथ ला रहे हैं तो <Link href="/posts/phone-exchange-guide">exchange की तैयारी</Link> या{" "}
             <Link href="/repairing">repair से पहले की सावधानियाँ</Link> पढ़ लें।</p>
-          <Link href="/gallery">दुकान की तस्वीरें और वीडियो देखिए</Link>
+          <Link href="/gallery">दुकान की Photos और Videos देखिए</Link>
         </div>
       </section>
 

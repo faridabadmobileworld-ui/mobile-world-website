@@ -224,7 +224,7 @@ export function PhoneScrub() {
             <p className="phv-eyebrow">{shop.address.locality}, {shop.address.city}</p>
             <MotionHeading as="h1" id="phv-h">Mobile, Laptop और घर का सारा सामान</MotionHeading>
             <p className="phv-sub">
-              फ़ोन से लेकर fridge, AC और washing machine तक — सब एक ही दुकान पर।
+              Phone से लेकर fridge, AC और washing machine तक — सब एक ही दुकान पर।
             </p>
 
             <div className="phv-links">

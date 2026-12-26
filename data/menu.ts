@@ -20,7 +20,7 @@ type GroupSpec = { label: string; emoji: string; slugs: string[] };
 
 const groups: GroupSpec[] = [
   {
-    label: "फ़ोन, लैपटॉप और ऑडियो", emoji: "📱",
+    label: "Phones, Laptops और Audio", emoji: "📱",
     slugs: ["smartphones", "laptops-tablets", "audio-wearables", "accessories"],
   },
   {
@@ -28,7 +28,7 @@ const groups: GroupSpec[] = [
     slugs: ["televisions"],
   },
   {
-    label: "घर का सामान", emoji: "🏠",
+    label: "घर के Appliances", emoji: "🏠",
     slugs: ["air-conditioners", "washing-machines", "refrigerators",
             "inverters-batteries", "kitchen-appliances"],
   },

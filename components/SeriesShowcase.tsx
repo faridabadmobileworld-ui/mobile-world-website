@@ -26,7 +26,7 @@ export function SeriesShowcase({ models, store, location, date, dateLabel, below
   };
 
   return <div className="wrap series" data-motion="off" data-tone={choice}>
-    <div ref={stage} className="series-stage" data-rotating={running} role="group" aria-label={date ? 'Redmi Note 14 Series' : 'चुनिंदा मॉडल'}
+    <div ref={stage} className="series-stage" data-rotating={running} role="group" aria-label={date ? 'Redmi Note 14 Series' : 'चुनिंदा models'}
       onTouchStart={event => {
         const point = event.touches[0];
         start.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
@@ -59,25 +59,25 @@ export function SeriesShowcase({ models, store, location, date, dateLabel, below
               loading={i === 0 && !belowGreeting ? 'eager' : 'lazy'} fetchPriority={i === 0 && !belowGreeting ? 'high' : undefined}/>
           </Link>
           <div className="series-actions">
-            <Link href={route} className="series-detail" aria-label={model.name + " की specifications देखिए"}>मॉडल देखिए <IconArrow size={17}/></Link>
+            <Link href={route} className="series-detail" aria-label={model.name + " की specifications देखिए"}>Model देखिए <IconArrow size={17}/></Link>
             <a href={model.enquiry} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> दाम पूछिए</a>
           </div>
         </div>;
       })}
       {models.length > 1 && <>
       <button type="button" className="series-play" onClick={toggle}
-        aria-pressed={playing} aria-label={playing ? 'फ़ोन की स्लाइड रोकें' : 'फ़ोन की स्लाइड चलाएँ'}>
+        aria-pressed={playing} aria-label={playing ? 'Phone की slide रोकें' : 'Phone की slide चलाएँ'}>
         {playing ? <IconPause /> : <IconPlay />}
       </button>
       <div className="series-switch">
-        <button type="button" onClick={() => pick(choice - 1)} aria-label="पिछला फ़ोन"><IconChevL /></button>
+        <button type="button" onClick={() => pick(choice - 1)} aria-label="पिछला Phone"><IconChevL /></button>
         <span aria-hidden="true">0{choice + 1} <i/> 0{models.length}</span>
-        <button type="button" onClick={() => pick(choice + 1)} aria-label="अगला फ़ोन"><IconChevR /></button>
+        <button type="button" onClick={() => pick(choice + 1)} aria-label="अगला Phone"><IconChevR /></button>
       </div>
       </>}
-      <p className="series-date">{date ? <>स्टॉक की आख़िरी पुष्टि · <time dateTime={date}>{dateLabel}</time></> : 'बैटरी की सामान्य क्षमता (typical)'}</p>
+      <p className="series-date">{date ? <>Stock की आख़िरी पुष्टि · <time dateTime={date}>{dateLabel}</time></> : 'Battery की सामान्य क्षमता (typical)'}</p>
     </div>
-    <div className="series-choices" ref={controls} role="tablist" aria-label={date ? 'Redmi Note 14 Series का मॉडल चुनिए' : 'फ़ोन चुनिए'}
+    <div className="series-choices" ref={controls} role="tablist" aria-label={date ? 'Redmi Note 14 Series का model चुनिए' : 'Phone चुनिए'}
       onKeyDown={event => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
