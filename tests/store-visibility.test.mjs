@@ -48,7 +48,8 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
       { id:'visit', updatedAt:'2026-12-23T16:00:00.000Z', media:[{kind:'video',poster:'/cover.jpg'}] },
     ] },
     '@/data/category-guides': {categoryGuides:load('data/category-guides').categoryGuides},
-    '@/data/content': {navCategories:[{slug:'laptops-tablets',image:'/laptop.webp'}],livePosts:()=>[
+    '@/data/content': {navCategories:[{slug:'laptops-tablets',image:'/laptop.webp'}]},
+    '@/data/editorial': {publishedPosts:()=>[
       {slug:'exchange', dateISO:'2026-09-01', updatedISO:'2026-10-26'},
       {slug:'arrival', dateISO:'2026-11-01'},
     ]},

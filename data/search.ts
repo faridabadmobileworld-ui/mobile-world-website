@@ -60,7 +60,7 @@ function key(...parts: (string | undefined)[]): string {
  * क्रम मायने रखता है: पहले सामान (ग्राहक ज़्यादातर वही ढूँढ़ता है), फिर
  * category, फिर पढ़ने की चीज़ें, और आख़िर में बाक़ी pages।
  */
-export function buildSearchIndex(): SearchEntry[] {
+export function buildSearchIndex(articles = livePosts()): SearchEntry[] {
   const out: SearchEntry[] = phoneModels.map(p => ({
     t: p.slug ? p.name : `${p.brand} ${p.name}`, k: "Model की जानकारी",
     h: p.slug ? '/phones/' + p.slug : `/products?model=${p.id}`,
@@ -103,7 +103,7 @@ export function buildSearchIndex(): SearchEntry[] {
   }
 
   // 3. पढ़ने की चीज़ें — जिनका वक़्त आ चुका है, सिर्फ़ वही
-  for (const p of livePosts()) {
+  for (const p of articles) {
     out.push({
       t: p.title,
       k: p.kicker,

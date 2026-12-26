@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { shop } from "@/data/shop";
 import { SiteHeader } from "@/components/SiteHeader";
+import { publishedPosts } from "@/data/editorial";
 import { buildSearchIndex } from "@/data/search";
 import { SiteFooter, MobileBar } from "@/components/SiteFooter";
 import { ArtSprite } from "@/components/ArtSprite";
@@ -95,7 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
         <ArtSprite />
         <FestivalFrame />
-        <SiteHeader searchIndex={buildSearchIndex()} />
+        <SiteHeader searchIndex={buildSearchIndex(publishedPosts())} />
         <main id="main">{children}</main>
         <SiteFooter />
         <MobileBar />

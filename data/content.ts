@@ -445,13 +445,8 @@ export type Post = {
   /**
    * Post कब से दिखनी चाहिए (ISO, +05:30 के साथ)।
    *
-   * न लिखो तो post पहले से live है — पुरानी सारी posts ऐसी ही हैं।
-   * लिखा हो तो `livePosts()` उसे तभी दिखाती है जब वो वक़्त निकल चुका हो।
-   *
-   * ⚠️ यह जाँच **build के वक़्त** होती है, page खुलने के वक़्त नहीं — site
-   * static है (Next.js का ISR यहाँ चलता ही नहीं, `output: export` उसे
-   * मना करता है)। इसलिए तय समय पर site का एक **rebuild** होना ज़रूरी है,
-   * वरना post अपने आप live नहीं होगी।
+   * समय वाली नई पोस्ट data/editorial.ts में रखें। केवल publishedPosts()
+   * के ज़रिए ही उन्हें वेबसाइट पर दिखाएँ।
    */
   publishAt?: string;
   /**
@@ -483,7 +478,7 @@ export type Post = {
  * hub, home page, sitemap, "और भी पढ़िए", और उसका अपना URL भी।
  * इसीलिए Google को अधूरी post कभी नहीं मिलती।
  *
- * **सारी जगहें `livePosts()` ही इस्तेमाल करें, सीधे `posts` नहीं।**
+ * सभी प्रकाशन के लिए server पर data/editorial.ts का publishedPosts() इस्तेमाल करें।
  */
 /**
  * Articles को हिस्सों में बाँटना — 11 Sep 2026
@@ -522,8 +517,7 @@ const GROUPS: ReadonlyArray<Omit<PostGroup, "posts">> = [
 ];
 
 /** जो articles अभी दिख रहे हैं, हिस्सों में बँटे हुए। ख़ाली हिस्सा नहीं लौटता। */
-export function postGroups(): PostGroup[] {
-  const live = livePosts();
+export function postGroups(live = livePosts()): PostGroup[] {
   const liye = new Set<string>();
 
   const out: PostGroup[] = GROUPS.map((g) => {

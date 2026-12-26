@@ -1,0 +1,15 @@
+import "server-only";
+import { livePosts, type Post } from "./content";
+import { redmiAuraPost } from "./redmiAuraPost";
+import { reno17Post } from "./reno17Post";
+import { xiaomi18Post } from "./xiaomi18Post";
+
+// Keep unreleased copy out of client imports of content.ts. Use the same
+// clock for the article, metadata, hub, related links, search and sitemap.
+const scheduled: Post[] = [redmiAuraPost, reno17Post, xiaomi18Post];
+
+export function publishedPosts(now = new Date()): Post[] {
+  const due = scheduled.filter(p => p.publishAt && Date.parse(p.publishAt) <= now.getTime());
+  const when = (p: Post) => Date.parse(p.publishAt ?? p.dateISO + "T00:00:00+05:30");
+  return [...due, ...livePosts(now)].sort((a, b) => when(b) - when(a));
+}

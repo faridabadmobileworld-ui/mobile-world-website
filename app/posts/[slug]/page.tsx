@@ -9,7 +9,8 @@ import { shop } from "@/data/shop";
 import { AutoVideo } from "@/components/AutoVideo";
 import { PageFoot, Byline } from "@/components/PageFoot";
 import { TableOfContents, type TocItem } from "@/components/TableOfContents";
-import { livePosts, publishTimeLabel } from "@/data/content";
+import { publishedPosts } from "@/data/editorial";
+import { publishTimeLabel } from "@/data/content";
 import { modelEnquiry } from "@/data/phoneLaunchPosts";
 import { jsonLdScript } from "@/data/schema";
 import { IconWhatsApp, IconPhone, IconCal, IconClock, IconList } from "@/components/Icons";
@@ -18,19 +19,19 @@ import { ShareRow } from "@/components/ShareRow";
 type Params = { params: Promise<{ slug: string }> };
 
 // ISR must be able to rebuild an invalidated article after an owner save.
-// The server checks livePosts() again for both page content and metadata.
+// The server checks publishedPosts() again for both page content and metadata.
 // Unknown and scheduled slugs never receive the article or campaign data.
 export const dynamic = 'force-static';
 export const revalidate = 60;
 
 /** हर post अपने URL पर बनती है — इसीलिए Google इन्हें अलग page मान सकता है। */
 export function generateStaticParams() {
-  return livePosts().map((p) => ({ slug: p.slug }));
+  return publishedPosts().map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const post = livePosts().find((p) => p.slug === slug);
+  const post = publishedPosts().find((p) => p.slug === slug);
   if (!post) return {};
   return {
     title: post.title,
@@ -42,8 +43,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: post.title,
       description: post.excerpt,
       url: `/posts/${post.slug}`,
-      publishedTime: post.dateISO,
-      modifiedTime: post.updatedISO ?? post.dateISO,
+      publishedTime: post.publishAt ?? post.dateISO,
+      modifiedTime: post.updatedISO ?? post.publishAt ?? post.dateISO,
       images: [{ url: post.image, width: post.imageW, height: post.imageH, alt: post.alt }],
     },
   };
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function PostPage({ params }: Params) {
   const { slug } = await params;
-  const all = livePosts();
+  const all = publishedPosts();
   const post = all.find((p) => p.slug === slug);
   if (!post) notFound();
 
@@ -94,8 +95,8 @@ export default async function PostPage({ params }: Params) {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    datePublished: post.dateISO,
-    dateModified: post.updatedISO ?? post.dateISO,
+    datePublished: post.publishAt ?? post.dateISO,
+    dateModified: post.updatedISO ?? post.publishAt ?? post.dateISO,
     image: `${shop.siteUrl}${post.image}`,
     author: post.aiAssisted
       ? { "@type": "Organization", name: shop.name, url: shop.siteUrl }
@@ -132,7 +133,7 @@ export default async function PostPage({ params }: Params) {
                   hain. Teeno gine hue hain — koi andaza nahi. */}
               <div className="rmeta">
                 <span className="rmeta-p">
-                  <IconCal /><time dateTime={post.dateISO}>{post.date}</time>
+                  <IconCal /><time dateTime={post.publishAt ?? post.dateISO}>{post.date}</time>
                 </span>
                 {post.updatedISO && <span className="rmeta-p">अपडेट · <time dateTime={post.updatedISO}>{new Date(post.updatedISO + 'T00:00:00+05:30').toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}</time></span>}
                 {time && <>

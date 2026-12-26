@@ -2,7 +2,8 @@ import { publicGallery } from "@/lib/gallery/store";
 import { categoryGuides } from "@/data/category-guides";
 import type { MetadataRoute } from "next";
 import { shop } from "@/data/shop";
-import { livePosts, navCategories } from "@/data/content";
+import { publishedPosts } from "@/data/editorial";
+import { navCategories } from "@/data/content";
 import { publicProducts } from '@/lib/catalog/sanity';
 import { publicPhoneGuides } from '@/lib/catalog/guides';
 
@@ -34,10 +35,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // जिस post का वक़्त नहीं आया वो sitemap में भी नहीं जाती — वरना Google
   // ऐसा पता माँगने आता जो अभी बना ही नहीं है।
-  const articles: MetadataRoute.Sitemap = livePosts().map((p) => ({
+  const articles: MetadataRoute.Sitemap = publishedPosts().map((p) => ({
     url: `${shop.siteUrl}/posts/${p.slug}`,
     ...(p.image?.startsWith("/images/") && { images: [shop.siteUrl + p.image] }),
-    lastModified: new Date(p.updatedISO ?? p.dateISO),
+    lastModified: new Date(p.updatedISO ?? p.publishAt ?? p.dateISO),
     changeFrequency: "yearly",
     priority: 0.5,
   }));

@@ -326,3 +326,19 @@ test('Shopping is in-store and used-phone warranty is distinct from exchange and
   assert.match(html, policy);
   assert.doesNotMatch(fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8'), retired);
 });
+
+test('Phone spotlight leads with all four enabled guides and keeps Old is Gold distinct', () => {
+  const { CurrentOffers } = load('app/CurrentOffers');
+  const { FeaturedRedmi } = load('components/FeaturedRedmi');
+  const settings = load('lib/campaigns/core').defaultCampaigns();
+  const spotlight = () => renderToStaticMarkup(createElement(CurrentOffers, {settings}));
+  const html = spotlight();
+  const classic = renderToStaticMarkup(FeaturedRedmi());
+  assert.deepEqual([...html.matchAll(/id="series-([^"]+)"/g)].map(m=>m[1]),
+    ['vivo-v80-5g','vivo-v80-fe','xiaomi-17t','oppo-f35-pro-5g']);
+  assert.equal(((html + classic).match(/<h1\b/g) || []).length,1);
+  assert.ok(!html.includes('Redmi Note 14') && classic.includes('Old is Gold'));
+  settings.items['vivo-v80-fe'].enabled = false;
+  assert.ok(!spotlight().includes('vivo-v80-fe'));
+  assert.doesNotMatch(html + classic,/₹|spec_007/);
+});

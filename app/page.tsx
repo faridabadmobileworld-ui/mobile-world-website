@@ -38,15 +38,15 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(localBusinessSchema()) }} />
 
       {festive && <NewYear />}
-      <FeaturedRedmi belowGreeting={festive} />
+      <CurrentOffers settings={campaigns} belowGreeting={festive} />
       <ShoppingHero hiddenCampaigns={[...(!live("vivo-v80-fe") ? ["vivo-v80-fe"] : []), ...(!live("gifts") ? ["gifts"] : []), ...(festive ? ["wedding"] : [])]} />
       <div className="wrap shopping-home">
         {/* Only the confirmed announcement survives a settings outage. No offers are enabled. */}
         {(live("diwali") || "settingsUnavailable" in campaigns) && <DiwaliWinners note={campaigns.items.diwali.note} />}
         <ShoppingCategories />
         <HomeBody current="/" section="discovery" />
-        <CurrentOffers settings={campaigns} />
       </div>
+      <FeaturedRedmi belowGreeting />
       <HomeProductVideo />
       <div className="wrap shopping-home">
         <section id="mobile-world-rap" className="mw-rap-highlight" aria-labelledby="mw-rap-title">

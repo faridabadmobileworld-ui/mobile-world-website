@@ -10,7 +10,10 @@ type Model = {
   slug: string; name: string; highlight: string; image: string; imageAlt: string;
   camera: string; battery: string; enquiry: string;
 };
-type Props = { belowGreeting?: boolean; models: Model[]; store: string; location: string; date: string; dateLabel: string };
+type Props = { belowGreeting?: boolean; models: Model[] } & (
+  | { store: string; location: string; date?: never; dateLabel?: never }
+  | { store?: never; location?: never; date: string; dateLabel: string }
+);
 
 export function SeriesShowcase({ models, store, location, date, dateLabel, belowGreeting }: Props) {
   const { index: choice, stage, choose, playing, running, toggle } = useSlideRotation(models.length, 4500);
@@ -23,7 +26,7 @@ export function SeriesShowcase({ models, store, location, date, dateLabel, below
   };
 
   return <div className="wrap series" data-motion="off" data-tone={choice}>
-    <div ref={stage} className="series-stage" data-rotating={running} role="group" aria-label="तीन 5G मॉडल"
+    <div ref={stage} className="series-stage" data-rotating={running} role="group" aria-label={date ? 'Redmi Note 14 Series' : 'चुनिंदा मॉडल'}
       onTouchStart={event => {
         const point = event.touches[0];
         start.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
@@ -36,15 +39,18 @@ export function SeriesShowcase({ models, store, location, date, dateLabel, below
         const dx = point.clientX - origin.x;
         if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(point.clientY - origin.y)) pick(choice + (dx > 0 ? -1 : 1));
       }}>
-      <h1 className="series-place">{store} <span>·</span> {location}<span className="sr"> में मोबाइल और इलेक्ट्रॉनिक्स की दुकान</span></h1>
+      {date ? <h2 lang="en" className="series-place gold-title">Old is Gold</h2> :
+      <h1 className="series-place">{store} <span>·</span> {location}<span className="sr"> में मोबाइल और इलेक्ट्रॉनिक्स की दुकान</span></h1>}
       {models.map((model, i) => {
         const active = choice === i;
-        const suffix = model.name.slice('Redmi Note 14 '.length);
+        const prefix = date ? 'Redmi Note 14' : model.name.split(' ')[0];
+        const suffix = model.name.slice(prefix.length + 1);
+        const Heading = date ? 'h3' : 'h2';
         const route = '/phones/' + model.slug;
         return <div key={model.slug} className="series-panel" id={'series-' + model.slug}
           role="tabpanel" aria-labelledby={'choose-' + model.slug} aria-hidden={!active} inert={!active}>
           <div className="series-copy">
-            <h2 lang="en">Redmi Note 14 <span>{suffix}</span></h2>
+            <Heading lang="en">{prefix} <span>{suffix}</span></Heading>
             <p className="series-highlight">{model.highlight}</p>
             <p className="series-facts">{model.camera.split(' · ')[0]} <span>·</span> {model.battery}</p>
           </div>
@@ -58,6 +64,7 @@ export function SeriesShowcase({ models, store, location, date, dateLabel, below
           </div>
         </div>;
       })}
+      {models.length > 1 && <>
       <button type="button" className="series-play" onClick={toggle}
         aria-pressed={playing} aria-label={playing ? 'फ़ोन की स्लाइड रोकें' : 'फ़ोन की स्लाइड चलाएँ'}>
         {playing ? <IconPause /> : <IconPlay />}
@@ -67,9 +74,10 @@ export function SeriesShowcase({ models, store, location, date, dateLabel, below
         <span aria-hidden="true">0{choice + 1} <i/> 0{models.length}</span>
         <button type="button" onClick={() => pick(choice + 1)} aria-label="अगला फ़ोन"><IconChevR /></button>
       </div>
-      <p className="series-date">स्टॉक की आख़िरी पुष्टि · <time dateTime={date}>{dateLabel}</time></p>
+      </>}
+      <p className="series-date">{date ? <>स्टॉक की आख़िरी पुष्टि · <time dateTime={date}>{dateLabel}</time></> : 'बैटरी की सामान्य क्षमता (typical)'}</p>
     </div>
-    <div className="series-choices" ref={controls} role="tablist" aria-label="Redmi Note 14 Series का मॉडल चुनिए"
+    <div className="series-choices" ref={controls} role="tablist" aria-label={date ? 'Redmi Note 14 Series का मॉडल चुनिए' : 'फ़ोन चुनिए'}
       onKeyDown={event => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
@@ -85,7 +93,7 @@ export function SeriesShowcase({ models, store, location, date, dateLabel, below
         aria-selected={choice === i} aria-controls={'series-' + model.slug} tabIndex={choice === i ? 0 : -1}
         onClick={() => pick(i)}>
         <Image src={model.image} alt="" width={64} height={64} sizes="64px" />
-        <span><strong lang="en"><span>Redmi </span>{model.name.slice(6)}</strong><small>{model.highlight}</small></span>
+        <span><strong lang="en">{date ? <><span>Redmi </span>{model.name.slice(6)}</> : model.name}</strong><small>{model.highlight}</small></span>
       </button>)}
     </div>
     <span aria-live={running ? "off" : "polite"} className="sr">{models[choice].name} · {models[choice].highlight}</span>

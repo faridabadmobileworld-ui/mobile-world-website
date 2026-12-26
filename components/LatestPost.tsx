@@ -9,19 +9,19 @@ import { MotionHeading } from "@/components/MotionHeading";
  * इसलिए यह पट्टी सफ़र वाली video के ठीक बाद आती है, यानी home page का पहला
  * पढ़ने वाला हिस्सा।
  *
- * ⚠️ यहाँ किसी post का नाम hardcode नहीं है। `livePosts()` में जो सबसे नई
+ * ⚠️ यहाँ किसी post का नाम hardcode नहीं है। `publishedPosts()` में जो सबसे नई
  * तारीख़ वाली है, वही अपने आप आती है — इसलिए अगली post डालते ही यह ख़ुद बदल
  * जाएगी, किसी को याद रखना नहीं पड़ेगा। जिस post का वक़्त नहीं आया वो यहाँ भी
- * नहीं दिखती (`livePosts` उसे पहले ही छाँट देती है)।
+ * नहीं दिखती (`publishedPosts` उसे पहले ही छाँट देती है)।
  */
 
 import Image from "next/image";
 import Link from "next/link";
-import { livePosts } from "@/data/content";
+import { publishedPosts } from "@/data/editorial";
 import { IconArrow, IconCal } from "@/components/Icons";
 
 export function LatestPost() {
-  const post = [...livePosts()].sort((a, b) => b.dateISO.localeCompare(a.dateISO))[0];
+  const post = publishedPosts()[0];
   if (!post) return null;
 
   return (
@@ -46,7 +46,7 @@ export function LatestPost() {
           <span className="mw-latest-summary">{post.excerpt}</span>
 
           <span className="mw-latest-meta">
-            <IconCal /><time dateTime={post.dateISO}>{post.date}</time>
+            <IconCal /><time dateTime={post.publishAt ?? post.dateISO}>{post.date}</time>
           </span>
 
           <span className="mw-latest-go">पूरा article पढ़िए <IconArrow /></span>

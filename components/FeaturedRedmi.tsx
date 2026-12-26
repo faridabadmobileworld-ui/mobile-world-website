@@ -26,9 +26,9 @@ export function FeaturedRedmi({ belowGreeting = false }: { belowGreeting?: boole
   const compare = comparisonHref(redmiStock.models.map(model => ({
     productId: model.id, variant: '', colour: '',
   })));
-  return <section className="redmi-feature" id="redmi-note-14" aria-label="Redmi Note 14 Series">
+  return <section className="redmi-feature" id="redmi-note-14" aria-label="Old is Gold · Redmi Note 14 Series">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(collection) }} />
-    <SeriesShowcase belowGreeting={belowGreeting} models={models} store={shop.name} location={shop.address.locality + ', ' + shop.address.city}
+    <SeriesShowcase belowGreeting={belowGreeting} models={models}
       date={redmiStock.checkedOn} dateLabel={redmiStockDate}/>
     <nav className="wrap series-tools" aria-label="फ़ोन चुनने में मदद">
       <Link href={compare} prefetch={false}>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { shop } from "@/data/shop";
+import { publishedPosts } from "@/data/editorial";
 import { postGroups } from "@/data/content";
 import { TableOfContents, type TocItem } from "@/components/TableOfContents";
 import { PageFoot, Byline } from "@/components/PageFoot";
@@ -22,9 +23,11 @@ export const metadata: Metadata = {
  * Owner: *"sabhi blogs ko categorised karo with all the headings lables etc."*
  * Article के पूरे नाम बटन में कट जाते थे; हिस्सों के नाम छोटे और साफ़ हैं।
  */
-const toc: TocItem[] = postGroups().map((g) => ({ id: g.id, label: g.name }));
+export const dynamic = "force-dynamic";
 
 export default function Posts() {
+  const groups = postGroups(publishedPosts());
+  const toc: TocItem[] = groups.map((g) => ({ id: g.id, label: g.name }));
   return (
     <div className="wrap">
       <section className="sec">
@@ -43,7 +46,7 @@ export default function Posts() {
         </div>
         <TableOfContents items={toc} heading="इस page पर ये हिस्से हैं" />
 
-        {postGroups().map((g) => (
+        {groups.map((g) => (
           <div className="pgrp" key={g.id}>
             <div className="shead">
               <MotionHeading as="h2" id={g.id}>{g.name}</MotionHeading>

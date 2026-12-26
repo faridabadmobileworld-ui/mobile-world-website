@@ -1,5 +1,5 @@
 /* An in-store product display. The panel, its swatch and its enquiry change together. */
-.redmi-feature { color:#191923; padding-block:clamp(14px,1.7vw,26px) clamp(20px,2.1vw,32px); }
+.phone-spotlight, .redmi-feature { color:#191923; padding-block:clamp(14px,1.7vw,26px) clamp(20px,2.1vw,32px); }
 .series { --tone:#942c44; --glow:#edc6b6; --pale:#fbf1ea; --shadow:#9e5a4d; --inset:clamp(32px,5.1vw,80px); }
 .series[data-tone="1"] { --tone:#096555; --glow:#acd5c9; --pale:#edf7f3; --shadow:#447771; }
 .series[data-tone="2"] { --tone:#932242; --glow:#ebb2c4; --pale:#fff2f5; --shadow:#8b405a; }
@@ -36,11 +36,11 @@
 .series-play svg { width:16px; height:16px; }
 .series-play:disabled { display:none; }
 .series-play:hover { background:white; }
-.series-copy h2 {
+.series-copy :is(h2,h3) {
   margin:0; letter-spacing:-.065em; line-height:1.04; color:#171923;
   font-size:clamp(40px,5.05vw,73px); font-weight:750;
 }
-.series-copy h2 span { display:block; color:var(--tone); }
+.series-copy :is(h2,h3) span { display:block; color:var(--tone); }
 .series-highlight { margin:20px 0 3px; font-size:clamp(19px,1.75vw,25px); font-weight:650; letter-spacing:-.035em; line-height:1.3; }
 .series-facts { margin:0; color:#59535a; font-size:clamp(13px,1.05vw,16px); line-height:1.5; }
 .series-facts span { padding-inline:5px; }
@@ -51,8 +51,8 @@
   display:block; width:100%; height:100%; position:absolute; object-fit:contain; rotate:8deg;
   filter:drop-shadow(5px 19px 16px color-mix(in srgb,var(--shadow) 34%,transparent));
 }
-.series[data-tone="1"] .series-visual { mix-blend-mode:multiply; }
-.series[data-tone="1"] .series-visual img { filter:none; }
+.redmi-feature .series[data-tone="1"] .series-visual { mix-blend-mode:multiply; }
+.redmi-feature .series[data-tone="1"] .series-visual img { filter:none; }
 .series-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:clamp(19px,2.1vw,32px); }
 .series-actions a {
   display:inline-flex; justify-content:center; align-items:center; gap:10px; padding:5px 21px; min-height:48px;
@@ -102,8 +102,8 @@
   .series-stage { border-radius:22px; padding:21px 12px 15px; text-align:center; }
   .series-place { justify-content:center; font-size:11px; gap:4px; margin-bottom:10px; }
   .series-place::before { display:none; }
-  .series-copy h2 { font-size:clamp(23px,6.8vw,39px); letter-spacing:-.055em; }
-  .series-copy h2 span { display:inline; }
+  .series-copy :is(h2,h3) { font-size:clamp(23px,6.8vw,39px); letter-spacing:-.055em; }
+  .series-copy :is(h2,h3) span { display:inline; }
   .series-copy { z-index:1; position:relative; }
   .series-highlight { margin:7px 0 0; font-size:16px; }
   .series-facts { font-size:12px; margin-top:2px; }

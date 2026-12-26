@@ -1,49 +1,46 @@
-import { MotionHeading } from "@/components/MotionHeading";
-import Image from "next/image";
-import { IconArrow } from "@/components/Icons";
-import { catalogueGuidePath, modelDisplayName, phoneModels } from "@/data/catalog";
+import { SeriesShowcase } from "@/components/SeriesShowcase";
+import { shop } from "@/data/shop";
+import { jsonLdScript } from "@/data/schema";
 import { publicPhoneGuides } from "@/lib/catalog/guides";
 import { campaignIsLive, defaultCampaigns, featuredModelIds, type CampaignSettings } from "@/lib/campaigns/core";
+import "@/components/featured-redmi.css";
 import "./current-offers.css";
 
-export function CurrentOffers({ settings = defaultCampaigns() }: { settings?: CampaignSettings }) {
+// Only use published guides. Never pass the full catalogue record to a client.
+const facts = {
+  "vivo-vivo-v80-5g": { highlight: "3× ऑप्टिकल ज़ूम", camera: "90W FlashCharge", battery: "7,200 mAh" },
+  "vivo-v80-fe": { highlight: "50 MP ZEISS अल्ट्रा-वाइड", camera: "90W FlashCharge", battery: "7,000 mAh" },
+  "xiaomi-xiaomi-17t": { highlight: "5× ऑप्टिकल ज़ूम", camera: "67W HyperCharge", battery: "6,500 mAh" },
+  "oppo-f35-pro-5g": { highlight: "50 MP सेल्फ़ी कैमरा", camera: "80W SUPERVOOC", battery: "8,000 mAh" },
+};
+
+export function CurrentOffers({ settings = defaultCampaigns(), belowGreeting }: {
+  settings?: CampaignSettings; belowGreeting?: boolean;
+}) {
   const guides = new Map(publicPhoneGuides().map(p => [p.id,p]));
   const models = featuredModelIds.flatMap(id => {
-    const model = phoneModels.find(phone => phone.id === id);
-    return model && campaignIsLive(settings.items[id]) ? [model] : [];
+    const guide = guides.get(id);
+    if (!guide || !campaignIsLive(settings.items[id])) return [];
+    const { slug, name, image, imageAlt } = guide;
+    return [{
+      slug, name, image, imageAlt, ...facts[id],
+      enquiry: shop.phone.whatsapp + '?text=' + encodeURIComponent(
+        `नमस्ते Mobile World! मुझे ${name} के दाम और उपलब्ध रंग व स्टोरेज की जानकारी चाहिए।`
+      ),
+    }];
   });
-  if (!models.length) return null;
-
-  return (
-    <section id="current-offers" className="current-offers" aria-labelledby="current-offers-title">
-      <MotionHeading as="h2" id="current-offers-title">चुनिंदा phones की specifications</MotionHeading>
-      <div className="current-offers-grid">
-        {models.map(model => {
-          const guide = guides.get(model.id);
-          const name = modelDisplayName(model);
-          return (
-            <a
-              key={model.id}
-              className={`offer-card offer-${model.brandSlug}`}
-              href={guide ? '/phones/' + guide.slug : catalogueGuidePath(model.id)}
-              aria-label={`${name} की specifications देखिए`}
-            >
-              <div className="offer-image">
-                <Image
-                  src={guide?.image ?? model.image}
-                  alt={guide?.imageAlt ?? model.imageAlt}
-                  fill
-                  sizes="(max-width: 700px) 90vw, (max-width: 1200px) 32vw, 380px"
-                />
-              </div>
-              <div className="offer-card-content">
-                <h3>{name}</h3>
-                <span className="offer-cta">Specifications देखिए <IconArrow /></span>
-              </div>
-            </a>
-          );
-        })}
-      </div>
-    </section>
-  );
+  const location = shop.address.locality + ', ' + shop.address.city;
+  if (!models.length) return <h1 className="sr">{shop.name} · {location} में मोबाइल और इलेक्ट्रॉनिक्स की दुकान</h1>;
+  const list = {
+    '@context': 'https://schema.org', '@type': 'ItemList',
+    '@id': shop.siteUrl + '/#current-offers', name: 'चुनिंदा फ़ोन · Mobile World Faridabad',
+    itemListElement: models.map((model, i) => ({
+      '@type': 'ListItem', position: i + 1, name: model.name, url: shop.siteUrl + '/phones/' + model.slug,
+    })),
+  };
+  return <section id="current-offers" className="phone-spotlight" aria-label="चुनिंदा फ़ोन">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(list) }} />
+    <SeriesShowcase key={models.map(m => m.slug).join(',')} models={models} store={shop.name} location={location} belowGreeting={belowGreeting} />
+    <noscript><ul className="wrap">{models.map(m => <li key={m.slug}><a href={'/phones/' + m.slug}>{m.name} Specifications</a></li>)}</ul></noscript>
+  </section>;
 }

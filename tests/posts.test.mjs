@@ -20,6 +20,7 @@ function load(name) {
   mod.filename = file;
   modules.set(file, mod);
   mod.require = id => {
+    if (id === 'server-only') return {};
     if (id === '@/lib/campaigns/store') return { publicCampaigns: async () => campaigns };
     if (id === 'next/navigation') return { notFound: () => { throw new Error('Not found'); } };
     if (id === 'next/image') return () => null;
@@ -135,7 +136,7 @@ test('Campaign notes reject public amounts but preserve real specifications', ()
 
 test('Editorial articles have working assets, a single store byline, contextual links and SEO metadata', async () => {
   campaigns = defaultCampaigns();
-  const posts = livePosts();
+  const posts = load('data/editorial').publishedPosts();
   assert.equal(new Set(posts.map(p => p.slug)).size, posts.length);
   const index = renderToStaticMarkup(load('app/posts/page').default());
   const battery = 'phone-battery-mah-vs-fast-charging';
@@ -175,4 +176,39 @@ test('The V80 FE camera guide remains independent of archived V80 promotions', a
   assert.equal(livePosts().find(p => p.slug === slug).gallery.length,3);
   assert.equal((html.match(/name="family-frame"/g) ?? []).length,2);
   assert.ok(livePosts().find(p => p.slug === 'new-phones').body.includes('/posts/' + slug));
+});
+
+test('Each timed India guide appears at its own IST slot, including both posts on Sunday', async t => {
+  const slots = [
+    ['2026-12-26T19:00:00+05:30','redmi-note-17-5g-aura-edition-india'],
+    ['2026-12-27T08:00:00+05:30','oppo-reno17-series-india-guide'],
+    ['2026-12-27T19:00:00+05:30','xiaomi-18-series-india-pro-back-display'],
+  ];
+  // Future additions without a timestamp should not change this historical fixture.
+  const { posts } = load('data/content');
+  const all = posts.slice();
+  t.after(() => posts.splice(0, posts.length, ...all));
+  posts.splice(0, posts.length, ...all.filter(p => p.dateISO <= '2026-12-26'));
+  const current = load('data/editorial').publishedPosts;
+  const hub = () => renderToStaticMarkup(load('app/posts/page').default());
+  const latest = () => renderToStaticMarkup(load('components/LatestPost').LatestPost());
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse(slots[0][0]) - 1 });
+  for (const [time, slug] of slots) {
+    t.mock.timers.setTime(Date.parse(time) - 1);
+    assert.ok(!hub().includes(slug) && !latest().includes(slug));
+    assert.ok(!article.generateStaticParams().some(row => row.slug === slug));
+    assert.deepEqual(await article.generateMetadata(params(slug)), {});
+    await assert.rejects(render(slug), /Not found/);
+    t.mock.timers.setTime(Date.parse(time));
+    assert.equal(current()[0].slug, slug);
+    assert.equal(current().filter(p => p.slug === slug).length, 1);
+    assert.ok(hub().includes('/posts/' + slug) && latest().includes('/posts/' + slug));
+    assert.equal((await article.generateMetadata(params(slug))).openGraph.publishedTime, time);
+    const html = await render(slug);
+    assert.ok(html.includes('"datePublished":"' + time + '"'));
+    assert.match(html, /AI की मदद से तैयार लेख/);
+    assert.doesNotMatch(html, /₹|mw-offer-validity/);
+    assert.ok(fs.existsSync(path.join(root, 'public', current()[0].image)));
+    assert.ok(current()[0].body.includes('href="https://www.') && current()[0].body.includes('href="/phones/'));
+  }
 });
