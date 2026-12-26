@@ -15,7 +15,7 @@ export async function readCampaigns() {
   }
   return { revision: saved.revision, updatedAt: saved.updatedAt, items: defaults.items };
 }
-const cached = unstable_cache(readCampaigns, ['mw-campaign-settings-v3'], { revalidate: 60, tags: ['mw-campaigns'] });
+const cached = unstable_cache(readCampaigns, ['mw-campaign-settings-v4'], { revalidate: 60, tags: ['mw-campaigns'] });
 export async function publicCampaigns(fresh = false) {
   try {
     const source = fresh ? await readCampaigns() : await cached();

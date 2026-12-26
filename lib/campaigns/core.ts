@@ -1,8 +1,9 @@
 import { containsPublicPrice } from '@/lib/catalog/public-price';
 
-export const featuredModelIds = ['xiaomi-xiaomi-17t', 'vivo-vivo-v80-5g', 'oppo-f35-pro-5g'] as const;
+export const featuredModelIds = ['vivo-v80-fe', 'xiaomi-xiaomi-17t', 'vivo-vivo-v80-5g', 'oppo-f35-pro-5g'] as const;
 export const campaignLabels = {
   diwali: 'Diwali Offer 2026 · विजेताओं की घोषणा', gifts: 'Festival gifts',
+  'vivo-v80-fe': 'vivo V80 FE · Home',
   'xiaomi-xiaomi-17t': 'Xiaomi 17T · Home',
   'vivo-vivo-v80-5g': 'vivo V80 5G · Home',
   'oppo-f35-pro-5g': 'OPPO F35 Pro 5G · Home',

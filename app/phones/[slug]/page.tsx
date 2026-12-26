@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { RelatedPhones } from '@/components/RelatedPhones';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -29,6 +30,9 @@ export default async function PhonePage({ params }: Props) {
   return <PhoneGuide product={product} path={productPath}>
     <DetailedProduct product={product} productPath={productPath}
       stock={featured ? { checkedOn: redmiStock.checkedOn, dateLabel: redmiStockDate, specsUrl: featured.source } : undefined} />
+    {slug === 'vivo-v80-fe' && <p className="mp-spec-source">
+      <Link className="mw-text-link" href="/posts/vivo-v80-fe-camera-guide">vivo V80 FE में किस फ़ोटो के लिए कौन सा कैमरा चुनें? फ़्रेम बदलकर देखिए →</Link>
+    </p>}
     <RelatedPhones current={product} options={products.map(p => ({product:p,href:'/phones/' + p.slug}))}/>
   </PhoneGuide>;
 }

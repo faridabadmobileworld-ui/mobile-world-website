@@ -152,3 +152,65 @@
   @keyframes campaign-arrive { from { translate:5% 0; } }
   @keyframes campaign-drift { from { scale:1; } to { scale:1.065; } }
 }
+
+/* A model spotlight uses the transparent India packshot, with text kept in HTML. */
+.campaign-vivo {
+  background: radial-gradient(ellipse at 74% 76%,#edc6c2,transparent 52%),linear-gradient(110deg,#fff9f4 25%,#f3d5d3 100%);
+}
+.campaign-vivo .campaign-art {
+  left:45%;
+  right:1%;
+  max-width:720px;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+}
+.campaign-vivo .campaign-art::before {
+  content:"";
+  width:69%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:linear-gradient(150deg,#fff8edbb,#e8a4a477);
+  box-shadow:0 0 0 1px #fff9,0 0 0 26px #ffffff2b,0 0 0 27px #fff6;
+}
+.campaign-vivo .campaign-art img {
+  object-position:center;
+  padding:clamp(22px,3vw,50px);
+  filter:drop-shadow(0 18px 13px #711a2926);
+}
+.campaign-vivo .campaign-copy h2 {color:#4b1221;font-size:clamp(37px,5.4vw,78px);letter-spacing:-.04em;line-height:1.15}
+.campaign-vivo .campaign-eyebrow {color:#8e2037;font-size:12px;font-weight:750;letter-spacing:.12em}
+.campaign-vivo .campaign-description {color:#4b3035;font-size:clamp(16px,1.45vw,21px);line-height:1.7}
+.campaign-vivo .campaign-note {color:#663a43;font-size:13px;line-height:1.7;font-weight:600}
+@media(max-width:767px){
+  .campaign-vivo .campaign-art{left:auto;right:auto;max-width:none;aspect-ratio:1.43}
+  .campaign-vivo .campaign-art img{width:100%!important;object-position:center;padding:14px}
+  .campaign-vivo .campaign-art::before{width:58%}
+  .campaign-vivo .campaign-inner{padding-top:16px;background:#fff9f6}
+  .campaign-vivo .campaign-description{font-size:15px}
+  .campaign-vivo .campaign-note{font-size:12px}
+}
+.post .m img[alt^="vivo V80 FE"]{object-fit:contain;padding:10px;background:#fff4f1}
+.reader .rmedia:has(img[alt^="vivo V80 FE"]),.mw-latest-image:has(img[alt^="vivo V80 FE"]){background:linear-gradient(155deg,#fffbf8,#f5e7e4)}
+.reader .rmedia .official-phone-gallery:has(img[alt^="vivo V80 FE"]) {gap:1%;padding:4% 1%}
+.reader .rmedia .official-phone-gallery img[alt^="vivo V80 FE"]{width:32%}
+@media(max-width:767px){.reader[data-product-guide] .rmedia:has(img[alt^="vivo V80 FE"]){aspect-ratio:2.35}}
+.reader .mw-frame-demo {margin:22px 0 24px;padding:clamp(12px,3vw,22px);background:#231d20;border-radius:20px;color:#fff}
+.mw-frame-demo fieldset{margin:0 0 16px;padding:0;border:0;min-width:0;display:flex;gap:8px}
+.mw-frame-demo legend{padding:0;margin:0 0 10px;color:#ffede5;font-size:16px;font-weight:650}
+.mw-frame-demo label{flex:1;display:flex;gap:7px;align-items:center;justify-content:center;border:1px solid #938789;color:#fff;border-radius:10px;cursor:pointer;min-height:44px;line-height:1.4;font-size:15px}
+.mw-frame-demo input{margin:0;accent-color:#921632;width:16px;height:16px}
+.mw-frame-demo label:has(:checked){background:#ffe4d9;border-color:#ffe4d9;color:#561020;font-weight:700}
+.mw-frame-demo label:focus-within{outline:2px solid #ffb890;outline-offset:2px}
+.mw-frame-scene{position:relative;overflow:hidden;border-radius:10px}
+.reader .mw-frame-scene img{display:block;width:100%;height:auto;margin:0;border:0}
+.mw-frame-scene::after{content:"";position:absolute;inset:0;box-shadow:0 0 0 100vw #181013e8;border:2px solid #fff9}
+.mw-frame-demo:has(input[value=tight]:checked) .mw-frame-scene::after{inset:0 25%}
+.mw-frame-demo figcaption{color:#eee0dc;margin:13px 0 0;font-size:14px;line-height:1.65}
+@media(prefers-reduced-motion:no-preference){.mw-frame-scene::after{transition:inset .35s ease}}
+.reader .rbody .mw-phone-sources{font-size:15px;line-height:1.85;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+/* On small cards use one full-size model. Keep the three-colour lineup in the article. */
+.mw-latest .mw-latest-image:has(img[alt^="vivo V80 FE"]) {border-radius:16px;overflow:hidden}
+.mw-latest .official-phone-gallery:has(img[alt^="vivo V80 FE"]) {padding:6px}
+.mw-latest .official-phone-gallery img[alt^="vivo V80 FE"] {width:100%}
+.mw-latest .official-phone-gallery img[alt^="vivo V80 FE"]:not(:nth-child(2)) {display:none}

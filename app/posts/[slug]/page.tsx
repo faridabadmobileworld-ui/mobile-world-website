@@ -55,7 +55,7 @@ export default async function PostPage({ params }: Params) {
   const post = all.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  const campaignId: CampaignId | undefined = slug.startsWith("redmi-17c-") ? "redmi" : slug.startsWith("vivo-v80-") ? "vivo" : slug.startsWith("oppo-f35-") ? "oppo" : undefined;
+  const campaignId: CampaignId | undefined = slug.startsWith("redmi-17c-") ? "redmi" : slug === "vivo-v80-prebooking-offers-specifications-faridabad" ? "vivo" : slug.startsWith("oppo-f35-") ? "oppo" : undefined;
   const campaign = campaignId ? (await publicCampaigns()).items[campaignId] : undefined;
   const archive = post.launchArchive;
   const enquiry = archive

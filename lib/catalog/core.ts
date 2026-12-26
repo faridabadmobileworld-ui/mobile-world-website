@@ -20,6 +20,11 @@ export function productDisplayName(product: Pick<ProductDraft, 'name' | 'brand'>
 }
 
 export function selectProductVariant(variants: Variant[], current: Variant | undefined, field: 'ram' | 'storage' | 'colour', value: string) {
+  // Keep an explicitly chosen colour when it exists in the new storage size.
+  if (field === 'storage' && current?.colour) {
+    const match = variants.find(v => v.ram === current.ram && v.storage === value && v.colour === current.colour);
+    if (match) return match;
+  }
   return variants.find(variant => variant[field] === value &&
     (field === 'ram' || variant.ram === current?.ram) &&
     (field !== 'colour' || variant.storage === current?.storage));

@@ -776,3 +776,16 @@ test('Draft prices stay private, marked amounts in public fields block publicati
   assert.equal(unsafe.variants.length, 2);
   assert.equal(unsafe.description, '₹49,999');
 });
+
+test('V80 FE keeps the chosen colour across matching capacities without fabricating an option', () => {
+  const { selectProductVariant } = load('lib/catalog/core');
+  const data = load('lib/catalog/guides').publicPhoneGuides().find(p => p.slug === 'vivo-v80-fe');
+  for (const current of data.variants) {
+    const next = selectProductVariant(data.variants, current, 'storage', current.storage === '128 GB' ? '256 GB' : '128 GB');
+    assert.equal(next.colour,current.colour);
+    assert.equal(next.image,current.image);
+    assert.notEqual(next._key,current._key);
+    assert.equal(selectProductVariant(data.variants,current,'storage','512 GB'),undefined);
+  }
+  assert.equal(load('lib/catalog/guides').phoneGuideLinks()['vivo-v80-fe'],'/phones/vivo-v80-fe');
+});

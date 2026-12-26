@@ -9,6 +9,7 @@
  */
 
 import { shop, categories } from "@/data/shop";
+import { vivoV80FePost } from "./vivoV80FePost";
 import { phoneBatteryGuide } from "./phoneBatteryGuide";
 import { redmiNote17Post } from "./redmiNote17Post";
 import { redmi17CPost, vivoV80Post, oppoF35ProPost } from "./phoneLaunchPosts";
@@ -563,6 +564,7 @@ export function livePosts(now: Date = new Date()): Post[] {
 }
 
 export const posts: Post[] = [
+  vivoV80FePost,
   phoneBatteryGuide,
   {
     slug: "mobile-world-faridabad-official-rap-song",
@@ -909,6 +911,7 @@ export const posts: Post[] = [
 <p>Gaming के लिए सिर्फ़ RAM मत देखिए। Processor और cooling भी उतने ही important हैं।</p>
 <h2 id="haath-mein">हाथ में लेकर देखिए</h2>
 <p>वज़न, पकड़ और screen की brightness — ये तीनों photo में कभी पूरी तरह समझ नहीं आते। दुकान पर आकर phone हाथ में लीजिए, camera चलाकर देखिए, फिर तय कीजिए।</p>
+<p>अगर आप ज़्यादातर परिवार की फ़ोटो लेते हैं, तो <a href="/posts/vivo-v80-fe-camera-guide">vivo V80 FE के उदाहरण से तीन कैमरों का फ़र्क़ देखिए</a>।</p>
 <h2 id="lene-ke-baad">लेने के बाद क्या-क्या होता है</h2>
 <p>नया phone seal-pack, पक्के GST bill और brand की अपनी warranty के साथ मिलता है। पुराने phone का data — contacts, photos, WhatsApp — नए में डालकर ही आपको दिया जाता है।</p>
 <p>Exchange में पुराना phone देना हो तो <a href="/posts/phone-exchange-guide">यह guide</a> पढ़ लीजिए, और किश्तों की शर्तें <a href="/finance">Finance और EMI</a> पर लिखी हैं।</p>

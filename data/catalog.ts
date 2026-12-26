@@ -73,8 +73,32 @@ const vivoV80:PhoneModel={
   source:"https://www.vivo.com/in/products/param/v80",checked:"2026-10-07",
   reasons:{camera:"ZEISS camera और portrait modes को जानिए।",everyday:"बड़ी battery और AMOLED display को करीब से देखिए।",updates:"अपने variant की software support policy की पुष्टि vivo से कीजिए।"}
 };
+const vivoV80Fe: PhoneModel = {
+  ...p("Vivo", "vivo", 1.6, "vivo V80 FE", "/images/vivo-v80-fe-canyon-red.webp", ["8GB / 128GB", "8GB / 256GB"]),
+  id: "vivo-v80-fe", slug: "vivo-v80-fe",
+  searchAliases: "V80FE V 80 FE वीवो वी 80 एफई 5G 5जी ZEISS 8GB 128GB 256GB 8/128 8/256 Canyon Red Mist Green Space Black",
+  imageAlt: "vivo V80 FE का Canyon Red रंग, आगे और पीछे का दृश्य",
+  imageSource: "https://www.vivo.com/in/products/param/v80-fe",
+  gallery: [
+    { src: "/images/vivo-v80-fe-canyon-red.webp", alt: "vivo V80 FE · Canyon Red" },
+    { src: "/images/vivo-v80-fe-mist-green.webp", alt: "vivo V80 FE · Mist Green" },
+    { src: "/images/vivo-v80-fe-space-black.webp", alt: "vivo V80 FE · Space Black" },
+  ],
+  note: "ग्रुप फ़ोटो के लिए 50 MP का ZEISS अल्ट्रा-वाइड कैमरा है। अपने पसंदीदा रंग और स्टोरेज की उपलब्धता दुकान से पूछिए।",
+  display: "6.59-inch AMOLED · 2750 × 1260 · up to 120 Hz",
+  camera: "50 MP ZEISS OIS main + 50 MP ultra-wide · 50 MP autofocus selfie",
+  processor: "MediaTek Dimensity 7400-Turbo · LPDDR4X · UFS 3.1",
+  power: "7000 mAh typical · up to 90 W FlashCharge", software: "OriginOS 7 / Android 17",
+  colours: [{ name: "Canyon Red", hex: "#B06166" }, { name: "Mist Green", hex: "#C1D7BF" }, { name: "Space Black", hex: "#5B5B67" }],
+  source: "https://www.vivo.com/in/products/param/v80-fe", checked: "2026-12-26",
+  reasons: {
+    camera: "मुख्य और अल्ट्रा-वाइड कैमरों में एक ही जगह से फ़ोटो खींचकर फ़्रेम का फ़र्क देखिए।",
+    everyday: "7000 mAh की बैटरी और 6.59 इंच का AMOLED डिस्प्ले।",
+    updates: "vivo के अनुसार लॉन्च से चार OS अपग्रेड और छह साल के सुरक्षा अपडेट मिलेंगे।",
+  },
+};
 phoneBrands.find(brand=>brand.slug==="xiaomi")?.models.push(redmi17C);
-phoneBrands.find(brand=>brand.slug==="vivo")?.models.push(vivoV80);
+phoneBrands.find(brand=>brand.slug==="vivo")?.models.push(vivoV80, vivoV80Fe);
 // Owner-supplied product artwork, matched by the model/series printed on each image.
 // Keep these creatives distinct from official specification sources.
 const artworkRoot = "/images/mw-art-";

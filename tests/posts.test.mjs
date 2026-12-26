@@ -161,3 +161,18 @@ test('Editorial articles have working assets, a single store byline, contextual 
   }
   assert.match(await render('new-phones'), /यह Guide लिखी है/);
 });
+
+test('The V80 FE camera guide remains independent of archived V80 promotions', async () => {
+  campaigns = defaultCampaigns(false);
+  campaigns.items.vivo.note = 'ARCHIVE NOTICE FOR V80';
+  const slug = 'vivo-v80-fe-camera-guide';
+  const html = await render(slug);
+  assert.doesNotMatch(html, /ARCHIVE NOTICE FOR V80|mw-offer-validity|₹|pre-booking/);
+  assert.match(html, /href="\/phones\/vivo-v80-fe"/);
+  assert.match(html, /href="\/phones\/vivo-v80-5g"/);
+  assert.match(html, /वास्तविक कोण/);
+  assert.ok(fs.existsSync(path.join(root,'public/images/vivo-v80-fe-framing.webp')));
+  assert.equal(livePosts().find(p => p.slug === slug).gallery.length,3);
+  assert.equal((html.match(/name="family-frame"/g) ?? []).length,2);
+  assert.ok(livePosts().find(p => p.slug === 'new-phones').body.includes('/posts/' + slug));
+});

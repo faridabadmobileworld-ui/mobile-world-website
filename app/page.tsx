@@ -39,7 +39,7 @@ export default async function Home() {
 
       {festive && <NewYear />}
       <FeaturedRedmi belowGreeting={festive} />
-      <ShoppingHero hiddenCampaigns={[...(!live("gifts") ? ["gifts"] : []), ...(festive ? ["wedding"] : [])]} />
+      <ShoppingHero hiddenCampaigns={[...(!live("vivo-v80-fe") ? ["vivo-v80-fe"] : []), ...(!live("gifts") ? ["gifts"] : []), ...(festive ? ["wedding"] : [])]} />
       <div className="wrap shopping-home">
         {/* Only the confirmed announcement survives a settings outage. No offers are enabled. */}
         {(live("diwali") || "settingsUnavailable" in campaigns) && <DiwaliWinners note={campaigns.items.diwali.note} />}
