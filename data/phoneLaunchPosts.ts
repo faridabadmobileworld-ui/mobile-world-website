@@ -39,7 +39,7 @@ export const oppoF35ProPost: Post = {
 <p>OPPO ने IP69K rating और 360° Armour Body का ज़िक्र किया है। पानी और गिरने से बचाव के test तय शर्तों में होते हैं। Phone को जानबूझकर पानी में न डालें और न गिराएँ। छह साल का Smoothness Protection वाला दावा 8GB + 256GB variant के लिए है। इससे छह साल तक OS updates मिलने या Phone कभी धीमा न पड़ने की guarantee नहीं मिलती।</p>
 
 <h2 id="store-visit">Mobile World पर अपनी पसंद बताइए</h2>
-<p>F35 Pro पसंद आया? अपना colour और storage बताकर दुकान पर stock और Demo की पुष्टि कर लीजिए। किसी bank discount या gift की जानकारी मिली है तो पहले पूछ लें कि उस दिन आपकी ख़रीद पर कौन सी शर्तें लागू हैं।</p>
+<p>F35 Pro पसंद आया? अपना colour और storage हमें बताइए। हम stock और Demo दोनों की जानकारी दे देंगे। किसी bank discount या gift की जानकारी मिली है तो पहले पूछ लें कि उस दिन आपकी ख़रीद पर कौन सी शर्तें लागू हैं।</p>
 <p><a href="/products?brand=oppo#smartphones">OPPO के products देखिए →</a> · <a href="/visit">दुकान का रास्ता और timings देखिए →</a></p>
 
 <h2 id="official-sources">Phone की जानकारी कहाँ से ली गई है?</h2>
@@ -109,7 +109,7 @@ export const redmi17CPost: Post = {
 
 <h2 id="variants-colours">RAM, storage और colours चुनिए</h2>
 <p><strong>4GB + 128GB</strong> और <strong>6GB + 128GB</strong> के विकल्प हैं। आप <strong>Dark Night, Coffee Brew और Purple Dawn</strong> में से रंग चुन सकते हैं। Memory extension, physical RAM से अलग है।</p>
-<p>आप कई apps के बीच switch करते हैं या ज़्यादा photos सँभालते हैं? दुकान पर अपना इस्तेमाल बताइए। आपकी ज़रूरत के अनुसार variant चुनना आसान हो जाएगा।</p>
+<p>आप कई apps के बीच switch करते हैं या ज़्यादा photos सँभालते हैं? हमें बताइए कि आप Phone कैसे इस्तेमाल करते हैं। हम साथ बैठकर देखेंगे कि आपके लिए कितनी RAM और storage ठीक रहेगी।</p>
 
 ${storeVisit("REDMI 17C 5G")}
 
@@ -132,11 +132,11 @@ export const vivoV80Post: Post = {
 <p><a href="/phones/vivo-v80-5g">vivo V80 5G</a> में portraits के लिए 3× optical zoom और group selfies के लिए autofocus है। नीचे इसके camera, battery और storage की जानकारी है।</p>
 
 <h2 id="prebooking-benefits">October 2026 की pre-booking में क्या था?</h2>
-<p><span data-nosnippet>7 October 2026 के पुराने poster में 10% credit card cashback, 1 + 1 साल की warranty, मुफ़्त premium backpack और down payment का ज़िक्र था।</span> आज की ख़रीद पर कौन से offers लागू हैं, इसकी पुष्टि दुकान से कीजिए।</p>
+<p><span data-nosnippet>7 October 2026 के पुराने poster में 10% credit card cashback, 1 + 1 साल की warranty, मुफ़्त premium backpack और down payment का ज़िक्र था।</span> आज आपकी ख़रीद पर कौन से offers लागू हैं, ये हमारी team से पूछ लीजिए।</p>
 <p><a href="#store-visit">आज का stock पूछिए ↓</a></p>
 
 <h2 id="camera">Photos और portraits के लिए क्या मिलता है?</h2>
-<p>V80 में <strong>50MP ZEISS main camera with OIS</strong>, <strong>50MP ZEISS telephoto with OIS और 3× optical zoom</strong>, 8MP ultra-wide तथा 50MP autofocus selfie camera मिलता है। Demo देखना हो तो आने से पहले दुकान से पूछ लीजिए।</p>
+<p>V80 में <strong>50MP ZEISS main camera with OIS</strong>, <strong>50MP ZEISS telephoto with OIS और 3× optical zoom</strong>, 8MP ultra-wide तथा 50MP autofocus selfie camera मिलता है। ख़ुद Camera चलाकर देखना चाहते हैं? आने से पहले हमें message करके V80 के Demo की उपलब्धता पूछ लीजिए।</p>
 
 <h2 id="display-performance">Display, battery और performance</h2>
 <p>6.59-inch AMOLED में 144Hz तक refresh rate है। Snapdragon 7 Gen 4 processor, 7200mAh battery और 90W FlashCharge दिए गए हैं। Demo मिले तो एक हाथ से Camera App खोलकर देखिए। Phone की पकड़ और screen का अंदाज़ा भी हो जाएगा।</p>

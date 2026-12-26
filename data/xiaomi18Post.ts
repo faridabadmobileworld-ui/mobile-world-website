@@ -16,12 +16,13 @@ export const xiaomi18Post: Post = {
   imageFit: "contain",
   alt: "Xiaomi 18 Pro का global model चार रंगों में। पीछे camera के साथ छोटी Screen और सामने पूरा display।",
   body: `
-<p>आपने Phone को stand पर लगाया, पीछे वाला camera अपनी तरफ़ किया और पूरी recipe record कर ली। Video चलाकर देखा तो कड़ाही का आधा हिस्सा ही दिख रहा है। अगर recording के समय ही अपना frame दिख जाए तो दोबारा वही video बनाने की मेहनत बच सकती है।</p>
-<p><strong>Xiaomi 18 Pro में पीछे Camera के पास एक छोटी Screen है।</strong> इस rear display पर आप देख सकते हैं कि frame में क्या आ रहा है। <a href="https://www.mi.com/in/event/xiaomi-18-pro/">Xiaomi India ने 7 जनवरी 2027 को इस Phone का launch तय किया है</a>। बिक्री कब शुरू होगी और फ़रीदाबाद में किस दिन कौन सा रंग मिलेगा, इसकी पुष्टि अलग से करनी होगी।</p>
+<p>आप अपनी Reels ख़ुद बनाते हैं? तो मैं आपसे एक सवाल पूछूँगा। Stand पर Phone लगाकर पीछे वाले Camera से recording शुरू करने के बाद आप कितनी बार घूमकर Screen देखते हैं कि सब कुछ frame में आ रहा है या नहीं?</p>
+<p>मान लीजिए आप कोई recipe बता रहे हैं। पूरी मेहनत के बाद video चलाया तो पता चला कि कड़ाही आधी ही दिख रही थी। <strong>Xiaomi 18 Pro में पीछे Camera के पास जो छोटी Screen है, वो यहीं काम आ सकती है।</strong> आप सामने खड़े होकर भी अपना frame देख सकेंगे।</p>
+<p><a href="https://www.mi.com/in/event/xiaomi-18-pro/">Xiaomi India ने 7 जनवरी 2027 को इस Phone का launch तय किया है</a>। हमारे यहाँ फ़रीदाबाद में Demo कब मिलेगा, बिक्री कब शुरू होगी और कौन से रंग मिलेंगे, इनकी पुष्टि अभी बाकी है।</p>
 
 <h2 id="rear-camera">Selfie के लिए Phone पलटने का क्या फ़ायदा है?</h2>
 <p>Selfie लेते समय आप आम तौर पर Front Camera इस्तेमाल करते हैं ताकि ख़ुद को देख सकें। यहाँ Phone पलटकर भी आप अपना चेहरा देख सकते हैं और पीछे वाले Main Camera से photo ले सकते हैं। Xiaomi ने इसे <strong>Rearfie</strong> नाम दिया है। कंपनी ने इसी Screen पर group photo, photo booth और vlog recording के उदाहरण भी दिखाए हैं।</p>
-<p>अगर आप अक्सर अकेले shoot करते हैं तो एक बात ज़रूर जाँचिए। हाथ में Phone लेकर जो Screen साफ़ दिखती है, क्या दो क़दम दूर stand पर रखने के बाद भी उसमें आपको अपने हाथ और मेज़ के दोनों किनारे दिखते हैं?</p>
+<p>Family photo के लिए मेरी एक छोटी सी tip है। Phone पकड़ने वाले का चेहरा तो बीच में दिख ही जाता है। Photo लेने से पहले Screen के दोनों किनारों पर देखिए कि वहाँ खड़े लोगों के चेहरे भी पूरे आ रहे हैं या नहीं।</p>
 
 <h2 id="india-model">Xiaomi 18 Series में भारत के लिए क्या तय है?</h2>
 <table class="guide-spec-table"><caption>अलग-अलग देशों में Xiaomi 18 Series के models</caption>
@@ -34,19 +35,19 @@ export const xiaomi18Post: Post = {
 <p>Xiaomi India ने अभी सिर्फ़ <strong>18 Pro</strong> की launch date बताई है। Xiaomi 18 और 18 Pro Max के लिए भारत में तारीख़ तय होने की पुष्टि नहीं मिली है। ऊपर की photo में global model के चार रंग हैं। Xiaomi India के page पर तीन रंग दिखाए गए हैं, White, Velvet Red और Cosmic Blue।</p>
 
 <h2 id="lenses">200 MP के दो अलग-अलग Camera से photo कैसे बदलेगी?</h2>
-<p>फ़र्क़ lens का है। एक ही जगह खड़े होकर आप किस चीज़ को कितना पास दिखाना चाहते हैं, उसी हिसाब से camera चुनिए।</p>
+<p>सोचिए, आप शादी में अपनी जगह बैठे हैं। एक photo में पूरा stage चाहिए और अगली में सिर्फ़ दूल्हा-दुल्हन। दोनों बार 200 MP लिखा दिखेगा, तो कौन सा Camera चुनेंगे? मैं आपको इन्हीं दो photos के ज़रिए lens का फ़र्क़ समझाता हूँ।</p>
 <ul>
-<li><strong>23 mm Main Camera, 200 MP</strong> · सामने बैठे व्यक्ति के साथ आसपास की जगह भी दिखानी हो तो यहाँ से शुरू कीजिए।</li>
-<li><strong>75 mm Telephoto, 200 MP</strong> · कुछ दूरी से किसी का portrait लेना हो तो उसी जगह से frame में चेहरा बड़ा दिखेगा।</li>
-<li><strong>50 MP Ultra Wide</strong> · कमरे में पीछे हटने की जगह कम हो और पूरी मेज़ दिखानी हो तो इसे आज़माइए।</li>
+<li><strong>23 mm Main Camera, 200 MP</strong> से शुरू कीजिए। दूल्हा-दुल्हन के साथ stage की सजावट भी दिखेगी।</li>
+<li><strong>75 mm Telephoto, 200 MP</strong> चुनेंगे तो उसी जगह से दोनों के चेहरे frame में बड़े दिखेंगे।</li>
+<li><strong>50 MP Ultra Wide</strong> तब आज़माइए जब पूरा परिवार साथ आ जाए और आपको पीछे हटने की जगह न मिले।</li>
 </ul>
-<p>अगर आप अक्सर दूर से stage की photo लेते हैं तो <a href="/phones/xiaomi-17t">Xiaomi 17T</a> का 115 mm Telephoto भी आज़माइए। एक ही दूरी से 75 mm के मुक़ाबले 115 mm पर चेहरा बड़ा दिखेगा। दोनों Phone से एक ही रोशनी में photo लेकर देखिए कि चेहरे की बारीकियाँ किसमें ज़्यादा साफ़ दिखती हैं। सिर्फ़ megapixel गिनकर ये फ़ैसला करना मुश्किल है।</p>
+<p>अगर आप अक्सर दूर से stage की photo लेते हैं तो मैं आपको <a href="/phones/xiaomi-17t">Xiaomi 17T</a> का 115 mm Telephoto भी देखने को कहूँगा। उसी दूरी से 75 mm के मुक़ाबले 115 mm पर चेहरा बड़ा दिखेगा। दोनों के Demo मिलें तो एक ही रोशनी में photo लीजिए। फिर Gallery में दोनों photos को इतना zoom कीजिए कि चेहरा एक ही size का दिखे। अब देखिए कि आँखें और कपड़ों की कढ़ाई किसमें ज़्यादा साफ़ दिखती हैं।</p>
 
 <h2 id="wait">क्या 18 Pro के लिए 7 जनवरी तक इंतज़ार करें?</h2>
-<p>अगर आप Reels, tutorials या अपने काम के video ख़ुद record करते हैं, तो 18 Pro का Demo ज़रूर देखिए। जिस App से आप रोज़ record करते हैं, उसमें भी पीछे की Screen पर preview जाँचिए। Phone के अपने Camera App में दिखाया गया ये feature हर दूसरे App में भी मिलेगा, ये मानकर न चलें।</p>
+<p>अगर आप Reels, tutorials या अपने काम के video ख़ुद record करते हैं, तो मेरी सलाह है कि 18 Pro के Demo तक रुकिए। जिस App से आप रोज़ record करते हैं, उसमें भी पीछे की Screen पर preview जाँचिए। Phone के अपने Camera App में दिखाया गया ये feature हर दूसरे App में भी मिलेगा, ये मानकर न चलें।</p>
 <p>अगर आपकी ज़रूरत एक हाथ में आराम से आने वाला Phone और अच्छी battery है, तो <a href="/phones/xiaomi-17">Xiaomi 17</a> भी देख सकते हैं। इसकी battery 6,330 mAh की है। 18 Pro के लिए Xiaomi India ने 6,000 mAh की battery और Snapdragon 8 Elite Gen 6 की जानकारी दी है। एक बार charge करने पर Phone कितनी देर चलेगा, ये Screen की brightness, network और video recording जैसे कामों पर भी निर्भर करेगा।</p>
-<p><strong>Reels बनाने के लिए Best Mobile Store in Jawahar Colony कैसे चुनें?</strong> पहले पूछें कि क्या आप Phone को stand पर उतनी ही दूर रखकर देख सकते हैं जितनी दूर से आप recording करते हैं। Demo मिले तो देखिए कि पीछे की Screen पर आपका चेहरा और हाथ एक साथ दिखते हैं या नहीं। अगर frame देखने के लिए बार-बार पास जाना पड़े तो छोटी Screen आपके ज़्यादा काम नहीं आएगी।</p>
-<p><a href="/visit">जवाहर कॉलोनी, फ़रीदाबाद में Mobile World आने से पहले</a> पूछ लें कि जिस model को आप हाथ में लेकर देखना चाहते हैं, उसका Demo मिल सकता है या नहीं।</p>
+<p><strong>Reels बनाने के लिए Best Mobile Store in Jawahar Colony कैसे चुनें?</strong> मैं तो कहूँगा, जिस तरह आप घर पर video बनाते हैं, उसी तरह दुकान पर भी ख़ुद बनाकर देखिए। जब हमारे यहाँ 18 Pro का Demo उपलब्ध हो, तो हमें बताइए कि आप कितनी दूर से recording करते हैं। हम Phone उतनी ही दूर रखेंगे। अब हाथ में कोई चीज़ उठाकर दिखाइए। क्या पीछे की Screen में आपका चेहरा, हाथ और वो चीज़ तीनों दिख रहे हैं? अगर बार-बार पास आकर देखना पड़े, तो ये छोटी Screen आपके ज़्यादा काम नहीं आएगी।</p>
+<p><a href="/visit">Mobile World, जवाहर कॉलोनी, फ़रीदाबाद</a> में हमसे मिलने से पहले WhatsApp पर हमें अपना पसंदीदा model भेज दीजिए। हमारी team से पता चल जाएगा कि उस Phone का Demo अभी उपलब्ध है या नहीं।</p>
 
 <p class="mw-phone-sources"><strong>हमने जानकारी कहाँ से ली?</strong> · <a href="https://www.mi.com/in/event/xiaomi-18-pro/">Xiaomi India की launch date और Camera Demo</a> · <a href="https://www.mi.com/global/product/xiaomi-18-pro/specs/">Xiaomi 18 Pro की official photo और global specs</a> · <a href="https://www.mi.com/global/product/xiaomi-18-pro-max/specs/">18 Pro Max के global specs</a> · <a href="https://www.91mobiles.com/hub/xiaomi-18-launched-china-price-specifications/">चीन में Xiaomi 18 के launch पर 91mobiles की report</a> · <a href="https://www.mi.com/in/product/xiaomi-17t/specs/">Xiaomi 17T India</a> · <a href="https://www.mi.com/in/product/xiaomi-17/specs/">Xiaomi 17 India</a>। ये जानकारी 26 दिसंबर 2026 तक की घोषणाओं पर आधारित है। हमने अभी ख़ुद इस Phone का camera या battery test नहीं किया है।</p>
 `,

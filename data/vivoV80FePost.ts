@@ -44,7 +44,7 @@ export const vivoV80FePost: Post = {
 
 <h2 id="portraits">एक ही जगह से तीन Portrait कैसे लें?</h2>
 <p>ZEISS Portrait में <strong>23 mm</strong> से शुरू कीजिए ताकि सजावट भी दिखे। फिर <strong>35 mm</strong> पर दो लोगों की photo लीजिए। <strong>50 mm</strong> पर एक चेहरे का portrait देखिए। ये Portrait Mode के तीन अलग frame हैं। Phone में पीछे दो ही camera हैं।</p>
-<p>अगर आप अक्सर दूर से photo लेते हैं, जैसे स्कूल के कार्यक्रम में आख़िरी सीट से stage की, तो <a href="/phones/vivo-v80-5g">vivo V80 5G</a> भी देखिए। उसमें अलग telephoto camera है। V80 FE में अलग telephoto नहीं है। दोनों का Demo मिले तो एक ही जगह से दूर लगे board की photo लीजिए और दोनों में छोटे अक्षर पढ़कर देखिए।</p>
+<p>अगर आप अक्सर दूर से photo लेते हैं, जैसे स्कूल के कार्यक्रम में आख़िरी सीट से stage की, तो <a href="/phones/vivo-v80-5g">vivo V80 5G</a> भी देखिए। उसमें अलग telephoto camera है। V80 FE में अलग telephoto नहीं है। हमारे यहाँ दोनों Phone का Demo उपलब्ध हो तो मैं एक आसान comparison सुझाऊँगा। एक ही जगह खड़े होकर दोनों से दूर लगे board की photo लीजिए और ज़रा zoom करके देखिए कि छोटे अक्षर किसमें साफ़ दिखते हैं।</p>
 
 <p><a href="/compare?m1=vivo-v80-fe&amp;m2=vivo-vivo-v80-5g"><strong>vivo V80 FE और V80 की तुलना साथ-साथ देखिए →</strong></a></p>
 
@@ -58,7 +58,7 @@ export const vivoV80FePost: Post = {
 <h2 id="storage">Storage कितनी लें, 128 GB या 256 GB?</h2>
 <p>दोनों में 8 GB RAM है और memory card लगाने का विकल्प नहीं है। अपने मौजूदा Phone की Settings में Storage देखिए। अगर 128 GB में से 110 GB आप पहले ही इस्तेमाल कर रहे हैं, तो नए Phone में भी 128 GB जल्दी भर सकते हैं, ख़ासकर जब आप 4K video उसी पर रखते हैं।</p>
 <p>अगर आप अपनी photos का नियमित backup लेते हैं और Phone में काफ़ी जगह ख़ाली रहती है, तो 128 GB भी आपके काम आ सकता है। दोनों variants में Canyon Red, Mist Green और Space Black रंग हैं।</p>
-<p><a href="/phones/vivo-v80-fe"><strong>तीनों रंग और पूरी specifications देखिए।</strong></a> वहीं अपनी पसंद का रंग और storage चुनकर WhatsApp पर पूछ सकते हैं कि वो variant <a href="/visit">जवाहर कॉलोनी, फ़रीदाबाद की दुकान</a> पर है या नहीं।</p>
+<p><a href="/phones/vivo-v80-fe"><strong>तीनों रंग और पूरी specifications देखिए।</strong></a> वहीं से अपना पसंदीदा रंग और storage हमें WhatsApp कर दीजिए। हम बता देंगे कि <a href="/visit">जवाहर कॉलोनी, फ़रीदाबाद की हमारी दुकान</a> पर वो variant है या नहीं।</p>
 
 <p class="mw-phone-sources"><strong>जानकारी के स्रोत</strong> · <a href="https://www.vivo.com/in/products/param/v80-fe">vivo India की specifications</a> · <a href="https://www.vivo.com/in/products/v80-fe">Camera और battery की शर्तें</a> · <a href="https://vivonewsroom.in/press-release/vivo-launches-v80-fe-bringing-zeiss-cinematic-portraits2-wider-perspectives-and-powerful-performance-to-a-premium-compact-smartphone/">17 दिसंबर 2026 की launch announcement</a> · <a href="https://www.vivo.com/in/products/param/v80">V80 का camera setup</a>। ये guide vivo की दी हुई जानकारी पर आधारित है।</p>
 `,

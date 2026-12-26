@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!post) return {};
   return {
     title: post.title,
+    authors: [{ name: shop.authorName }],
     description: post.excerpt,
     alternates: { canonical: `/posts/${post.slug}` },
     twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [post.image] },
@@ -100,9 +101,7 @@ export default async function PostPage({ params }: Params) {
     datePublished: post.publishAt ?? post.dateISO,
     dateModified: post.updatedISO ?? post.publishAt ?? post.dateISO,
     image: `${shop.siteUrl}${post.image}`,
-    author: post.aiAssisted
-      ? { "@type": "Organization", name: shop.name, url: shop.siteUrl }
-      : { "@type": "Person", name: shop.authorName },
+    author: { "@type": "Person", name: shop.authorName },
     publisher: {
       "@type": "Organization", name: shop.name,
       logo: { "@type": "ImageObject", url: `${shop.siteUrl}/logo.png` },

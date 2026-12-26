@@ -134,7 +134,7 @@ test('Campaign notes reject public amounts but preserve real specifications', ()
   }
 });
 
-test('Editorial articles have working assets, a single store byline, contextual links and SEO metadata', async () => {
+test('Editorial articles have working assets, one author credit, contextual links and SEO metadata', async () => {
   campaigns = defaultCampaigns();
   const posts = load('data/editorial').publishedPosts();
   assert.equal(new Set(posts.map(p => p.slug)).size, posts.length);
@@ -155,8 +155,10 @@ test('Editorial articles have working assets, a single store byline, contextual 
     assert.ok(ids.length && ids.length === new Set(ids).size);
     assert.match(html,/AI की मदद से तैयार लेख/);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
-    assert.equal(schema.author['@type'], 'Organization');
-    assert.equal(schema.author.name, shop.name);
+    assert.deepEqual(schema.author, { '@type': 'Person', name: shop.authorName });
+    assert.deepEqual(metadata.authors, [{ name: shop.authorName }]);
+    assert.equal(schema.publisher['@type'], 'Organization');
+    assert.equal(schema.publisher.name, shop.name);
     assert.equal(schema.headline, post.title);
     assert.ok((html.match(/class="post"/g) || []).length <= 3);
   }
@@ -259,4 +261,30 @@ test('Store guides use conversational Hindi and English in visible copy, indepen
   for (const term of ['2× Crop', 'pixels', 'file', 'Camera App', 'Details', 'Demo', 'Card']) {
     assert.ok(crop.includes(term), term);
   }
+});
+
+test('Each guide credits its narrator only in the byline and metadata, with Mobile World as publisher', async t => {
+  campaigns = defaultCampaigns();
+  const now = Date.parse('2026-12-27T19:00:00+05:30');
+  t.mock.timers.enable({ apis: ['Date'], now });
+  const posts = load('data/editorial').publishedPosts(new Date(now));
+  for (const post of posts) {
+    const html = await render(post.slug);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+    assert.equal(schema.author.name, shop.authorName);
+    assert.equal(schema.author['@type'], 'Person');
+    assert.equal(schema.publisher.name, shop.name);
+    assert.equal(html.split('class="byl-n">' + shop.authorName + '</b>').length, 2);
+    assert.doesNotMatch([post.title, post.body, post.excerpt, post.alt].join(' '), /\bSachin\b|सचिन/iu, post.slug);
+    if (post.aiAssisted) assert.match(html, /AI की मदद से तैयार लेख/);
+  }
+  const body = slug => posts.find(p => p.slug === slug).body;
+  const aura = body('redmi-note-17-5g-aura-edition-india');
+  assert.match(aura, /Best Mobile Shop in Faridabad/);
+  assert.match(aura, /हमारी team/);
+  assert.match(aura, /Demo Phone हाथ में/);
+  assert.match(aura, /कोई नहीं है टक्कर में/);
+  assert.doesNotMatch(aura, /अनुमति ज़रूर लें|redmi-note-17-aura-stage-ois/);
+  assert.match(body('phone-exchange-guide'), /Best Mobile Shop in Jawahar Colony कैसे/);
+  assert.match(body('new-phones'), /Best Mobile Store in Jawahar Colony</);
 });

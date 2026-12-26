@@ -46,5 +46,5 @@ export const phoneBatteryGuide: Post = {
 <li>Box में charger भी है या सिर्फ़ cable?</li>
 <li>मेरे पास जो adapter और cable हैं, उनसे कितनी charging speed मिल सकती है?</li>
 </ul>
-<p><a href="/products/smartphones">Smartphones की list</a> में से दो model चुन लीजिए। ${shop.address.locality}, ${shop.address.city} में <a href="/visit">दुकान पर आने से पहले</a> दोनों के नाम और अपने adapter पर लिखी Output की साफ़ photo WhatsApp कर दीजिए। इससे आपके charger का मिलान करने में आसानी होगी।</p>`,
+<p><a href="/products/smartphones">Smartphones की list</a> में से दो model चुन लीजिए। ${shop.address.locality}, ${shop.address.city} में <a href="/visit">हमारी दुकान पर आने से पहले</a> दोनों के नाम और अपने adapter पर लिखी Output की साफ़ photo हमें WhatsApp कर दीजिए। इससे हमें समझने में मदद मिलेगी कि आपका charger किस Phone के साथ काम करेगा।</p>`,
 };

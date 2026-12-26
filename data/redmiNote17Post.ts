@@ -41,7 +41,7 @@ export const redmiNote17Post: Post = {
 <tr><th scope="row">Software</th><td>Xiaomi HyperOS 3, Android 16</td></tr>
 <tr><th scope="row">Weight</th><td>लगभग 229g</td></tr>
 </tbody></table>
-<p>Virtual RAM और physical RAM अलग हैं। ये colours और variants Xiaomi ने अपनी website पर बताए हैं। Mobile World आने से पहले पूछ लीजिए कि आपकी पसंद का variant है या नहीं।</p>
+<p>Virtual RAM और physical RAM अलग हैं। ये colours और variants Xiaomi ने अपनी website पर बताए हैं। Mobile World आने से पहले अपनी पसंद का colour और RAM हमें WhatsApp कर दीजिए। हम बता देंगे कि वो variant हमारे यहाँ है या नहीं।</p>
 
 <h2 id="durability">Protection और software support</h2>
 <p>Xiaomi के मुताबिक Phone को IP66, IP68, IP69 और IP69K ratings मिली हैं। इसमें Gorilla Glass Victus 2 है। कंपनी ने <strong>4 साल तक OS updates और 6 साल तक security updates</strong> की बात कही है। पानी से बचाव के लिए brand की test conditions और warranty की शर्तें पढ़िए। हर तरह के water damage से बचाव की guarantee नहीं है।</p>
@@ -50,6 +50,6 @@ export const redmiNote17Post: Post = {
 <p>बड़ी battery और बड़े AMOLED display को प्राथमिकता देते हैं, तो इसे अपनी shortlist में रख सकते हैं। Compact और हल्का phone चाहिए, तो दूसरे models भी हाथ में लेकर compare कीजिए। अपनी ज़रूरत बताइए, हम विकल्प समझने में मदद करेंगे।</p>
 <p><a href="/products?brand=xiaomi&amp;model=xiaomi-redmi-note-17-pro-max#smartphones">Model की जानकारी देखिए</a> या नीचे WhatsApp button से अपना पसंदीदा colour और variant पूछिए।</p>
 
-<div class="official-source"><strong>Official sources · 4 October 2026 को जाँचे गए</strong><p><a href="https://www.mi.com/in/product/redmi-note-17-pro-max-5g/" target="_blank" rel="noopener noreferrer">Xiaomi India product overview</a> · <a href="https://www.mi.com/in/product/redmi-note-17-pro-max-5g/specs/" target="_blank" rel="noopener noreferrer">India specifications</a></p><p>तस्वीरें Xiaomi India की हैं। ये guide कंपनी की specifications पर आधारित है। ये hands-on review नहीं है। Stock की पुष्टि दुकान से कर लें।</p></div>
+<div class="official-source"><strong>Official sources · 4 October 2026 को जाँचे गए</strong><p><a href="https://www.mi.com/in/product/redmi-note-17-pro-max-5g/" target="_blank" rel="noopener noreferrer">Xiaomi India product overview</a> · <a href="https://www.mi.com/in/product/redmi-note-17-pro-max-5g/specs/" target="_blank" rel="noopener noreferrer">India specifications</a></p><p>तस्वीरें Xiaomi India की हैं। ये guide कंपनी की specifications पर आधारित है। ये hands-on review नहीं है। आज का stock हमारी team से पूछिए।</p></div>
 `,
 };

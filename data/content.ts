@@ -690,7 +690,7 @@ export const posts: Post[] = [
 <b class="tier-s">8 GB <i>RAM</i> <s>+</s> 128 GB <i>Storage</i></b>
 </div>
 </div>
-<p>कौन सा variant आपके लिए सही रहेगा — 6 GB या 8 GB — यह दुकान पर बैठकर आराम से तय कर लीजिए।</p>
+<p>आप रोज़ कौन-कौन से apps साथ चलाते हैं? हमें बताइए, फिर साथ बैठकर तय करेंगे कि आपके लिए 6 GB RAM ठीक रहेगी या 8 GB।</p>
 
 <h2 id="pre-booking"><span class="hn">07</span>पुरानी pre-booking और आज की उपलब्धता</h2>
 <p>September 2026 की pre-booking का ज़िक्र उस समय के launch से जुड़ा था। अपने पसंदीदा colour और RAM की आज की उपलब्धता और दाम के लिए नीचे WhatsApp पर पूछिए।</p>
@@ -702,7 +702,7 @@ export const posts: Post[] = [
 </ul>
 
 <h2 id="dukaan-se"><span class="hn">08</span>दुकान पर Phone लेते समय क्या देखें?</h2>
-<p>अगर demo उपलब्ध है, तो phone का size, वज़न और रंग देखकर चुनिए। नए phone का GST bill सँभालकर रखिए। Data transfer के लिए पहले backup ले लें। कौन-सी files और apps transfer होंगी, यह दोनों phones पर निर्भर करता है।</p>
+<p>हमारे यहाँ Demo उपलब्ध हो तो Phone अपने हाथ में लीजिए और देखिए कि उसका size, वज़न और रंग आपको कैसे लगते हैं। नए phone का GST bill सँभालकर रखिए। Data transfer के लिए पहले backup ले लें। कौन-सी files और apps transfer होंगी, यह दोनों phones पर निर्भर करता है।</p>
 <p>बाद में कुछ समझना हो या कोई दिक़्क़त आए, तो आमने-सामने कभी भी मिल सकते हैं, या call और message पर बात कर सकते हैं — ज़्यादा जानकारी के लिए <a href="/after-sales-support">After Sales Support</a> या <a href="/after-sales-support#warranty">warranty</a> वाला हिस्सा भी पढ़ सकते हैं।</p>
 <p>हमारे परिवार का कारोबार 1973 में शुरू हुआ। 2016 में हमने Mobile World की शुरुआत की।</p>
 <p><a href="/phones/redmi-17-5g">Redmi 17 5G की पूरी specifications देखिए</a> या <a href="/visit">दुकान का रास्ता और समय जानिए</a>।</p>`,
@@ -740,17 +740,19 @@ export const posts: Post[] = [
 <li>अगर phone पर finance lock है तो उसे हटाने की प्रक्रिया lender से समझिए। उसकी अनुमति और दुकान से exchange की पुष्टि मिलने तक phone अपने पास रखिए।</li>
 <li>पुराने loan की बकाया रकम, exchange value और नए phone की कीमत अलग-अलग समझिए। पुराने loan के बंद होने की पुष्टि मिलने तक देय किस्तें समय पर भरते रहिए।</li>
 </ol>
-<p>दुकान से शुरुआती जानकारी लेने के लिए model और हालत बताना काफ़ी है। WhatsApp पर Aadhaar, loan statement, OTP या PIN न भेजें। नए phone के लिए <a href="/finance">EMI की जानकारी यहाँ देखें</a>।</p>
+<p>शुरुआत में हमें अपने Phone का model और उसकी हालत बता दीजिए। WhatsApp पर Aadhaar, loan statement, OTP या PIN न भेजें। नए phone के लिए <a href="/finance">EMI की जानकारी यहाँ देखें</a>।</p>
 <h2 id="data">पहले data, फिर format</h2>
-<p>दुकान पर data transfer और settings समझने में मदद मिलती है। कौन-सा data transfer हो सकेगा, यह दोनों phones, apps और backup की स्थिति पर निर्भर है। हर app या file के अपने आप transfer होने का वादा नहीं है।</p>
+<p>हमारी team आपको data transfer और settings समझने में मदद करती है। कौन-सा data transfer हो सकेगा, यह दोनों phones, apps और backup की स्थिति पर निर्भर है। हर app या file के अपने आप transfer होने का वादा नहीं है।</p>
 <ol><li>आने से पहले photos, contacts और ज़रूरी files का backup रखिए। WhatsApp और authenticator apps की transfer/backup settings भी जाँचिए।</li><li>नए phone में ज़रूरी data खुल रहा है, यह अपने सामने देखिए। Password और OTP ख़ुद डालिए। इन्हें message में मत भेजिए।</li><li>Account sign-out, device lock और reset की प्रक्रिया अपने सामने पूरी कराइए। Data की पुष्टि किए बिना पुराना phone reset मत कीजिए।</li><li>SIM और memory card निकालना न भूलिए। eSIM हो तो transfer की व्यवस्था पहले समझिए।</li></ol>
 <h2 id="kaise-hoga">दुकान पर exchange के चार कदम</h2>
 <ol><li>पुराना phone, bill या original box और पहचान पत्र साथ लाइए।</li><li>Phone की हालत की जाँच और बताई गई value समझिए।</li><li>नए model का आज का price, उपलब्धता और बाकी भुगतान स्पष्ट कर लीजिए।</li><li>Data और account की तैयारी पूरी करने के बाद ही पुराना phone दीजिए।</li></ol>
 <h2 id="sawal">Exchange के आम सवाल</h2>
+<h3>Exchange के लिए Best Mobile Shop in Jawahar Colony कैसे चुनूँ?</h3>
+<p>मैं आपको एक आसान तरीका बताता हूँ। हमसे पहले बिना Exchange के नए Phone का हिसाब समझिए। फिर पुराना Phone देने पर कितना कम देना होगा, वो अलग से देखिए। दोनों में फ़र्क़ कितना है और क्यों है, ये हम आपके सामने समझा देंगे।</p>
 <h3>मेरे phone की कितनी value मिलेगी?</h3><p>सिर्फ़ model के नाम से पक्का दाम नहीं बताया जा सकता। Screen, battery और काम करने की हालत देखकर value तय होती है।</p>
-<h3>टूटी screen या खराब phone लिया जाएगा?</h3><p>ऐसे phone की eligibility पहले दुकान से पूछिए। सभी हालत और सभी models के लिए exchange का वादा नहीं है।</p>
+<h3>टूटी screen या खराब phone लिया जाएगा?</h3><p>हमें पहले अपना model और दिक्कत बताइए। Phone की हालत देखकर ही हम बता पाएँगे कि उसका exchange हो सकता है या नहीं।</p>
 <h3>Bill और box दोनों नहीं हैं तो?</h3><p>दुकान के नियम के अनुसार bill या original box में से एक ज़रूरी है। दोनों में से कुछ भी न हो तो phone नहीं लिया जा सकेगा।</p>
-<h3>Mobile World कहाँ है और कब आ सकते हैं?</h3><p>Mobile World, Gurudwara Road, Jawahar Colony, NIT Faridabad में है। समय सुबह 10 बजे से रात 10 बजे तक है। हर महीने की आख़िरी तारीख़ को छुट्टी रहती है। <a href="/visit">पूरा पता और रास्ता देखिए</a>।</p>
+<h3>Mobile World कहाँ है और कब आ सकते हैं?</h3><p>हमारी दुकान Mobile World, Gurudwara Road, Jawahar Colony, NIT Faridabad में है। आप सुबह 10 बजे से रात 10 बजे तक हमसे मिल सकते हैं। हर महीने की आख़िरी तारीख़ को छुट्टी रहती है। <a href="/visit">पूरा पता और रास्ता देखिए</a>।</p>
 <h2 id="niyam">Exchange की पूरी शर्तें कहाँ पढ़ें?</h2>
 <p>Exchange, return और refund की पूरी शर्तें <a href="/returns">Return और Exchange</a> वाले page पर एक जगह लिखी हैं।</p>
 <p>अपना पुराना phone लेकर आ जाइए। हालत देखकर उसी वक़्त बता देंगे कि कितनी value बनती है।</p>`,
@@ -906,9 +908,10 @@ export const posts: Post[] = [
 <h2 id="gaming">Gaming के लिए</h2>
 <p>Gaming के लिए सिर्फ़ RAM मत देखिए। Processor और cooling भी उतने ही ज़रूरी हैं।</p>
 <h2 id="haath-mein">Phone हाथ में लेकर देखिए</h2>
-<p>वज़न, पकड़ और screen की brightness — ये तीनों photo में कभी पूरी तरह समझ नहीं आते। दुकान पर आकर phone हाथ में लीजिए, camera चलाकर देखिए, फिर तय कीजिए।</p>
+<p>मैं आपको एक आसान तरीक़ा बताता हूँ। हमारी दुकान पर जो Demo Phone उपलब्ध हैं, उनमें अपनी पसंद के दो Phone बारी-बारी से हाथ में लीजिए। देखिए कि किसकी पकड़ आरामदायक है, फिर दोनों की screen की brightness मिलाकर देखिए और ख़ुद Camera चलाकर एक photo लीजिए।</p>
 <p>अगर आप ज़्यादातर परिवार की photos लेते हैं, तो <a href="/posts/vivo-v80-fe-camera-guide">vivo V80 FE के उदाहरण से तीनों camera का फ़र्क़ देखिए</a>।</p>
 <h2 id="lene-ke-baad">नया Phone लेने पर क्या मदद मिलेगी?</h2>
+<p>आपके लिए <strong>Best Mobile Store in Jawahar Colony</strong> बनने की हमारी कोशिश bill बनाने के बाद भी जारी रहती है। घर पहुँचकर लगे कि पुराने Phone की कुछ photos नहीं दिख रहीं, तो पुराने Phone का data मत मिटाइए। दोनों Phone हमारे पास ले आइए, हम साथ में Gallery और backup देख लेंगे।</p>
 <p>नया Phone seal-pack, पक्के GST bill और लागू brand warranty के साथ मिलता है। हम पुराने Phone से contacts, photos और WhatsApp chats transfer करने में मदद करते हैं। कौन सा data आ पाएगा, ये दोनों Phone और आपके backup पर निर्भर है।</p>
 <p>Exchange में पुराना phone देना हो तो <a href="/posts/phone-exchange-guide">यह guide</a> पढ़ लीजिए, और किश्तों की शर्तें <a href="/finance">Finance और EMI</a> पर लिखी हैं।</p>
 <p>Model का नाम WhatsApp कर दीजिए। चलने से पहले हम बता देंगे कि वो आज shelf पर है या नहीं।</p>`,
