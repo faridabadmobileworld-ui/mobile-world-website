@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${shop.siteUrl}/after-sales-support`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${shop.siteUrl}/finance`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/team`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${shop.siteUrl}/posts`, changeFrequency: "weekly", priority: 0.6 },
+    { url: `${shop.siteUrl}/posts`, changeFrequency: "daily", priority: 0.6 },
     { url: `${shop.siteUrl}/privacy`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${shop.siteUrl}/terms`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${shop.siteUrl}/returns`, changeFrequency: "yearly", priority: 0.3 },
@@ -36,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ऐसा पता माँगने आता जो अभी बना ही नहीं है।
   const articles: MetadataRoute.Sitemap = livePosts().map((p) => ({
     url: `${shop.siteUrl}/posts/${p.slug}`,
+    ...(p.image?.startsWith("/images/") && { images: [shop.siteUrl + p.image] }),
     lastModified: new Date(p.updatedISO ?? p.dateISO),
     changeFrequency: "yearly",
     priority: 0.5,

@@ -6,7 +6,8 @@ import { IconCal, IconClock, IconArrow } from "./Icons";
 export function PageFoot() { return null; }
 
 /** Author attribution belongs to dated articles; store pages use a discreet footer credit. */
-export function Byline({date,dateISO,time}: {date?:string;dateISO?:string;time?:string}) {
+export function Byline({date,dateISO,time,aiAssisted}: {date?:string;dateISO?:string;time?:string;aiAssisted?:boolean}) {
   if (!date) return null;
-  return <aside className="byl byline-end"><span className="byl-av" aria-hidden="true">{shop.authorName.charAt(0)}</span><div className="byl-b"><span className="byl-k">यह Guide लिखी है</span><b className="byl-n">{shop.authorName}</b><div className="byl-m"><span className="byl-p"><IconCal />{dateISO ? <time dateTime={dateISO}>{date}</time> : date}</span>{time && <span className="byl-p"><IconClock />{time}</span>}</div></div><Link className="byl-cta" href="/posts">और Guides <IconArrow /></Link></aside>;
+  const author = aiAssisted ? shop.name : shop.authorName;
+  return <aside className="byl byline-end"><span className="byl-av" aria-hidden="true">{author.charAt(0)}</span><div className="byl-b"><span className="byl-k">{aiAssisted ? "AI की मदद से तैयार लेख" : "यह Guide लिखी है"}</span><b className="byl-n">{author}</b><div className="byl-m"><span className="byl-p"><IconCal />{dateISO ? <time dateTime={dateISO}>{date}</time> : date}</span>{time && <span className="byl-p"><IconClock />{time}</span>}</div></div><Link className="byl-cta" href="/posts">और Guides <IconArrow /></Link></aside>;
 }

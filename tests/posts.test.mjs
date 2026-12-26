@@ -132,3 +132,32 @@ test('Campaign notes reject public amounts but preserve real specifications', ()
     assert.throws(() => validateCampaigns(items),/Public note/);
   }
 });
+
+test('Editorial articles have working assets, a single store byline, contextual links and SEO metadata', async () => {
+  campaigns = defaultCampaigns();
+  const posts = livePosts();
+  assert.equal(new Set(posts.map(p => p.slug)).size, posts.length);
+  const index = renderToStaticMarkup(load('app/posts/page').default());
+  const battery = 'phone-battery-mah-vs-fast-charging';
+  assert.ok(posts.some(p => p.slug === battery && p.aiAssisted));
+  assert.ok(posts.find(p => p.slug === 'new-phones').body.includes('/posts/' + battery));
+  for (const post of posts.filter(p => p.aiAssisted)) {
+    const html = await render(post.slug);
+    const metadata = await article.generateMetadata(params(post.slug));
+    assert.equal(metadata.alternates.canonical, '/posts/' + post.slug);
+    assert.ok(index.includes(post.title));
+    assert.ok(fs.existsSync(path.join(root, 'public', post.image)));
+    assert.ok(post.alt.trim() && post.imageW > 0 && post.imageH > 0);
+    assert.equal(metadata.openGraph.images[0].alt, post.alt);
+    assert.doesNotMatch(post.title + post.excerpt + post.alt + post.body, /₹|<script|<h1|javascript:|\son\w+\s*=/i);
+    const ids = [...post.body.matchAll(/<h2 id="([^"]+)">/g)].map(m => m[1]);
+    assert.ok(ids.length && ids.length === new Set(ids).size);
+    assert.match(html,/AI की मदद से तैयार लेख/);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+    assert.equal(schema.author['@type'], 'Organization');
+    assert.equal(schema.author.name, shop.name);
+    assert.equal(schema.headline, post.title);
+    assert.ok((html.match(/class="post"/g) || []).length <= 3);
+  }
+  assert.match(await render('new-phones'), /यह Guide लिखी है/);
+});

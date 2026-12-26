@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url: `/posts/${post.slug}`,
       publishedTime: post.dateISO,
       modifiedTime: post.updatedISO ?? post.dateISO,
-      images: [{ url: post.image }],
+      images: [{ url: post.image, width: post.imageW, height: post.imageH, alt: post.alt }],
     },
   };
 }
@@ -61,7 +61,10 @@ export default async function PostPage({ params }: Params) {
   const enquiry = archive
     ? modelEnquiry(archive.model)
     : `${shop.phone.whatsapp}?text=${encodeURIComponent(`नमस्ते Mobile World! मुझे "${post.title}" के बारे में पूछना है।`)}`;
-  const others = all.filter((p) => p.slug !== post.slug);
+  // Keep related reading bounded as the archive grows. Prefer contextual links.
+  const related = all.filter((p) => p.slug !== post.slug && !p.launchArchive);
+  const score = (p: typeof post) => post.body.includes('href="/posts/' + p.slug + '"') ? 2 : p.kicker === post.kicker ? 1 : 0;
+  const others = related.sort((a, b) => score(b) - score(a)).slice(0, 3);
 
   // Post ठीक किस वक़्त डाली गई — जहाँ `publishAt` लिखा है वहाँ से।
   const time = publishTimeLabel(post.publishAt);
@@ -94,7 +97,9 @@ export default async function PostPage({ params }: Params) {
     datePublished: post.dateISO,
     dateModified: post.updatedISO ?? post.dateISO,
     image: `${shop.siteUrl}${post.image}`,
-    author: { "@type": "Person", name: shop.authorName },
+    author: post.aiAssisted
+      ? { "@type": "Organization", name: shop.name, url: shop.siteUrl }
+      : { "@type": "Person", name: shop.authorName },
     publisher: {
       "@type": "Organization", name: shop.name,
       logo: { "@type": "ImageObject", url: `${shop.siteUrl}/logo.png` },
@@ -178,7 +183,7 @@ export default async function PostPage({ params }: Params) {
                 सुझाव। यानी पढ़ने वाला जहाँ रुकता है, वहीं दुकान तक पहुँचने का
                 रास्ता मिल जाता है — नीचे तक scroll नहीं करना पड़ता। */}
             <PageFoot />
-            <Byline date={post.date} dateISO={post.dateISO} time={time} />
+            <Byline aiAssisted={post.aiAssisted} date={post.date} dateISO={post.dateISO} time={time} />
 
             <div className="shead" style={{ marginTop: 26 }}><MotionHeading as="h2">और भी पढ़िए</MotionHeading></div>
             <div className="posts">

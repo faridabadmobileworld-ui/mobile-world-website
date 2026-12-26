@@ -9,6 +9,7 @@
  */
 
 import { shop, categories } from "@/data/shop";
+import { phoneBatteryGuide } from "./phoneBatteryGuide";
 import { redmiNote17Post } from "./redmiNote17Post";
 import { redmi17CPost, vivoV80Post, oppoF35ProPost } from "./phoneLaunchPosts";
 
@@ -431,6 +432,8 @@ export const instaTiles = [
 
 /** Blog posts. `body` सीधे HTML है — यही owner बाद में edit करेगा। */
 export type Post = {
+  /** Store editorial post. Use an organization byline and disclose AI assistance. */
+  aiAssisted?: boolean;
   slug: string;
   kicker: string;
   date: string;
@@ -560,6 +563,7 @@ export function livePosts(now: Date = new Date()): Post[] {
 }
 
 export const posts: Post[] = [
+  phoneBatteryGuide,
   {
     slug: "mobile-world-faridabad-official-rap-song",
     kicker: "Store Update",
@@ -898,6 +902,7 @@ export const posts: Post[] = [
 <p>Stock हर हफ़्ते बदलता है। इसलिए ऐसे model के नाम गिनाने का कोई फ़ायदा नहीं जो अगले हफ़्ते बदल जाएँ। इसकी जगह यह समझ लीजिए कि लोग असल में किन तीन तरह के phones में से चुनते हैं।</p>
 <h2 id="pehla-phone">पहला phone या पढ़ाई के लिए</h2>
 <p>पहला phone हो, या बच्चे की पढ़ाई के लिए हो — तो battery और screen डिब्बे पर छपे camera के megapixel से कहीं ज़्यादा मायने रखते हैं। जो phone पूरा दिन चल जाए और धूप में भी साफ़ दिखे, वो रोज़ ज़्यादा अच्छा लगेगा, चाहे उसका camera कितने भी megapixel का हो।</p>
+<p>अगर बैटरी को लेकर फ़ैसला मुश्किल है, तो <a href="/posts/phone-battery-mah-vs-fast-charging">बड़ी बैटरी और Fast Charging की तुलना</a> दो उदाहरणों से समझिए।</p>
 <h2 id="teen-chaar-saal">तीन-चार साल चलाना है तो</h2>
 <p>अगर phone तीन-चार साल चलाने का इरादा है तो processor देखिए, और यह भी कि company कितने साल software update देने का वादा कर रही है। साल तीन में phone अच्छा लगेगा या नहीं — फ़र्क़ बस यही एक बात डालती है।</p>
 <h2 id="gaming">Gaming के लिए</h2>
