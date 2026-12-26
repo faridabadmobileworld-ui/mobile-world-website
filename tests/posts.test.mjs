@@ -315,6 +315,9 @@ test('Store gift has one IST deadline, goes live once, and keeps a dated archive
     assert.match(html, /रात 10 बजे/);
     assert.match(html, /₹7,449/);
     assert.doesNotMatch(html.replaceAll('₹7,449',''), /₹/);
+    assert.match(html, /<details class="mw-gift-ai">/);
+    assert.match(html, /<video[^>]*preload="none"[^>]*loop/i);
+    assert.doesNotMatch(html, /<video[^>]*\ssrc=|AI से बनी सांकेतिक तस्वीर/);
   }
   assert.ok(gift('home').includes('href="/offers"'));
   assert.ok(gift('offers').includes('href="/posts/' + iphoneOffer.slug + '"'));
@@ -327,6 +330,7 @@ test('Store gift has one IST deadline, goes live once, and keeps a dated archive
   for (const html of [gift('offers'), await render(iphoneOffer.slug)]) {
     assert.match(html, /Offer समाप्त/);
     assert.doesNotMatch(html, /role="timer"|₹7,449|बिल्कुल FREE/);
+    assert.doesNotMatch(html, /mw-motion-toggle/);
   }
   assert.equal(matches().length, 1);
   assert.equal(matches()[0].updatedISO, iphoneOffer.closesAt);

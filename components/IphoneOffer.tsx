@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { iphoneOffer as offer, offerPhase } from '@/data/iphoneOffer';
 import { shop } from '@/data/shop';
+import { GiftMotion } from './GiftMotion';
 import { OfferClock } from './OfferClock';
 import { IconArrow, IconWhatsApp } from './Icons';
 
@@ -26,9 +27,7 @@ export function IphoneOffer({ placement }: { placement: 'home' | 'offers' | 'art
 
   return <OfferClock placement={placement} expired={expired}
     art={!article && <div className="mw-gift-art">
-      <Image src={offer.image} alt="iPhone 17 और सुनहरे ribbon में सजे Air Fryer का सांकेतिक चित्र।"
-        width={1600} height={900} sizes="(max-width: 799px) 100vw, (max-width: 1280px) 56vw, 720px" preload />
-      <span>AI से बनी सांकेतिक तस्वीर</span>
+      <GiftMotion alt="iPhone 17 के साथ Air Fryer का Gift दिखाता सांकेतिक चित्र।" />
     </div>}
     intro={article
       ? <strong className="mw-gift-brief">{offer.giftValue} का Hotline Air Fryer <em>FREE</em></strong>

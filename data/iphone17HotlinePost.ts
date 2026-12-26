@@ -24,7 +24,7 @@ export const iphone17HotlinePost: Post = {
   imageW: 1600,
   imageH: 900,
   imageFit: "cover",
-  alt: "हल्के नीले Phone के साथ Air Fryer का gift दिखाता Mobile World का AI से बना New Year creative।",
+  alt: "iPhone 17 के साथ Air Fryer का Gift दिखाता Mobile World का New Year चित्र।",
   body: `
 <p>अपने नए iPhone 17 से पहली video किसकी बनाएँगे? मैं तो कहूँगा, <strong>दूसरे डिब्बे की unboxing की!</strong> 🎁</p>
 <p>जी हाँ, इस बार आपके लिए नए साल का ऐसा gift लेकर आया हूँ जिसका मज़ा पूरा घर ले सकता है। जवाहर कॉलोनी में अपने Mobile World से आप <strong>iPhone 17 Finance पर लेंगे तो साथ में एक Hotline Air Fryer बिल्कुल FREE मिलेगा।</strong> इस offer की आख़िरी तारीख़ <strong>${iphoneOffer.lastDay}</strong> है।</p>
@@ -32,7 +32,7 @@ export const iphone17HotlinePost: Post = {
 
 <h2 id="free-gift">Gift FREE है, तो EMI में क्या जुड़ेगा?</h2>
 <p>इस offer में Air Fryer के लिए आपको अलग से कुछ नहीं देना है। <strong>Gift की कीमत</strong> को iPhone की किस्तों से घटाकर अपना budget मत बनाइए। Phone के Finance पर कितना interest या processing fee लगेगी और approval मिलेगा या नहीं, ये आपका bank या finance company तय करती है।</p>
-<p>ऊपर की image आपको gift का idea देने के लिए AI से बनाई गई है। Air Fryer का असली model और basket का size हमारी team से पूछ लीजिए।</p>
+<p>आपके घर में एक बार में कितनी fries बनेंगी? आने से पहले हमारी team से Air Fryer का model और basket का size पूछ लीजिए।</p>
 
 ${comparePlans}
 
@@ -54,5 +54,5 @@ export const archivedHotlinePost: Post = {
     <p>Gift की कीमत को किस्तों से घटाकर budget मत बनाइए। Finance की शर्तें अपने bank या finance company से समझिए।</p>
     ${comparePlans}
     <h2 id="visit">आज दुकान आने से पहले</h2>
-    <p>अपने model के लिए आज के plans और <a href="/finance#documents">ज़रूरी documents</a> हमारी team से पूछिए। <a href="/visit">हमारी दुकान का रास्ता देखिए</a>। ऊपर की image पुराने Gift का AI से बना उदाहरण है।</p>`,
+    <p>अपने model के लिए आज के plans और <a href="/finance#documents">ज़रूरी documents</a> हमारी team से पूछिए। <a href="/visit">हमारी दुकान का रास्ता देखिए</a>।</p>`,
 };

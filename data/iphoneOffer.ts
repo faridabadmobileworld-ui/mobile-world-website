@@ -2,7 +2,7 @@
 // Cut off at the end of the last in-store trading day in Faridabad (India time).
 export const iphoneOffer = {
   slug: 'iphone-17-finance-hotline-air-fryer-faridabad',
-  image: '/images/iphone-17-finance-hotline-air-fryer-faridabad.webp',
+  image: '/images/iphone-17-hotline-gift-motion.webp',
   giftValue: '₹7,449',
   startsAt: '2026-12-26T22:03:00+05:30',
   closesAt: '2027-01-10T22:00:00+05:30',

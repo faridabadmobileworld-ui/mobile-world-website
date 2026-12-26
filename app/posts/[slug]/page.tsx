@@ -15,7 +15,8 @@ import { modelEnquiry } from "@/data/phoneLaunchPosts";
 import { jsonLdScript } from "@/data/schema";
 import { IconWhatsApp, IconPhone, IconCal, IconClock, IconList } from "@/components/Icons";
 import { IphoneOffer } from "@/components/IphoneOffer";
-import { iphoneOffer } from "@/data/iphoneOffer";
+import { iphoneOffer, offerPhase } from "@/data/iphoneOffer";
+import { GiftMotion } from "@/components/GiftMotion";
 import { ShareRow } from "@/components/ShareRow";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -149,7 +150,9 @@ export default async function PostPage({ params }: Params) {
             </div>
 
             <div className="rmedia">
-              {post.gallery ? <div className="official-phone-gallery">{post.gallery.map((photo) => <Image key={photo.src} src={photo.src} alt={photo.alt} width={277} height={760} sizes="(max-width:767px) 27vw, 200px" preload />)}</div> : post.heroVideo ? (
+              {slug === iphoneOffer.slug ? (
+                <GiftMotion alt={post.alt} active={offerPhase(new Date().getTime()) === "active"} />
+              ) : post.gallery ? <div className="official-phone-gallery">{post.gallery.map((photo) => <Image key={photo.src} src={photo.src} alt={photo.alt} width={277} height={760} sizes="(max-width:767px) 27vw, 200px" preload />)}</div> : post.heroVideo ? (
                 /* ⚠️ यह जान-बूझकर एक client component है। सीधा
                    `<video autoPlay>` लिखने पर browser `preload="none"` को
                    अनदेखा करके page खुलते ही पूरी file उतार लेता था (यहाँ
