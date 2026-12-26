@@ -41,7 +41,7 @@ export default function Posts() {
             चलेगा, पुराने phone की value कैसे बनती है — उन्हीं के जवाब यहाँ लिखे हैं।
           </p>
           <p>
-            पुरानी posts में उस वक़्त के offers हैं। आज आपके model पर कौन सा offer लागू है, यह ख़रीदने से पहले दुकान से पूछ लीजिए।
+            पुरानी posts में उस वक़्त के offers हैं। नया Offer देखने के लिए <Link href="/offers" style={{ textDecoration: "underline" }}>हमारी दुकान के Offers</Link> पर जाइए।
           </p>
         </div>
         <TableOfContents items={toc} heading="इस page पर ये हिस्से हैं" />

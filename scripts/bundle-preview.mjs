@@ -40,6 +40,7 @@ function postPages() {
 const PAGES = [
   ["/", "index.html"],
   ["/products", "products/index.html"],
+  ["/offers", "offers/index.html"],
   ["/about", "about/index.html"],
   ["/contact", "contact/index.html"],
   ["/visit", "visit/index.html"],

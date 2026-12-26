@@ -12,6 +12,7 @@ import { ShoppingCategories } from "@/components/ShoppingCategories";
 import { HomeBody } from "@/components/HomeBody";
 import { LatestPost } from "@/components/LatestPost";
 import { DiwaliWinners, FestivalHighlights } from "@/components/CampaignHighlights";
+import { IphoneOffer } from "@/components/IphoneOffer";
 import { CurrentOffers } from "./CurrentOffers";
 
 /* Home page ka saara content ab `components/HomeBody.tsx` mein hai, taaki
@@ -37,11 +38,12 @@ export default async function Home() {
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(localBusinessSchema()) }} />
 
+      <IphoneOffer placement="home" />
       {festive && <NewYear />}
       <CurrentOffers settings={campaigns} belowGreeting={festive} />
       <ShoppingHero hiddenCampaigns={[...(!live("vivo-v80-fe") ? ["vivo-v80-fe"] : []), ...(!live("gifts") ? ["gifts"] : []), ...(festive ? ["wedding"] : [])]} />
       <div className="wrap shopping-home">
-        {/* Only the confirmed announcement survives a settings outage. No offers are enabled. */}
+        {/* Only the confirmed announcement survives an owner settings outage here. */}
         {(live("diwali") || "settingsUnavailable" in campaigns) && <DiwaliWinners note={campaigns.items.diwali.note} />}
         <ShoppingCategories />
         <HomeBody current="/" section="discovery" />

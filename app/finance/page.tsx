@@ -1,11 +1,12 @@
 import { MotionHeading } from "@/components/MotionHeading";
 import { withSocialMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { shop } from "@/data/shop";
 import { ask } from "@/data/content";
 import { FinanceStrip } from "@/components/FinanceStrip";
 import { MoreLinks } from "@/components/MoreLinks";
-import { IconWhatsApp } from "@/components/Icons";
+import { IconArrow, IconWhatsApp } from "@/components/Icons";
 
 export const metadata: Metadata = withSocialMetadata({title:"Finance और EMI — options और शर्तें समझिए",description:"Mobile World पर Card EMI, paper finance और ज़रूरी documents की जानकारी। Approval और final terms bank या finance company तय करती है।",alternates:{canonical:"/finance"}});
 const answers = [
@@ -16,7 +17,10 @@ const answers = [
 ];
 export default function Finance() {
   return <div className="wrap mw-finance"><header className="mw-page-heading"><p className="shopping-overline">FINANCE · पहले जानकारी लीजिए</p><MotionHeading as="h1">EMI के options.<br /><span>पूरी जानकारी, पहले।</span></MotionHeading><p>Card EMI, paper finance और ज़रूरी documents की जानकारी लीजिए। आपके लिए उपलब्ध scheme और charges हमारी team counter पर समझाएगी।</p></header>
-    <a className="btn btn-w" href={ask("EMI scheme, interest और charges")} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> EMI के बारे में पूछिए</a>
+    <div className="btns">
+      <a className="btn btn-w" href={ask("EMI scheme, interest और charges")} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> EMI के बारे में पूछिए</a>
+      <Link className="btn btn-o" href="/offers">दुकान के Offers देखिए <IconArrow /></Link>
+    </div>
     <section className="mw-section" id="partners"><div className="shopping-section-heading"><div><p className="shopping-overline">दुकान पर उपलब्ध · FINANCE सुविधा</p><MotionHeading as="h2">Paper finance के options</MotionHeading></div></div><FinanceStrip /><p className="mw-small">कौन सा plan आपके लिए उपलब्ध है, उसकी पुष्टि counter पर होती है।</p></section>
     <section className="mw-finance-faq"><MotionHeading as="h2">पहले इन बातों को समझ लीजिए।</MotionHeading>{answers.map((a) => <details key={a.id} id={a.id}><summary>{a.q}<span aria-hidden="true">+</span></summary><p>{a.a}</p></details>)}<p className="mw-small">दिखाए गए brand names और logos उनकी अपनी कंपनियों की संपत्ति हैं। ये दुकान पर financing सुविधा बताने के लिए हैं; {shop.name} की किसी विशेष endorsement का दावा नहीं है।</p></section><MoreLinks current="/finance" /></div>;
 }

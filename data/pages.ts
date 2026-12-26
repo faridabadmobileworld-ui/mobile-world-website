@@ -44,6 +44,10 @@ export const sitePages: SitePage[] = [
     blurb: "Mobile, Laptop, TV, AC, Fridge, Washing Machine और घर का बाक़ी सामान।",
   },
   {
+    href: "/offers", label: "दुकान के Offers", short: "Offers", emoji: "🎁", tone: "#A11433",
+    blurb: "किस खरीदारी पर क्या Gift मिलेगा और Offer कब तक है, यहाँ देखिए।",
+  },
+  {
     href: "/repairing", label: "Repairing Services", short: "Repairing", emoji: "🔧", tone: "#E8542F",
     blurb: "Screen, battery, charging port, software — दुकान पर repairing की पूरी list।",
   },

@@ -5,6 +5,7 @@ import path from 'node:path';
 import Module, { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { createElement } from "react";
 import { renderToStaticMarkup } from 'react-dom/server';
 
 // Exercise the actual post pages and share links without reading the owner's store.
@@ -287,4 +288,48 @@ test('Each guide credits its narrator only in the byline and metadata, with Mobi
   assert.doesNotMatch(aura, /अनुमति ज़रूर लें|redmi-note-17-aura-stage-ois/);
   assert.match(body('phone-exchange-guide'), /Best Mobile Shop in Jawahar Colony कैसे/);
   assert.match(body('new-phones'), /Best Mobile Store in Jawahar Colony</);
+});
+
+test('Store gift has one IST deadline, goes live once, and keeps a dated archive after closing', async t => {
+  const { iphoneOffer, offerSeconds, offerDigits, offerPhase } = load('data/iphoneOffer');
+  const { publishedPosts } = load('data/editorial');
+  const { IphoneOffer } = load('components/IphoneOffer');
+  const open = Date.parse(iphoneOffer.startsAt);
+  const closing = Date.parse('2027-01-10T16:30:00Z');
+  const gift = (placement) => renderToStaticMarkup(createElement(IphoneOffer, {placement}));
+  const matches = () => publishedPosts().filter(p => p.slug === iphoneOffer.slug);
+  t.mock.timers.enable({ apis: ['Date'], now: open - 1 });
+  assert.equal(offerPhase(Date.now()), 'pending');
+  assert.equal(matches().length, 0);
+  assert.equal(gift('home'), '');
+  t.mock.timers.setTime(open);
+  assert.equal(matches().length, 1);
+  assert.equal(matches()[0].publishAt, iphoneOffer.startsAt);
+  assert.equal(offerSeconds(closing-1), 1);
+  assert.deepEqual(offerDigits(offerSeconds(closing - 90061000)), ['01','01','01','01']);
+  t.mock.timers.setTime(closing-1);
+  assert.equal(offerPhase(Date.now()), 'active');
+  for (const html of [gift('home'), gift('offers'), await render(iphoneOffer.slug)]) {
+    assert.match(html, /role="timer"/);
+    assert.match(html, /10 जनवरी 2027/);
+    assert.match(html, /रात 10 बजे/);
+    assert.match(html, /₹7,449/);
+    assert.doesNotMatch(html.replaceAll('₹7,449',''), /₹/);
+  }
+  assert.ok(gift('home').includes('href="/offers"'));
+  assert.ok(gift('offers').includes('href="/posts/' + iphoneOffer.slug + '"'));
+  assert.ok(gift('offers').includes(shop.phone.whatsapp));
+  t.mock.timers.setTime(closing);
+  assert.equal(offerPhase(Date.now()), 'ended');
+  assert.equal(offerSeconds(closing), 0);
+  assert.equal(offerSeconds(closing+9999999), 0);
+  assert.equal(gift('home'), '');
+  for (const html of [gift('offers'), await render(iphoneOffer.slug)]) {
+    assert.match(html, /Offer समाप्त/);
+    assert.doesNotMatch(html, /role="timer"|₹7,449|बिल्कुल FREE/);
+  }
+  assert.equal(matches().length, 1);
+  assert.equal(matches()[0].updatedISO, iphoneOffer.closesAt);
+  assert.match((await article.generateMetadata(params(iphoneOffer.slug))).description, /समाप्त/);
+  assert.equal(matches()[0].publishAt, iphoneOffer.startsAt);
 });

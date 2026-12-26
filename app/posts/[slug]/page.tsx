@@ -14,6 +14,8 @@ import { publishTimeLabel } from "@/data/content";
 import { modelEnquiry } from "@/data/phoneLaunchPosts";
 import { jsonLdScript } from "@/data/schema";
 import { IconWhatsApp, IconPhone, IconCal, IconClock, IconList } from "@/components/Icons";
+import { IphoneOffer } from "@/components/IphoneOffer";
+import { iphoneOffer } from "@/data/iphoneOffer";
 import { ShareRow } from "@/components/ShareRow";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -116,7 +118,7 @@ export default async function PostPage({ params }: Params) {
 
       <div className="readerwrap">
         <div className="wrap">
-          <article className="reader" data-product-guide={post.imageFit === "contain" ? "true" : undefined}>
+          <article className="reader" data-gift-story={slug === iphoneOffer.slug || undefined} data-product-guide={post.imageFit === "contain" ? "true" : undefined}>
             <Link className="btn btn-o btn-s rback" href="/posts">Tech Blog &amp; Guides पर वापस जाएँ</Link>
 
             {(archive || campaign) && (
@@ -163,6 +165,7 @@ export default async function PostPage({ params }: Params) {
               )}
             </div>
 
+            {slug === iphoneOffer.slug && <IphoneOffer placement="article" />}
             <TableOfContents items={toc} />
 
             <div className="rbody" dangerouslySetInnerHTML={{ __html: post.body }} />

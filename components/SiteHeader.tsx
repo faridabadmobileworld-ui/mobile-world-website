@@ -105,6 +105,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
       <nav className="cstrip shopping-nav mw-nav" aria-label="Products और customer services">
         <div className="wrap">
           <Link className="cs-pages" href="/products" aria-current={inCatalog(path) ? "page" : undefined}><IconGrid /> सभी Products</Link>
+          <Link href="/offers" aria-current={path === "/offers" ? "page" : undefined}>Offers</Link>
           <Link href="/gallery" aria-current={path.startsWith("/gallery") ? "page" : undefined}>Gallery</Link>
           {primaryCategories.map((category) => (
             <Link key={category.slug} href={categoryHref(category.slug)}>{category.shortName ?? category.name}</Link>
@@ -135,7 +136,8 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
               {[["/cart","मेरा Cart"],["/favourites","Favourites"],["/cart#saved","Save for later"],["/orders","मेरे orders"]].map(([href,label]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
             </nav>
           )}
-          <nav className="drawer-tools" aria-label="Phone चुनिए">
+          <nav className="drawer-tools" aria-label="Offers और Phone की तुलना">
+            <Link href="/offers" aria-current={path === "/offers" ? "page" : undefined} onClick={() => setOpen(false)}>Offers <IconArrow /></Link>
             <Link href="/compare" onClick={() => setOpen(false)}>Phones की तुलना कीजिए <IconArrow /></Link>
           </nav>
           <MotionHeading as="h2" className="dh">अपनी category चुनिए</MotionHeading>

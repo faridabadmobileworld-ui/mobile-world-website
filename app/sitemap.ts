@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     { url: `${shop.siteUrl}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${shop.siteUrl}/products`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${shop.siteUrl}/offers`, changeFrequency: "daily", priority: 0.8 },
     { url: `${shop.siteUrl}/visit`, images: [shop.siteUrl + "/shop-exterior.webp"], changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/contact`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/about`, changeFrequency: "monthly", priority: 0.6 },
