@@ -16,6 +16,7 @@ import { jsonLdScript } from "@/data/schema";
 import { IconWhatsApp, IconPhone, IconCal, IconClock, IconList } from "@/components/Icons";
 import { IphoneOffer } from "@/components/IphoneOffer";
 import { iphoneOffer, offerPhase } from "@/data/iphoneOffer";
+import { phonePreviews } from "@/components/phonePreviews";
 import { GiftMotion } from "@/components/GiftMotion";
 import { ShareRow } from "@/components/ShareRow";
 
@@ -63,6 +64,7 @@ export default async function PostPage({ params }: Params) {
 
   const campaignId: CampaignId | undefined = slug.startsWith("redmi-17c-") ? "redmi" : slug === "vivo-v80-prebooking-offers-specifications-faridabad" ? "vivo" : slug.startsWith("oppo-f35-") ? "oppo" : undefined;
   const campaign = campaignId ? (await publicCampaigns()).items[campaignId] : undefined;
+  const preview = phonePreviews.find(item => item.articleSlug === slug);
   const archive = post.launchArchive;
   const enquiry = archive
     ? modelEnquiry(archive.model)
@@ -149,7 +151,7 @@ export default async function PostPage({ params }: Params) {
               </div>
             </div>
 
-            <div className="rmedia">
+            {preview ? <preview.Viewer id={preview.id} /> : <div className="rmedia">
               {slug === iphoneOffer.slug ? (
                 <GiftMotion alt={post.alt} active={offerPhase(new Date().getTime()) === "active"} />
               ) : post.gallery ? <div className="official-phone-gallery">{post.gallery.map((photo) => <Image key={photo.src} src={photo.src} alt={photo.alt} width={277} height={760} sizes="(max-width:767px) 27vw, 200px" preload />)}</div> : post.heroVideo ? (
@@ -166,7 +168,7 @@ export default async function PostPage({ params }: Params) {
                   width={post.imageW} height={post.imageH} priority
                   sizes="(max-width:900px) 100vw, 900px" />
               )}
-            </div>
+            </div>}
 
             {slug === iphoneOffer.slug && <IphoneOffer placement="article" />}
             <TableOfContents items={toc} />

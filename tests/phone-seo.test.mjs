@@ -354,3 +354,14 @@ test('The India Note 17 5G links to the Aura comparison only once it is publishe
   assert.equal((await render('redmi-note-17-5g')).split(href).length - 1, 1);
   assert.ok(!(await render('redmi-note-17-pro-5g')).includes(href));
 });
+
+test('Only the exact Xiaomi 17T model offers the registered 360° view and matching guide', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-28T13:10:00+05:30') });
+  const route = load('app/phones/[slug]/page');
+  const render = async slug => renderToStaticMarkup(await route.default({ params: Promise.resolve({ slug }) }));
+  const phone = await render('xiaomi-17t');
+  assert.match(phone, /href="#xiaomi-17t-360"/);
+  assert.equal(phone.split('id="xiaomi-17t-360"').length, 2);
+  assert.match(phone, /href="\/posts\/xiaomi-17t-360-view-camera-demo-faridabad"/);
+  assert.doesNotMatch(await render('redmi-note-17-5g'), /xiaomi-17t-360/);
+});

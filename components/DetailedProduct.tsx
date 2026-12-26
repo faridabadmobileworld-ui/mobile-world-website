@@ -25,8 +25,9 @@ function Options({ label, values, active, onChoose }: {label:string; values:stri
       <span>{value || 'बाद में चुनें'}</span></label>)}</div></fieldset>;
 }
 
-export function DetailedProduct({ product, productPath = '/catalog/' + product.slug, stock }: {
+export function DetailedProduct({ product, productPath = '/catalog/' + product.slug, stock, preview }: {
   product: PublicProduct; productPath?: string;
+  preview?: { id: string; content: React.ReactNode };
   stock?: { checkedOn: string; dateLabel: string; specsUrl: string };
 }) {
   const item = useMemo(() => modelListing(product,productPath),[product,productPath]);
@@ -85,6 +86,7 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
         <MotionHeading as="h1">{name}</MotionHeading>
         {stock && <p className="mp-model-summary">{product.description}</p>}
         <nav className="mp-shortcuts" aria-label="इस model को समझिए">
+          {preview && <a className="mw-text-link" href={"#" + preview.id}>360° में घुमाएँ <IconArrow /></a>}
           {sections.length > 0 && <a className="mw-text-link" href="#product-specifications">Specifications <IconArrow /></a>}
           <a className="mw-text-link" href={comparisonHref([choice])}>Compare <IconArrow /></a>
           <a className="mw-text-link" href="#model-enquiry">दाम पूछिए <IconArrow /></a>
@@ -129,6 +131,7 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
         </section>
       </div>
     </section>
+    {preview?.content}
     {highlights.length > 0 && <section className="mp-highlights" aria-labelledby="model-highlights"><MotionHeading as="h2" id="model-highlights">एक नज़र में</MotionHeading>
       <dl>{highlights.map(f => <div key={f.key}><dt>{featureLabels[f.key]}</dt><dd><a href={'#phone-' + f.key} onClick={() => setSpecSearch('')}>{f.value}</a></dd></div>)}</dl></section>}
     {sections.length > 0 && <section className="mp-specifications" aria-labelledby="product-specifications">

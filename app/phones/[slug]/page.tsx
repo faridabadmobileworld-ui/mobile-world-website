@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { phonePreviews } from '@/components/phonePreviews';
 import { RelatedPhones } from '@/components/RelatedPhones';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -28,9 +29,17 @@ export default async function PhonePage({ params }: Props) {
   if (!product) notFound();
   const productPath = '/phones/' + product.slug;
   const aura = slug === 'redmi-note-17-5g' && publishedPosts().find(p => p.slug === 'redmi-note-17-5g-aura-edition-india');
+  const preview = phonePreviews.find(item => item.phoneSlug === slug);
+  const guide = preview && publishedPosts().find(post => post.slug === preview.articleSlug);
   const featured = redmiStock.models.find(model => model.slug === slug);
   return <PhoneGuide product={product} path={productPath}>
     <DetailedProduct product={product} productPath={productPath}
+      preview={preview && { id: preview.id, content: <>
+        <preview.Viewer id={preview.id} />
+        {guide && <p className="mp-spec-source">
+          <Link className="mw-text-link" href={'/posts/' + guide.slug}>{guide.title} →</Link>
+        </p>}
+      </> }}
       stock={featured ? { checkedOn: redmiStock.checkedOn, dateLabel: redmiStockDate, specsUrl: featured.source } : undefined} />
     {slug === 'vivo-v80-fe' && <p className="mp-spec-source">
       <Link className="mw-text-link" href="/posts/vivo-v80-fe-camera-guide">vivo V80 FE में किस photo के लिए कौन सा Camera चुनें? Frame बदलकर देखिए →</Link>

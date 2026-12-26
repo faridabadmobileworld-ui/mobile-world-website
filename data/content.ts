@@ -10,6 +10,7 @@
 
 import { shop, categories } from "@/data/shop";
 import { vivoV80FePost } from "./vivoV80FePost";
+import { xiaomi17TPost } from "./xiaomi17TPost";
 import { aiPlusPost } from "./aiPlusPost";
 import { phoneBatteryGuide } from "./phoneBatteryGuide";
 import { redmiNote17Post } from "./redmiNote17Post";
@@ -561,6 +562,7 @@ export function livePosts(now: Date = new Date()): Post[] {
 }
 
 export const posts: Post[] = [
+  xiaomi17TPost,
   aiPlusPost,
   vivoV80FePost,
   phoneBatteryGuide,

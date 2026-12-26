@@ -21,7 +21,7 @@ function load(name) {
   mod.filename = file;
   modules.set(file, mod);
   mod.require = id => {
-    if (id === 'server-only') return {};
+    if (id === 'server-only' || id.endsWith('.module.css')) return {};
     if (id === '@/lib/campaigns/store') return { publicCampaigns: async () => campaigns };
     if (id === 'next/navigation') return { notFound: () => { throw new Error('Not found'); } };
     if (id === 'next/image') return () => null;
@@ -336,4 +336,18 @@ test('Store gift has one IST deadline, goes live once, and keeps a dated archive
   assert.equal(matches()[0].updatedISO, iphoneOffer.closesAt);
   assert.match((await article.generateMetadata(params(iphoneOffer.slug))).description, /समाप्त/);
   assert.equal(matches()[0].publishAt, iphoneOffer.startsAt);
+});
+
+test('17T article has one accessible viewer with its own controls, Ai+ has its own quiz', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-28T13:10:00+05:30') });
+  const guide = await render('xiaomi-17t-360-view-camera-demo-faridabad');
+  assert.equal(guide.split('id="xiaomi-17t-360"').length, 2);
+  assert.match(guide, /href="#xiaomi-17t-360"/);
+  assert.match(guide, /type="range" min="0" max="360"/);
+  for (const colour of ['Violet', 'Blue', 'Black']) assert.ok(guide.includes('aria-label="' + colour + '"'));
+  assert.match(guide, /xiaomi-17t-official-colours.png/);
+  const ai = await render('ai-plus-phones-pulse-2-nova-2-faridabad');
+  assert.doesNotMatch(ai, /id="xiaomi-17t-360"/);
+  assert.equal((ai.match(/<summary><span>/g) || []).length, 3);
+  assert.ok(fs.existsSync(path.join(root, 'public', load('data/aiPlusPost').aiPlusPost.heroVideo.src)));
 });
