@@ -435,6 +435,8 @@ export const instaTiles = [
 export type Post = {
   /** Store editorial post. Use an organization byline and disclose AI assistance. */
   aiAssisted?: boolean;
+  /** Topics explicitly covered by this post, shared by its social card and BlogPosting. */
+  topics?: string[];
   slug: string;
   kicker: string;
   date: string;

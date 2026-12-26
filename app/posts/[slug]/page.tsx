@@ -40,6 +40,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [post.image] },
     openGraph: {
       type: "article",
+      ...(post.topics?.length ? { tags: post.topics } : {}),
       title: post.title,
       description: post.excerpt,
       url: `/posts/${post.slug}`,
@@ -94,6 +95,7 @@ export default async function PostPage({ params }: Params) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
+    ...(post.topics?.length ? { keywords: post.topics } : {}),
     description: post.excerpt,
     datePublished: post.publishAt ?? post.dateISO,
     dateModified: post.updatedISO ?? post.publishAt ?? post.dateISO,

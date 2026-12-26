@@ -342,3 +342,15 @@ test('Phone spotlight leads with all four enabled guides and keeps Old is Gold d
   assert.ok(!spotlight().includes('vivo-v80-fe'));
   assert.doesNotMatch(html + classic,/₹|spec_007/);
 });
+
+test('The India Note 17 5G links to the Aura comparison only once it is published', async t => {
+  const route = load('app/phones/[slug]/page');
+  const href = 'href="/posts/redmi-note-17-5g-aura-edition-india"';
+  const render = async slug => renderToStaticMarkup(await route.default({ params: Promise.resolve({ slug }) }));
+  const when = Date.parse('2026-12-26T19:00:00+05:30');
+  t.mock.timers.enable({ apis: ['Date'], now: when - 1 });
+  assert.ok(!(await render('redmi-note-17-5g')).includes(href));
+  t.mock.timers.setTime(when);
+  assert.equal((await render('redmi-note-17-5g')).split(href).length - 1, 1);
+  assert.ok(!(await render('redmi-note-17-pro-5g')).includes(href));
+});

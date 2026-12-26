@@ -212,3 +212,31 @@ test('Each timed India guide appears at its own IST slot, including both posts o
     assert.ok(current()[0].body.includes('href="https://www.') && current()[0].body.includes('href="/phones/'));
   }
 });
+
+test('Article topics track the visible guide and keep the scheduled metadata private', async t => {
+  const timed = load('data/editorial');
+  const dates = ['2026-12-26T19:00:00+05:30','2026-12-27T08:00:00+05:30','2026-12-27T19:00:00+05:30'];
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse(dates[0]) });
+  for (const time of dates) {
+    const post = timed.publishedPosts(new Date(time)).find(p => p.publishAt === time);
+    t.mock.timers.setTime(Date.parse(time)-1);
+    assert.deepEqual(await article.generateMetadata(params(post.slug)), {});
+    t.mock.timers.setTime(Date.parse(time));
+    const metadata = await article.generateMetadata(params(post.slug));
+    const html = await render(post.slug);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+    assert.deepEqual(metadata.openGraph.tags, post.topics);
+    assert.deepEqual(schema.keywords, post.topics);
+    assert.equal(schema.datePublished, time);
+    assert.ok(post.topics.length && new Set(post.topics).size === post.topics.length);
+    assert.equal(metadata.keywords, undefined);
+    assert.equal((post.body.match(/best mobile (?:shop|store) in /gi) || []).length, 1);
+    if (time === dates[0]) {
+      assert.match(post.body, /href="\/finance"/);
+      assert.match(post.body, /href="\/images\/[^"]+" download/);
+      for (const [, src] of post.body.matchAll(/<img src="([^"]+)"/g)) {
+        assert.ok(fs.existsSync(path.join(root, 'public', src)), src);
+      }
+    }
+  }
+});

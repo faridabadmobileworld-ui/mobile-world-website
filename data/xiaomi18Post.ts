@@ -7,6 +7,7 @@ export const xiaomi18Post: Post = {
   date: "27 December 2026",
   dateISO: "2026-12-27",
   publishAt: "2026-12-27T19:00:00+05:30",
+  topics: ["Xiaomi 18 Pro", "Rear display", "Jawahar Colony"],
   title: "Xiaomi 18 Pro भारत में 7 जनवरी को आएगा। पीछे की स्क्रीन किस काम आएगी?",
   excerpt: "मुख्य कैमरे से अपना वीडियो बनाते हुए भी फ़्रेम देख सकेंगे। जानिए Xiaomi 18, 18 Pro और Pro Max में क्या फ़र्क़ है और किस मॉडल के लिए भारत की तारीख़ तय हुई है।",
   image: "/images/xiaomi-18-pro-global.webp",
@@ -44,6 +45,7 @@ export const xiaomi18Post: Post = {
 <h2 id="wait">क्या 7 जनवरी तक इंतज़ार करें?</h2>
 <p>अगर आप रील, ट्यूटोरियल या अपने काम के वीडियो ख़ुद रिकॉर्ड करते हैं, तो 18 Pro का डेमो देखना उपयोगी होगा। अपने फ़ोन में अभी जिस ऐप से रिकॉर्ड करते हैं, उसी में पीछे की स्क्रीन का प्रीव्यू जाँचिए। फ़ोन के अपने कैमरा ऐप में दिखाई गई सुविधा हर दूसरे ऐप में मिलेगी, यह मानकर न चलें।</p>
 <p>अगर आपकी ज़रूरत आसानी से हाथ में आने वाला फ़ोन और अच्छी बैटरी है, तो <a href="/phones/xiaomi-17">Xiaomi 17</a> भी देख सकते हैं। उसकी बैटरी 6,330 mAh की है। 18 Pro के लिए Xiaomi India ने 6,000 mAh और Snapdragon 8 Elite Gen 6 बताया है। एक बार चार्ज करने पर फ़ोन कितनी देर चलेगा, यह स्क्रीन की रोशनी, नेटवर्क और रिकॉर्डिंग जैसे कामों पर भी निर्भर करेगा।</p>
+<p><strong>रील बनाने के लिए Best Mobile Store in Jawahar Colony कैसे चुनें?</strong> पहले पूछें कि क्या आप अपनी रिकॉर्डिंग की तरह फ़ोन को स्टैंड पर रखकर देख सकते हैं। डेमो मिले तो उसी दूरी से पीछे की स्क्रीन में चेहरा और हाथ एक साथ देखने की कोशिश कीजिए। अगर फ़्रेम देखने के लिए बार-बार पास जाना पड़े तो छोटी स्क्रीन आपके काम की नहीं होगी।</p>
 <p><a href="/visit">जवाहर कॉलोनी, फ़रीदाबाद में Mobile World आने से पहले</a> पूछ लें कि जिस मॉडल को आप हाथ में लेकर देखना चाहते हैं, उसका डेमो उपलब्ध है या नहीं।</p>
 
 <p class="mw-phone-sources"><strong>स्रोत</strong> · <a href="https://www.mi.com/in/event/xiaomi-18-pro/">Xiaomi India की लॉन्च घोषणा और कैमरा डेमो</a> · <a href="https://www.mi.com/global/product/xiaomi-18-pro/specs/">Xiaomi 18 Pro की आधिकारिक तस्वीर और ग्लोबल विवरण</a> · <a href="https://www.mi.com/global/product/xiaomi-18-pro-max/specs/">18 Pro Max की ग्लोबल जानकारी</a> · <a href="https://www.91mobiles.com/hub/xiaomi-18-launched-china-price-specifications/">Xiaomi 18 के चीन लॉन्च पर 91mobiles की रिपोर्ट</a> · <a href="https://www.mi.com/in/product/xiaomi-17t/specs/">Xiaomi 17T India</a> · <a href="https://www.mi.com/in/product/xiaomi-17/specs/">Xiaomi 17 India</a>। यह जानकारी 26 दिसंबर 2026 तक की घोषणाओं पर आधारित है। हमने फ़ोन का अपना कैमरा या बैटरी टेस्ट अभी नहीं किया है।</p>

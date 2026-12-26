@@ -36,13 +36,14 @@ export default function AfterSalesSupport() {
         <TableOfContents items={toc} />
 
         <div className="prose">
+          <MotionHeading as="h2">Best Mobile Store in Jawahar Colony, Faridabad चुनते समय सर्विस के बारे में क्या पूछें?</MotionHeading>
           <p>
-            हमारे लिए customer relationship सिर्फ़ तब तक नहीं होता जब तक cash counter
-            पर payment होती है।
+            फ़ोन बदलने से पहले दो बातें साफ़ कर लें। पुराने फ़ोन की फ़ोटो और चैट नए में लाने में कौन मदद करेगा?
+            अगर बाद में कैमरा या चार्जिंग में दिक्कत आए तो दुकान और ब्रांड के सर्विस सेंटर की क्या भूमिका होगी?
           </p>
           <p>
-            असली business और भरोसा तब शुरू होता है जब आप सामान लेकर घर जाते हैं और
-            आपको किसी support की ज़रूरत होती है।
+            Mobile World में हमारी टीम नए फ़ोन का सेटअप समझाती है। पुराना फ़ोन एक्सचेंज में देने से पहले
+            नए फ़ोन में कुछ पुराने कॉन्टैक्ट, फ़ोटो और ज़रूरी चैट खोलकर ख़ुद देख लें। अपना पासवर्ड और OTP अपने पास रखें।
           </p>
         </div>
       </section>
