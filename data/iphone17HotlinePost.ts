@@ -8,7 +8,7 @@ const comparePlans = `<h2 id="emi-check">छोटी EMI या कम कु�
   <li><strong>आगे कितना कटेगा?</strong> बाकी बची हर EMI की रकम और उसकी तारीख़ देखिए। पहली और आख़िरी किस्त अलग भी हो सकती हैं।</li>
   <li><strong>अलग से क्या देना है?</strong> सिर्फ़ वही charges जोड़िए जो ऊपर के दोनों हिसाब में शामिल नहीं हैं।</li>
 </ul>
-<p>मान लीजिए पहली EMI आपने दुकान पर ही दे दी। अब आज की payment में सारी किस्तें जोड़ेंगे तो पहली EMI दो बार गिन लेंगे। हमारे यहाँ आप बस कहिए, “मुझे आख़िरी EMI तक का पूरा जोड़ दिखा दीजिए।” मैं आपके साथ बैठकर ये हिसाब समझाऊँगा।</p>`;
+<p>मान लीजिए plan 12 EMI का है और पहली EMI आज की payment में शामिल है। अब आज की payment के साथ आगे की <strong>11 EMI</strong> जोड़नी हैं। सारी 12 जोड़ दीं तो पहली किस्त दो बार गिन ली। हमारे यहाँ आप बस कहिए, “मुझे आख़िरी EMI तक का पूरा जोड़ दिखा दीजिए।” मैं आपके साथ बैठकर ये हिसाब समझाऊँगा।</p>`;
 
 export const iphone17HotlinePost: Post = {
   slug: iphoneOffer.slug,
@@ -17,6 +17,7 @@ export const iphone17HotlinePost: Post = {
   date: "26 December 2026",
   dateISO: "2026-12-26",
   publishAt: iphoneOffer.startsAt,
+  updatedISO: "2026-12-27T01:23:49+05:30",
   title: `iPhone 17 Finance पर Hotline Air Fryer FREE, ${iphoneOffer.lastDay} तक`,
   excerpt: `Mobile World, Jawahar Colony, Faridabad में iPhone 17 Finance पर एक Hotline Air Fryer बिल्कुल FREE। ${iphoneOffer.lastDay} तक का offer और EMI का पूरा हिसाब समझिए।`,
   topics: ["iPhone 17 Finance", "Hotline Air Fryer", "EMI और down payment", "Jawahar Colony, Faridabad"],
@@ -26,20 +27,21 @@ export const iphone17HotlinePost: Post = {
   imageFit: "cover",
   alt: "iPhone 17 के साथ Air Fryer का Gift दिखाता Mobile World का New Year चित्र।",
   body: `
-<p>अपने नए iPhone 17 से पहली video किसकी बनाएँगे? मैं तो कहूँगा, <strong>दूसरे डिब्बे की unboxing की!</strong> 🎁</p>
-<p>जी हाँ, इस बार आपके लिए नए साल का ऐसा gift लेकर आया हूँ जिसका मज़ा पूरा घर ले सकता है। जवाहर कॉलोनी में अपने Mobile World से आप <strong>iPhone 17 Finance पर लेंगे तो साथ में एक Hotline Air Fryer बिल्कुल FREE मिलेगा।</strong> इस offer की आख़िरी तारीख़ <strong>${iphoneOffer.lastDay}</strong> है।</p>
-<p>और हाँ, पहली बार गरमागरम fries बनें तो ज़रा Camera चालू रखिएगा। देखिएगा, घर में “मुझे तो बस एक चाहिए” कहकर सबसे ज़्यादा fries कौन ले जाता है! 🍟</p>
-
+<p><strong>“मम्मी, नया iPhone लेने जाऊँ?”</strong><br />“पुराना तो बढ़िया चल रहा है।”<br />“साथ में Air Fryer भी मिल रहा है…”<br /><strong>“रुक। मैं भी चल रही हूँ।”</strong> 😄</p>
+<p>अब दुकान पर एक को iPhone का Camera देखना है और दूसरे को ये जानना है कि एक बार में कितनी आलू टिक्कियाँ आएँगी। चलिए, दोनों की बात करते हैं।</p>
+<p>हमारी <strong>Mobile World, Jawahar Colony, Faridabad</strong> की दुकान पर <strong>iPhone 17 Finance पर लेने के साथ एक Hotline Air Fryer बिल्कुल FREE</strong> है। ये offer <strong>${iphoneOffer.lastDay}, ${iphoneOffer.lastTime}</strong> है।</p>
 <h2 id="free-gift">Gift FREE है, तो EMI में क्या जुड़ेगा?</h2>
-<p>इस offer में Air Fryer के लिए आपको अलग से कुछ नहीं देना है। <strong>Gift की कीमत</strong> को iPhone की किस्तों से घटाकर अपना budget मत बनाइए। Phone के Finance पर कितना interest या processing fee लगेगी और approval मिलेगा या नहीं, ये आपका bank या finance company तय करती है।</p>
-<p>आपके घर में एक बार में कितनी fries बनेंगी? आने से पहले हमारी team से Air Fryer का model और basket का size पूछ लीजिए।</p>
-
+<p>Air Fryer का अलग से कोई charge नहीं है। अगर मैं Gift की वैल्यू आपकी EMI के हिसाब से घटा दूँ तो हिसाब कागज़ पर बड़ा अच्छा लगेगा। फिर पहली किस्त वाले दिन bank को कैसे समझाएँगे कि <strong>“थोड़े पैसे तो टिक्कियों में adjust हो गए थे”?</strong> 😄</p>
+<p>इसलिए अपना budget सिर्फ़ Phone के असली Finance plan से बनाइए। Gift की वैल्यू cash discount नहीं है। Interest, processing fee और approval की शर्तें आपका bank या finance company तय करती है।</p>
+<h2 id="two-boxes">दुकान पर दोनों डिब्बों में क्या check करें?</h2>
+<p><strong>iPhone 17 के लिए</strong> अपने पुराने Phone में Settings खोलकर देखिए कि photos और videos अभी कितनी जगह ले रहे हैं। नए Phone में पुराना data आने के बाद कितनी जगह बचेगी? हमारे यहाँ आप अपनी ज़रूरत के हिसाब से storage चुन सकते हैं।</p>
+<p><strong>Hotline Air Fryer के लिए</strong> हमारी team से exact model और basket का size पूछिए। घर में चार लोग हैं तो चार टिक्कियाँ एक साथ, एक ही layer में आएँगी या दो बार बनानी पड़ेंगी? लीटर के साथ basket की चौड़ाई भी देखिएगा।</p>
 ${comparePlans}
 
 <h2 id="visit">दुकान आने से पहले क्या पूछें?</h2>
 <p>WhatsApp पर हमें अपनी पसंद का colour और storage भेज दीजिए। साथ में पूछिए, “इस iPhone 17 पर कौन से Finance plan में Hotline Air Fryer वाला gift मिलेगा?” हमारी team से Phone और gift की उपलब्धता, plan और <a href="/finance#documents">ज़रूरी documents</a> एक बार में पूछ सकते हैं।</p>
 <p>जिसके नाम पर Finance होना है, वो ख़ुद साथ आएँ। हमारे <a href="/visit">गुरुद्वारा रोड, Jawahar Colony, NIT Faridabad वाले store का रास्ता और timing</a> यहाँ देख लीजिए। महीने की आख़िरी तारीख़ को दुकान बंद रहती है।</p>
-<p>अगली बार आने से पहले भी हमारे <a href="/offers">Offers वाले page पर हर offer की आख़िरी तारीख़</a> ज़रूर देख लीजिएगा।</p>
+<p>हमारे <a href="/offers">Offers page पर बचा हुआ समय</a> भी देख लीजिएगा। और हाँ, नए iPhone से पहली photo लेनी हो तो Camera पहले ही खोल लेना। घर में गरम टिक्कियाँ group photo के लिए ज़्यादा देर रुकती नहीं हैं! 🍽️</p>
 `,
 };
 

@@ -7,9 +7,9 @@ export const redmiAuraPost: Post = {
   date: "26 December 2026",
   dateISO: "2026-12-26",
   publishAt: "2026-12-26T19:00:00+05:30",
-  updatedISO: "2026-12-26T21:23:56+05:30",
+  updatedISO: "2026-12-27T01:23:49+05:30",
   title: "REDMI Note 17 5G Aura Edition के लिए रुकें या Note 17 लें?",
-  excerpt: "REDMI Note 17 5G Aura Edition भारत में 5 जनवरी 2027 को launch होगा। 108 MP और 50 MP में Crop का फ़र्क़ देखिए और फ़रीदाबाद में Camera Demo के लिए checklist save कीजिए।",
+  excerpt: "शादी की group photo से अपनी DP निकालनी है? REDMI Note 17 5G और Aura Edition के 50 MP व 108 MP का Crop खुद आज़माइए। India launch 5 जनवरी 2027 को है।",
   topics: ["REDMI Note 17 5G Aura Edition", "108 MP और 50 MP", "Best Mobile Shop in Faridabad कैसे चुनें?"],
   image: "/images/redmi-note-17-aura-mobile-world.webp",
   imageW: 1672,
@@ -17,10 +17,11 @@ export const redmiAuraPost: Post = {
   imageFit: "cover",
   alt: "हरे और लाल रंग में REDMI Note 17 5G Aura Edition का AI से बनाया गया चित्र। भारत में launch 5 जनवरी 2027 को है।",
   body: `
-<p>नमस्ते जी! 🙏 आपके घर में भी शादी की सारी photos और videos बनाने की ज़िम्मेदारी आपकी है? फिर तो आप जानते ही होंगे कि अगले दिन सबसे पहले कौन सा message आता है। <strong>“भाई, वो मम्मी-पापा के dance वाली video भेजना ज़रा!”</strong></p>
-<p>अब अगर आप जवाहर कॉलोनी में अपने Mobile World पर आकर मुझसे पूछें कि <strong>REDMI Note 17 5G अभी लूँ या Aura Edition के लिए रुकूँ?</strong> तो मेरी सलाह है कि अगर आपको शादी में दूर से video बनाना है या group photo से किसी एक की अच्छी सी तस्वीर निकालनी है, तो 5 जनवरी 2027 तक रुक लीजिए। उस दिन भारत में Aura Edition launch होगा। 108 MP की photos और 4K video के samples देखकर फ़ैसला लेना आसान होगा।</p>
-<p>अगर ज़्यादातर काम calls, WhatsApp और रोज़ की photos का है, तो मैं आपको <a href="/phones/redmi-note-17-5g">REDMI Note 17 5G का India model</a> भी ज़रूर दिखाना चाहूँगा। हो सकता है आपके लिए वही सही रहे। ज़रा अपनी Gallery खोलकर देखिए, पिछली दस photos में से कितनी आपने crop करके रखी हैं?</p>
-<p class="mw-aura-note">यह guide launch से पहले की है। हमने अभी Aura का Camera test नहीं किया है। Cover, पतंग और संगीत वाली images AI से बनाई गई हैं। ये Phone के Camera samples नहीं हैं।</p>
+<p><strong>“भाई, शादी की वो photo भेजना जिसमें मैं अकेला हूँ।”</strong><br />“पर मैंने तो सारी group photos ली थीं!”<br />“हाँ, उसी में से बाकी 42 लोगों को हटा देना। DP लगानी है।” 😄</p>
+<p>अब जिस भाई की DP बनानी है, वो खड़े हैं आख़िरी row में, दो पगड़ियों के बीच। Photo को बड़ा किया तो शेरवानी की कढ़ाई तो छोड़िए, भाई की जगह उन्हीं के चाचाजी को tag करने का डर है।</p>
+<p>यहीं पर <strong>REDMI Note 17 5G के 50 MP और Aura Edition के 108 MP</strong> का असली सवाल आता है। पूरी photo में से ज़रा सा हिस्सा बचाएँ, तो उसमें कितनी detail बचेगी? नीचे आप खुद Crop करके देख सकते हैं।</p>
+<p><strong>अभी लें या रुकें?</strong> अगर आप अक्सर photo काटकर DP बनाते हैं या 4K video चाहते हैं, तो मैं <strong>5 जनवरी 2027</strong> को Aura के India launch तक रुकने की सलाह दूँगा। असली samples आने पर देखेंगे कि चेहरे पर फ़र्क़ कितना है। Calls, WhatsApp और पूरे परिवार की photos के लिए अभी <a href="/phones/redmi-note-17-5g">REDMI Note 17 5G के features</a> भी देख लीजिए।</p>
+<p class="mw-aura-note">यह guide launch से पहले की है। अभी हमने Aura का Camera test नहीं किया है। Cover, पतंग और संगीत वाली images AI से बनाई गई हैं। ये Phone के Camera samples नहीं हैं।</p>
 
 <h2 id="aura">REDMI Note 17 5G और Aura Edition में क्या फ़र्क़ है?</h2>
 <p>Aura के लाल और हरे रंग के साथ इसकी vegan leather finish भी अलग दिखती है। Camera में क्या बदला है? Xiaomi India ने 26 दिसंबर 2026 तक इन features की जानकारी दी है।</p>
@@ -31,10 +32,9 @@ export const redmiAuraPost: Post = {
 <tr><th scope="row">Rear video</th><td>1080p तक, 30 fps</td><td>4K में OIS के साथ। Frame rate की पुष्टि बाकी है।</td></tr>
 <tr><th scope="row">Battery</th><td>8,000 mAh (typical)</td><td>Capacity की पुष्टि बाकी है।</td></tr>
 </tbody></table>
-<p>अगर आप मुझसे Battery backup के लिए पूछ रहे हैं, तो अभी मैं Aura की Battery को भी 8,000 mAh मानकर नहीं चलूँगा। उसके India specs आने दीजिए, फिर दोनों की Battery, Processor और Storage साथ रखकर देखेंगे।</p>
-
+<p>नाम में Note 17 देखकर Aura में भी 8,000 mAh मान लेना जल्दबाज़ी होगी। Battery के लिए Phone ले रहे हैं तो Aura की India specs आने दीजिए।</p>
 <h2 id="camera-check">108 MP और 50 MP में कितना फ़र्क़ है? Photo को Crop करके देखिए</h2>
-<p>मान लीजिए आपने छत से आसमान की photo ली। अब उसमें से सिर्फ़ लाल पतंग रखनी है। नीचे पहले <strong>2×</strong> और फिर <strong>3×</strong> चुनिए। पतंग पर बने सुनहरे फूल बड़े दिखेंगे और आसपास की छतें frame से बाहर हो जाएँगी।</p>
+<p>चलिए, थोड़ी देर उन 42 रिश्तेदारों को आराम देते हैं। नीचे लाल पतंग ढूँढ़िए। अब <strong>2×</strong> और फिर <strong>3×</strong> दबाइए। पतंग पर बने फूल बड़े दिखे? साथ में एक चीज़ और देखिए। पतंग बड़ी होती जा रही है, पर नीचे दोनों तरफ़ MP क्यों घट रहे हैं?</p>
 <figure class="mw-aura-figure mw-aura-crop">
   <fieldset>
     <legend>Photo का कितना हिस्सा रखना है?</legend>
@@ -53,11 +53,12 @@ export const redmiAuraPost: Post = {
   </div>
   <figcaption>यह एक ही चित्र पर Crop का उदाहरण है। नीचे का हिसाब तभी लागू होगा जब दोनों photos अपने पूरे resolution पर save हुई हों।</figcaption>
 </figure>
-<p><strong>2× Crop</strong> करने पर चौड़ाई और ऊँचाई आधी रह जाती हैं। यानी original photo के कुल pixels का चौथाई हिस्सा बचता है। 108 MP की file में 27 MP और 50 MP की file में 12.5 MP। <strong>3× Crop</strong> पर नौवाँ हिस्सा बचेगा, यानी 12 MP और क़रीब 5.6 MP।</p>
-<p>यहाँ हम पहले से save की गई photo को crop कर रहे हैं। Phone के Camera App में 2× दबाकर photo लेने पर नतीजा अलग हो सकता है। सामान्य Mode में photo का resolution भी कम हो सकता है। अपनी Gallery में Photo की Details खोलकर देखिए। अगर वहाँ 4,000 × 3,000 pixels लिखा है, तो आपकी photo 12 MP की है। उसे 2× crop करने पर सिर्फ़ 3 MP बचेंगे।</p>
+<p><strong>2× Crop</strong> में original photo की आधी चौड़ाई और आधी ऊँचाई बचती है। आधे का आधा यानी चौथाई। इसलिए 108 MP की file में 27 MP और 50 MP वाली में 12.5 MP बचेंगे। <strong>3× Crop</strong> में नौवाँ हिस्सा बचेगा। यानी 12 MP और करीब 5.6 MP।</p>
+<p><strong>लेकिन मेरी Gallery में तो 108 MP की एक भी photo नहीं है!</strong> हो सकता है आपका Camera App सामान्य Mode में छोटी file save करता हो। अभी अपनी एक photo की Details खोलिए। 4,000 × 3,000 pixels हैं? तो शुरुआत 12 MP से हुई। 2× Crop के बाद बचे सिर्फ़ 3 MP। ये हिसाब पहले से save की हुई photo का है। Camera App में shoot करने से पहले 2× दबाने का नतीजा अलग हो सकता है।</p>
+<p>और हाँ, चाचाजी पर Focus हो गया था तो 108 MP में भी चाचाजी ही साफ़ आएँगे! सही Focus और अच्छी रोशनी का फ़ायदा Crop करने के बाद और समझ आता है।</p>
 <p>हमारे यहाँ Camera का Demo लेते वक़्त एक आसान सा काम कीजिए। <strong>शादी के Card की photo</strong> अपने Phone और Demo Phone से एक ही दूरी से लीजिए। अब दोनों photos को बराबर zoom करके Card पर छोटे अक्षरों में लिखा पता देखिए। किसमें आप गली का नाम आसानी से पढ़ पा रहे हैं? यही काम कमरे की हल्की रोशनी में भी करके देखिए।</p>
 
-<h2 id="ois">शादी के video में 4K और OIS कहाँ काम आएँगे?</h2>
+<h2 id="ois">4K और OIS हैं, फिर भी dance का video धुँधला क्यों?</h2>
 <figure class="mw-aura-figure mw-aura-wedding">
   <div class="mw-aura-scene">
     <img src="/images/mobile-world-faridabad-wedding-video-camera-demo.webp" width="1672" height="941" loading="lazy" decoding="async" alt="संगीत में दूल्हा-दुल्हन का dance record करता एक मेहमान। Phone की Screen पर भी दोनों और पीछे की फूलों वाली मेहराब दिख रही है।" />
@@ -65,14 +66,13 @@ export const redmiAuraPost: Post = {
   </div>
   <figcaption>ज़रा दुल्हन के लहँगे की कढ़ाई और पीछे की मेहराब देखिए। Video में इन दोनों को देखकर आप दो अलग बातें समझ सकते हैं। यह AI से बनाया गया उदाहरण है।</figcaption>
 </figure>
-<p>मान लीजिए आप पीछे बैठे हैं और पूरे stage का video बना रहे हैं। बीच में दूल्हा-दुल्हन ने साथ में एक बढ़िया सा step किया। अब आपको सिर्फ़ उन दोनों की reel बनानी है। <strong>4K में record किया हो</strong> तो बाद में frame को crop करने पर भी कढ़ाई जैसी बारीकियाँ बचाने की ज़्यादा गुंजाइश रहती है। हाँ, Phone में जगह भी ज़्यादा लग सकती है।</p>
-<p><strong>अब ज़रा पीछे की मेहराब पर ध्यान दीजिए।</strong> Video में वो भी हिल रही है, तो हो सकता है कि Phone पकड़ते समय आपका हाथ हिला हो। OIS यानी Optical Image Stabilisation ऐसे हल्के झटकों का असर कम करने में मदद करता है। अगर मेहराब साफ़ दिख रही है पर घूमता हुआ लहँगा धुँधला है, तो वजह तेज़ movement और कम रोशनी भी हो सकती है।</p>
-
+<p>दूल्हा-दुल्हन ने ऐसा बढ़िया dance किया कि आपको अब उसी का close-up चाहिए। पूरे stage को 4K में record किया हो तो बाद में थोड़ा Crop करने की गुंजाइश मिल सकती है। बस पहले storage देख लीजिए। वरना जैसे ही दूल्हे का solo शुरू होगा, Screen पर आ जाएगा <strong>Storage full!</strong></p>
+<p>अब पीछे की मेहराब देखिए। अगर वो भी नाच रही है, तो शायद Phone पकड़ने वाला हाथ हिला है। OIS यानी Optical Image Stabilisation ऐसे छोटे झटके कम करने में मदद करता है। लेकिन मेहराब साफ़ है और घूमता हुआ लहँगा धुँधला है तो वजह कम रोशनी और तेज़ movement हो सकती है। <strong>OIS आपके हाथ को संभालता है, बारातियों को नहीं।</strong></p>
 <h2 id="before-you-buy">Best Mobile Shop in Faridabad कैसे चुनें?</h2>
 <p>मेरे हिसाब से इसका जवाब आपको Demo के वक़्त ही मिल जाता है। <strong>Phone आपको चलाना है, तो Demo भी आपके हाथ में होना चाहिए।</strong></p>
 <p>हमारे यहाँ आकर बस इतना बताइए कि आप नए Phone में सबसे ज़्यादा क्या इस्तेमाल करेंगे। हमारी team पहले वो feature चलाकर दिखाएगी। फिर अपनी पसंद के दो उपलब्ध Demo Phone हाथ में लेकर देखिए। कौन सा पकड़ने में अच्छा लग रहा है? एक हाथ से Camera खोलकर photo खींचना किसमें आसान है?</p>
 <p>आप अपनी selfie लीजिए या अपने साथ आए दोस्त की photo खींचिए। फिर दोनों में zoom करके देखिए कि चेहरे की बारीकियाँ किसमें साफ़ दिख रही हैं और रंग किसमें ज़्यादा natural लग रहे हैं। थोड़ा चलकर दस-दस सेकंड का video बनाइए। मैं आपके साथ दोनों clips चलाकर दिखाऊँगा कि किसमें झटके कम हैं और किसकी file कितनी जगह ले रही है। <a href="/images/best-mobile-shop-in-faridabad-redmi-camera-checklist.webp" download>ये तीनों बातें याद रखने के लिए Camera checklist save कर लीजिए</a>।</p>
-<p>और हाँ, अगर आपके अपने Phone की photo ही आपको ज़्यादा पसंद आई, तो मेरी मानिए, सिर्फ़ 108 MP के लिए Phone बदलने की जल्दी मत कीजिए।</p>
+<p>और हाँ, आख़िरी row वाले भाई के लिए मेरी एक छोटी सी tip है। Group photo के बाद उसी जगह एक portrait भी खींच लीजिए। उनकी DP बन जाएगी और बाकी 42 लोगों को भी परिवार से बाहर नहीं करना पड़ेगा। 😄</p>
 <aside class="mw-aura-store">
   <div><img src="/images/mobile-world-logo-8986c6f2.webp" alt="" width="62" height="62" loading="lazy" /><strong>Mobile World<small>जवाहर कॉलोनी · NIT फ़रीदाबाद</small></strong></div>
   <h3>Phone पसंद आ गया? चलिए, अब आपकी बाकी बातें भी कर लेते हैं।</h3>
