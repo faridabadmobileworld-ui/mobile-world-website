@@ -10,6 +10,7 @@
 
 import { shop, categories } from "@/data/shop";
 import { vivoV80FePost } from "./vivoV80FePost";
+import { aiPlusPost } from "./aiPlusPost";
 import { phoneBatteryGuide } from "./phoneBatteryGuide";
 import { redmiNote17Post } from "./redmiNote17Post";
 import { redmi17CPost, vivoV80Post, oppoF35ProPost } from "./phoneLaunchPosts";
@@ -560,6 +561,7 @@ export function livePosts(now: Date = new Date()): Post[] {
 }
 
 export const posts: Post[] = [
+  aiPlusPost,
   vivoV80FePost,
   phoneBatteryGuide,
   {
@@ -903,6 +905,7 @@ export const posts: Post[] = [
 <h2 id="pehla-phone">पहला phone या पढ़ाई के लिए</h2>
 <p>पहला phone हो, या बच्चे की पढ़ाई के लिए हो — तो battery और screen डिब्बे पर छपे camera के megapixel से कहीं ज़्यादा मायने रखते हैं। जो phone पूरा दिन चल जाए और धूप में भी साफ़ दिखे, वो रोज़ ज़्यादा अच्छा लगेगा, चाहे उसका camera कितने भी megapixel का हो।</p>
 <p>अगर battery को लेकर फ़ैसला मुश्किल है, तो <a href="/posts/phone-battery-mah-vs-fast-charging">बड़ी battery और Fast Charging की तुलना</a> दो उदाहरणों से समझिए।</p>
+<p>दो Phones पर 4/128 लिखा है तो क्या दोनों में 5G चलेगा? <a href="/posts/ai-plus-phones-pulse-2-nova-2-faridabad">Ai+ Pulse 2 और Nova 2 के उदाहरण से RAM, storage और Network को समझिए</a>।</p>
 <h2 id="teen-chaar-saal">Phone तीन-चार साल चलाना है तो क्या देखें?</h2>
 <p>Processor के साथ ये भी देखिए कि company इस model को कब तक software और security updates देगी। अगर Phone पहले launch हो चुका है तो पता कीजिए कि ख़रीदते समय कितने साल का support बचा है।</p>
 <h2 id="gaming">Gaming के लिए</h2>
