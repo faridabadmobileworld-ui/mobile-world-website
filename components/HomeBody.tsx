@@ -30,7 +30,7 @@ export function HomeBody({ journey = true, section = "all" }: { current?: string
       <div className="mw-service-grid">
         {[
           {n:"01", title:"आसान EMI की जानकारी", body:"Card EMI, paper finance और ज़रूरी documents समझिए। Approval bank या lender तय करता है।", href:"/finance", link:"EMI की जानकारी लीजिए", mark:<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>},
-          {n:"02", title:"पुराने phone से नया upgrade", body:"दुकान पर phone की जाँच के बाद exchange value पता कीजिए। पहले ज़रूरी तैयारी समझ लीजिए।", href:"/returns", link:"Exchange समझिए", mark:"↗"},
+          {n:"02", title:"पुराने phone से नया upgrade", body:"दुकान पर phone की जाँच के बाद exchange value पता कीजिए। पहले ज़रूरी तैयारी समझ लीजिए।", href:"/posts/phone-exchange-guide", link:"Exchange समझिए", mark:"↗"},
           {n:"03", title:"Repair और बाद की मदद", body:"Phone में परेशानी या settings में मदद चाहिए? अपनी दिक़्क़त बताइए और team से बात कीजिए।", href:"/repairing", link:"Repairing की जानकारी", mark:"+"},
         ].map((s) => <Link className="mw-service-card" href={s.href} key={s.n}><div className="mw-service-top"><span>{s.mark}</span><small>{s.n}</small></div><h3>{s.title}</h3><p>{s.body}</p><b>{s.link}<IconArrow /></b></Link>)}
       </div>

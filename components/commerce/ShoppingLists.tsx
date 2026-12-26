@@ -21,7 +21,7 @@ export function OrderSummary({ lines, children }: { lines: Line[]; children?: Re
   const units = lines.reduce((sum, line) => sum + line.quantity, 0);
   return <aside className="ec-summary"><div className="ec-summary-head"><ShopIcon name="bag" /><h2>Shopping summary</h2></div><dl><div><dt>चुने हुए items की quantity</dt><dd>{units}</dd></div>
     <div className="ec-total"><dt>दुकान का कुल दाम</dt><dd>पुष्टि के बाद</dd></div></dl>
-    <p>Mobile World आपकी पसंद का stock, दुकान का दाम और लागू delivery charge भेजेगा। आप पूरा दाम देखकर मंज़ूर कर सकेंगे।</p>{children}</aside>;
+    <p>मॉडल की उपलब्धता दुकान से पूछिए। खरीदारी दुकान पर ही होती है।</p>{children}</aside>;
 }
 function BasketRow({ item, line, list, selected, onNotice }: { item?: Listing; line: Line; list: List; selected: boolean; onNotice: (s:string) => void }) {
   const [busy, setBusy] = useState(false);

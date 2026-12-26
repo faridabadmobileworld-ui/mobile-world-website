@@ -1,6 +1,7 @@
 import { MotionHeading } from "@/components/MotionHeading";
 import { withSocialMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { shop } from "@/data/shop";
 import { ask } from "@/data/content";
 import { Banner } from "@/components/Banner";
@@ -80,10 +81,10 @@ export default function AfterSalesSupport() {
             </li>
           </ul>
 
-          <MotionHeading as="h2" id="warranty">Brand Warranty और Service Centre के बारे में पारदर्शिता</MotionHeading>
-          <p>हम हमेशा अपने customers के साथ 100% transparent रहते हैं:</p>
+          <MotionHeading as="h2" id="warranty">वारंटी और सर्विस सेंटर</MotionHeading>
+          <p><strong>सेकंड हैंड फ़ोन पर कोई गारंटी या वारंटी नहीं मिलती।</strong>{" "}खरीदने से पहले दुकान पर <Link href="/returns#used-phones">फ़ोन की पूरी जाँच कर लीजिए</Link>।</p>
           <p>
-            अगर आपका कोई भी product brand warranty के अंदर है और उसमें hardware या
+            अगर आपका नया प्रोडक्ट brand warranty के अंदर है और उसमें hardware या
             software से जुड़ा कोई गंभीर issue आता है, तो उसका official solution
             {" "}<strong>brand के authorized service centre से ही मिलता है</strong>।
           </p>

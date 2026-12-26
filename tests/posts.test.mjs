@@ -94,8 +94,8 @@ test('Owner settings cannot revive old terms, and launch benefits retain their o
   }
 });
 
-test('Five revisions keep publication and modification dates distinct across article and social metadata', async () => {
-  for (const slug of [...launches.map(row => row[0]), 'phone-exchange-guide', 'ac-tonnage']) {
+test('Revised posts keep publication and modification dates distinct across article and social metadata', async () => {
+  for (const slug of [...launches.map(row => row[0]), 'phone-exchange-guide', 'ac-tonnage', 'smart-tv-guide', 'inverter-vs-non-inverter-ac']) {
     const html = await render(slug);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
     const { openGraph } = await article.generateMetadata(params(slug));

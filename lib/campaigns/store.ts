@@ -31,6 +31,6 @@ export async function publicCampaigns(fresh = false) {
     const fallback = defaultCampaigns(false);
     // Model links have no promotional terms. Time-sensitive offers still fail closed.
     for (const id of featuredModelIds) fallback.items[id].enabled = true;
-    return fallback;
+    return { ...fallback, settingsUnavailable: true as const };
   }
 }

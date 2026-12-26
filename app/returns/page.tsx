@@ -16,11 +16,12 @@ export const metadata: Metadata = withSocialMetadata({
   title: "Return, Refund और Exchange के नियम",
   description:
     `${shop.name} ${shop.address.locality}, ${shop.address.city} के return, refund ` +
-    `और पुराने phone के exchange के नियम — साफ़-साफ़, बिना घुमाए।`,
+    `और exchange के नियम। सेकंड हैंड फ़ोन की जाँच और वारंटी की जानकारी।`,
   alternates: { canonical: "/returns" },
 });
 
 const toc: TocItem[] = [
+  { id: "used-phones", label: "सेकंड हैंड फ़ोन की जाँच" },
   { id: "return", label: "Return और refund के नियम" },
   { id: "doa", label: "डिब्बा खोलते ही ख़राबी निकले तो" },
   { id: "exchange", label: "पुराने phone के Exchange की शर्तें" },
@@ -85,7 +86,7 @@ export default function Returns() {
             लागू वारंटी और वापसी की शर्तें खरीदने से पहले पूछिए।
           </p>
           <p>
-            Electronics में वापसी और बदलने के नियम सख़्त होते हैं — वो brand बनाती है,
+            नए इलेक्ट्रॉनिक सामान की वापसी और उसे बदलने के नियम सख़्त होते हैं — वो brand बनाती है,
             दुकान नहीं। इसलिए हम शुरू में ही सब साफ़ लिख देते हैं, ताकि बाद में किसी
             को कोई हैरानी न हो।
           </p>
@@ -94,6 +95,16 @@ export default function Returns() {
 
       <section className="sec">
         <div className="prose">
+          <MotionHeading as="h2" id="used-phones">सेकंड हैंड फ़ोन खरीदने से पहले</MotionHeading>
+          <p><strong>सेकंड हैंड फ़ोन पर कोई गारंटी या वारंटी नहीं मिलती।</strong>{" "}
+            दुकान पर जितना समय चाहिए, लीजिए। पूरी तसल्ली होने के बाद ही फ़ोन खरीदिए।</p>
+          <ul>
+            <li>स्क्रीन, टच, बटन और दोनों कैमरे चलाकर देखिए।</li>
+            <li>SIM लगाकर कॉल कीजिए। नेटवर्क, माइक और स्पीकर जाँचिए।</li>
+            <li>बैटरी की हालत और चार्जिंग जाँचिए। साथ मिलने वाले सामान की पुष्टि कर लीजिए।</li>
+            <li>देख लीजिए कि पिछले मालिक का अकाउंट लॉक हटा हुआ है और आप फ़ोन सेट कर सकते हैं।</li>
+          </ul>
+
           <MotionHeading as="h2" id="return">1. Return और refund के नियम</MotionHeading>
           <ul>
             <li>
@@ -180,7 +191,7 @@ export default function Returns() {
           </div>
 
           <p style={{ marginTop: 14 }}>
-            दुकान के बाक़ी नियम — bill, brand warranty, delivery और timing —{" "}
+            दुकान के बाक़ी नियम — बिल, वारंटी और खुलने का समय —{" "}
             <Link href="/terms" style={{ color: "var(--brand)", fontWeight: 700 }}>
               Terms &amp; Conditions
             </Link>{" "}

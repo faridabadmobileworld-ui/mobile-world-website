@@ -6,7 +6,7 @@ import { IconPin,IconSearch,IconGrid,IconInstagram,IconYouTube,IconFacebook,Icon
 import { shop } from '@/data/shop';
 import { breadcrumbSchema, jsonLdScript } from '@/data/schema';
 import { withSocialMetadata } from '@/lib/page-metadata';
-import { publicGallery } from '@/lib/gallery/store';
+import { galleryForDisplay } from '@/lib/gallery/store';
 import { browse, filters, type Filter } from '@/lib/gallery/core';
 import { Tile, PhotoIcon } from './Tile';
 import { Share } from './Interactions';
@@ -31,7 +31,7 @@ export async function generateMetadata({searchParams}:Props): Promise<Metadata> 
   // Match browse() when a previously valid page empties after an archive.
   // publicGallery is memoized for this render, including generateMetadata.
   const paginated=Number.isSafeInteger(requested) && requested>1 && !params.q && !params.type;
-  const page=paginated ? browse(await publicGallery(),'','',requested).current : 1;
+  const page=paginated ? browse((await galleryForDisplay()) ?? [],'','',requested).current : 1;
   const paged=page>1;
   return withSocialMetadata({
     title: title + (paged?' · '+page:''),
@@ -44,8 +44,8 @@ export async function generateMetadata({searchParams}:Props): Promise<Metadata> 
 export default async function Page({searchParams}:Props) {
   const params=await searchParams;
   const q=typeof params.q==='string' ? params.q.trim().slice(0,100) : '';
-  const posts=await publicGallery();
-  const {filter,items,current,pages,total}=browse(posts,params.type || '',q,Number(params.page));
+  const posts=await galleryForDisplay();
+  const {filter,items,current,pages,total}=browse(posts ?? [],params.type || '',q,Number(params.page));
   const link=href(filter,q,current);
   const schema={
     '@context':'https://schema.org','@type':'CollectionPage',name:title,url:shop.siteUrl+link,
@@ -72,6 +72,14 @@ export default async function Page({searchParams}:Props) {
         <Image src="/shop-exterior.webp" alt={shop.name+' · '+shop.address.road} fill unoptimized loading="eager"/>
       </div>
     </header>
+    {posts === null ? (
+      <section className={s.empty} aria-label="Gallery updates">
+        <p role="status">अभी यहाँ फ़ोटो और वीडियो लोड नहीं हो पाए।</p>
+        <p><a href={shop.social.instagram} target="_blank" rel="noopener noreferrer">Instagram पर देखें</a>
+          {" · "}<a href={shop.social.youtube} target="_blank" rel="noopener noreferrer">YouTube पर देखें</a></p>
+        <a href={href(filter,q,current)}>फिर से कोशिश करें</a>
+      </section>
+    ) : <>
     <div className={s.tools}>
       <nav aria-label="Filter posts">{filters.map(f=>{
         const Icon=icons[f];
@@ -96,6 +104,7 @@ export default async function Page({searchParams}:Props) {
       <span>{current} / {pages}</span>
       {current<pages && <Link prefetch={false} href={href(filter,q,current+1)}>Next<IconChevR/></Link>}
     </nav>}
+    </>}
     <p className={s.privacy}><Link href="/privacy#photos">अपनी फ़ोटो या वीडियो हटवाने का अनुरोध करें</Link></p>
   </div>;
 }

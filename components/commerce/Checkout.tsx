@@ -28,7 +28,6 @@ export function Checkout({ catalogue, direct }: { catalogue: Listing[]; direct: 
   const basket = useBasket();
   const directLine = direct && direct !== 'invalid' ? direct : null;
   const cart = directLine ? [directLine] : direct === null ? selectedLines(basket) : [];
-  const [fulfilment,setFulfilment] = useState<Contact['fulfilment']>('pickup');
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
   const [receipt,setReceipt] = useState<Receipt | null>(null);
@@ -40,8 +39,8 @@ export function Checkout({ catalogue, direct }: { catalogue: Listing[]; direct: 
     event.preventDefault();
     if (sending.current) return;
     const form = new FormData(event.currentTarget);
-    const contact = cleanContact({ name:form.get('name'), phone:form.get('phone'), address:form.get('address'), pin:form.get('pin'), fulfilment });
-    if (!contact || !available || !cart.length) { setError('अपना नाम, mobile number और Cart जाँचिए। Delivery के लिए पूरा पता और PIN code भी भरिए।'); return; }
+    const contact = cleanContact({ name:form.get('name'), phone:form.get('phone'), fulfilment:'pickup' });
+    if (!contact || !available || !cart.length) { setError('अपना नाम, mobile number और Cart जाँचिए।'); return; }
     const submitted = cart.map(l => ({ ...l }));
     sending.current = true; setBusy(true); setError('');
     try {
@@ -62,11 +61,9 @@ export function Checkout({ catalogue, direct }: { catalogue: Listing[]; direct: 
     <Link className="ec-button" href={direct === 'invalid' ? '/products' : '/cart'}>{direct === 'invalid' ? 'मौजूदा models देखिए' : 'अपने Cart में चुनिए'} <ShopIcon name="arrow"/></Link></section> :
   <div className="ec-grid"><form className="ec-form" onSubmit={submit}><fieldset disabled={busy}><legend className="sr">Checkout details</legend>
     <section className="ec-panel ec-section"><h2>आपका सामान</h2>{cart.map(line => { const item=map.get(line.productId); return <div className="ec-review" key={lineKey(line)}><ProductPicture item={item} line={line}/><div><strong>{item?.name ?? 'पुराना selection'}</strong><p>{item ? choiceText(item,line) : ''}</p><small>{item?.kind === 'category' ? 'Category request · ' : ''}Quantity {line.quantity}</small></div></div>; })}<Link className="ec-text" href={directLine ? modelHref(map.get(directLine.productId)!,directLine) : '/cart'}>{directLine ? 'Model के विकल्प देखिए' : 'Cart में बदलाव करें'}</Link></section>
-    <section className="ec-panel ec-section"><h2>सामान कैसे लेना चाहेंगे?</h2><div className="ec-methods">
-      <label><input type="radio" name="method" value="pickup" checked={fulfilment === 'pickup'} onChange={() => setFulfilment('pickup')}/><ShopIcon name="store"/><span><b>दुकान से pickup</b><small>{shop.address.road}, {shop.address.locality}</small></span></label>
-      <label><input type="radio" name="method" value="delivery" checked={fulfilment === 'delivery'} onChange={() => setFulfilment('delivery')}/><ShopIcon name="truck"/><span><b>Delivery की request</b><small>आपके PIN code पर सुविधा और charge दुकान बताएगी।</small></span></label>
-    </div><div className="ec-fields"><label>आपका नाम<input required maxLength={100} name="name" autoComplete="name"/></label><label>Mobile number<input required type="tel" name="phone" autoComplete="tel" inputMode="tel" maxLength={20} placeholder="10 अंकों का नंबर"/></label>
-      {fulfilment === 'delivery' && <><label>PIN code<input name="pin" required inputMode="numeric" autoComplete="postal-code" pattern="[1-9][0-9]{5}" maxLength={6}/></label><label className="ec-wide">Delivery का पूरा पता<textarea required name="address" rows={3} maxLength={350} autoComplete="street-address"/></label></>}</div></section>
+    <section className="ec-panel ec-section"><h2>दुकान से सामान लीजिए</h2><p>{shop.address.road}, {shop.address.locality}</p>
+    <div className="ec-fields"><label>आपका नाम<input required maxLength={100} name="name" autoComplete="name"/></label><label>Mobile number<input required type="tel" name="phone" autoComplete="tel" inputMode="tel" maxLength={20} placeholder="10 अंकों का नंबर"/></label>
+    </div></section>
     <section className="ec-panel ec-section"><h2>दुकान को request भेजें</h2><p>दुकान से quote मिलने पर आप उसे मंज़ूर कर सकेंगे। अभी कोई payment देय नहीं है। आपके contact details इस request को पूरा करने के लिए दुकान को मिलेंगे। <Link className="ec-text" href="/privacy">Privacy policy</Link></p>
     {!available && <p className="ec-error">एक selection बदल गया है। <Link href="/cart">Cart जाँचिए।</Link></p>}
     <button disabled={busy || !available} className="ec-button" type="submit">{busy ? 'Request भेजी जा रही है…' : 'दुकान को order request भेजें'} <ShopIcon name="arrow"/></button>

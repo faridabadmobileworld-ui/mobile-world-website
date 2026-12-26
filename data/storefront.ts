@@ -63,7 +63,7 @@ export const shoppingSlides = [
     image: "/images/mw-exchange-2026.webp",
     alt: "दुकान के counter पर पुराने phone की जाँच और नए phone की पसंद का illustrative exchange scene",
     theme: "light", detail: "Phone की condition, documents और उपलब्ध models दुकान से पूछिए।",
-    cta: "Exchange समझिए", href: "/returns", topic: "पुराने phone के exchange",
+    cta: "Exchange समझिए", href: "/posts/phone-exchange-guide", topic: "पुराने phone के exchange",
   },
 ] as const;
 

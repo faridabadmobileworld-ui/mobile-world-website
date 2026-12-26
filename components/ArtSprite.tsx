@@ -189,15 +189,7 @@ export function ArtSprite() {
 <path d="M232 96l30-30 22 22-30 30z" fill="#E8542F"/>
 <rect x="258" y="118" width="52" height="16" rx="8" fill="#3C3C58" transform="rotate(42 284 126)"/>
 <circle cx="300" cy="76" r="15" fill="#12915A" opacity=".85"/>
-<ellipse cx="200" cy="206" rx="120" ry="10" fill="url(#drop)"/></symbol><symbol id="w-delivery" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="url(#bgPeach)"/><ellipse cx="200" cy="90" rx="230" ry="130" fill="url(#spot)"/>
-<rect y="198" width="400" height="62" fill="#E9BFA5" opacity=".5"/>
-<rect x="46" y="96" width="176" height="102" rx="10" fill="#fff" opacity=".92"/>
-<path d="M222 128h52l42 46v24h-94z" fill="#E8542F" opacity=".9"/>
-<rect x="238" y="140" width="42" height="26" rx="4" fill="#fff" opacity=".7"/>
-<circle cx="106" cy="200" r="26" fill="#2A2A44"/><circle cx="106" cy="200" r="11" fill="#C2C7D4"/>
-<circle cx="268" cy="200" r="26" fill="#2A2A44"/><circle cx="268" cy="200" r="11" fill="#C2C7D4"/>
-<rect x="72" y="120" width="60" height="46" rx="5" fill="#EDDFC2"/>
-<path d="M72 143h60M102 120v46" stroke="#D2B98E" strokeWidth="4"/></symbol><symbol id="w-counter" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="url(#bgSand)"/><ellipse cx="200" cy="90" rx="230" ry="130" fill="url(#spot)"/>
+<ellipse cx="200" cy="206" rx="120" ry="10" fill="url(#drop)"/></symbol><symbol id="w-counter" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="url(#bgSand)"/><ellipse cx="200" cy="90" rx="230" ry="130" fill="url(#spot)"/>
 <rect y="192" width="400" height="68" fill="#DCC9A2" opacity=".55"/>
 <rect x="34" y="150" width="332" height="42" rx="7" fill="#fff" opacity=".92"/>
 <rect x="34" y="150" width="332" height="10" rx="5" fill="#E8542F" opacity=".55"/>

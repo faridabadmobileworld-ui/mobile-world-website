@@ -282,3 +282,47 @@ test('New Year artwork has three selectable images and a local play control', ()
   const pictures = [...html.matchAll(/data-photo="\d+"[^>]*><img[^>]+?src="([^"]+)"/g)];
   assert.equal(new Set(pictures.map(m=>m[1])).size,3);
 });
+
+test('Useful links lead to canonical department and store pages before any browser interaction', () => {
+  const { MoreLinks } = load('components/MoreLinks');
+  const { RelatedPhones } = load('components/RelatedPhones');
+  const categories = ['/products/smartphones', '/products/laptops-tablets', '/products/televisions'];
+  for (const [current, targets] of [
+    ['/posts', categories], ['/finance', categories],
+    ['/contact', ['/visit', '/repairing']], ['/after-sales-support', ['/visit', '/repairing']],
+    ['/returns', ['/repairing', '/visit']], ['/visit', ['/repairing']], ['/repairing', ['/visit']],
+  ]) {
+    const html = renderToStaticMarkup(createElement(MoreLinks, { current }));
+    const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(links).size, 3);
+    assert.ok(!links.includes(current));
+    for (const target of targets) assert.ok(links.includes(target), current + ' → ' + target);
+  }
+  const options = guides.map(product => ({ product, href: '/phones/' + product.slug }));
+  const html = renderToStaticMarkup(createElement(RelatedPhones, { current: guides[0], options }));
+  assert.match(html, /href="\/products\/smartphones"/);
+});
+
+test('Shopping is in-store and used-phone warranty is distinct from exchange and used laptops', async () => {
+  const { serviceCards, livePosts } = load('data/content');
+  const policy = /सेकंड हैंड फ़ोन पर कोई गारंटी या वारंटी नहीं मिलती/;
+  const retired = /delivery|भाड़ा|भिजवाना|डिलीवरी|डिलिवरी|घर तक पहुँचाने/i;
+  assert.equal(load('lib/commerce/availability').onlineOrderingEnabled, false);
+  assert.doesNotMatch(JSON.stringify([shop.services, serviceCards, livePosts()]), retired);
+  for (const route of ['terms', 'returns', 'after-sales-support', 'visit']) {
+    const page = load('app/' + route + '/page');
+    const html = renderToStaticMarkup(createElement(page.default));
+    assert.doesNotMatch(JSON.stringify(page.metadata) + html, retired);
+    if (route === 'visit') assert.match(html, /खरीदारी सिर्फ़ दुकान पर होती है/);
+    else assert.match(html, policy);
+    if (route === 'returns') {
+      assert.match(html, /id="used-phones"/);
+      assert.match(html, /पुराने लैपटॉप/);
+      assert.match(html, /id="exchange"/);
+    }
+  }
+  const phones = load('app/products/[category]/page');
+  const html = renderToStaticMarkup(await phones.default({ params: Promise.resolve({ category:'smartphones' }) }));
+  assert.match(html, policy);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8'), retired);
+});

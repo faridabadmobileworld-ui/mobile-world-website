@@ -392,15 +392,6 @@ export const serviceCards = [
     tone: "sand",
   },
   {
-    key: "delivery" as const,
-    kicker: "Delivery",
-    title: `${shop.address.city.replace("NIT ", "")} में Delivery`,
-    body: "सामान घर तक पहुँचाने का इंतज़ाम हम करवा देते हैं। भाड़ा ग्राहक को देना होता है — delivery मुफ़्त नहीं है।",
-    cta: "Delivery के बारे में पूछिए",
-    topic: "Delivery",
-    tone: "sky",
-  },
-  {
     key: "emi" as const,
     kicker: "EMI",
     title: "Cards और finance पर EMI",
@@ -516,7 +507,7 @@ export type PostGroup = {
 
 const GROUPS: ReadonlyArray<Omit<PostGroup, "posts">> = [
   { id: "tech-updates", name: "फ़ोन और उनके launch — Tech Updates",
-    note: "हर लेख के साथ प्रकाशन की तारीख़ दी गई है। पुराने launch के दाम और offers आज बदल सकते हैं।",
+    note: "हर लेख के साथ प्रकाशन की तारीख़ दी गई है। पुराने ऑफ़र की जानकारी उस समय के संदर्भ में पढ़ें।",
     kickers: ["Tech Update"] },
   { id: "buying-guides", name: "ख़रीदने से पहले — Buying Guides",
     note: "कौन सा model आपके काम का रहेगा — बिना उलझाए, सीधी बात।",
@@ -795,6 +786,7 @@ export const posts: Post[] = [
     kicker: "Buying Guide",
     date: "1 September 2026",
     dateISO: "2026-09-01",
+    updatedISO: "2026-12-26",
     title: "Smart TV लेने से पहले — size, picture और software",
     excerpt:
       "32, 43 या 55 inch? 4K लें या Full HD? और TV का software क्यों मायने रखता है — तीनों बातें आसान भाषा में।",
@@ -821,13 +813,14 @@ export const posts: Post[] = [
 <p>जो app आप रोज़ देखते हैं, वो TV में पहले से है या नहीं — दुकान पर यही एक चीज़ चेक करवा लीजिए।</p>
 <h2 id="dekh-kar">देखकर लीजिए</h2>
 <p>Picture और आवाज़ — दोनों photo में कभी समझ नहीं आते। दुकान पर चलाकर देखिए, अपनी आँखों से मिलाइए, फिर तय कीजिए।</p>
-<p>किश्तों में लेना हो तो शर्तें <a href="/finance">Finance और EMI</a> पर लिखी हैं। TV दुकान से मिल जाएगा; घर तक पहुँचाने का इंतज़ाम भी करवा देते हैं (भाड़ा आपका), पर <strong>दीवार पर लगाने का काम हम नहीं करते</strong> — वो आपको अपनी तरफ़ से करवाना होता है।</p>`,
+<p>किश्तों में लेना हो तो शर्तें <a href="/finance">Finance और EMI</a> पर लिखी हैं। TV दुकान से ही लीजिए। <strong>हम दीवार पर TV लगाने की सेवा नहीं देते।</strong> ब्रांड से installation की शर्तें पहले पूछ लीजिए।</p>`,
   },
   {
     slug: "inverter-vs-non-inverter-ac",
     kicker: "Buying Guide",
     date: "1 September 2026",
     dateISO: "2026-09-01",
+    updatedISO: "2026-12-26",
     title: "Inverter AC और normal AC में फ़र्क़ क्या है?",
     excerpt:
       "नाम से लगता है कि यह घर के inverter पर चलेगा — ऐसा नहीं है। फ़र्क़ compressor का है, और उसी से बिजली का बिल तय होता है।",
@@ -851,7 +844,7 @@ export const posts: Post[] = [
 <h2 id="tonnage">Tonnage भी उतना ही ज़रूरी है</h2>
 <p>Inverter हो या normal, अगर AC कमरे के हिसाब से छोटा या बड़ा है तो दोनों में दिक़्क़त आएगी। कमरे के हिसाब से सही tonnage निकालने का तरीक़ा <a href="/posts/ac-tonnage">इस guide</a> में लिखा है।</p>
 <h2 id="dukaan-se">दुकान से लेने पर क्या-क्या होता है</h2>
-<p>AC दुकान पर देखकर, समझकर लीजिए। घर तक पहुँचाने का इंतज़ाम हम करवा देते हैं, भाड़ा आपका होता है। <strong>AC लगाने (installation) का काम हम नहीं करते</strong> — वो brand के आदमी या अपने किसी mistri से करवाना होता है। यह बात हम पहले ही साफ़ बता देते हैं, ताकि बाद में इंतज़ार न करना पड़े।</p>`,
+<p>AC दुकान पर देखकर और समझकर लीजिए। <strong>हम AC लगाने की सेवा नहीं देते।</strong> खरीदने से पहले ब्रांड से installation की शर्तें और अलग से लगने वाले खर्च पूछ लीजिए।</p>`,
   },
   {
     slug: "ac-tonnage",

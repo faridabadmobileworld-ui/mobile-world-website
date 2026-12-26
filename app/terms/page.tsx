@@ -13,7 +13,7 @@ export const metadata: Metadata = withSocialMetadata({
   title: "Terms & Conditions — दुकान के नियम",
   description:
     `${shop.name} ${shop.address.locality} के नियम और शर्तें — bill, brand ` +
-    `warranty, exchange, delivery और timing की पूरी जानकारी।`,
+    `warranty, सेकंड हैंड फ़ोन, exchange और खुलने के समय की जानकारी।`,
   alternates: { canonical: "/terms" },
 });
 
@@ -24,7 +24,7 @@ const toc: TocItem[] = [
   { id: "bill", label: "पक्का bill और genuine सामान" },
   { id: "warranty", label: "Brand warranty और service" },
   { id: "exchange", label: "Return, Refund और Exchange" },
-  { id: "delivery", label: "Delivery की शर्तें" },
+  { id: "used-phones", label: "सेकंड हैंड फ़ोन" },
   { id: "timing", label: "खुलने और बंद होने का समय" },
   { id: "ipr", label: "Content किसका है" },
   { id: "jaankari", label: "जानकारी में ग़लती या बदलाव" },
@@ -58,21 +58,23 @@ export default function Terms() {
       <section className="sec">
         <div className="prose">
           <MotionHeading as="h2" id="website">1. Website और दुकान पर खरीदारी</MotionHeading>
-          <p>Website पर product की specifications, colours और variants देख सकते हैं और models की तुलना कर सकते हैं। खरीदारी के लिए <Link href="/visit">हमारी दुकान पर आइए</Link>। आने से पहले दाम और stock पूछने के लिए <a href={shop.phone.tel}>{shop.phone.display}</a> पर बात कीजिए।</p>
+          <p>Website पर product की specifications, colours और variants देख सकते हैं और models की तुलना कर सकते हैं। खरीदारी सिर्फ़ <Link href="/visit">दुकान पर</Link> होती है। अपना सामान यहीं जाँचकर साथ ले जाइए। वेबसाइट पर ऑनलाइन ऑर्डर नहीं लिए जाते। आने से पहले दाम और stock पूछने के लिए <a href={shop.phone.tel}>{shop.phone.display}</a> पर बात कीजिए।</p>
 
           <MotionHeading as="h2" id="issued-codes">पहले जारी कूपन</MotionHeading>
           <p>यह योजना समाप्त हो गई है। पहले जारी वैध कूपन पर उसकी मूल शर्तें और लाभ बरक़रार हैं। कूपन और उससे जुड़ा mobile number लेकर दुकान पर आइए।</p>
           <SavedReceipt />
+          <details data-nosnippet="">
+            <summary>पहले मिले कूपन की शर्तें देखें</summary>
           <p>9 October 2026 से जारी कूपन के लिए एक पात्र Mobile, Laptop, Electronics या Home Appliance की कीमत <strong>₹5,000 से अधिक</strong> होनी चाहिए। अलग-अलग चीज़ों की कीमतें जोड़कर यह सीमा पूरी नहीं होती। छोटे accessories शामिल नहीं हैं। इससे पहले के कूपन पर उस समय की शर्तें लागू हैं।</p>
           <p>एक product पर एक code और एक number पर एक बार ही लाभ मिलेगा। रुपये में दर्ज राशि bill पर discount है। Gift का उपलब्ध brand, model और colour दुकान पर बताया जाएगा।</p>
           <p>दुकान की team कूपन और उससे जुड़े नंबर पर आपका अधिकार जाँचेगी। इस्तेमाल होने पर bill और product के साथ कूपन का record दर्ज होगा। इस्तेमाल हो चुके और demo codes पर लाभ नहीं मिलता।</p>
+          </details>
           <p>कूपन के रिकॉर्ड के बारे में <Link href="/privacy#issued-codes">Privacy Policy</Link> पढ़िए।</p>
 
           <MotionHeading as="h2" id="price">2. दाम, offer और stock</MotionHeading>
           <ul>
             <li>
-              Smartphone, laptop और appliances के दाम market के हिसाब से बदलते रहते
-              हैं। किसी guide या offer में लिखा दाम उस जानकारी की तारीख़ और बताए गए variant के लिए है। वर्तमान दाम, tax, finance charges और stock की पुष्टि ख़रीदने से पहले कीजिए।
+              वेबसाइट पर प्रोडक्ट के दाम प्रकाशित नहीं किए जाते। अपने मॉडल का दाम, लागू टैक्स, फाइनेंस की शर्तें और उपलब्धता खरीदने से पहले दुकान पर पूछ लीजिए।
             </li>
             <li>
               आने से पहले WhatsApp पर product का नाम भेज दीजिए — हम बता देंगे कि वो
@@ -109,7 +111,7 @@ export default function Terms() {
               खरीदने से पहले उसकी स्थिति और शर्तें पूछें।
             </li>
             <li>
-              अगर सामान में कोई manufacturing defect आता है, तो उसका official हल
+              अगर नए सामान में कोई manufacturing defect आता है, तो उसका official हल
               {" "}<strong>brand के authorized service centre</strong> के नियमों के
               हिसाब से ही मिलता है — दुकान से नहीं।
             </li>
@@ -142,24 +144,13 @@ export default function Terms() {
             </Link>
           </p>
 
-          <MotionHeading as="h2" id="delivery">6. Delivery की शर्तें</MotionHeading>
-          <ul>
-            <li>
-              {shop.address.city} में delivery की सुविधा है।
-            </li>
-            <li>
-              <strong>Delivery मुफ़्त नहीं है।</strong> उसका ख़र्च ग्राहक को ही देना
-              होता है।
-            </li>
-            <li>
-              Auto-rickshaw या जो भी साधन ठीक रहे, उसका इंतज़ाम हम करवा देते हैं —
-              भाड़ा ग्राहक देता है।
-            </li>
-            <li>
-              कितना ख़र्च आएगा, यह दूरी और सामान पर तय होता है। पहले WhatsApp पर पूछ
-              लीजिए।
-            </li>
-          </ul>
+          <MotionHeading as="h2" id="used-phones">6. सेकंड हैंड फ़ोन</MotionHeading>
+          <p>
+            <strong>सेकंड हैंड फ़ोन पर कोई गारंटी या वारंटी नहीं मिलती।</strong>{" "}
+            खरीदने से पहले दुकान पर फ़ोन आराम से चलाकर देखिए।{" "}
+            <Link href="/returns#used-phones">क्या-क्या जाँचें</Link>, इसकी सूची भी देख सकते हैं।
+            पूरी तसल्ली होने पर ही फ़ोन लीजिए।
+          </p>
 
           <MotionHeading as="h2" id="timing">7. खुलने और बंद होने का समय</MotionHeading>
           <ul>

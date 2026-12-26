@@ -143,8 +143,6 @@ export type Services = {
   emi: boolean;
   /** पुराना फ़ोन exchange — estimate WhatsApp पर */
   exchange: boolean;
-  /** Faridabad में home delivery */
-  delivery: boolean;
   /**
    * ⚠️ Owner ने 26 Aug 2026 को साफ़ किया: **दुकान installation या service
    * नहीं करती। सिर्फ़ सामान बेचती है।** इसे कभी true मत करो जब तक owner
@@ -300,7 +298,6 @@ export const shop: Shop = {
     repair: true,
     emi: true,
     exchange: true,
-    delivery: true,
     installation: false,
     afterSaleSupport: true,
   },

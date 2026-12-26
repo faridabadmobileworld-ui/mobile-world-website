@@ -84,7 +84,7 @@ export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: strin
         ))}
       </div>
       <nav className="wedding-services" aria-label="दुकान पर खरीदारी की सुविधाएँ">
-        <Link href="/terms#delivery"><ShopIcon name="truck" /><span>सामान भिजवाना<small>व्यवस्था और खर्च</small></span></Link>
+        <Link href="/visit"><ShopIcon name="pin" /><span>दुकान पर आइए<small>रास्ता और समय</small></span></Link>
         <Link href="/finance"><ShopIcon name="tune" /><span>EMI विकल्प<small>योजना और शर्तें</small></span></Link>
         <Link href="/posts/phone-exchange-guide"><ShopIcon name="phone" /><span>Phone exchange<small>प्रक्रिया समझिए</small></span></Link>
         <Link href="/about"><ShopIcon name="store" /><span>Mobile World<small>2016 से</small></span></Link>

@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { shop } from '@/data/shop';
 import { breadcrumbSchema, jsonLdScript } from '@/data/schema';
 import { IconChevL,IconChevR,IconWhatsApp,IconPin } from '@/components/Icons';
 import { postCover } from '@/lib/gallery/core';
-import { publicGallery } from '@/lib/gallery/store';
+import { galleryForDisplay } from '@/lib/gallery/store';
 import { Album,Share } from '../Interactions';
 import { PostDate,Tile } from '../Tile';
 import s from '../gallery.module.css';
@@ -15,7 +15,9 @@ type Props = { params: Promise<{id:string}> };
 
 export async function generateMetadata({params}:Props):Promise<Metadata>{
   const {id}=await params;
-  const post=(await publicGallery()).find(p=>p.id===id);
+  const posts=await galleryForDisplay();
+  if (!posts) redirect('/gallery');
+  const post=posts.find(p=>p.id===id);
   if (!post) notFound();
   const title=post.title, description=(post.caption || post.media[0]?.alt || title).slice(0,155);
   const path='/gallery/'+post.id;
@@ -31,7 +33,8 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 }
 export default async function Page({params}:Props){
   const {id}=await params;
-  const posts=await publicGallery();
+  const posts=await galleryForDisplay();
+  if (!posts) redirect('/gallery');
   const position=posts.findIndex(p=>p.id===id);
   const post=posts[position];
   if (!post) notFound();

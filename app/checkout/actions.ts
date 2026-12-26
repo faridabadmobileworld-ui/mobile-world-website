@@ -13,6 +13,7 @@ async function result<T>(work: () => Promise<T>) {
 }
 export async function sendOrder(nonce: string, lines: Line[], contact: Contact) {
   return result(async () => {
+    if (contact?.fulfilment !== "pickup") throw new ShoppingError("सामान दुकान से ही लीजिए।");
     const h = await headers();
     return placeRequest(nonce, lines, contact, h.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() ?? '');
   });

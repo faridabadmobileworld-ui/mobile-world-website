@@ -82,6 +82,7 @@ test('Featured model links have independent visibility with saved and older offe
     storageFailure = true;
     const fallback = await publicCampaigns(true);
     for (const [id, slot] of Object.entries(fallback.items)) assert.equal(slot.enabled, isFeaturedModel(id));
+    assert.equal(fallback.settingsUnavailable, true);
     assert.equal(fallback.items.vivo.note, '');
   } finally {
     storageFailure = false;

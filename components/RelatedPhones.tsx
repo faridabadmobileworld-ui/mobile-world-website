@@ -11,7 +11,7 @@ export function RelatedPhones({ current, options }: {current:PublicProduct; opti
     .sort((a,b) => rank(a.product) - rank(b.product)).slice(0,4);
   if (!related.length) return null;
   return <section className="mp-related" aria-labelledby="related-phones">
-    <div className="shopping-section-heading"><MotionHeading as="h2" id="related-phones">इसी brand के और phones</MotionHeading><Link className="mw-text-link" href="/products">सभी models →</Link></div>
+    <div className="shopping-section-heading"><MotionHeading as="h2" id="related-phones">इसी brand के और phones</MotionHeading><Link className="mw-text-link" href="/products/smartphones">सभी फ़ोन ब्रांड →</Link></div>
     <div className="mp-related-grid">{related.map(({product:p,href}) => <a href={href} key={p.id}>
       <div className="mp-related-photo"><Image src={p.image} alt={p.imageAlt} width={260} height={230} sizes="(max-width:700px) 44vw, 230px"/></div>
       <strong>{productDisplayName(p)}</strong>

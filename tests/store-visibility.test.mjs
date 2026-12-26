@@ -47,8 +47,8 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
       { id:'notice', media:[], updatedAt:'' },
       { id:'visit', updatedAt:'2026-12-23T16:00:00.000Z', media:[{kind:'video',poster:'/cover.jpg'}] },
     ] },
-    '@/data/category-guides': {categoryGuides:{smartphones:{}}},
-    '@/data/content': {livePosts:()=>[
+    '@/data/category-guides': {categoryGuides:load('data/category-guides').categoryGuides},
+    '@/data/content': {navCategories:[{slug:'laptops-tablets',image:'/laptop.webp'}],livePosts:()=>[
       {slug:'exchange', dateISO:'2026-09-01', updatedISO:'2026-10-26'},
       {slug:'arrival', dateISO:'2026-11-01'},
     ]},
@@ -60,6 +60,16 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
   assert.equal(rows.size, entries.length);
   for (const path of ['/', '/visit', '/repairing', '/products/smartphones', '/gallery', '/gallery/notice']) {
     assert.ok(rows.has(path) && !rows.get(path).lastModified);
+  }
+  assert.equal([...rows.keys()].filter(path => path.startsWith('/products/')).length, 9);
+  assert.deepEqual(rows.get('/products/laptops-tablets').images, [shop.siteUrl + '/laptop.webp']);
+  assert.equal(rows.get('/products/televisions').images, undefined);
+  for (const path of ['/visit', '/repairing', '/products/smartphones']) {
+    const [image] = rows.get(path).images;
+    assert.ok(image.startsWith(shop.siteUrl + '/'));
+    const src = new URL(image).pathname;
+    const page = path.startsWith('/products/') ? '/products/[category]' : path;
+    assert.ok(readFileSync(new URL('../app' + page + '/page.tsx', import.meta.url), 'utf8').includes(src));
   }
   assert.equal(rows.get('/posts/exchange').lastModified.toISOString().slice(0,10), '2026-10-26');
   assert.equal(rows.get('/posts/arrival').lastModified.toISOString().slice(0,10), '2026-11-01');

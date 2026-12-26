@@ -57,7 +57,7 @@ export const sitePages: SitePage[] = [
   },
   {
     href: "/returns", label: "Return और Exchange", short: "Return", emoji: "♻️", tone: "#0E9488",
-    blurb: "वापसी, refund और पुराने phone के exchange के नियम।",
+    blurb: "वापसी, exchange और सेकंड हैंड फ़ोन खरीदने से पहले जाँच के नियम।",
   },
   {
     href: "/gallery", label: "Store Gallery", short: "Gallery", emoji: "📷", tone: "#8f1833",
@@ -85,7 +85,7 @@ export const sitePages: SitePage[] = [
   },
   {
     href: "/terms", label: "Terms & Conditions", short: "Terms", emoji: "📜", tone: "#5A5A72",
-    blurb: "दुकान के नियम — bill, brand warranty, delivery और timing की शर्तें।",
+    blurb: "दुकान के नियम — दुकान पर खरीदारी, बिल, वारंटी और खुलने का समय।",
   },
   {
     href: "/privacy", label: "Privacy Policy", short: "Privacy", emoji: "🔒", tone: "#3F4A66",

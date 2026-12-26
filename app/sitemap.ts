@@ -2,7 +2,7 @@ import { publicGallery } from "@/lib/gallery/store";
 import { categoryGuides } from "@/data/category-guides";
 import type { MetadataRoute } from "next";
 import { shop } from "@/data/shop";
-import { livePosts } from "@/data/content";
+import { livePosts, navCategories } from "@/data/content";
 import { publicProducts } from '@/lib/catalog/sanity';
 import { publicPhoneGuides } from '@/lib/catalog/guides';
 
@@ -19,10 +19,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     { url: `${shop.siteUrl}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${shop.siteUrl}/products`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${shop.siteUrl}/visit`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${shop.siteUrl}/visit`, images: [shop.siteUrl + "/shop-exterior.webp"], changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/contact`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/about`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${shop.siteUrl}/repairing`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${shop.siteUrl}/repairing`, images: [shop.siteUrl + "/images/repairing-mez-par-khula-phone-aur-auzaar.webp"], changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/after-sales-support`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${shop.siteUrl}/finance`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/team`, changeFrequency: "monthly", priority: 0.5 },
@@ -58,8 +58,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       images: p.media.flatMap(m => m.kind === 'photo' ? [shop.siteUrl + m.src] : m.poster ? [shop.siteUrl + m.poster] : []),
     })),
   ];
-  const categories: MetadataRoute.Sitemap = Object.keys(categoryGuides).map(category => ({
-    url: `${shop.siteUrl}/products/${category}`, changeFrequency: "monthly", priority: 0.8,
-  }));
+  // Only the visible category covers belong here. The phone directory has
+  // its own cover, different from the thumbnail on the catalogue menu.
+  const categories: MetadataRoute.Sitemap = Object.keys(categoryGuides).map(category => {
+    const image = category === "smartphones"
+      ? "/images/flagship-phones-apple-samsung-xiaomi-vivo-c3df528a.webp"
+      : navCategories.find(c => c.slug === category)?.image;
+    return {
+      url: `${shop.siteUrl}/products/${category}`,
+      ...(image && { images: [new URL(image, shop.siteUrl).href] }),
+      changeFrequency: "monthly", priority: 0.8,
+    };
+  });
   return [...pages, ...gallery, ...categories, ...articles, ...products, ...phoneGuides];
 }

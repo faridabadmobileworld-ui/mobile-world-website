@@ -17,6 +17,11 @@ export async function readGallery() {
 }
 // Memoize only within the current render. Archiving a post also withdraws its media.
 export const publicGallery = cache(async () => publishedPosts(await readGallery()));
+// Only the HTML views can degrade gracefully. Do not turn a failed read
+// into an empty ledger or restore seed posts that the owner has withdrawn.
+export async function galleryForDisplay() {
+  return publicGallery().catch(() => null);
+}
 export async function isPublishedMedia(src: string) {
   return (await publicGallery()).some(p => mediaSources(p.media).includes(src));
 }
