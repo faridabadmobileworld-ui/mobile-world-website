@@ -37,7 +37,7 @@ export function LatestPost() {
         <span className="mw-latest-image">
           {post.gallery ? <span className="official-phone-gallery">{post.gallery.map((photo) => <Image key={photo.src} src={photo.src} alt={photo.alt} width={277} height={760} sizes="(max-width:767px) 50px, 100px" />)}</span> : <Image className="ph-img" src={post.image} alt={post.alt}
                  width={post.imageW} height={post.imageH}
-                 sizes="(max-width:767px) 150px, 300px" />}
+                 sizes={post.slug === "redmi-note-17-5g-aura-edition-india" ? "(max-width:767px) 100vw, 300px" : "(max-width:767px) 150px, 300px"} />}
         </span>
 
         <span className="mw-latest-copy">

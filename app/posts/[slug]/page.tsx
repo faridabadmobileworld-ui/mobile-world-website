@@ -135,7 +135,7 @@ export default async function PostPage({ params }: Params) {
                 <span className="rmeta-p">
                   <IconCal /><time dateTime={post.publishAt ?? post.dateISO}>{post.date}</time>
                 </span>
-                {post.updatedISO && <span className="rmeta-p">अपडेट · <time dateTime={post.updatedISO}>{new Date(post.updatedISO + 'T00:00:00+05:30').toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}</time></span>}
+                {post.updatedISO && <span className="rmeta-p">अपडेट · <time dateTime={post.updatedISO}>{new Date(post.updatedISO).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}</time></span>}
                 {time && <>
                   <i aria-hidden="true" />
                   <span className="rmeta-p"><IconClock />{time}</span>
