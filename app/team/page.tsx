@@ -1,3 +1,4 @@
+import { BirthdayFeature } from "@/components/Birthday";
 import { MotionHeading } from "@/components/MotionHeading";
 import { withSocialMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
@@ -62,6 +63,7 @@ export default function Team() {
           </p>
 
           <MotionHeading as="h2" id="leadership">Leadership और Direct Oversight — Tarun Gupta जी</MotionHeading>
+          <BirthdayFeature placement="team" />
           <p>
             हमारे business की सबसे बड़ी ताक़त इसकी transparency और personal
             connection है।

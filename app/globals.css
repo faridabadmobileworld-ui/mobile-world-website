@@ -4049,3 +4049,7 @@ html.aura .aura-on::after{opacity:1 !important}
 
 
 .mw-offer-validity{margin:20px 0;padding:18px 22px;background:#fff8eb;border:1px solid #e8d6ad;border-radius:12px;font-size:13px;line-height:1.8}.mw-offer-validity p{margin:6px 0 0}
+
+/* Keep the face in view when a landscape post card uses the birthday print. */
+main .post .m img[src*="mobile-world-bhaiya-birthday"],
+main .mw-latest-image img[src*="mobile-world-bhaiya-birthday"] {object-position:50% 15%}

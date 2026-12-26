@@ -1,3 +1,4 @@
+import { BirthdayFeature } from "@/components/Birthday";
 import { MotionHeading } from "@/components/MotionHeading";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -35,6 +36,7 @@ export default function Posts() {
                      letterSpacing: "-.03em", margin: "0 0 6px" }}>
           Tech Blog &amp; Guides 📝
         </MotionHeading>
+        <BirthdayFeature placement="posts" />
         <div className="prose" style={{ margin: "0 0 16px" }}>
           <p>
             जो सवाल रोज़ counter पर पूछे जाते हैं — कितने ton का AC लूँ, कौन सा laptop

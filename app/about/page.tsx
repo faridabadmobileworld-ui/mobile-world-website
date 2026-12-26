@@ -1,3 +1,4 @@
+import { BirthdayFeature } from "@/components/Birthday";
 import { MotionHeading } from "@/components/MotionHeading";
 import { withSocialMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
@@ -18,5 +19,6 @@ export default function About() {
     <p>तब से लेकर आज तक, हमारे साथ जुड़े हर ग्राहक ने इस सफ़र को आगे बढ़ाने में अपना योगदान दिया है।</p>
     <p>हम उन सभी ग्राहकों का दिल से धन्यवाद करते हैं, जिन्होंने वर्षों से हम पर अपना भरोसा बनाए रखा और Mobile World को अपने परिवार का हिस्सा माना।</p></div>
     <aside className="mw-about-photo"><Image src="/images/mobile-world-storefront-on-gurudwara-road-ja-a182b026.webp" alt="Gurudwara Road पर Mobile World की दुकान" width={720} height={340} sizes="(max-width:760px) 90vw, 420px" /><MotionHeading as="h2">अपनी दुकान। अपनी Team.</MotionHeading><p>{shop.address.road}, {shop.address.locality}, {shop.address.city} — हमारी एक ही दुकान है। यहाँ मिलने वाले लोगों से परिचय कीजिए।</p><Link className="mw-text-link" href="/team">हमारी Team <IconArrow /></Link></aside></section>
+    <BirthdayFeature placement="about" />
     <ol className="mw-about-timeline" aria-label="परिवार के business के चार पड़ाव">{legacy.map((m) => <li key={m.year}><b>{m.year}</b><strong>{m.name}</strong><p>{m.body}</p></li>)}</ol><MoreLinks current="/about" /></div>;
 }

@@ -1,3 +1,6 @@
+import styles from "@/components/Birthday.module.css";
+import { BirthdayLetter } from "@/components/Birthday";
+import { birthdayPost } from "@/data/birthdayPost";
 import { MotionHeading } from "@/components/MotionHeading";
 import { publicCampaigns } from "@/lib/campaigns/store";
 import { campaignIsLive, type CampaignId } from "@/lib/campaigns/core";
@@ -64,6 +67,7 @@ export default async function PostPage({ params }: Params) {
 
   const campaignId: CampaignId | undefined = slug.startsWith("redmi-17c-") ? "redmi" : slug === "vivo-v80-prebooking-offers-specifications-faridabad" ? "vivo" : slug.startsWith("oppo-f35-") ? "oppo" : undefined;
   const campaign = campaignId ? (await publicCampaigns()).items[campaignId] : undefined;
+  const birthday = slug === birthdayPost.slug;
   const preview = phonePreviews.find(item => item.articleSlug === slug);
   const archive = post.launchArchive;
   const enquiry = archive
@@ -121,9 +125,10 @@ export default async function PostPage({ params }: Params) {
 
       <div className="readerwrap">
         <div className="wrap">
-          <article className="reader" data-gift-story={slug === iphoneOffer.slug || undefined} data-product-guide={post.imageFit === "contain" ? "true" : undefined}>
+          <article className={birthday ? "reader " + styles.birthdayReader : "reader"} data-gift-story={slug === iphoneOffer.slug || undefined} data-product-guide={post.imageFit === "contain" ? "true" : undefined}>
             <Link className="btn btn-o btn-s rback" href="/posts">Tech Blog &amp; Guides पर वापस जाएँ</Link>
 
+            {birthday ? <BirthdayLetter /> : <>
             {(archive || campaign) && (
               <aside className="mw-offer-validity" role="note">
                 <strong>{archive?.notice ?? "इस post में उस वक़्त की जानकारी है जब यह publish हुई थी।"}</strong>
@@ -186,6 +191,7 @@ export default async function PostPage({ params }: Params) {
               </div>
             </div>
 
+            </>}
             <ShareRow title={post.title} url={`${shop.siteUrl}/posts/${post.slug}`} />
 
             {/* Owner ने 7 Sep 2026 को यह क्रम तय किया: post का content ख़त्म →
@@ -195,6 +201,7 @@ export default async function PostPage({ params }: Params) {
             <PageFoot />
             <Byline aiAssisted={post.aiAssisted} date={post.date} dateISO={post.dateISO} time={time} />
 
+            {!birthday && <>
             <div className="shead" style={{ marginTop: 26 }}><MotionHeading as="h2">ये posts भी पढ़िए</MotionHeading></div>
             <div className="posts">
               {others.map((p) => (
@@ -210,6 +217,7 @@ export default async function PostPage({ params }: Params) {
                 </Link>
               ))}
             </div>
+            </>}
           </article>
         </div>
       </div>

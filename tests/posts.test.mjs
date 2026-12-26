@@ -355,3 +355,33 @@ test('17T article has one accessible viewer with its own controls, Ai+ has its o
   assert.equal((ai.match(/<summary><span>/g) || []).length, 3);
   assert.ok(fs.existsSync(path.join(root, 'public', load('data/aiPlusPost').aiPlusPost.heroVideo.src)));
 });
+
+test('The team letter stays readable after the IST birthday feature expires', async t => {
+  const { birthdayPost, birthdayPath, birthdayStory, birthdayEnds, showBirthdayGreeting } = load('data/birthdayPost');
+  const { BirthdayFeature } = load('components/Birthday');
+  const start = Date.parse(birthdayPost.publishAt);
+  const feature = placement => renderToStaticMarkup(createElement(BirthdayFeature, { placement }));
+  t.mock.timers.enable({ apis: ['Date'], now: start - 1 });
+  assert.equal(feature('home'), '');
+  assert.equal(feature('about'), '');
+  assert.equal(showBirthdayGreeting(start - 1), false);
+  await assert.rejects(render(birthdayPost.slug), /Not found/);
+  t.mock.timers.setTime(start);
+  for (const placement of ['home', 'posts', 'about', 'team']) {
+    assert.ok(feature(placement).includes(birthdayPath));
+  }
+  assert.ok(fs.existsSync(path.join(root, 'public', birthdayStory)));
+  assert.equal(showBirthdayGreeting(Date.parse('2026-12-27T23:59:59.999+05:30')), true);
+  assert.equal(birthdayEnds, Date.parse('2026-12-27T18:30:00Z'));
+  t.mock.timers.setTime(birthdayEnds);
+  assert.equal(feature('home'), '');
+  assert.equal(feature('posts'), '');
+  assert.ok(feature('team').includes(birthdayPath));
+  assert.ok(renderToStaticMarkup(load('app/posts/page').default()).includes(birthdayPath));
+  const html = await render(birthdayPost.slug);
+  assert.match(html, /आपकी पूरी Mobile World Team/);
+  assert.match(html, /Gold Poster डाउनलोड करें/);
+  assert.doesNotMatch(html, /2016|2018|₹|mw-gift-motion|इस post के बारे में कुछ पूछना है/);
+  assert.equal((html.match(/<h1>/g)||[]).length, 1);
+  assert.equal((await article.generateMetadata(params(birthdayPost.slug))).alternates.canonical, birthdayPath);
+});
