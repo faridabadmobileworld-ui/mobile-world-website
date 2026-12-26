@@ -3326,7 +3326,15 @@ main .rbody h3::after,main .prose h3::after{
 
 /* Article की ऊपर वाली video — तस्वीर नीचे, video उसके ऊपर आकर चलती है।
    डिब्बा कभी ख़ाली नहीं दिखता। */
-.av{position:relative;display:block}
+/* The poster and video are both absolute. Give them a real, shared 16:9 frame. */
+main .reader .rmedia.rmedia-video{aspect-ratio:16/9;background:#101221}
+.rmedia-video > .av{display:block;position:absolute;inset:0}
+main .reader .rmedia.rmedia-video .av .ph-img{object-fit:contain;padding:0;transform:none}
+.av-toggle{position:absolute;bottom:3px;right:3px;z-index:2;display:grid;place-items:center;
+  width:44px;height:44px;border:0;padding:0;cursor:pointer;background:transparent;color:#fff}
+.av-toggle svg{background:#090c20dc;border:1px solid #ffffff80;border-radius:50%;padding:6px;box-sizing:border-box}
+.av-toggle:focus-visible{outline:2px solid #fff;outline-offset:-3px;border-radius:50%}
+@media(prefers-reduced-motion:reduce){.av .av-v.ph-img{transition:none}}
 .av .av-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   opacity:0;transition:opacity .45s var(--ease)}
 .av.av-on .av-v{opacity:1}

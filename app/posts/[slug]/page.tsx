@@ -151,7 +151,7 @@ export default async function PostPage({ params }: Params) {
               </div>
             </div>
 
-            {preview ? <preview.Viewer id={preview.id} /> : <div className="rmedia">
+            {preview ? <preview.Viewer id={preview.id} /> : <div className={post.heroVideo ? "rmedia rmedia-video" : "rmedia"}>
               {slug === iphoneOffer.slug ? (
                 <GiftMotion alt={post.alt} active={offerPhase(new Date().getTime()) === "active"} />
               ) : post.gallery ? <div className="official-phone-gallery">{post.gallery.map((photo) => <Image key={photo.src} src={photo.src} alt={photo.alt} width={277} height={760} sizes="(max-width:767px) 27vw, 200px" preload />)}</div> : post.heroVideo ? (

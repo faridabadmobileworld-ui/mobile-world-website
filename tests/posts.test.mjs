@@ -348,6 +348,10 @@ test('17T article has one accessible viewer with its own controls, Ai+ has its o
   assert.match(guide, /xiaomi-17t-official-colours.png/);
   const ai = await render('ai-plus-phones-pulse-2-nova-2-faridabad');
   assert.doesNotMatch(ai, /id="xiaomi-17t-360"/);
+  assert.match(ai, /class="rmedia rmedia-video"><span class="av">/);
+  assert.match(ai, /aria-label="Animation चलाएँ"/);
+  assert.match(ai, /<video[^>]*preload="none"/);
+  assert.doesNotMatch(guide, /rmedia-video/);
   assert.equal((ai.match(/<summary><span>/g) || []).length, 3);
   assert.ok(fs.existsSync(path.join(root, 'public', load('data/aiPlusPost').aiPlusPost.heroVideo.src)));
 });

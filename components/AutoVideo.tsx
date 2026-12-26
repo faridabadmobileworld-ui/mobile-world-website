@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Article के ऊपर चलने वाली video — पहले सिर्फ़ तस्वीर, video बाद में।
@@ -19,7 +19,7 @@ import { useEffect, useRef } from "react";
  * 1. **`src` लिखने के बाद `load()` कभी मत बुलाइए** — `src` लिखते ही browser
  *    ख़ुद load शुरू कर देता है; `load()` उसी को रद्द कर देता है और वो request
  *    "aborted" गिनी जाती है।
- * 2. **`play()` भी `loadeddata` के अंदर** — `src` के तुरंत बाद बुलाने पर वही
+ * 2. **Automatic `play()` भी `loadeddata` के अंदर** — `src` के तुरंत बाद बुलाने पर वही
  *    aborted वाली दिक़्क़त आती है।
  * 3. **छोटी screen पर हल्की file** — `srcSm`। बिना उसके phone पर पूरी बड़ी
  *    file उतरती है।
@@ -37,6 +37,9 @@ export function AutoVideo({
   height: number;
 }) {
   const boxRef = useRef<HTMLSpanElement>(null);
+  const toggle = useRef<(() => void) | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const box = boxRef.current;
@@ -45,11 +48,13 @@ export function AutoVideo({
     const video = box.querySelector<HTMLVideoElement>(".av-v");
     if (!video) return;
     let requested = false;
-    let nearby = false;
-    let visible = false;
+    let nearby = !("IntersectionObserver" in window);
+    let visible = nearby;
+    let choice: "auto" | "pause" | "play" = "auto";
     let disposed = false;
     let timer = 0;
-    const allowed = () => !disposed && !motion.matches && document.documentElement.dataset.festivalMotion !== 'paused';
+    const allowed = () => !disposed && (choice === "play" ||
+      (choice === "auto" && !motion.matches && document.documentElement.dataset.festivalMotion !== "paused"));
     function fetchVideo() {
       timer = 0;
       if (!allowed() || requested || !nearby) return;
@@ -59,7 +64,7 @@ export function AutoVideo({
     }
     function sync() {
       if (!allowed() || document.hidden || !visible) video!.pause();
-      else if (video!.readyState >= 2) {
+      else if (video!.paused && (video!.readyState >= 2 || choice === "play")) {
         void video!.play().then(() => {
           if (!allowed() || document.hidden || !visible) video!.pause();
         }).catch(() => { /* Poster remains available when autoplay is restricted. */ });
@@ -68,22 +73,43 @@ export function AutoVideo({
         timer = window.setTimeout(fetchVideo, 1200);
       }
     }
-    const loaded = () => { if (!disposed) { box!.classList.add('av-on'); sync(); } };
-    const near = new IntersectionObserver(([entry]) => { nearby = entry.isIntersecting; sync(); }, { rootMargin: '200px 0px' });
-    const view = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
-    near.observe(box); view.observe(box);
-    video.addEventListener('loadeddata', loaded);
+    toggle.current = () => {
+      choice = video.paused ? "play" : "pause";
+      // Explicit taps must call play() within the user gesture, even on iOS.
+      if (choice === "play") {
+        clearTimeout(timer);
+        nearby = visible = true;
+        fetchVideo();
+      }
+      sync();
+    };
+    const preference = () => {
+      if (choice === "play") choice = "auto";
+      sync();
+    };
+    const near = nearby ? null : new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      sync();
+    }, { rootMargin: "200px 0px" });
+    const view = visible ? null : new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio > 0;
+      sync();
+    }, { threshold: [0, 0.01] });
+    near?.observe(box);
+    view?.observe(box);
+    if (!view) sync();
+    video.addEventListener("loadeddata", sync);
     window.addEventListener('load', sync);
-    window.addEventListener('mw-festival-motion', sync);
+    window.addEventListener('mw-festival-motion', preference);
     document.addEventListener('visibilitychange', sync);
-    motion.addEventListener('change', sync);
+    motion.addEventListener('change', preference);
     return () => {
-      disposed = true; near.disconnect(); view.disconnect(); clearTimeout(timer); video.pause();
-      video.removeEventListener('loadeddata', loaded);
+      disposed = true; toggle.current = null; near?.disconnect(); view?.disconnect(); clearTimeout(timer); video.pause();
+      video.removeEventListener('loadeddata', sync);
       window.removeEventListener('load', sync);
-      window.removeEventListener('mw-festival-motion', sync);
+      window.removeEventListener('mw-festival-motion', preference);
       document.removeEventListener('visibilitychange', sync);
-      motion.removeEventListener('change', sync);
+      motion.removeEventListener('change', preference);
     };
   }, [src, srcSm]);
 
@@ -93,7 +119,16 @@ export function AutoVideo({
              width={width} height={height} priority
              sizes="(max-width:900px) 100vw, 900px" />
       <video className="av-v ph-img" loop muted playsInline preload="none"
-             aria-hidden="true" tabIndex={-1} />
+             aria-hidden="true" tabIndex={-1}
+             onPlaying={event => { event.currentTarget.parentElement?.classList.add("av-on"); setPlaying(true); }}
+             onPause={() => setPlaying(false)}
+             onError={event => { event.currentTarget.parentElement?.classList.remove("av-on"); setFailed(true); }} />
+      {!failed && <button className="av-toggle" type="button" onClick={() => toggle.current?.()}
+          aria-label={playing ? "Animation रोकें" : "Animation चलाएँ"}>
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+          <path d={playing ? "M6 5h4v14H6zm8 0h4v14h-4z" : "M7 4v16l13-8z"} />
+        </svg>
+      </button>}
     </span>
   );
 }
