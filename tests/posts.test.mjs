@@ -333,7 +333,9 @@ test('Store gift has one IST deadline, goes live once, and keeps a dated archive
     assert.match(html, /HTL-3001/);
     assert.match(html, /5\.5 L · 1500 W/);
     assert.doesNotMatch(html, /href="\/compare\?[^"]*htl-3001|class="mw-compare-link"/);
-    assert.match(html, /aria-label="Music सुनें"/);
+    assert.match(html, /class="mw-gift-sound" aria-pressed="true" aria-label="Music Auto On, बंद करें"/);
+    assert.match(html, />Music Auto On</);
+    assert.doesNotMatch(html, /<video[^>]*\smuted\b|Music Off/);
     assert.match(html, /<video[^>]*preload="none"[^>]*loop/i);
     assert.doesNotMatch(html, /<video[^>]*\ssrc=|AI से बनी सांकेतिक तस्वीर/);
   }

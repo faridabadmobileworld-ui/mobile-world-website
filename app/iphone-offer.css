@@ -194,6 +194,7 @@ main .reader[data-gift-story] .rmedia { aspect-ratio:16/9; margin-bottom:14px; }
   font-size:13px; font-weight:650; line-height:1.35;
 }
 .mw-gift-sound svg { flex:none; }
+.mw-gift-sound small { display:block; font-size:12px; font-weight:500; color:#ffe5a8; }
 .mw-gift-motion button.mw-gift-sound[aria-pressed=true] { color:#5e0712; background:#ffe5a8; }
 .mw-gift-sound:focus-visible { outline:2px solid white; outline-offset:2px; }
 .mw-gift-product,.htl-detail { display:flex; align-items:center; gap:12px; }

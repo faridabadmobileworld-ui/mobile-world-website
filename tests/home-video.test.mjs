@@ -21,7 +21,7 @@ const denied = () => new DOMException('Blocked by autoplay policy', 'NotAllowedE
 function player(policy = () => Promise.resolve(), gift = false) {
   const calls = [];
   const media = Object.assign(new EventTarget(), {
-    muted: gift, paused: true, currentTime: 0, loads: 0,
+    muted: false, paused: true, currentTime: 0, loads: 0,
     hasAttribute(name) { return name === 'src' && !!this.src; },
     load() { this.loads++; },
     pause() { this.paused = true; },
@@ -31,6 +31,12 @@ function player(policy = () => Promise.resolve(), gift = false) {
     },
   });
   const document = Object.assign(new EventTarget(), {hidden: false, documentElement: {dataset: {}}});
+  const gestures = new Map();
+  const register = document.addEventListener.bind(document);
+  document.addEventListener = (name, fn, ...args) => {
+    if (name === 'click' || name === 'pointerup') gestures.set(name, fn);
+    register(name, fn, ...args);
+  };
   const motion = Object.assign(new EventTarget(), {matches: false});
   const window = new EventTarget();
   const exports = {};
@@ -59,10 +65,12 @@ function player(policy = () => Promise.resolve(), gift = false) {
     ? exports.GiftMotion({alt: 'Gift'}).props.children[1].props.children
     : exports.HomeProductVideo().props.children;
   video.props.ref.current = media;
+  media.muted = Boolean(video.props.muted);
   cleanup = effect();
   return {
     media, calls, document, motion, window, cleanup, toggle: button.props.onClick, playPause: play?.props.onClick,
     get muted() { return muted; },
+    gesture: (type, control = false) => gestures.get(type)({isTrusted: true, target: {closest: () => control}}),
     show: (...values) => visible(values.map(value => ({ isIntersecting:value, intersectionRatio:Number(value) }))),
   };
 }
@@ -112,6 +120,70 @@ test('Gift falls back on policy denial, retries sound on return and replays only
   p.toggle();
   p.toggle();
   assert.equal(p.media.currentTime, 5);
+  p.cleanup();
+});
+
+test('Gift Auto On unlocks once on a real tap, keeps explicit Off until refresh and skips controls', async () => {
+  const policy = v => v.muted ? Promise.resolve() : Promise.reject(denied());
+  const p = player(policy, true);
+  assert.equal(p.media.muted, false);
+  p.show(true);
+  await setImmediate();
+  assert.equal(p.muted, 'waiting');
+  p.media.currentTime = 4;
+  p.document.dispatchEvent(new Event('click'));
+  p.gesture('pointerup', true);
+  p.gesture('click', true);
+  assert.equal(p.media.muted, true);
+  p.gesture('pointerup');
+  assert.equal(p.media.muted, false);
+  assert.equal(p.media.currentTime, 0);
+  p.media.currentTime = 2;
+  p.gesture('click');
+  assert.equal(p.media.currentTime, 2);
+  p.toggle();
+  p.gesture('click');
+  p.show(false);
+  p.show(true);
+  await setImmediate();
+  assert.equal(p.media.muted, true);
+  assert.equal(p.muted, 'off');
+  p.cleanup();
+  const refreshed = player(policy, true);
+  refreshed.show(true);
+  await setImmediate();
+  assert.deepEqual(refreshed.calls, [false, true]);
+  refreshed.gesture('click');
+  assert.equal(refreshed.media.muted, false);
+  refreshed.cleanup();
+});
+
+test('A tap cannot restart the gift offscreen, while paused or after cleanup', async () => {
+  const p = player(v => v.muted ? Promise.resolve() : Promise.reject(denied()), true);
+  p.show(true);
+  await setImmediate();
+  p.show(false);
+  p.gesture('pointerup');
+  assert.ok(p.media.paused && p.media.muted);
+  p.show(true);
+  await setImmediate();
+  p.playPause();
+  p.gesture('click');
+  assert.ok(p.media.paused && p.media.muted);
+  p.cleanup();
+  p.gesture('click');
+  assert.ok(p.media.paused && p.media.muted);
+});
+
+test('When all autoplay is denied a visible gift starts with sound on the first tap', async () => {
+  const p = player((_, n) => n <= 2 ? Promise.reject(denied()) : Promise.resolve(), true);
+  p.show(true);
+  await setImmediate();
+  assert.ok(p.media.paused && p.media.muted);
+  p.gesture('click');
+  await setImmediate();
+  assert.deepEqual(p.calls, [false, true, false]);
+  assert.ok(!p.media.paused && !p.media.muted);
   p.cleanup();
 });
 
