@@ -203,7 +203,7 @@ export default async function PostPage({ params }: Params) {
                 सुझाव। यानी पढ़ने वाला जहाँ रुकता है, वहीं दुकान तक पहुँचने का
                 रास्ता मिल जाता है — नीचे तक scroll नहीं करना पड़ता। */}
             <PageFoot />
-            <Byline aiAssisted={post.aiAssisted} date={post.date} dateISO={post.dateISO} time={time} />
+            <Byline date={post.date} dateISO={post.dateISO} time={time} />
 
             {!birthday && <>
             <div className="shead" style={{ marginTop: 26 }}><MotionHeading as="h2">ये posts भी पढ़िए</MotionHeading></div>

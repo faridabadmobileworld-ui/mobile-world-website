@@ -436,7 +436,7 @@ export const instaTiles = [
 
 /** Blog posts. `body` सीधे HTML है — यही owner बाद में edit करेगा। */
 export type Post = {
-  /** Store editorial post. Use an organization byline and disclose AI assistance. */
+  /** Editorial provenance for content checks. All posts use the shared author credit. */
   aiAssisted?: boolean;
   /** Topics explicitly covered by this post, shared by its social card and BlogPosting. */
   topics?: string[];

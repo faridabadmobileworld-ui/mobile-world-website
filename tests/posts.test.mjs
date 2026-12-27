@@ -154,7 +154,7 @@ test('Editorial articles have working assets, one author credit, contextual link
     assert.doesNotMatch(post.title + post.excerpt + post.alt + post.body, /₹|<script|<h1|javascript:|\son\w+\s*=/i);
     const ids = [...post.body.matchAll(/<h2 id="([^"]+)">/g)].map(m => m[1]);
     assert.ok(ids.length && ids.length === new Set(ids).size);
-    assert.match(html,/AI की मदद से तैयार लेख/);
+    assert.doesNotMatch(html, /AI की मदद से तैयार लेख/);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
     assert.deepEqual(schema.author, { '@type': 'Person', name: shop.authorName });
     assert.deepEqual(metadata.authors, [{ name: shop.authorName }]);
@@ -163,7 +163,7 @@ test('Editorial articles have working assets, one author credit, contextual link
     assert.equal(schema.headline, post.title);
     assert.ok((html.match(/class="post"/g) || []).length <= 3);
   }
-  assert.match(await render('new-phones'), /यह Guide लिखी है/);
+  assert.match(await render('new-phones'), /class="byl-k">Author<\/span>/);
 });
 
 test('The V80 FE camera guide remains independent of archived V80 promotions', async () => {
@@ -209,7 +209,7 @@ test('Each timed India guide appears at its own IST slot, including both posts o
     assert.equal((await article.generateMetadata(params(slug))).openGraph.publishedTime, time);
     const html = await render(slug);
     assert.ok(html.includes('"datePublished":"' + time + '"'));
-    assert.match(html, /AI की मदद से तैयार लेख/);
+    assert.doesNotMatch(html, /AI की मदद से तैयार लेख/);
     assert.doesNotMatch(html, /₹|mw-offer-validity/);
     assert.ok(fs.existsSync(path.join(root, 'public', current()[0].image)));
     assert.ok(current()[0].body.includes('href="https://www.') && current()[0].body.includes('href="/phones/'));
@@ -288,7 +288,12 @@ test('Each guide credits its narrator only in the byline and metadata, with Mobi
     assert.equal(schema.publisher.name, shop.name);
     assert.equal(html.split('class="byl-n">' + shop.authorName + '</b>').length, 2);
     assert.doesNotMatch([post.title, post.body, post.excerpt, post.alt].join(' '), /\bSachin\b|सचिन/iu, post.slug);
-    if (post.aiAssisted) assert.match(html, /AI की मदद से तैयार लेख/);
+    const credit = html.match(/<aside class="byl byline-end">([\s\S]*?)<\/aside>/)?.[1];
+    assert.ok(credit, post.slug);
+    assert.match(credit, /class="byl-k">Author<\/span>/);
+    assert.doesNotMatch(credit, /\bAI\b|ChatGPT|एआई/i, post.slug);
+    assert.ok(credit.includes('<time dateTime="' + post.dateISO + '">' + post.date + '</time>'), post.slug);
+    assert.match(credit, /href="\/posts"/);
   }
   const body = slug => posts.find(p => p.slug === slug).body;
   const aura = body('redmi-note-17-5g-aura-edition-india');
