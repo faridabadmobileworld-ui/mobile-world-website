@@ -1,3 +1,5 @@
+import { CompareLink } from './commerce/CompareLink';
+import { hotlineChoiceId } from '@/lib/compare/ids';
 import Image from 'next/image';
 import Link from 'next/link';
 import { iphoneOffer as offer, offerPhase } from '@/data/iphoneOffer';
@@ -8,7 +10,7 @@ import { IconArrow, IconWhatsApp } from './Icons';
 
 const postPath = '/posts/' + offer.slug;
 const enquire = shop.phone.whatsapp + '?text=' + encodeURIComponent(
-  'नमस्ते Mobile World! iPhone 17 Finance पर FREE Hotline Air Fryer वाला offer देखा। अपने पसंद के colour और storage के लिए कौन से plans, charges और documents हैं? Gift का model भी बताइए।'
+  'नमस्ते Mobile World! iPhone 17 Finance पर FREE Hotline Plus HTL-3001 Air Fryer वाला offer देखा। अपने पसंद के colour और storage के लिए कौन से plans, charges और documents हैं? Gift की उपलब्धता भी बताइए।'
 );
 
 export function IphoneOffer({ placement }: { placement: 'home' | 'offers' | 'article' }) {
@@ -27,10 +29,10 @@ export function IphoneOffer({ placement }: { placement: 'home' | 'offers' | 'art
 
   return <OfferClock placement={placement} expired={expired}
     art={!article && <div className="mw-gift-art">
-      <GiftMotion alt="iPhone 17 के साथ Air Fryer का Gift दिखाता सांकेतिक चित्र।" />
+      <GiftMotion alt="iPhone 17 और काले व सुनहरे रंग का Hotline Plus HTL-3001 Air Fryer, 3D चित्र।" />
     </div>}
     intro={article
-      ? <strong className="mw-gift-brief">{offer.giftValue} का Hotline Air Fryer <em>FREE</em></strong>
+      ? <strong className="mw-gift-brief">{offer.giftValue} का Hotline Plus HTL-3001 Air Fryer <em>FREE</em></strong>
       : <>
         <div className="mw-gift-kicker">
           <Image src="/images/mobile-world-logo-8986c6f2.webp" alt={shop.name} width={36} height={36} />
@@ -38,9 +40,14 @@ export function IphoneOffer({ placement }: { placement: 'home' | 'offers' | 'art
         </div>
         <h2 className="mw-gift-title">
           <span>iPhone 17 Finance पर</span>
-          <b>{offer.giftValue} का</b> Hotline Air Fryer<br />
+          <b>{offer.giftValue} का</b> Hotline Plus Air Fryer<br />
           <em>बिल्कुल FREE!</em>
         </h2>
+        <div className="mw-gift-product">
+          <Image src="/images/hotline-plus-htl-3001.webp" width={64} height={64} alt="Hotline Plus HTL-3001 का चित्र" />
+          <span><strong>HTL-3001</strong><small>5.5 L · 1500 W</small></span>
+          <CompareLink name="Hotline Plus HTL-3001" choice={hotlineChoiceId}/>
+        </div>
       </>}
     actions={!article && <>
       <div className="mw-gift-actions">

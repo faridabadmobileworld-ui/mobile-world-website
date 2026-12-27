@@ -1,5 +1,6 @@
 'use client';
 
+import { CompareLink } from '@/components/commerce/CompareLink';
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -22,6 +23,7 @@ export function CatalogueGuide({ model, isSeries, source, related }: Props) {
     <header className="mp-heading">
       <p className="shopping-overline">{model.brand} · {isSeries ? 'Series guide' : 'Model guide'}</p>
       <MotionHeading as="h1">{name}</MotionHeading>
+      <CompareLink choice={model.id} name={name}/>
     </header>
     <figure className="mp-gallery mp-guide-media">
       <Image src={image.src} alt={image.alt} width={850} height={850} sizes="(max-width:760px) 92vw, 46vw" priority />

@@ -8,6 +8,7 @@ import { ArtSprite } from "@/components/ArtSprite";
 import { FestivalFrame } from "./FestivalFrame";
 import { WebsiteAnalytics } from "@/components/WebsiteAnalytics";
 import { SiteMotion } from "@/components/SiteMotion";
+import { CompareHost } from "@/components/commerce/CompareLink";
 import "./globals.css";
 import "./storefront.css";
 import "./campaigns.css";
@@ -16,6 +17,7 @@ import "./motion.css";
 import "./shopping.css";
 import "./store-experience.css";
 import "./iphone-offer.css";
+import "./compare/compare.css";
 import "@/components/new-year.css";
 import { Cormorant_Garamond, DM_Sans, Noto_Sans_Devanagari } from "next/font/google";
 
@@ -101,6 +103,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <SiteFooter />
         <MobileBar />
+        <CompareHost />
         <SiteMotion />
         <WebsiteAnalytics />
       </body>

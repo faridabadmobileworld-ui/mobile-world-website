@@ -12,11 +12,11 @@ export function generateMetadata() {
   const active = offerPhase(new Date().getTime()) === 'active';
   const title = 'Faridabad में हमारी दुकान के Offers';
   const description = active
-    ? `Jawahar Colony में iPhone 17 Finance पर एक Hotline Air Fryer FREE। ${iphoneOffer.lastDay}, ${iphoneOffer.lastTime}। Gift की शर्तें और EMI की जानकारी देखिए।`
+    ? `Jawahar Colony में iPhone 17 Finance पर एक Hotline Plus HTL-3001 Air Fryer FREE। ${iphoneOffer.lastDay}, ${iphoneOffer.lastTime}। Gift की शर्तें और EMI की जानकारी देखिए।`
     : 'Jawahar Colony, Faridabad में Mobile World के नए और पुराने Offers की तारीख़, Gift और Finance की जानकारी देखिए।';
   const metadata = withSocialMetadata({ title, description, alternates: { canonical: '/offers' } });
   if (!active) return metadata;
-  const images = [{ url: iphoneOffer.image, width: 1600, height: 900, alt: 'iPhone 17 और Air Fryer Gift का सांकेतिक चित्र' }];
+  const images = [{ url: iphoneOffer.image, width: 1600, height: 900, alt: 'iPhone 17 और Hotline Plus HTL-3001 Air Fryer का 3D चित्र' }];
   return { ...metadata, openGraph: { ...metadata.openGraph, images }, twitter: { ...metadata.twitter, images } };
 }
 

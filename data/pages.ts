@@ -68,7 +68,7 @@ export const sitePages: SitePage[] = [
     blurb: "Mobile World की photos, videos और दुकान की ख़बरें।",
   },
   {
-    href: "/posts", label: "Tech Blog & Guides", short: "Blog", emoji: "📝", tone: "#DD2A7B",
+    href: "/posts", label: "Blogs, Articles और Posts", short: "Blog", emoji: "📝", tone: "#DD2A7B",
     blurb: "ख़रीदने से पहले काम आने वाली guide और दुकान की ख़बरें।",
   },
   {

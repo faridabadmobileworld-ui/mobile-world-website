@@ -112,6 +112,7 @@ export function buildSearchIndex(articles = livePosts()): SearchEntry[] {
     });
   }
 
+  out.push({t:"Products की तुलना करें", k:"Compare", h:"/compare", s:"compare comparison तुलना फर्क फ़र्क़ मिलाएं"});
   // 4. बाक़ी सारे page
   for (const pg of sitePages) {
     out.push({
@@ -143,11 +144,18 @@ export function searchIn(index: SearchEntry[], term: string, limit = 8): SearchE
   const whole = new RegExp(`(^|\\s)${words[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`);
 
   const hits: { e: SearchEntry; rank: number }[] = [];
-  const departments = new Set(findRanges('all',term).map(r => r.id));
+  const departments = new Map(findRanges('all',term).map(r => [r.id, r]));
   const ultraTV = /(?:^| )mi ?ultra(?: |$)/.test(words.join(' '));
   for (const e of index) {
     if (e.range ? !departments.has(e.range) : !words.every((w) => e.s.includes(w))) continue;
     if (ultraTV && e.range !== 'smart-tv') continue;
+    const match = e.range ? departments.get(e.range) : undefined;
+    if (match?.matchedOption && match.options?.length) {
+      const title = match.options.length === 1 ? match.options[0].join(' ').trim() : match.name;
+      hits.push({e: {...e, t:title, k:match.options.length === 1 ? match.name : 'मिलते विकल्प देखिए',
+        h:'/products?q=' + encodeURIComponent(term.trim()) + '#product-search'}, rank:-2});
+      continue;
+    }
     const name = e.t.toLowerCase();
     const rank =
       name === words.join(' ') ? -3 :

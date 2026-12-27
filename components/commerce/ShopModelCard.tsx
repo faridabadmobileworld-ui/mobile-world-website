@@ -1,5 +1,6 @@
 'use client';
 
+import { CompareLink } from '@/components/commerce/CompareLink';
 import Image from 'next/image';
 import { useState } from 'react';
 import { AddSelection } from './ShoppingControls';
@@ -8,15 +9,15 @@ import { lineKey, type Choice, type Listing } from '@/lib/commerce/core';
 import { choicePicture, coloursFor, modelHref } from '@/lib/commerce/discovery';
 import { IconArrow } from '../Icons';
 
-type Props = { item: Listing; initial: Choice; saved: boolean; compared?: boolean; onSave: () => void; onCompare?: (choice:Choice) => void; onChoice?: (choice:Choice) => void; onOpen: () => void };
+type Props = { item: Listing; initial: Choice; saved: boolean; onSave: () => void; onOpen: () => void };
 
-export function ShopModelCard({ item, initial, saved, compared, onSave, onCompare, onChoice, onOpen }: Props) {
+export function ShopModelCard({ item, initial, saved, onSave, onOpen }: Props) {
   const [choice,setChoice] = useState(initial);
   const variant = item.variants.find(v => v.key === choice.variant);
   const colours = coloursFor(item,variant);
   const photo = choicePicture(item,choice);
   const href = modelHref(item,choice);
-  function choose(next:Choice) { setChoice(next); if (compared) onChoice?.(next); }
+  function choose(next:Choice) { setChoice(next); }
   function selectMemory(key: string) {
     const next = item.variants.find(v => v.key === key);
     if (!next) return;
@@ -44,7 +45,7 @@ export function ShopModelCard({ item, initial, saved, compared, onSave, onCompar
       </div>
       {onlineOrderingEnabled && <AddSelection key={lineKey(choice)} choice={choice} name={item.name} quick/>}
       <div className="mw-model-actions"><a className="mw-text-link" href={href} onClick={onOpen}>Specifications <IconArrow/></a>
-        {onCompare && <label className="mw-compare-check"><input type="checkbox" checked={compared} onChange={() => onCompare(choice)}/>Compare</label>}</div>
+        <CompareLink choice={choice} name={item.name}/></div>
     </div>
   </article>;
 }

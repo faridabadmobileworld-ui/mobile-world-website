@@ -17,29 +17,29 @@ export const iphone17HotlinePost: Post = {
   date: "26 December 2026",
   dateISO: "2026-12-26",
   publishAt: iphoneOffer.startsAt,
-  updatedISO: "2026-12-27T01:23:49+05:30",
-  title: `iPhone 17 Finance पर Hotline Air Fryer FREE, ${iphoneOffer.lastDay} तक`,
-  excerpt: `Mobile World, Jawahar Colony, Faridabad में iPhone 17 Finance पर एक Hotline Air Fryer बिल्कुल FREE। ${iphoneOffer.lastDay} तक का offer और EMI का पूरा हिसाब समझिए।`,
-  topics: ["iPhone 17 Finance", "Hotline Air Fryer", "EMI और down payment", "Jawahar Colony, Faridabad"],
+  updatedISO: "2026-12-27T14:46:30+05:30",
+  title: `iPhone 17 Finance पर Hotline Plus HTL-3001 Air Fryer FREE, ${iphoneOffer.lastDay} तक`,
+  excerpt: `Mobile World, Jawahar Colony, Faridabad में iPhone 17 Finance पर एक Hotline Plus HTL-3001 Air Fryer बिल्कुल FREE। ${iphoneOffer.lastDay} तक का offer और EMI का पूरा हिसाब समझिए।`,
+  topics: ["iPhone 17 Finance", "Hotline Plus HTL-3001 Air Fryer", "EMI और down payment", "Jawahar Colony, Faridabad"],
   image: iphoneOffer.image,
   imageW: 1600,
   imageH: 900,
   imageFit: "cover",
-  alt: "iPhone 17 के साथ Air Fryer का Gift दिखाता Mobile World का New Year चित्र।",
+  alt: "iPhone 17 के साथ Hotline Plus HTL-3001 Air Fryer का 3D चित्र।",
   body: `
 <p><strong>“मम्मी, नया iPhone लेने जाऊँ?”</strong><br />“पुराना तो बढ़िया चल रहा है।”<br />“साथ में Air Fryer भी मिल रहा है…”<br /><strong>“रुक। मैं भी चल रही हूँ।”</strong> 😄</p>
 <p>अब दुकान पर एक को iPhone का Camera देखना है और दूसरे को ये जानना है कि एक बार में कितनी आलू टिक्कियाँ आएँगी। चलिए, दोनों की बात करते हैं।</p>
-<p>हमारी <strong>Mobile World, Jawahar Colony, Faridabad</strong> की दुकान पर <strong>iPhone 17 Finance पर लेने के साथ एक Hotline Air Fryer बिल्कुल FREE</strong> है। ये offer <strong>${iphoneOffer.lastDay}, ${iphoneOffer.lastTime}</strong> है।</p>
+<p>हमारी <strong>Mobile World, Jawahar Colony, Faridabad</strong> की दुकान पर <strong>iPhone 17 Finance पर लेने के साथ एक Hotline Plus HTL-3001 Air Fryer बिल्कुल FREE</strong> है। ये offer <strong>${iphoneOffer.lastDay}, ${iphoneOffer.lastTime}</strong> है।</p>
 <h2 id="free-gift">Gift FREE है, तो EMI में क्या जुड़ेगा?</h2>
 <p>Air Fryer का अलग से कोई charge नहीं है। अगर मैं Gift की वैल्यू आपकी EMI के हिसाब से घटा दूँ तो हिसाब कागज़ पर बड़ा अच्छा लगेगा। फिर पहली किस्त वाले दिन bank को कैसे समझाएँगे कि <strong>“थोड़े पैसे तो टिक्कियों में adjust हो गए थे”?</strong> 😄</p>
 <p>इसलिए अपना budget सिर्फ़ Phone के असली Finance plan से बनाइए। Gift की वैल्यू cash discount नहीं है। Interest, processing fee और approval की शर्तें आपका bank या finance company तय करती है।</p>
 <h2 id="two-boxes">दुकान पर दोनों डिब्बों में क्या check करें?</h2>
 <p><strong>iPhone 17 के लिए</strong> अपने पुराने Phone में Settings खोलकर देखिए कि photos और videos अभी कितनी जगह ले रहे हैं। नए Phone में पुराना data आने के बाद कितनी जगह बचेगी? हमारे यहाँ आप अपनी ज़रूरत के हिसाब से storage चुन सकते हैं।</p>
-<p><strong>Hotline Air Fryer के लिए</strong> हमारी team से exact model और basket का size पूछिए। घर में चार लोग हैं तो चार टिक्कियाँ एक साथ, एक ही layer में आएँगी या दो बार बनानी पड़ेंगी? लीटर के साथ basket की चौड़ाई भी देखिएगा।</p>
+<p><strong>Hotline Plus HTL-3001 Air Fryer के लिए</strong> इसकी capacity <strong>5.5 L</strong> है और power <strong>1500 W</strong> है। घर में चार लोग हैं तो चार टिक्कियाँ एक साथ, एक ही layer में आएँगी या दो बार बनानी पड़ेंगी? लीटर के साथ basket की चौड़ाई भी देखिएगा।</p>
 ${comparePlans}
 
 <h2 id="visit">दुकान आने से पहले क्या पूछें?</h2>
-<p>WhatsApp पर हमें अपनी पसंद का colour और storage भेज दीजिए। साथ में पूछिए, “इस iPhone 17 पर कौन से Finance plan में Hotline Air Fryer वाला gift मिलेगा?” हमारी team से Phone और gift की उपलब्धता, plan और <a href="/finance#documents">ज़रूरी documents</a> एक बार में पूछ सकते हैं।</p>
+<p>WhatsApp पर हमें अपनी पसंद का colour और storage भेज दीजिए। साथ में पूछिए, “इस iPhone 17 पर कौन से Finance plan में Hotline Plus HTL-3001 Air Fryer वाला gift मिलेगा?” हमारी team से Phone और gift की उपलब्धता, plan और <a href="/finance#documents">ज़रूरी documents</a> एक बार में पूछ सकते हैं।</p>
 <p>जिसके नाम पर Finance होना है, वो ख़ुद साथ आएँ। हमारे <a href="/visit">गुरुद्वारा रोड, Jawahar Colony, NIT Faridabad वाले store का रास्ता और timing</a> यहाँ देख लीजिए। महीने की आख़िरी तारीख़ को दुकान बंद रहती है।</p>
 <p>हमारे <a href="/offers">Offers page पर बचा हुआ समय</a> भी देख लीजिएगा। और हाँ, नए iPhone से पहली photo लेनी हो तो Camera पहले ही खोल लेना। घर में गरम टिक्कियाँ group photo के लिए ज़्यादा देर रुकती नहीं हैं! 🍽️</p>
 `,
@@ -48,10 +48,10 @@ ${comparePlans}
 // Preserve the shared URL and the useful EMI example after the campaign.
 export const archivedHotlinePost: Post = {
   ...iphone17HotlinePost,
-  title: `iPhone 17 Finance और Hotline Air Fryer का Offer · ${iphoneOffer.lastDay} को समाप्त`,
+  title: `iPhone 17 Finance और Hotline Plus HTL-3001 Air Fryer का Offer · ${iphoneOffer.lastDay} को समाप्त`,
   excerpt: 'यह पुराना Gift Offer अब समाप्त हो गया है। iPhone पर दो Finance plans का कुल ख़र्च कैसे मिलाएँ, उदाहरण से समझिए।',
   updatedISO: iphoneOffer.closesAt,
-  body: `<p>हमारी जवाहर कॉलोनी की दुकान पर इस Offer के दौरान iPhone 17 Finance पर लेने पर एक Hotline Air Fryer gift में मिलता था। अब यह Offer समाप्त हो गया है। <a href="/offers">दुकान के Offers यहाँ देखिए</a>।</p>
+  body: `<p>हमारी जवाहर कॉलोनी की दुकान पर इस Offer के दौरान iPhone 17 Finance पर लेने पर एक Hotline Plus HTL-3001 Air Fryer gift में मिलता था। अब यह Offer समाप्त हो गया है। <a href="/offers">दुकान के Offers यहाँ देखिए</a>।</p>
     <h2 id="free-gift">Gift और EMI का हिसाब अलग क्यों रखें?</h2>
     <p>Gift की कीमत को किस्तों से घटाकर budget मत बनाइए। Finance की शर्तें अपने bank या finance company से समझिए।</p>
     ${comparePlans}

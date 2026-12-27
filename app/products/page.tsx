@@ -40,7 +40,8 @@ export default async function Products({ searchParams }: { searchParams: Promise
         <p>Phone हो या घर के लिए कोई Appliance, पहले अपनी पसंद का model देखिए। दुकान आने से पहले हमसे पूछ लीजिए कि वही model मौजूद है या नहीं।</p>
         <div className="catalogue-quick">
           <Link href="/products/laptops-tablets">नए और पुराने Laptops <IconArrow /></Link>
-          <Link href="/products/kitchen-appliances">Kitchen के उपकरण <IconArrow /></Link>
+          <Link href="/products/kitchen-appliances">घर और Kitchen का सामान <IconArrow /></Link>
+          <Link href="/products/inverters-batteries#power-backup">Inverter की Battery <IconArrow /></Link>
           <Link href="/products/smartphones">Smartphone कैसे चुनें? <IconArrow /></Link>
         </div>
       </div>

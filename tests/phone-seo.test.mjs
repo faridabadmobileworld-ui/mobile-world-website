@@ -162,8 +162,12 @@ test('Each retail range has its own real page, anchor and store enquiry without 
   const route = load('app/products/[category]/page');
   const { guideSlugs, categoryHref } = load('data/category-links');
   assert.deepEqual(route.generateStaticParams().map(p => p.category).sort(), [...guideSlugs].sort());
-  assert.equal(new Set(ranges.map(r => r.id)).size, 16);
-  assert.deepEqual(ranges.map(g => g.brands.length),[5,5,7,13,10,10,6,12,8,5,8,8,9,4,3,5]);
+  assert.equal(new Set(ranges.map(r => r.id)).size, 43);
+  assert.deepEqual(ranges.map(g => g.brands.length),[5,5,18,19,13,11,9,19,10,5,10,12,16,5,3,5,2,1,7,11,12,4,2,2,6,5,5,2,2,7,10,9,2,5,11,8,2,4,15,12,1,4,1]);
+  for (const group of ranges) {
+    assert.equal(group.brands.length,new Set(group.brands).size);
+    assert.equal(group.options.length,new Set(group.options.map(pair=>pair.join(' ').trim())).size,group.id);
+  }
   for (const category of guideSlugs) {
     const params = Promise.resolve({ category });
     const html = renderToStaticMarkup(await route.default({params}));
@@ -262,8 +266,12 @@ test('All phone logos and every confirmed department mark resolve to local artwo
     assert.ok(logo && fs.existsSync(path.join(root,'public',logo)), slug);
   }
   const brands = new Set(ranges.flatMap(g=>g.brands));
-  assert.deepEqual([...brands].filter(b=>!departmentMarks[b]).sort(), ['Forbes','KVI']);
+  assert.equal(brands.size,124);
+  assert.equal(Object.keys(departmentMarks).length,56);
   const html = renderToStaticMarkup(createElement(BrandRanges,{ groups:ranges }));
+  for (const name of brands) {
+    if (!departmentMarks[name]) assert.ok(html.includes('data-brand="'+name+'"' ) && html.includes('<span>'+name+'</span>'),name);
+  }
   for (const [name,mark] of Object.entries(departmentMarks)) {
     assert.ok(brands.has(name),name);
     assert.ok(fs.existsSync(path.join(root,'public',mark)),name);
@@ -364,4 +372,47 @@ test('Only the exact Xiaomi 17T model offers the registered 360° view and match
   assert.equal(phone.split('id="xiaomi-17t-360"').length, 2);
   assert.match(phone, /href="\/posts\/xiaomi-17t-360-view-camera-demo-faridabad"/);
   assert.doesNotMatch(await render('redmi-note-17-5g'), /xiaomi-17t-360/);
+});
+
+test('Specific appliance requests match one label, offer a shop enquiry and disclose no private amounts', () => {
+  const { findRanges, ranges } = load('data/departments');
+  const { buildSearchIndex, searchIn } = load('data/search');
+  const { BrandRanges } = load('components/BrandRanges');
+  const index=buildSearchIndex();
+  for (const [query,id,subject] of [
+    ['lg front load','washers','LG Front load'],
+    ['LG non inverter split AC','ac','LG Non-inverter split AC'],
+    ['Exide IHST 1350','power-backup','Exide IHST 1350'],
+    ['AMARON AR150TT54','power-backup','Amaron AR150TT54'],
+    ['luminous rc26000','power-backup','Luminous RC26000 Pro'],
+    ['skyline 5116','air-fryers','Skyline 5116'],
+    ['rockwell rvc550','visi-coolers','Rockwell RVC-550'],
+    ['blue star swc60120ss','water-coolers','Blue Star SWC60120SS'],
+    ['HP 585 printer','printers','HP Smart Tank 585'],
+    ['havells azeo 25l','electric-geysers','Havells Azeo Pro 4S 25 L'],
+    ['singer sonata','sewing-machines','Singer Sonata'],
+  ]) {
+    const matched=findRanges('all',query);
+    const found=matched.find(g=>g.id===id);
+    assert.equal(found?.options.length,1,query);
+    const html=renderToStaticMarkup(createElement(BrandRanges,{groups:[found],catalogue:true}));
+    const href=html.match(/class="range-specific" href="([^"]+)"/)?.[1];
+    assert.ok(href,query);
+    const url=new URL(href);
+    assert.equal(url.host,'wa.me');
+    assert.equal(url.pathname,'/919315212131');
+    assert.ok(url.searchParams.get('text').includes(subject),query);
+    assert.equal(searchIn(index,query)[0].h,'/products?q='+encodeURIComponent(query)+'#product-search',query);
+  }
+  assert.equal(findRanges('all','Exide AR150TT54').length,0);
+  assert.equal(findRanges('all','LG window AC')[0].id,'window-ac');
+  assert.deepEqual(findRanges('all','mi tv').map(g=>g.id),['smart-tv']);
+  assert.equal(findRanges('all','LG inverter split AC')[0].options.length,1);
+  assert.equal(ranges.find(g=>g.id==='power-backup').options.filter(([b])=>b).length,26);
+  assert.doesNotMatch(JSON.stringify(ranges),/price_inr|stock_quantity|tally|spec_007|₹|[?][0-9]|\d{3,}\s*\(\d{3,}\)/i);
+  for (const {options} of ranges) {
+    for (const [brand,label] of options) {
+      assert.doesNotMatch(brand + ' ' + label, /\b(?:MRP|INR|Rs\.?|price|cost)\b|\/-|@ *\d+/i);
+    }
+  }
 });

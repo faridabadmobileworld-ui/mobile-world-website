@@ -1,5 +1,6 @@
 "use client";
 
+import { CompareIcon } from '@/components/commerce/CompareLink';
 import { MotionHeading } from "@/components/MotionHeading";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,7 +22,7 @@ import { HeaderShopping, CartLink } from "./commerce/ShoppingControls";
 import { onlineOrderingEnabled } from "@/lib/commerce/availability";
 
 function inCatalog(path: string) {
-  return path === "/products" || path.startsWith("/phones/") || path.startsWith("/products/") || path.startsWith("/catalog/") || path === "/compare";
+  return path === "/products" || path.startsWith("/phones/") || path.startsWith("/products/") || path.startsWith("/catalog/");
 }
 
 export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
@@ -105,6 +106,8 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
       <nav className="cstrip shopping-nav mw-nav" aria-label="Products और customer services">
         <div className="wrap">
           <Link className="cs-pages" href="/products" aria-current={inCatalog(path) ? "page" : undefined}><IconGrid /> सभी Products</Link>
+          <Link href="/compare" prefetch={false} aria-current={path === "/compare" ? "page" : undefined}><CompareIcon/>Compare</Link>
+          <Link href="/posts" aria-current={path.startsWith("/posts") ? "page" : undefined}>Blogs और Posts</Link>
           <Link href="/offers" aria-current={path === "/offers" ? "page" : undefined}>Offers</Link>
           <Link href="/gallery" aria-current={path.startsWith("/gallery") ? "page" : undefined}>Gallery</Link>
           {primaryCategories.map((category) => (
@@ -136,9 +139,9 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
               {[["/cart","मेरा Cart"],["/favourites","Favourites"],["/cart#saved","Save for later"],["/orders","मेरे orders"]].map(([href,label]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
             </nav>
           )}
-          <nav className="drawer-tools" aria-label="Offers और Phone की तुलना">
+          <nav className="drawer-tools" aria-label="Offers और Products की तुलना">
             <Link href="/offers" aria-current={path === "/offers" ? "page" : undefined} onClick={() => setOpen(false)}>Offers <IconArrow /></Link>
-            <Link href="/compare" onClick={() => setOpen(false)}>Phones की तुलना कीजिए <IconArrow /></Link>
+            <Link href="/compare" onClick={() => setOpen(false)}>Compare करें <IconArrow /></Link>
           </nav>
           <MotionHeading as="h2" className="dh">अपनी category चुनिए</MotionHeading>
           {productMenu.map((g) => (

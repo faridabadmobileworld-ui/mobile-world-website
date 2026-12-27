@@ -1,3 +1,4 @@
+import { CompareLink } from '@/components/commerce/CompareLink';
 import Image from "next/image";
 import { ask, type Item } from "@/data/content";
 import { Art } from "./ArtSprite";
@@ -33,6 +34,7 @@ export function ProductCard({ item, badge }: { item: Item; badge?: string }) {
         <div className="pc-f"><span className="ask">जानकारी पूछिए <IconArrow /></span></div>
       </div>
       </a>
+      <CompareLink choice={item.id} name={item.title}/>
       {onlineOrderingEnabled && <AddSelection name={item.title} choice={{productId:item.id,variant:"",colour:""}} category/>}
     </article>
   );

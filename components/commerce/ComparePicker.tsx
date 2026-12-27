@@ -1,32 +1,63 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { lineKey, type Choice, type Listing } from '@/lib/commerce/core';
-import { coloursFor, defaultChoice } from '@/lib/commerce/discovery';
-import { comparisonHref } from '@/lib/commerce/comparison';
+import type { CompareItem } from '@/lib/compare/types';
+import { type Choice } from '@/lib/commerce/core';
+import { defaultChoice } from '@/lib/commerce/discovery';
+import { IconSearch } from '../Icons';
 
-export function ComparePicker({ items, initial, different }: {items:Listing[]; initial:Choice[]; different:boolean}) {
-  const router = useRouter();
-  const [slots,setSlots] = useState<(Choice | null)[]>(() => Array.from({length:3},(_,i) => initial[i] ?? null));
-  const selected = slots.filter((s): s is Choice => s !== null);
-  function set(index:number, choice:Choice | null) { setSlots(current => current.map((old,i) => i === index ? choice : old)); }
-  return <form className="cm-picker" onSubmit={event => {event.preventDefault(); router.push(comparisonHref(selected,different),{scroll:false});}}>
-    <div className="cm-slots">{slots.map((choice,index) => {
-      const item = items.find(v => v.id === choice?.productId);
-      const variant = item?.variants.find(v => v.key === choice?.variant);
-      const colours = item ? coloursFor(item,variant) : [];
-      return <fieldset key={index}><legend>Phone {index+1}{index === 2 ? ' · वैकल्पिक' : ''}</legend>
-        <label>Model<select value={item?.id ?? ''} onChange={e => { const next = items.find(v => v.id === e.target.value); set(index,next ? defaultChoice(next) : null); }}>
-          <option value="">Model चुनिए</option>{items.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}</select></label>
-        {item && variant && <label>Memory<select value={variant.key} onChange={e => {
-          const next = item.variants.find(v => v.key === e.target.value);
-          if (next && choice) set(index,{...choice,variant:next.key,colour:next.colour || (coloursFor(item,next).includes(choice.colour) ? choice.colour : '')});
-        }}>{item.variants.map(v => <option key={v.key} value={v.key}>{[v.ram && v.ram+' RAM',v.storage && v.storage+' storage',v.colour].filter(Boolean).join(' · ')}</option>)}</select></label>}
-        {choice && colours.length > 0 && <label>Colour preference<select value={choice.colour} onChange={e => set(index,{...choice,colour:e.target.value})}>
-          {!variant?.colour && <option value="">बाद में चुनें</option>}{colours.map(c => <option key={c}>{c}</option>)}</select></label>}
-      </fieldset>;
-    })}</div>
-    <button className="ec-button" disabled={new Set(selected.map(lineKey)).size < 2}>इनकी तुलना देखिए →</button>
-  </form>;
+function key(value:string) {
+  return value.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{M}\d]/gu,'');
+}
+
+export function ComparePicker({items,selected,choose,busy,cancel}:{
+  items:CompareItem[];selected:Choice[];choose:(choice:Choice)=>void;busy:boolean;cancel?:()=>void;
+}) {
+  const [text,setText]=useState('');
+  const [category,setCategory]=useState('');
+  const [limit,setLimit]=useState(12);
+  const categories=[...new Set(items.map(i=>i.category))].sort((a,b)=>a.localeCompare(b,'en-IN'));
+  const preferred=items.find(i=>i.id===selected[0]?.productId)?.category;
+  const tokens=text.split(/\s+/).map(key).filter(Boolean);
+  const results=items.flatMap(item=>{
+    if (category && category!==item.category) return [];
+    const name=key(item.name);
+    const content=name+key(item.group+' '+item.category);
+    if (!tokens.every(t=>content.includes(t))) return [];
+    const used=selected.filter(c=>c.productId===item.id);
+    let choice=defaultChoice(item);
+    if (used.length) {
+      const variant=item.variants.find(v=>!used.some(c=>c.variant===v.key));
+      if (!variant) return [];
+      choice={productId:item.id,variant:variant.key,colour:variant.colour};
+    }
+    const score=(item.category===preferred ? 6 : 0)+(tokens.length && name===tokens.join('') ? 10 : 0)
+       +(item.kind==='model'||item.id.includes('-option-') ? 3 : 0)-(used.length ? 2 : 0);
+    return [{item,choice,score,alternate:!!used.length}];
+  }).sort((a,b)=>b.score-a.score);
+  return <div className="cm-lookup">
+    <div className="cm-inputs">
+      <label className="cm-search"><IconSearch/><input type="search" value={text} aria-label="Compare के लिए product खोजें"
+        placeholder="Brand या model खोजें" onChange={e=>{setText(e.target.value);setLimit(12);}}/></label>
+      <select aria-label="Compare की category" value={category} onChange={e=>{setCategory(e.target.value);setLimit(12);}}>
+        <option value="">सभी Categories</option>
+        {categories.map(c=><option key={c}>{c}</option>)}
+      </select>
+      {cancel && <button type="button" className="cm-action" onClick={cancel}>बंद करें</button>}
+    </div>
+    <div className="cm-result-count" role="status">{results.length ? (tokens.length || category ? results.length+' विकल्प' : preferred ? preferred+' और भी देखें' : 'तुलना के लिए चुनिए') : 'यहाँ कोई और match नहीं मिला। दूसरा नाम या category चुनिए।'}</div>
+    <div className="cm-results" key={category+text}>
+      {results.slice(0,limit).map(({item,choice,alternate})=>
+        <button type="button" key={item.id} disabled={busy} onClick={()=>{
+          choose(choice);setText('');setLimit(12);
+        }}>
+          {item.image ? <Image src={item.image} width={48} height={48} alt="" unoptimized/> :
+            <span aria-hidden="true" className="cm-letter">{(item.group||item.name).slice(0,1)}</span>}
+          <span><strong>{item.name}</strong><small>{alternate ? 'दूसरा variant' : item.category}</small></span>
+          <b aria-hidden="true">＋</b>
+        </button>)}
+      {results.length>limit && <button type="button" className="cm-action" onClick={()=>setLimit(v=>v+24)}>और दिखाएँ ↓</button>}
+    </div>
+  </div>;
 }

@@ -1,12 +1,13 @@
 "use client";
+import { CompareLink } from '@/components/commerce/CompareLink';
 import { MotionHeading } from "@/components/MotionHeading";
 import { trackAction } from "./WebsiteAnalytics";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { phoneBrands, phoneBrandFor, phoneBrandEnquiry, phoneModels, searchPhoneModels, legacyGuideGroups, modelEnquiry, modelDisplayName, catalogueGuidePath } from "@/data/catalog";
-import { findRanges, rangeBrands, words, matchesWord } from "@/data/departments";
+import { findRanges, ranges, rangeBrands, words, matchesWord } from "@/data/departments";
 import { BrandMark, BrandRanges } from "./BrandRanges";
 import { shop } from "@/data/shop";
 import type { Item, NavCategory } from "@/data/content";
@@ -16,9 +17,7 @@ import { IconArrow, IconWhatsApp, IconSearch } from "./Icons";
 import { useBasket, updateBasket } from './commerce/basket';
 import { onlineOrderingEnabled } from '@/lib/commerce/availability';
 import { defaultChoice, findChoice } from '@/lib/commerce/discovery';
-import { lineKey, type Choice, type Listing } from '@/lib/commerce/core';
-import { comparisonHref } from '@/lib/commerce/comparison';
-import Link from 'next/link';
+import { lineKey, type Listing } from '@/lib/commerce/core';
 import { ShopModelCard } from './commerce/ShopModelCard';
 function selectedBrand(value:string | null) {
   const phone = phoneBrandFor(value);
@@ -27,23 +26,6 @@ function selectedBrand(value:string | null) {
   const appliance = rangeBrands.find(b => words(b) === words(value.replace(/^range:/,'')));
   return appliance && 'range:' + appliance;
 }
-const fields = [{key:"display",label:"Display"},{key:"camera",label:"Camera"},{key:"processor",label:"Processor"},{key:"power",label:"Battery / charging"},{key:"software",label:"Software"}] as const;
-
-function Modal({ title, children, close }: { title: string; children: React.ReactNode; close: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current;
-    const previous = document.activeElement as HTMLElement | null;
-    const overflow = document.body.style.overflow;
-    dialog?.showModal();
-    document.body.style.overflow = "hidden";
-    return () => { dialog?.close(); document.body.style.overflow = overflow; previous?.focus(); };
-  }, []);
-  return <dialog ref={ref} className="mw-dialog" aria-label={title} onCancel={close} onClick={(e) => {if (e.target === e.currentTarget) close();}}>
-    <div className="mw-dialog-inner"><button type="button" className="mw-dialog-close" onClick={close} aria-label="जानकारी बंद कीजिए">×</button>{children}</div>
-  </dialog>;
-}
-
 export function ProductExplorer({ categories, items, productPages = {}, listings = [] }: { categories: NavCategory[]; items: Item[]; productPages?: Record<string, string>; listings?: Listing[] }) {
   const params = useSearchParams();
   const legacyGroup = legacyGuideGroups[params.get("model") ?? ""];
@@ -57,9 +39,6 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
   const ids = shared !== null ? (sharedList?.source === shared ? sharedList.ids : shared.split(',')) : favourites;
   const saved = [...new Set(ids)].filter(id => modelIds.has(id));
   const [onlySaved, setOnlySaved] = useState(onlineOrderingEnabled && (params.has("shortlist") || params.get("view") === "shortlist"));
-  const [selections,setSelections] = useState<Choice[]>([]);
-  const compare = selections.map(choice => choice.productId);
-  const [compareOpen, setCompareOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const [shareUrl, setShareUrl] = useState("");
   const [sort,setSort] = useState('relevance');
@@ -98,12 +77,6 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
     try { await updateBasket(s => ({ ...s, favourites:removing ? s.favourites.filter(v => v !== id) : [...new Set([...s.favourites,id])] })); }
     catch { setNotice("इस browser में पसंद save नहीं हो सकी।"); }
   }
-  function toggleCompare(id: string, choice:Choice = {productId:id,variant:'',colour:''}) {
-    trackAction("compare", id);
-    if (compare.includes(id)) { setSelections(current => current.filter(c => c.productId !== id)); return; }
-    if (compare.length === 3) { setNotice("एक बार में 3 models compare कर सकते हैं। पहले किसी model को हटाइए।"); return; }
-    setSelections(current => [...current,choice]); setNotice("");
-  }
   function chooseCategory(slug: string) {
     trackAction("category", slug);
     setCategory(slug); setOnlySaved(false); setBrand("all");
@@ -129,7 +102,7 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
   const terms = words(query).split(' ').filter(Boolean);
   const rangeBrand = brand.startsWith('range:') ? brand.slice(6) : '';
   const brandChoices = category === 'all' ? rangeBrands :
-    rangeBrands.filter(name => findRanges(category, '', name).length);
+    rangeBrands.filter(name => ranges.some(r => r.category === category && r.brands.includes(name)));
   const onlyTV = /(?:^| )mi ?ultra(?: |$)/.test(words(query));
   const queryBrand = (category === "all" || category === "smartphones") ? phoneBrandFor(query) : undefined;
   const enquiryBrand = brand === "all" ? (queryBrand?.models.length === 0 ? queryBrand : undefined) : phoneBrandFor(brand);
@@ -151,7 +124,7 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
     if (sort === 'name') return a.name.localeCompare(b.name,'en-IN');
     return priority(a.id) - priority(b.id);
   });
-  const showRanges = !onlySaved && !enquiryBrand && (brand === 'all' || !!rangeBrand) &&
+  const showRanges = !onlySaved && (!enquiryBrand || brand === 'all') && (brand === 'all' || !!rangeBrand) &&
     (category !== 'all' || !!terms.length || !!rangeBrand);
   const groups = showRanges ? findRanges(category, query, rangeBrand) : [];
   const generic = onlySaved || brand !== 'all' || enquiryBrand || onlyTV ? [] : items.filter(item => {
@@ -161,9 +134,7 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
     return terms.every(term => matchesWord(text, term));
   });
   const otherCount = generic.length + groups.length;
-  const useFullComparison = selections.length >= 2 && selections.every(c => byId.has(c.productId));
   const chosen = saved.flatMap((id) => phoneModels.filter((p) => p.id === id));
-  const comparing = compare.flatMap((id) => phoneModels.filter((p) => p.id === id));
 
   return <>
     <section className="catalogue-filters" id="smartphones" role="search" aria-label="Product search">
@@ -197,13 +168,13 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
     </section>
     <p className="mw-notice" role="status">{notice}</p>
     {onlySaved && <section className="mw-shortlist-head"><div><MotionHeading as="h2">आपकी पसंद, एक जगह।</MotionHeading><p>{saved.length ? `${saved.length} models आपकी shortlist में हैं।` : "किसी model पर ♡ दबाकर अपनी shortlist बनाइए।"}</p></div>{saved.length > 0 && <div className="btns"><button type="button" className="btn btn-o" onClick={share}>Link copy कीजिए</button><a className="btn btn-w" href={modelEnquiry(chosen)} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> पूरी list भेजिए</a></div>}{shareUrl && <label className="mw-share-field">आपकी shortlist का link<input readOnly value={shareUrl} onFocus={(e) => e.currentTarget.select()} /></label>}</section>}
-    <BrandRanges groups={groups} catalogue/>
+    <div id="product-search" className="range-results"><BrandRanges groups={groups} catalogue/></div>
     {results.length > 0 && <section className="mw-model-section" aria-labelledby="models-title"><div className="shopping-section-heading"><div>{enquiryBrand ? <BrandMark name={enquiryBrand.name} phoneSlug={enquiryBrand.slug}/> : <p className="shopping-overline">Smartphones</p>}<MotionHeading as="h2" id="models-title">{onlySaved ? "Shortlist के models" : "Phone models"}</MotionHeading></div><span className="mw-small">तुलना के लिए 2 या 3 models चुनिए।</span></div>
       <div className="mw-model-grid">{results.map(({id,model:p,listing}) => {
         if (listing) {
           const initial = matches.get(id) ?? defaultChoice(listing);
-          return <ShopModelCard key={lineKey(initial)} item={listing} initial={initial} saved={saved.includes(id)} compared={compare.includes(id)}
-            onSave={() => toggleSaved(id)} onCompare={c => toggleCompare(id,c)} onChoice={c => setSelections(current => current.map(v => v.productId === id ? c : v))} onOpen={() => trackAction("product",listing.name)}/>;
+          return <ShopModelCard key={lineKey(initial)} item={listing} initial={initial} saved={saved.includes(id)}
+            onSave={() => toggleSaved(id)} onOpen={() => trackAction("product",listing.name)}/>;
         }
         if (!p) return null;
         const fullSpecs = productPages[p.id];
@@ -225,14 +196,14 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
             {fullSpecs && <ul className="mw-model-specs"><li>{p.display}</li><li>{p.processor}</li></ul>}
             <div className="mw-model-actions">
               <a className="mw-text-link" href={href} onClick={track}>{fullSpecs ? "Specifications" : "Guide खोलिए"} <IconArrow /></a>
-              <label className="mw-compare-check"><input type="checkbox" checked={compare.includes(p.id)} onChange={() => toggleCompare(p.id)} />Compare</label>
+              <CompareLink choice={p.id} name={modelDisplayName(p)}/>
             </div>
           </div>
         </article>;
       })}</div>
     </section>}
     {generic.length > 0 && <section className="mw-model-section"><div className="shopping-section-heading"><div><p className="shopping-overline">CATEGORIES · अपनी ज़रूरत से</p><MotionHeading as="h2">दुकान में और क्या मिलता है?</MotionHeading></div></div><div className="pgrid">{generic.map((p) => <ProductCard key={p.title} item={p} />)}</div></section>}
-    {!results.length && !otherCount && !onlySaved && enquiryBrand ?
+    {!results.length && !onlySaved && enquiryBrand ?
       <section className="phone-brand-enquiry" aria-labelledby="phone-brand-heading">
         <div>
           <BrandMark name={enquiryBrand.name} phoneSlug={enquiryBrand.slug}/>
@@ -247,7 +218,5 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
         </div>
       </section>
     : !results.length && !otherCount && <div className="mw-empty"><MotionHeading as="h2">{onlySaved ? "आपकी shortlist अभी खाली है।" : "यहाँ match नहीं मिला।"}</MotionHeading><p>आपकी ज़रूरत का सामान list में न दिखे तो हमारी team से पूछिए।</p><div className="btns"><button className="btn btn-d" type="button" onClick={resetFilters}>सभी products देखिए</button><a className="btn btn-o" target="_blank" rel="noopener noreferrer" href={`${shop.phone.whatsapp}?text=${encodeURIComponent(`नमस्ते Mobile World! मुझे ${query || "एक product"} के बारे में जानकारी चाहिए।`)}`}>WhatsApp पर पूछिए</a></div></div>}
-    {compare.length > 0 && <aside className="mw-compare-tray" aria-label="चुने हुए comparison models"><div><b>{compare.length}/3 models चुने हैं</b><span>{compare.map(id => byId.get(id)?.name ?? phoneModels.find(p => p.id === id)?.name).filter(Boolean).join(" · ")}</span></div>{useFullComparison ? <Link className="btn btn-d" href={comparisonHref(selections)}>Compare कीजिए <IconArrow/></Link> : <button className="btn btn-d" type="button" disabled={compare.length < 2} onClick={() => setCompareOpen(true)}>Compare कीजिए <IconArrow /></button>}<button className="mw-tray-clear" type="button" onClick={() => {setSelections([]);setNotice("");}} aria-label="Comparison list खाली कीजिए">×</button></aside>}
-    {compareOpen && <Modal title="Models का comparison" close={() => setCompareOpen(false)}><div className="mw-comparison"><p className="shopping-overline">COMPARE · साथ में देखिए</p><MotionHeading as="h2">फ़र्क़ साफ़ दिखे, फ़ैसला आसान हो।</MotionHeading><div className="mw-table-scroll" tabIndex={0} role="region" aria-label="Product comparison table"><table><caption className="sr">चुने हुए phone models की specifications</caption><thead><tr><th scope="col">ख़ूबी</th>{comparing.map((p) => <th key={p.id} scope="col">{modelDisplayName(p)}</th>)}</tr></thead><tbody>{fields.map((f) => <tr key={f.key}><th scope="row">{f.label}</th>{comparing.map((p) => <td key={p.id}>{p[f.key]}</td>)}</tr>)}<tr><th scope="row">दाम / stock</th>{comparing.map((p) => <td key={p.id}>दुकान से confirm कीजिए</td>)}</tr><tr><th scope="row">Specifications का source</th>{comparing.map((p) => <td key={p.id}>{p.source ? <a href={p.source} target="_blank" rel="noopener noreferrer">{p.brand} की जानकारी ↗</a> : "जानकारी दुकान से पूछिए"}</td>)}</tr></tbody></table></div><p className="mw-small">*Brand के test conditions लागू हैं। Battery playback और mAh अलग माप हैं। Software support की शुरुआत और अवधि model की brand policy पर निर्भर है।</p><a className="btn btn-w" href={modelEnquiry(comparing)} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> इन models के बारे में पूछिए</a></div></Modal>}
   </>;
 }

@@ -52,3 +52,31 @@
   .ranges-nav { flex-wrap:nowrap; margin-inline:-4px; padding:4px; overflow:auto; scrollbar-width:thin; }
   .ranges-nav a { flex:none; }
 }
+
+.range-results, .ranges, #category-products { scroll-margin-top:100px; }
+.range-tools, .range-search, .range-options { display:flex; align-items:center; gap:12px; }
+.range-tools { margin:0 0 20px; flex-wrap:wrap; font-size:14px; color:#535665; }
+.range-tools button, .range-empty a { min-height:44px; font:inherit; color:#981637; font-weight:650; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+.range-search { border:1px solid #c9cbd5; border-radius:14px; padding:0 15px; flex:1 1 300px; max-width:650px; background:#fff; }
+.range-search:focus-within, .range-options select:focus-visible { outline:3px solid #991a3b; outline-offset:2px; }
+.range-search svg { width:20px; height:20px; flex:none; color:#941333; }
+.range-search input { background:transparent; border:none; outline:none; min-width:0; flex:1; min-height:50px; font:inherit; font-size:16px; color:#171923; }
+.range-search input::placeholder { color:#646876; }
+.range-actions { margin-top:auto; min-width:0; }
+.range-options { flex-direction:column; align-items:stretch; gap:5px; font-size:14px; font-weight:600; margin-bottom:14px; }
+.range-options select { width:100%; min-height:48px; padding:8px 41px 8px 13px; border:1px solid #ccd0d9; border-radius:12px; color:#202434;
+  appearance:none; font:inherit; font-size:16px; font-weight:500; text-overflow:ellipsis;
+  background:#f8f9fb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' stroke='%23941333' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.range-entry .range-selection { font-weight:650; font-size:16px; color:#192332; margin:0 0 12px; overflow-wrap:anywhere; }
+.ranges .range-specific { background:#126342; color:#fff; padding:10px 16px; border-radius:24px; }
+.ranges a.range-specific:is(:hover,:focus-visible) { color:#fff; background:#0c5036; }
+.range-entry { min-width:0; }
+.range-heading h3, .range-entry [data-brand] { overflow-wrap:anywhere; }
+.range-entry [data-brand] { height:100%; font-size:14px; }
+.range-contact { flex-wrap:wrap; row-gap:4px; }
+@media (max-width:760px) {
+  .range-tools { column-gap:16px; row-gap:5px; margin-bottom:10px; }
+  .range-search { flex-basis:100%; }
+  .range-contact { column-gap:10px; }
+  .ranges .range-specific { padding-inline:12px; }
+}

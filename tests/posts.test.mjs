@@ -316,6 +316,9 @@ test('Store gift has one IST deadline, goes live once, and keeps a dated archive
   t.mock.timers.setTime(open);
   assert.equal(matches().length, 1);
   assert.equal(matches()[0].publishAt, iphoneOffer.startsAt);
+  assert.equal(matches()[0].image, iphoneOffer.image);
+  assert.match(iphoneOffer.image, /hotline-plus-htl-3001/);
+  assert.ok(fs.existsSync(path.join(root,'public',iphoneOffer.image)));
   assert.equal(offerSeconds(closing-1), 1);
   assert.deepEqual(offerDigits(offerSeconds(closing - 90061000)), ['01','01','01','01']);
   t.mock.timers.setTime(closing-1);
@@ -327,6 +330,10 @@ test('Store gift has one IST deadline, goes live once, and keeps a dated archive
     assert.match(html, /₹7,449/);
     assert.doesNotMatch(html.replaceAll('₹7,449',''), /₹/);
     assert.match(html, /<details class="mw-gift-ai">/);
+    assert.match(html, /HTL-3001/);
+    assert.match(html, /5\.5 L · 1500 W/);
+    assert.match(html, /href="\/compare\?m1=range-air-fryers-option-hotline-plus-htl-3001-5-5-l-1500-w"/);
+    assert.match(html, /aria-label="Music सुनें"/);
     assert.match(html, /<video[^>]*preload="none"[^>]*loop/i);
     assert.doesNotMatch(html, /<video[^>]*\ssrc=|AI से बनी सांकेतिक तस्वीर/);
   }
@@ -341,7 +348,7 @@ test('Store gift has one IST deadline, goes live once, and keeps a dated archive
   for (const html of [gift('offers'), await render(iphoneOffer.slug)]) {
     assert.match(html, /Offer समाप्त/);
     assert.doesNotMatch(html, /role="timer"|₹7,449|बिल्कुल FREE/);
-    assert.doesNotMatch(html, /mw-motion-toggle/);
+    assert.doesNotMatch(html, /mw-motion-toggle|mw-gift-sound/);
   }
   assert.equal(matches().length, 1);
   assert.equal(matches()[0].updatedISO, iphoneOffer.closesAt);

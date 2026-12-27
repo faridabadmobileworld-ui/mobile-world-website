@@ -1,47 +1,36 @@
 import { MotionHeading } from "@/components/MotionHeading";
-/**
- * Home page पर सबसे नई post का अलग highlight।
- *
- * Owner ने 7 Sep 2026 को पकड़ा: Redmi 17 5G वाली post live तो हो गई, पर
- * home page पर वो बहुत नीचे थी — *"ye wahan main page home page pe dikh b
- * nhi rhi h."*
- *
- * इसलिए यह पट्टी सफ़र वाली video के ठीक बाद आती है, यानी home page का पहला
- * पढ़ने वाला हिस्सा।
- *
- * ⚠️ यहाँ किसी post का नाम hardcode नहीं है। `publishedPosts()` में जो सबसे नई
- * तारीख़ वाली है, वही अपने आप आती है — इसलिए अगली post डालते ही यह ख़ुद बदल
- * जाएगी, किसी को याद रखना नहीं पड़ेगा। जिस post का वक़्त नहीं आया वो यहाँ भी
- * नहीं दिखती (`publishedPosts` उसे पहले ही छाँट देती है)।
- */
-
 import Image from "next/image";
 import Link from "next/link";
 import { publishedPosts } from "@/data/editorial";
-import { IconArrow, IconCal } from "@/components/Icons";
+import { IconArrow, IconCal, IconPost } from "@/components/Icons";
+import { postGroups } from "@/data/content";
+import { postTopic } from "./postTopics";
+import styles from "./PostArchive.module.css";
 
+// The newest published entry and section links share the archive’s publication clock.
 export function LatestPost() {
-  const post = publishedPosts()[0];
+  const articles = publishedPosts();
+  const post = articles[0];
   if (!post) return null;
 
   return (
     <section className="mw-latest" aria-labelledby="featured">
-      {/* ⚠️ 11 Sep 2026 — owner: "Redmi 17 ki post ke upar heading banao
-          kuch, like Featured Post". Post का अपना title अब `h3` है, क्योंकि
-          इस हिस्से की heading यह `h2` है। */}
-      <div className="shopping-section-heading">
-        <div><p className="shopping-overline">{post.kicker === "Store Update" ? "STORE UPDATE · दुकान की ख़बर" : "TECH UPDATE · करीब से जानिए"}</p><MotionHeading as="h2" id="featured">Featured Post</MotionHeading></div>
-        <Link href="/posts">सारे articles <IconArrow /></Link>
+      <div className={`shopping-section-heading ${styles.homeHeading}`}>
+        <div>
+          <p className="shopping-overline"><IconPost /> Tech Blog &amp; Guides</p>
+          <MotionHeading as="h2" id="featured">Blogs, Articles और Posts</MotionHeading>
+        </div>
+        <Link href="/posts">सभी Posts पढ़िए <IconArrow /></Link>
       </div>
-      <Link className="mw-latest-link" href={`/posts/${post.slug}`}>
+      <Link className={`mw-latest-link ${styles.homeStory}`} href={`/posts/${post.slug}`}>
         <span className="mw-latest-image">
           {post.gallery ? <span className="official-phone-gallery">{post.gallery.map((photo) => <Image key={photo.src} src={photo.src} alt={photo.alt} width={277} height={760} sizes="(max-width:767px) 50px, 100px" />)}</span> : <Image className="ph-img" src={post.image} alt={post.alt}
                  width={post.imageW} height={post.imageH}
-                 sizes={post.slug === "redmi-note-17-5g-aura-edition-india" ? "(max-width:767px) 100vw, 300px" : "(max-width:767px) 150px, 300px"} />}
+                 sizes="(max-width:767px) 100vw, 300px" />}
         </span>
 
         <span className="mw-latest-copy">
-          <span className="mw-latest-kicker">{post.kicker}</span>
+          <span className="mw-latest-kicker">Featured Post · {post.kicker}</span>
           <h3>{post.title}</h3>
           <span className="mw-latest-summary">{post.excerpt}</span>
 
@@ -52,6 +41,14 @@ export function LatestPost() {
           <span className="mw-latest-go">पूरा article पढ़िए <IconArrow /></span>
         </span>
       </Link>
+      <nav className={styles.homeTopics} aria-label="Topic के हिसाब से Posts पढ़िए">
+        {postGroups(articles).map(group => (
+          <Link key={group.id} href={`/posts#${group.id}`}>
+            {postTopic(group)} <span>{group.posts.length}</span>
+            <IconArrow />
+          </Link>
+        ))}
+      </nav>
     </section>
   );
 }

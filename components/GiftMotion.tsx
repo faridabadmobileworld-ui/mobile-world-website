@@ -7,8 +7,10 @@ import { iphoneOffer } from '@/data/iphoneOffer';
 /** Keep the optimized still available on first paint, slow networks and blocked autoplay. */
 export function GiftMotion({ alt, active = true }: { alt: string; active?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const heardOpening = useRef(false);
   const toggle = useRef<(() => void) | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [audible,setAudible] = useState(false);
   const [still, setStill] = useState(!active);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export function GiftMotion({ alt, active = true }: { alt: string; active?: boole
       }
       if (!video.hasAttribute('src')) {
         video.preload = 'auto';
-        video.src = '/videos/iphone-17-hotline-air-fryer.mp4';
+        video.src = '/videos/iphone-17-hotline-air-fryer.mp4?v=htl3001-impact';
       }
       if (video.paused && (choice === 'play' || video.readyState >= 2)) {
         void video.play().catch(() => { /* Keep the poster and offer manual playback. */ });
@@ -79,9 +81,29 @@ export function GiftMotion({ alt, active = true }: { alt: string; active?: boole
     <Image src={iphoneOffer.image} alt={alt} width={1600} height={900}
       sizes="(max-width:799px) 100vw, 820px" preload />
     {!still && <>
-      <video ref={videoRef} preload="none" muted playsInline loop aria-hidden="true" tabIndex={-1}
+      <video ref={videoRef} preload="none" muted={!audible} playsInline loop aria-hidden="true" tabIndex={-1}
+        onVolumeChange={event=>setAudible(!event.currentTarget.muted)}
         onPlaying={event => { event.currentTarget.dataset.started = ''; setPlaying(true); }}
         onPause={() => setPlaying(false)} onError={() => setStill(true)} />
+      <button type="button" className="mw-gift-sound" aria-pressed={audible}
+        aria-label={audible ? 'Music बंद करें' : 'Music सुनें'} onClick={()=>{
+          const video=videoRef.current;
+          if (!video) return;
+          // Let the first sound opt-in include both landings, even after muted autoplay.
+          // Subsequent mutes, pauses and visibility changes keep the playhead.
+          if (video.muted && !heardOpening.current) {
+            if (video.currentTime > 0.5) video.currentTime = 0;
+            heardOpening.current = true;
+          }
+          video.muted=!video.muted;
+          setAudible(!video.muted);
+          if (!video.muted && video.paused) toggle.current?.();
+        }}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path d={audible ? 'M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14' : 'm16 10 5 5m0-5-5 5'}/>
+        </svg>{audible ? 'Music बंद करें' : 'Music सुनें'}
+      </button>
       <button type="button" className="mw-motion-toggle" onClick={() => toggle.current?.()}
         aria-label={playing ? 'Animation रोकें' : 'Animation चलाएँ'}>
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
@@ -101,7 +123,7 @@ export function GiftMotion({ alt, active = true }: { alt: string; active?: boole
           </svg>AI
         </span>
       </summary>
-      <p>यह चित्र AI की मदद से बनाया है। Gift में मिलने वाले Air Fryer का model इससे अलग दिख सकता है।</p>
+      <p>यह 3D animation Hotline Plus HTL-3001 की photos के आधार पर बनाया है। चित्र और Music में AI की मदद ली गई है।</p>
     </details>
   </div>;
 }

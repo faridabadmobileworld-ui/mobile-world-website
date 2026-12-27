@@ -22,7 +22,7 @@ export const categoryGuides = {
   },
   'laptops-tablets': {
     title: 'New Laptops, Used Laptops & Tablets in Faridabad',
-    heading: 'नया laptop, used laptop या tablet कैसे चुनें?',
+    heading: 'पढ़ाई और काम के लिए Laptop, Tablet और Printer कैसे चुनें?',
     article: { href: '/posts/best-laptops-students', label: 'पढ़ाई के लिए laptop चुनने की guide' },
     description: 'Jawahar Colony में नए और used laptops की अलग-अलग जाँच समझिए। Tablet के लिए apps, keyboard और stylus की compatibility भी देखिए।',
     intro: 'सबसे पहले उस काम का नाम बताइए जो आपको हर दिन करना है। Excel की बड़ी files, coding और कई apps साथ चलाने की ज़रूरत अलग होती है। पढ़ने, notes बनाने और online classes के लिए tablet भी देख सकते हैं।',
@@ -58,7 +58,7 @@ export const categoryGuides = {
   },
   'air-conditioners': {
     title: 'Air Conditioners in Jawahar Colony, Faridabad',
-    heading: 'कमरे के लिए कितने ton का AC लें?',
+    heading: 'आपके कमरे के लिए AC, Cooler या Fan?',
     article: { href: '/posts/ac-tonnage', label: '12 × 14 फुट के कमरे का उदाहरण समझिए' },
     description: 'Faridabad में AC चुनते समय कमरे की नाप, धूप, मंज़िल और इस्तेमाल के घंटे कैसे काम आते हैं? Window और split AC की ज़रूरत समझिए।',
     intro: 'खुली छत के ठीक नीचे बने कमरे और बीच की मंज़िल पर छाँव वाले कमरे की cooling की ज़रूरत अलग हो सकती है। दोनों की लंबाई और चौड़ाई एक जैसी होने पर भी धूप और छत की ऊँचाई फ़र्क़ डालती हैं।',
@@ -94,7 +94,7 @@ export const categoryGuides = {
   },
   refrigerators: {
     title: 'Refrigerators in Jawahar Colony, Faridabad',
-    heading: 'आपकी रसोई के लिए कौन सा fridge सही रहेगा?',
+    heading: 'घर या दुकान के लिए Fridge और Freezer कैसे चुनें?',
     article: { href: '/contact#pehle-message', label: 'Fridge की नाप और model के लिए पहले message करें' },
     description: 'Single door और double door fridge की तुलना में capacity, freezer की जगह, door clearance और बिजली की खपत कैसे जाँचें, जानिए।',
     intro: 'घर में रोज़ ताज़ी सब्ज़ी आती है या आप हफ़्ते भर की ख़रीदारी साथ करते हैं? बड़े बर्तन, दूध की बोतलें और frozen food रखने की अपनी आदत के हिसाब से fridge का अंदरूनी हिस्सा देखिए।',
@@ -148,10 +148,10 @@ export const categoryGuides = {
   },
   'kitchen-appliances': {
     title: 'Kitchen & Home Appliances in NIT Faridabad',
-    heading: 'घर और रसोई के लिए क्या चुनना है?',
+    heading: 'घर और Kitchen के लिए क्या चाहिए?',
     article: { href: '/contact#abhi-baat', label: 'अपने काम और उपलब्ध जगह के हिसाब से विकल्प पूछिए' },
-    description: 'Gas stove, hob, cooktop, mixer grinder, OTG, oven और air fryer की तुलना करें। Air purifier और water dispenser के लिए भी ज़रूरी जाँच जानिए।',
-    intro: 'रसोई में रोज़ क्या बनता है और एक बार में कितने लोगों के लिए बनता है? साथ में counter की नाप भी रखिए। इससे तय करना आसान होगा कि कौन सा appliance आपकी जगह और काम के हिसाब से ठीक बैठेगा।',
+    description: 'जवाहर कॉलोनी, Faridabad में Mixer, Air fryer, Geyser, Iron या Water purifier ढूँढ़ रहे हैं? घर के काम के हिसाब से brand और model चुनकर हमारी team से पूछिए।',
+    intro: 'चटनी के लिए छोटा Mixer चाहिए या सर्दियों के लिए Geyser? नीचे सामान का नाम लिखिए। Brand या model याद हो तो उससे भी ढूँढ़ सकते हैं।',
     points: [
       'Gas stove या cooktop पर अपने दो बड़े बर्तनों के लिए burners के बीच की दूरी देखिए। Built-in hob का cut-out और LPG या PNG की compatibility पहले जँचवाइए।',
       'Mixer grinder में सूखा मसाला, गीली चटनी या batter बनाने के लिए काम आने वाले jars और उनकी क्षमता देखिए।',

@@ -1,3 +1,4 @@
+import { CompareLink } from '@/components/commerce/CompareLink';
 import { MotionHeading } from "@/components/MotionHeading";
 import Link from 'next/link';
 import Image from 'next/image';
@@ -44,6 +45,7 @@ function PhoneDirectory() {
           {models.length ? <ul>
             {models.map(model => <li key={model.id}>
               <Link href={'/phones/' + model.slug} prefetch={false}>{productDisplayName(model)} <IconArrow /></Link>
+              <CompareLink choice={model.id} name={productDisplayName(model)}/>
             </li>)}
           </ul> : brand.models.length ? <p>{brand.models.slice(0, 3).map(model => model.name).join(' · ')}</p> :
             <a className="directory-enquire" data-brand={brand.name} href={phoneBrandEnquiry(brand)} target="_blank" rel="noopener noreferrer">

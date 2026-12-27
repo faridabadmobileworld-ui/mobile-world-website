@@ -1,3 +1,4 @@
+import { CompareLink } from '@/components/commerce/CompareLink';
 import { withSocialMetadata } from "@/lib/page-metadata";
 import { BirthdayFeature } from "@/components/Birthday";
 import { MotionHeading } from "@/components/MotionHeading";
@@ -48,6 +49,11 @@ export default async function Home() {
         {/* Only the confirmed announcement survives an owner settings outage here. */}
         {(live("diwali") || "settingsUnavailable" in campaigns) && <DiwaliWinners note={campaigns.items.diwali.note} />}
         <ShoppingCategories />
+        <section className="mw-home-compare" aria-labelledby="home-compare">
+          <div><h2 id="home-compare">कौन सा model आपके लिए सही है?</h2>
+            <p>दो या तीन Phones या appliances चुनिए और उनके features साथ देखिए।</p></div>
+          <CompareLink label="Compare करें" />
+        </section>
         <HomeBody current="/" section="discovery" />
       </div>
       <FeaturedRedmi belowGreeting />

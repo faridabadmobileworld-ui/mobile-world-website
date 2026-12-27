@@ -1,4 +1,5 @@
 'use client';
+import { CompareLink } from '@/components/commerce/CompareLink';
 import { MotionHeading } from "@/components/MotionHeading";
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -11,7 +12,6 @@ import { colourPhotos } from '@/data/phone-colour-images';
 import { choiceFromHash, choicePicture, defaultChoice, modelHref } from '@/lib/commerce/discovery';
 import { lineKey } from '@/lib/commerce/core';
 import { modelListing } from '@/lib/commerce/model';
-import { comparisonHref } from '@/lib/commerce/comparison';
 import { ShareChoice } from './commerce/ShareChoice';
 import { AddSelection } from './commerce/ShoppingControls';
 import { onlineOrderingEnabled } from '@/lib/commerce/availability';
@@ -88,7 +88,7 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
         <nav className="mp-shortcuts" aria-label="इस model को समझिए">
           {preview && <a className="mw-text-link" href={"#" + preview.id}>360° में घुमाएँ <IconArrow /></a>}
           {sections.length > 0 && <a className="mw-text-link" href="#product-specifications">Specifications <IconArrow /></a>}
-          <a className="mw-text-link" href={comparisonHref([choice])}>Compare <IconArrow /></a>
+          <CompareLink choice={choice} name={name}/>
           <a className="mw-text-link" href="#model-enquiry">दाम पूछिए <IconArrow /></a>
         </nav>
       </header>

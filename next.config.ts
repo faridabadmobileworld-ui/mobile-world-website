@@ -22,7 +22,15 @@ const productImageIds = readdirSync(join(process.cwd(), "public/images"))
   .sort();
 
 const nextConfig: NextConfig = {
-  experimental: { serverActions: { bodySizeLimit: '5mb' } },
+  // Use the installed TS 5 compiler API. The CLI can return an empty --showConfig pipe.
+  experimental: { useTypeScriptCli: false, serverActions: { bodySizeLimit: '5mb' } },
+  // Opt out of the large on-disk webpack cache on small QA workers only.
+  ...(process.env.MW_LOW_DISK === '1' ? {
+    webpack(config: { cache?: boolean }) {
+      config.cache = false;
+      return config;
+    },
+  } : {}),
   env: {
     NEXT_PUBLIC_STUDIO_IMAGE_IDS: JSON.stringify(studioImageIds),
     NEXT_PUBLIC_PRODUCT_IMAGE_IDS: JSON.stringify(productImageIds),
