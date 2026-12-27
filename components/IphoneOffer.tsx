@@ -1,5 +1,3 @@
-import { CompareLink } from './commerce/CompareLink';
-import { hotlineChoiceId } from '@/lib/compare/ids';
 import Image from 'next/image';
 import Link from 'next/link';
 import { iphoneOffer as offer, offerPhase } from '@/data/iphoneOffer';
@@ -46,7 +44,6 @@ export function IphoneOffer({ placement }: { placement: 'home' | 'offers' | 'art
         <div className="mw-gift-product">
           <Image src="/images/hotline-plus-htl-3001.webp" width={64} height={64} alt="Hotline Plus HTL-3001 का चित्र" />
           <span><strong>HTL-3001</strong><small>5.5 L · 1500 W</small></span>
-          <CompareLink name="Hotline Plus HTL-3001" choice={hotlineChoiceId}/>
         </div>
       </>}
     actions={!article && <>

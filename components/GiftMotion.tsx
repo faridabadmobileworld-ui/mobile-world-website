@@ -7,10 +7,10 @@ import { iphoneOffer } from '@/data/iphoneOffer';
 /** Keep the optimized still available on first paint, slow networks and blocked autoplay. */
 export function GiftMotion({ alt, active = true }: { alt: string; active?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const heardOpening = useRef(false);
   const toggle = useRef<(() => void) | null>(null);
+  const sound = useRef<(() => void) | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [audible,setAudible] = useState(false);
+  const [audible, setAudible] = useState(false);
   const [still, setStill] = useState(!active);
 
   useEffect(() => {
@@ -20,59 +20,109 @@ export function GiftMotion({ alt, active = true }: { alt: string; active?: boole
     const end = Date.parse(iphoneOffer.closesAt);
     let visible = !('IntersectionObserver' in window);
     let choice: 'auto' | 'play' | 'pause' = 'auto';
+    let pageActive = true;
+    let disposed = false;
+    let mutedByVisitor = false;
+    let heardOpening = false;
+    let inViewSession = false;
+    let request = 0;
+    let pending = false;
 
-    const pause = () => video.pause();
+    const allowed = () => !disposed && pageActive && visible && !document.hidden && Date.now() < end &&
+      (choice === 'play' || (choice === 'auto' && !reduced.matches && document.documentElement.dataset.festivalMotion !== 'paused'));
+    const mute = (muted: boolean) => {
+      video.muted = muted;
+      setAudible(!muted);
+    };
+    const pause = () => {
+      ++request;
+      pending = false;
+      inViewSession = false;
+      video.pause();
+    };
     const sync = () => {
-      if (Date.now() >= end) {
+      if (!allowed()) {
         pause();
-        setStill(true);
+        if (!disposed && Date.now() >= end) setStill(true);
         return;
       }
-      const canAutoplay = !reduced.matches && document.documentElement.dataset.festivalMotion !== 'paused';
-      if (!visible || document.hidden || choice === 'pause' || (choice === 'auto' && !canAutoplay)) {
-        pause();
-        return;
+      // As in HomeProductVideo, only a visitor's mute carries over to the next view.
+      if (!inViewSession) {
+        inViewSession = true;
+        mute(mutedByVisitor);
       }
       if (!video.hasAttribute('src')) {
         video.preload = 'auto';
         video.src = '/videos/iphone-17-hotline-air-fryer.mp4?v=htl3001-impact';
       }
-      if (video.paused && (choice === 'play' || video.readyState >= 2)) {
-        void video.play().catch(() => { /* Keep the poster and offer manual playback. */ });
-      }
+      if (pending || !video.paused) return;
+      const version = ++request;
+      const withSound = !video.muted;
+      pending = true;
+      void video.play().then(() => {
+        if (version !== request) return;
+        pending = false;
+        if (!allowed()) pause();
+        else if (!video.muted) heardOpening = true;
+      }).catch((error: unknown) => {
+        if (version !== request) return;
+        pending = false;
+        // Retry once without audio on autoplay denial. An old rejection cannot
+        // silence a newer request or restart a video after the visitor scrolls.
+        if (allowed() && withSound && error instanceof DOMException && error.name === 'NotAllowedError') {
+          mute(true);
+          sync();
+        }
+      });
     };
     toggle.current = () => {
       choice = video.paused ? 'play' : 'pause';
       sync();
     };
+    sound.current = () => {
+      mutedByVisitor = !video.muted;
+      if (!mutedByVisitor && !heardOpening && video.currentTime > 0.5) video.currentTime = 0;
+      mute(mutedByVisitor);
+      if (!mutedByVisitor) {
+        if (video.paused) choice = 'play';
+        else heardOpening = true;
+        sync();
+      }
+    };
+    const guardPlayback = () => { if (!allowed()) pause(); };
+    const hide = () => { pageActive = false; pause(); };
+    const show = () => { pageActive = true; sync(); };
     const onPreference = () => {
       if (choice === 'play') choice = 'auto';
       sync();
     };
-    const observer = visible ? null : new IntersectionObserver(([entry]) => {
+    const observer = visible ? null : new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
       visible = entry.isIntersecting && entry.intersectionRatio > 0;
       sync();
-    }, { threshold: [0, 0.01] });
+    }, { threshold: [0, 0.001] });
     observer?.observe(video);
-    video.addEventListener('loadeddata', sync);
+    video.addEventListener('playing', guardPlayback);
     reduced.addEventListener('change', onPreference);
     document.addEventListener('visibilitychange', sync);
     window.addEventListener('mw-festival-motion', onPreference);
-    window.addEventListener('pagehide', pause);
-    window.addEventListener('pageshow', sync);
+    window.addEventListener('pagehide', hide);
+    window.addEventListener('pageshow', show);
     // On an open article the hero sits outside the live countdown.
     const expiry = window.setTimeout(sync, Math.max(0, end - Date.now()));
     if (!observer) sync();
     return () => {
+      disposed = true;
       toggle.current = null;
+      sound.current = null;
       window.clearTimeout(expiry);
       observer?.disconnect();
-      video.removeEventListener('loadeddata', sync);
+      video.removeEventListener('playing', guardPlayback);
       reduced.removeEventListener('change', onPreference);
       document.removeEventListener('visibilitychange', sync);
       window.removeEventListener('mw-festival-motion', onPreference);
-      window.removeEventListener('pagehide', pause);
-      window.removeEventListener('pageshow', sync);
+      window.removeEventListener('pagehide', hide);
+      window.removeEventListener('pageshow', show);
       pause();
     };
   }, [still]);
@@ -86,19 +136,7 @@ export function GiftMotion({ alt, active = true }: { alt: string; active?: boole
         onPlaying={event => { event.currentTarget.dataset.started = ''; setPlaying(true); }}
         onPause={() => setPlaying(false)} onError={() => setStill(true)} />
       <button type="button" className="mw-gift-sound" aria-pressed={audible}
-        aria-label={audible ? 'Music बंद करें' : 'Music सुनें'} onClick={()=>{
-          const video=videoRef.current;
-          if (!video) return;
-          // Let the first sound opt-in include both landings, even after muted autoplay.
-          // Subsequent mutes, pauses and visibility changes keep the playhead.
-          if (video.muted && !heardOpening.current) {
-            if (video.currentTime > 0.5) video.currentTime = 0;
-            heardOpening.current = true;
-          }
-          video.muted=!video.muted;
-          setAudible(!video.muted);
-          if (!video.muted && video.paused) toggle.current?.();
-        }}>
+        aria-label={audible ? 'Music बंद करें' : 'Music सुनें'} onClick={() => sound.current?.()}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M3 9h4l5-4v14l-5-4H3z"/>
           <path d={audible ? 'M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14' : 'm16 10 5 5m0-5-5 5'}/>

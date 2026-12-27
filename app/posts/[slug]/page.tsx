@@ -20,8 +20,6 @@ import { IconWhatsApp, IconPhone, IconCal, IconClock, IconList } from "@/compone
 import { IphoneOffer } from "@/components/IphoneOffer";
 import { iphoneOffer, offerPhase } from "@/data/iphoneOffer";
 import { phonePreviews } from "@/components/phonePreviews";
-import { CompareLink } from '@/components/commerce/CompareLink';
-import { hotlineChoiceId } from '@/lib/compare/ids';
 import { GiftMotion } from "@/components/GiftMotion";
 import { ShareRow } from "@/components/ShareRow";
 
@@ -180,9 +178,7 @@ export default async function PostPage({ params }: Params) {
             {slug === iphoneOffer.slug && <IphoneOffer placement="article" />}
             {slug === iphoneOffer.slug && <div className="htl-detail">
               <Image src="/images/hotline-plus-htl-3001.webp" alt="Hotline Plus HTL-3001 का चित्र" width={115} height={115}/>
-              <div><strong>Hotline Plus HTL-3001</strong><span>Air Fryer · 5.5 L · 1500 W</span>
-                <CompareLink name="Hotline Plus HTL-3001" choice={hotlineChoiceId}/>
-              </div>
+              <div><strong>Hotline Plus HTL-3001</strong><span>Air Fryer · 5.5 L · 1500 W</span></div>
             </div>}
             <TableOfContents items={toc} />
 

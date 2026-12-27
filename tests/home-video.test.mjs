@@ -6,18 +6,23 @@ import { runInNewContext } from 'node:vm';
 import { setImmediate } from 'node:timers/promises';
 import ts from 'typescript';
 
-const source = readFileSync(new URL('../components/HomeProductVideo.tsx', import.meta.url), 'utf8');
-const code = ts.transpileModule(source, { compilerOptions: {
-  target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX,
-} }).outputText;
+function compile(component) {
+  const source = readFileSync(new URL('../components/' + component + '.tsx', import.meta.url), 'utf8');
+  return ts.transpileModule(source, { compilerOptions: {
+    target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX,
+  } }).outputText;
+}
+const productCode = compile('HomeProductVideo');
+const giftCode = compile('GiftMotion');
 const denied = () => new DOMException('Blocked by autoplay policy', 'NotAllowedError');
 
 // A deterministic media element lets us reproduce both browser policies and
 // races where an old play() rejects after the next viewport entry.
-function player(policy = () => Promise.resolve()) {
+function player(policy = () => Promise.resolve(), gift = false) {
   const calls = [];
   const media = Object.assign(new EventTarget(), {
-    muted: false, paused: true, currentTime: 0, loads: 0,
+    muted: gift, paused: true, currentTime: 0, loads: 0,
+    hasAttribute(name) { return name === 'src' && !!this.src; },
     load() { this.loads++; },
     pause() { this.paused = true; },
     play() {
@@ -30,13 +35,14 @@ function player(policy = () => Promise.resolve()) {
   const window = new EventTarget();
   const exports = {};
   let cleanup, visible, effect, muted;
-  runInNewContext(code, {
-    exports, window, document, DOMException, matchMedia: () => motion,
-    IntersectionObserver: class {
-      constructor(fn, opts) { if (!opts.rootMargin) visible = fn; }
-      observe() {}
-      disconnect() {}
-    },
+  class IntersectionObserver {
+    constructor(fn, opts) { if (!opts.rootMargin) visible = fn; }
+    observe() {}
+    disconnect() {}
+  }
+  Object.assign(window, { IntersectionObserver, matchMedia: () => motion, setTimeout() {}, clearTimeout() {} });
+  runInNewContext(gift ? giftCode : productCode, {
+    exports, window, document, DOMException, matchMedia: window.matchMedia, IntersectionObserver,
     require(id) {
       if (id === 'react') return {
         useRef: current => ({current}),
@@ -44,18 +50,92 @@ function player(policy = () => Promise.resolve()) {
         useEffect: fn => {effect = fn;},
       };
       if (id === './WebsiteAnalytics') return {trackAction() {}};
+      if (id === 'next/image') return 'img';
+      if (id === '@/data/iphoneOffer') return {iphoneOffer: {closesAt: new Date(Date.now()+60000).toISOString()}};
       return createRequire(import.meta.url)(id);
     },
   });
-  const [video, button] = exports.HomeProductVideo().props.children;
+  const [video, button, play] = gift
+    ? exports.GiftMotion({alt: 'Gift'}).props.children[1].props.children
+    : exports.HomeProductVideo().props.children;
   video.props.ref.current = media;
   cleanup = effect();
   return {
-    media, calls, document, motion, window, cleanup, toggle: button.props.onClick,
+    media, calls, document, motion, window, cleanup, toggle: button.props.onClick, playPause: play?.props.onClick,
     get muted() { return muted; },
     show: (...values) => visible(values.map(value => ({ isIntersecting:value, intersectionRatio:Number(value) }))),
   };
 }
+
+test('Gift tries sound first, pauses outside the viewport and retains the visitor’s mute and position', async () => {
+  const p = player(undefined, true);
+  p.show(false);
+  assert.equal(p.media.src, undefined);
+  p.show(true);
+  await setImmediate();
+  assert.deepEqual(p.calls, [false]);
+  p.media.currentTime = 4;
+  p.show(true, false);
+  assert.ok(p.media.paused);
+  p.show(true);
+  await setImmediate();
+  p.toggle();
+  p.show(false);
+  p.show(true);
+  await setImmediate();
+  assert.deepEqual(p.calls, [false, false, true]);
+  p.toggle();
+  assert.equal(p.media.currentTime, 4);
+  assert.equal(p.media.muted, false);
+  p.playPause();
+  p.show(false);
+  p.show(true);
+  await setImmediate();
+  assert.ok(p.media.paused);
+  p.cleanup();
+});
+
+test('Gift falls back on policy denial, retries sound on return and replays only the first manual unmute', async () => {
+  const p = player(v => v.muted ? Promise.resolve() : Promise.reject(denied()), true);
+  p.show(true);
+  await setImmediate();
+  p.media.currentTime = 3;
+  p.show(false);
+  p.show(true);
+  await setImmediate();
+  assert.deepEqual(p.calls, [false, true, false, true]);
+  assert.equal(p.media.currentTime, 3);
+  p.toggle();
+  assert.equal(p.media.muted, false);
+  assert.equal(p.media.currentTime, 0);
+  p.media.currentTime = 5;
+  p.toggle();
+  p.toggle();
+  assert.equal(p.media.currentTime, 5);
+  p.cleanup();
+});
+
+test('Gift ignores stale autoplay rejection after pagehide and honours motion preferences', async () => {
+  let reject;
+  const p = player((_, n) => n === 1 ? new Promise((_, fail) => {reject = fail;}) : Promise.resolve(), true);
+  p.motion.matches = true;
+  p.show(true);
+  assert.equal(p.media.src, undefined);
+  p.motion.matches = false;
+  p.motion.dispatchEvent(new Event('change'));
+  p.window.dispatchEvent(new Event('pagehide'));
+  p.show(true);
+  assert.deepEqual(p.calls, [false]);
+  p.window.dispatchEvent(new Event('pageshow'));
+  reject(denied());
+  await setImmediate();
+  assert.deepEqual(p.calls, [false, false]);
+  assert.equal(p.media.muted, false);
+  p.document.hidden = true;
+  p.document.dispatchEvent(new Event('visibilitychange'));
+  assert.ok(p.media.paused);
+  p.cleanup();
+});
 
 test('Product video loads once, starts with sound and respects mute across viewport exits', async () => {
   const p = player();
