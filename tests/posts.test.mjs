@@ -244,6 +244,17 @@ test('Article topics track the visible guide and keep the scheduled metadata pri
   }
 });
 
+test('Launch features explain a use case without asking shoppers to postpone a purchase', () => {
+  const guides = load('data/editorial').publishedPosts(new Date('2100-01-01T00:00:00Z'));
+  // Catch the repeated launch headline as well as advice buried inside a paragraph.
+  const delay = /(?:इंतज़?ार करें|रुकें) या|(?:launch|लॉन्च|demo|रिलीज़?|आने) तक रुक|Demo का इंतज़?ार कर|अभी (?:मत खरीदें|मत लें)|ख़?रीद(?:ारी)? टाल|buy now or wait/i;
+  for (const post of guides.filter(p => p.aiAssisted)) {
+    const copy = [post.title, post.excerpt, post.alt, ...(post.topics ?? []), post.body]
+      .join(' ').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').normalize('NFC');
+    assert.doesNotMatch(copy, delay, post.slug);
+  }
+});
+
 test('Store guides use conversational Hindi and English in visible copy, independent of HTML and links', () => {
   const posts = load('data/editorial').publishedPosts(new Date('2100-01-01T00:00:00Z'));
   const text = html => html.replace(/<[^>]*>/g, ' ').replace(/https?:\/\/\S+|&[\w#]+;/g, ' ');

@@ -45,7 +45,7 @@ export default async function PhonePage({ params }: Props) {
       <Link className="mw-text-link" href="/posts/vivo-v80-fe-camera-guide">vivo V80 FE में किस photo के लिए कौन सा Camera चुनें? Frame बदलकर देखिए →</Link>
     </p>}
     {aura && <p className="mp-spec-source">
-      <Link className="mw-text-link" href={'/posts/' + aura.slug}>REDMI Note 17 5G और Aura Edition के Camera में क्या फ़र्क़ है? →</Link>
+      <Link className="mw-text-link" href={'/posts/' + aura.slug}>Family photo में REDMI Note 17 5G का Timer कैसे इस्तेमाल करें? Crop भी आज़माइए →</Link>
     </p>}
     <RelatedPhones current={product} options={products.map(p => ({product:p,href:'/phones/' + p.slug}))}/>
   </PhoneGuide>;
