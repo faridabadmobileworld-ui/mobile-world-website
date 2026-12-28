@@ -111,7 +111,6 @@
 }
 .art:before,.art:after {content:'✦';font-size:18px;left:auto;right:-16%;top:65%}
 .art:after {left:-10%;top:1%;right:auto;font-size:14px}
-.badge{position:absolute;right:3px;top:3px;padding:2px 5px;border-radius:5px;font:600 10px/1.2 var(--font-inter),sans-serif;background:#271521cc;color:white}
 @media (prefers-reduced-motion:no-preference) {
   :global(html:not([data-site-motion="paused"])) .star {animation:glow 3s ease-in-out infinite}
   .read svg,.more svg {transition:translate .3s}
@@ -138,7 +137,6 @@
 .paper figure {margin:0;text-align:center}
 .paper img {border-radius:6px;box-shadow:0 9px 28px #61351924}
 .paper figcaption {margin:16px auto;font-size:13px;color:#725551;line-height:1.7}
-.paper figcaption span {display:inline-block;padding:0 6px;border:1px solid #bc9676;border-radius:5px;font-size:11px}
 .letter .paper .message p {font-size:clamp(17px,1.45vw,19px);line-height:1.78;margin:0 0 16px;letter-spacing:0;color:#40282d}
 .letter .paper .message strong, .letter .paper .message a {color:var(--wine)}
 .letter .paper .message h2 {font-size:clamp(20px,2vw,25px);line-height:1.45;color:var(--wine);letter-spacing:0;margin:22px 0 9px;padding:0;border:0}

@@ -28,25 +28,23 @@
 }
 .mw-gift-motion > video { opacity: 0; transition: opacity .18s ease-out; }
 .mw-gift-motion > video[data-started] { opacity: 1; }
-.mw-gift-ai, .mw-gift-motion .mw-motion-toggle { position:absolute; right:4px; z-index:1; }
-.mw-gift-ai { top:0; }
-.mw-gift-ai summary, .mw-gift-motion .mw-motion-toggle {
+.mw-gift-info, .mw-gift-motion .mw-motion-toggle { position:absolute; right:4px; z-index:1; }
+.mw-gift-info { top:0; }
+.mw-gift-info summary, .mw-gift-motion .mw-motion-toggle {
   display:grid; place-items:center; width:44px; height:44px; cursor:pointer;
   padding:0; border:0; background:transparent; color:white;
 }
-.mw-gift-ai summary { list-style:none; }
-.mw-gift-ai summary::-webkit-details-marker { display:none; }
+.mw-gift-info summary { list-style:none; }
+.mw-gift-info summary::-webkit-details-marker { display:none; }
 .mw-gift-motion .mw-motion-toggle { bottom:0; }
-.mw-gift-ai summary span, .mw-motion-toggle svg {
-  display:flex; align-items:center; gap:3px; padding:3px 6px; border-radius:99px;
+.mw-gift-info summary svg, .mw-motion-toggle svg {
+  display:block; padding:2px; width:26px; height:26px; border-radius:99px;
   background:#260613ad; box-shadow:inset 0 0 0 1px #fff3d239;
-  font:650 10px/1.35 var(--font-inter),sans-serif;
 }
-.mw-gift-ai summary svg { color:#ffe1a2; }
-.mw-motion-toggle svg { padding:2px; width:26px; height:26px; }
-.mw-gift-ai[open] summary span, .mw-gift-ai summary:hover span, .mw-motion-toggle:hover svg { background:#39000e; }
-.mw-gift-ai summary:focus-visible, .mw-motion-toggle:focus-visible { outline:2px solid white; outline-offset:-5px; border-radius:15px; }
-.mw-gift-ai p {
+.mw-gift-info summary svg { color:#ffe1a2; }
+.mw-gift-info[open] summary svg, .mw-gift-info summary:hover svg, .mw-motion-toggle:hover svg { background:#39000e; }
+.mw-gift-info summary:focus-visible, .mw-motion-toggle:focus-visible { outline:2px solid white; outline-offset:-5px; border-radius:15px; }
+.mw-gift-info p {
   position:absolute; right:6px; top:38px; width:min(236px,76vw); margin:0;
   background:#330813f7; color:#fff7ef; text-align:left; border-radius:12px; border:1px solid #ffe3a255;
   padding:11px 13px; font-size:13px; line-height:1.6;

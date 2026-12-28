@@ -15,12 +15,12 @@ export const redmiAuraPost: Post = {
   imageW: 1672,
   imageH: 941,
   imageFit: "cover",
-  alt: "हरे और लाल रंग में REDMI Note 17 5G Aura Edition का AI से बनाया गया चित्र। भारत में launch 5 जनवरी 2027 को है।",
+  alt: "हरे और लाल रंग में REDMI Note 17 5G Aura Edition का illustration। भारत में launch 5 जनवरी 2027 को है।",
   body: `
 <p>शादी में सबको एक साथ खड़ा करके आपने बड़ी मेहनत से group photo ली। घर पहुँचते ही परिवार के WhatsApp पर सबसे पहली फ़रमाइश क्या आती है? <strong>“इसमें से मेरी एक अलग बना देना, DP लगानी है!”</strong> 😄</p>
 <p>मैं आपको एक ही photo से दो काम लेने का तरीका बताता हूँ। पूरी photo family album के लिए रखिए और उसकी एक copy में सिर्फ़ अपने चेहरे और कंधों तक का हिस्सा Crop कर लीजिए। ऐसे में <strong>REDMI Note 17 5G Aura Edition का 108 MP Camera</strong> किस काम आ सकता है, वो नीचे आप ख़ुद देख सकते हैं।</p>
 <p>Xiaomi India ने <strong>5 जनवरी 2027</strong> को Aura Edition का launch रखा है। इसके 108 MP AI Dual Camera के साथ 4K video में OIS और लाल व हरे रंग में vegan leather finish दिखाई गई है।</p>
-<p class="mw-aura-note">ये launch से पहले का preview है। Cover, पतंग और संगीत की images हमने AI की मदद से बनाई हैं। हमने अभी Aura का Camera test नहीं किया है।</p>
+<p class="mw-aura-note">ये launch से पहले का preview है। Cover, पतंग और संगीत के चित्र सिर्फ़ उदाहरण के लिए हैं। हमने अभी Aura का Camera test नहीं किया है।</p>
 
 <h2 id="aura">Family photo में Camera संभालने वाला भी कैसे आए?</h2>
 <p>अपने Phone में पिछली शादी का album खोलिए। मम्मी हैं, पापा हैं, सारे cousins हैं। आप कितनी photos में हैं? अगर Camera ज़्यादातर आपके हाथ में रहता है तो अगली बार ये तरीका आज़माइए।</p>
@@ -59,7 +59,7 @@ export const redmiAuraPost: Post = {
     <img src="/images/mobile-world-faridabad-wedding-video-camera-demo.webp" width="1672" height="941" loading="lazy" decoding="async" alt="संगीत में दूल्हा-दुल्हन का dance record करता एक मेहमान। Phone की Screen पर भी दोनों और पीछे की फूलों वाली मेहराब दिख रही है।" />
     <span class="mw-aura-brand"><img src="/images/mobile-world-logo-8986c6f2.webp" width="40" height="40" alt="" loading="lazy" />Mobile World<small>Faridabad</small></span>
   </div>
-  <figcaption>ज़रा दुल्हन के लहँगे की कढ़ाई और पीछे की मेहराब देखिए। Video में इन दोनों को देखकर आप दो अलग बातें समझ सकते हैं। यह AI से बनाया गया उदाहरण है।</figcaption>
+  <figcaption>ज़रा दुल्हन के लहँगे की कढ़ाई और पीछे की मेहराब देखिए। Video में इन दोनों को देखकर आप दो अलग बातें समझ सकते हैं। यह illustration है।</figcaption>
 </figure>
 <p>मान लीजिए आपने पूरे stage का video बनाया है। बीच में दूल्हा-दुल्हन का एक बढ़िया dance step आया जिसे आप थोड़ा पास से दिखाना चाहते हैं। <strong>Aura Edition की 4K recording</strong> में आप edit करते वक़्त उस हिस्से को बड़ा करके Full HD clip बना सकते हैं। Original video भी अलग से save रखिए।</p>
 <p>हाथ में Phone लेकर video बनाते समय पीछे की मेहराब को देखिए। आपके हाथ की हल्की हरकत के साथ frame भी हिलता है। <strong>OIS यानी Optical Image Stabilisation</strong> ऐसे छोटे झटकों का असर कम करने में मदद करता है। घूमते हुए लहँगे की कढ़ाई साफ़ दिखने में रोशनी भी अहम है। आख़िर OIS हाथ की हलचल संभाल सकता है, बारातियों का जोश थोड़े ही! 😄</p>

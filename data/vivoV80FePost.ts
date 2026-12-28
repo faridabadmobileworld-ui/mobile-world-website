@@ -30,7 +30,7 @@ export const vivoV80FePost: Post = {
     <label><input type="radio" name="family-frame" value="wide" checked>चौड़ा frame</label>
   </fieldset>
   <div class="mw-frame-scene"><img src="/images/vivo-v80-fe-framing.webp" width="1672" height="941" loading="lazy" decoding="async" alt="शादी में छह लोग साथ खड़े हैं। छोटे frame में किनारों के दो लोग छूट जाते हैं।"></div>
-  <figcaption>ये AI से बनी एक ही तस्वीर है। इसमें सिर्फ़ frame बदलता है। इसे Phone से नहीं खींचा गया है और ये camera के वास्तविक कोण का माप नहीं दिखाता।</figcaption>
+  <figcaption>दोनों में एक ही illustration है। सिर्फ़ frame बदलता है। ये Phone से खींची हुई photo नहीं है और इसमें Camera के वास्तविक कोण का माप नहीं दिखाया गया है।</figcaption>
 </figure>
 <p>vivo के मुताबिक Ultra Wide lens का field of view 120° है। Photo के किनारों का टेढ़ापन ठीक करने के बाद ये 109° रह जाता है। इसलिए photo लेने से पहले screen पर दोनों किनारे देख लीजिए। चेहरों को कोनों से थोड़ा अंदर रखिए।</p>
 

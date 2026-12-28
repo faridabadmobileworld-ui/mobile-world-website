@@ -40,6 +40,8 @@ const { defaultCampaigns } = load('lib/campaigns/core');
 const { livePosts } = load('data/content');
 const { shop } = load('data/shop');
 const article = load('app/posts/[slug]/page');
+// Match creation credits only. Keep Ai+ and real camera features such as AI Zoom.
+const creationCredit = /\bAI\s+(?:से\s+(?:बन|तैयार)|की मदद\s+(?:से|ली)|illustration\b|art\b)|>AI<|mw-gift-ai|ChatGPT|एआई की मदद/iu;
 const params = slug => ({ params: Promise.resolve({ slug }) });
 const render = async slug => renderToStaticMarkup(await article.default(params(slug)));
 const launches = [
@@ -276,6 +278,7 @@ test('Store guides use conversational Hindi and English in visible copy, indepen
   };
   for (const post of posts) {
     const body = text(post.body);
+    assert.doesNotMatch([post.title, post.excerpt, post.alt, post.body, ...(post.gallery ?? []).map(item => item.alt)].join(' '), creationCredit, post.slug);
     mixed(body, post.slug);
     assert.doesNotMatch(body, /(?:फ़ोन|फ़ोटो|क्रॉप|डेमो|फ़ाइल|कैमरा ऐप)/u, post.slug);
     if (post.aiAssisted) mixed(post.excerpt, post.slug + ' excerpt');
@@ -311,6 +314,10 @@ test('Each guide credits its narrator only in the byline and metadata, with Mobi
   const aura = body('redmi-note-17-5g-aura-edition-india');
   assert.match(aura, /Best Mobile Shop in Faridabad/);
   assert.match(aura, /हमारी team/);
+  assert.match(aura, /108 MP AI Dual Camera/);
+  assert.match(aura, /Aura का Camera test नहीं किया है/);
+  assert.match(body('xiaomi-17t-360-view-camera-demo-faridabad'), /Digital Zoom और AI processing का इस्तेमाल होता है/);
+  assert.match(body('ai-plus-phones-pulse-2-nova-2-faridabad'), /Ai\+ Pulse 2/);
   assert.match(aura, /Demo Phone हाथ में/);
   assert.match(aura, /कोई नहीं है टक्कर में/);
   assert.doesNotMatch(aura, /अनुमति ज़रूर लें|redmi-note-17-aura-stage-ois/);
@@ -346,7 +353,9 @@ test('Store gift has one IST deadline, goes live once, and keeps a dated archive
     assert.match(html, /रात 10 बजे/);
     assert.match(html, /₹7,449/);
     assert.doesNotMatch(html.replaceAll('₹7,449',''), /₹/);
-    assert.match(html, /<details class="mw-gift-ai">/);
+    assert.match(html, /<details class="mw-gift-info">/);
+    assert.match(html, /3D animation Hotline Plus HTL-3001 की photos/);
+    assert.doesNotMatch(html, creationCredit);
     assert.match(html, /HTL-3001/);
     assert.match(html, /5\.5 L · 1500 W/);
     assert.doesNotMatch(html, /href="\/compare\?[^"]*htl-3001|class="mw-compare-link"/);
@@ -406,6 +415,7 @@ test('The team letter stays readable after the IST birthday feature expires', as
   t.mock.timers.setTime(start);
   for (const placement of ['home', 'posts', 'about', 'team']) {
     assert.ok(feature(placement).includes(birthdayPath));
+    assert.doesNotMatch(feature(placement), creationCredit);
   }
   assert.ok(fs.existsSync(path.join(root, 'public', birthdayStory)));
   assert.equal(showBirthdayGreeting(Date.parse('2026-12-27T23:59:59.999+05:30')), true);
@@ -418,6 +428,7 @@ test('The team letter stays readable after the IST birthday feature expires', as
   const html = await render(birthdayPost.slug);
   assert.match(html, /आपकी पूरी Mobile World Team/);
   assert.match(html, /Gold Poster डाउनलोड करें/);
+  assert.doesNotMatch(html, creationCredit);
   assert.doesNotMatch(html, /2016|2018|₹|mw-gift-motion|इस post के बारे में कुछ पूछना है/);
   assert.equal((html.match(/<h1>/g)||[]).length, 1);
   assert.equal((await article.generateMetadata(params(birthdayPost.slug))).alternates.canonical, birthdayPath);

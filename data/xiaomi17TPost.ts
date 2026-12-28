@@ -28,7 +28,7 @@ export const xiaomi17TPost: Post = {
 <h2 id="thread-test">एक ही फूल की दो photos लीजिए</h2>
 <figure class="mw-aura-figure">
   <img src="/images/xiaomi-17t-5x-embroidery-demo.webp" width="1152" height="648" loading="lazy" decoding="async" alt="हरे कपड़े की सुनहरी कढ़ाई पर magnifying glass में दिखते लाल धागे और मोती" />
-  <figcaption>इन धागों के बीच का छोटा सा gap देखिए। अपने दोनों shots में ठीक ऐसी ही बारीकी ढूँढ़िए। यह AI illustration है, 17T से खींची हुई photo नहीं है।</figcaption>
+  <figcaption>इन धागों के बीच का छोटा सा gap देखिए। अपने दोनों shots में ठीक ऐसी ही बारीकी ढूँढ़िए। यह एक illustration है। इसे 17T से नहीं खींचा गया है।</figcaption>
 </figure>
 <ol>
 <li><strong>पहली photo 1× पर।</strong> कपड़े को खिड़की की रोशनी में रखिए। 50 MP Main Camera से पूरा गला और आसपास की कढ़ाई लीजिए। इससे पता चलेगा कि फूल कहाँ लगा है और कितना बड़ा है।</li>
@@ -38,7 +38,7 @@ export const xiaomi17TPost: Post = {
 <p>मैं पहले 40 cm से इसलिए शुरू करूँगा क्योंकि Xiaomi ने इस 5× lens की सबसे कम focus दूरी 30 cm बताई है। उससे बहुत पास चले गए तो इसी lens से साफ़ photo लेना मुश्किल होगा। अगर आपकी photo की Details में lens का नाम दिखे, तो वहाँ भी देख लीजिए कि Camera App ने इस shot के लिए कौन सा lens लिया।</p>
 
 <h2 id="zoom">5×, 10× और 120× Zoom में क्या फ़र्क़ है?</h2>
-<p>17T के पीछे <strong>50 MP का Leica Periscope Camera (115 mm equivalent)</strong> है। इससे 5× Optical Zoom मिलता है। Xiaomi ने 10× को “optical-grade” कहा है। उसके लिए अलग 10× lens नहीं लगा है। 120× तक जाने के लिए Phone Digital Zoom और AI की मदद लेता है।</p>
+<p>17T के पीछे <strong>50 MP का Leica Periscope Camera (115 mm equivalent)</strong> है। इससे 5× Optical Zoom मिलता है। Xiaomi ने 10× को “optical-grade” कहा है। उसके लिए अलग 10× lens नहीं लगा है। 120× तक जाने के लिए Phone में Digital Zoom और AI processing का इस्तेमाल होता है।</p>
 <p>अगर आपको सिर्फ़ फूल का design समझना है तो zoom करके देखिए। लेकिन दर्ज़ी को वही सिलाई दिखानी है तो मैं वो original photo भेजूँगा जिसमें धागे सच में साफ़ दिखें। बहुत ज़्यादा AI Zoom पर दिखने वाली बारीकियाँ असली कपड़े से अलग हो सकती हैं।</p>
 
 <h2 id="everyday">Camera के अलावा रोज़ के काम के लिए क्या देखूँ?</h2>

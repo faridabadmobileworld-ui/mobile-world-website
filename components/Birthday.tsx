@@ -27,7 +27,6 @@ export function BirthdayFeature({ placement }: { placement: "home" | "posts" | "
       <div className={styles.art}>
         <span className={styles.star} aria-hidden="true">✦</span>
         <Portrait priority />
-        <span className={styles.badge} title="AI की मदद से बनाया Portrait">AI</span>
       </div>
     </Link>
   ) : (
@@ -50,7 +49,7 @@ export function BirthdayLetter() {
     <div className={styles.paper}>
       <figure>
         <a href={post.image} aria-label="भैया का Birthday Portrait पूरा देखें"><Portrait priority /></a>
-        <figcaption>Mobile World परिवार की ओर से <span>AI Art</span></figcaption>
+        <figcaption>Mobile World परिवार की ओर से Birthday Portrait</figcaption>
       </figure>
       <div className={"rbody " + styles.message} dangerouslySetInnerHTML={{ __html: post.body }} />
     </div>
@@ -60,7 +59,7 @@ export function BirthdayLetter() {
       </a>
       <div><small>Mobile World · Birthday Special</small>
         <h2>भैया के लिए दो Birthday Cards</h2>
-        <p>हमारी Team की ये दोनों तस्वीरें AI की मदद से बनाई गई हैं। पसंद का Card अपने Phone में save कर लीजिए।</p>
+        <p>Gold Poster और Portrait में से जो Card आपको पसंद आए, उसे अपने Phone में save कर लीजिए।</p>
         <div className={styles.links}>
           <a download href={birthdayStory}>Gold Poster डाउनलोड करें</a>
           <a download href={post.image}>Portrait डाउनलोड करें</a>

@@ -26,7 +26,7 @@ export const aiPlusPost: Post = {
 
 <figure class="mw-aura-figure">
   <img src="${cover}" alt="बाएँ से Pulse 2 FE, Nova 2 5G, Neo, Pro और Ultra के boxes का illustration" width="1672" height="941" loading="lazy" decoding="async" />
-  <figcaption>हमारी दुकान की photos से बनी AI illustration। बाएँ सफ़ेद box में Pulse 2 FE है। अब आख़िरी दो boxes देखिए। Pro पर रंगीन पट्टियाँ हैं और Ultra पर एक रंगीन ring है।</figcaption>
+  <figcaption>यह illustration हमारी दुकान की photos पर आधारित है। बाएँ सफ़ेद box में Pulse 2 FE है। अब आख़िरी दो boxes देखिए। Pro पर रंगीन पट्टियाँ हैं और Ultra पर एक रंगीन ring है।</figcaption>
 </figure>
 <h2 id="pulse-2">Ai+ Pulse 2 या Pulse 2 FE? जवाब आपके पुराने Phone में है</h2>
 <p>एक मिनट के लिए अपने Phone की <strong>Settings में Storage</strong> खोलिए। मान लीजिए 128 GB में से 79 GB जगह भर चुकी है। अब आप सारी photos, videos और Apps वैसे ही रखना चाहते हैं। ऐसे में 64 GB वाला Phone लेते ही घर में पंचायत बैठेगी कि शादी की कौन सी video उड़ाई जाए।</p>

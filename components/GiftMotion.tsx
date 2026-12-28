@@ -169,19 +169,18 @@ export function GiftMotion({ alt, active = true }: { alt: string; active?: boole
         </svg>
       </button>
     </>}
-    <details className="mw-gift-ai" onKeyDown={event => {
+    <details className="mw-gift-info" onKeyDown={event => {
       if (event.key === 'Escape') event.currentTarget.open = false;
     }} onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
     }}>
-      <summary aria-label="AI की मदद से बने इस चित्र की जानकारी">
-        <span>
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M6.5 2.5Q7 8 12.5 8.5Q7 9 6.5 15Q6 9 .5 8.5Q6 8 6.5 2.5ZM13 0Q13.2 2.8 16 3Q13.2 3.2 13 6Q12.8 3.2 10 3Q12.8 2.8 13 0Z" />
-          </svg>AI
-        </span>
+      <summary aria-label="3D animation की जानकारी">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5M12 8h.01" />
+        </svg>
       </summary>
-      <p>यह 3D animation Hotline Plus HTL-3001 की photos के आधार पर बनाया है। चित्र और Music में AI की मदद ली गई है।</p>
+      <p>यह 3D animation Hotline Plus HTL-3001 की photos पर आधारित है। असली Air Fryer का रंग थोड़ा अलग दिख सकता है।</p>
     </details>
   </div>;
 }
