@@ -1,7 +1,7 @@
 import { MotionHeading } from "@/components/MotionHeading";
 import Image from "next/image";
 import Link from "next/link";
-import { shop } from "@/data/shop";
+import { shop, fullAddress } from "@/data/shop";
 import { livePosts, storePhotos } from "@/data/content";
 import { homepageBrands } from "@/data/catalog";
 import "./phone-brands.css";
@@ -50,8 +50,8 @@ export function HomeBody({ journey = true, section = "all" }: { current?: string
     </section>
 
     <section className="mw-visit" id="visit" aria-labelledby="visit-title">
-      <div className="mw-visit-image"><Image src={storePhotos[1].src} alt="Gurudwara Road पर Mobile World की दुकान का सामने से नज़ारा" width={720} height={340} sizes="(max-width:700px) 94vw, 550px" /><span><IconPin /> Jawahar Colony · NIT Faridabad</span></div>
-      <div className="mw-visit-copy"><p className="shopping-overline">ONLINE देखिए · STORE पर मिलिए</p><MotionHeading as="h2" id="visit-title">आपकी अपनी Mobile World</MotionHeading><p>दो Phones में फ़ैसला नहीं कर पा रहे? दुकान पर दोनों का Demo मिले तो हाथ में लेकर देखिए कि किसकी पकड़ आरामदायक है।</p><address>{shop.address.street}, {shop.address.landmark}, {shop.address.locality}, {shop.address.city}, {shop.address.state} – {shop.address.postalCode}</address><div className="mw-hours"><LiveBadge /><span>10:00 AM–10:00 PM · महीने की आख़िरी तारीख़ को बंद</span></div><div className="btns"><a className="shopping-primary" href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer"><IconPin /> रास्ता देखिए</a><a className="shopping-secondary" href={shop.phone.tel}><IconPhone /> Call कीजिए</a></div><a className="mw-text-link mw-visit-chat" href={shop.phone.whatsapp} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> आने से पहले stock पूछ लीजिए</a></div>
+      <div className="mw-visit-image"><Image src={storePhotos[1].src} alt="Gurudwara Rd पर Mobile World की दुकान का सामने से नज़ारा" width={720} height={340} sizes="(max-width:700px) 94vw, 550px" /><span><IconPin /> Jawahar Colony · Faridabad</span></div>
+      <div className="mw-visit-copy"><p className="shopping-overline">ONLINE देखिए · STORE पर मिलिए</p><MotionHeading as="h2" id="visit-title">आपकी अपनी Mobile World</MotionHeading><p>दो Phones में फ़ैसला नहीं कर पा रहे? दुकान पर दोनों का Demo मिले तो हाथ में लेकर देखिए कि किसकी पकड़ आरामदायक है।</p><address>{fullAddress}</address><div className="mw-hours"><LiveBadge /><span>10:00 AM–10:00 PM · महीने की आख़िरी तारीख़ को बंद</span></div><div className="btns"><a className="shopping-primary" href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer"><IconPin /> रास्ता देखिए</a><a className="shopping-secondary" href={shop.phone.tel}><IconPhone /> Call कीजिए</a></div><a className="mw-text-link mw-visit-chat" href={shop.phone.whatsapp} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> आने से पहले stock पूछ लीजिए</a></div>
     </section>
     </>}
   </>;

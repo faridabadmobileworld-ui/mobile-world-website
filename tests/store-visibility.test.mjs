@@ -22,6 +22,16 @@ const { localBusinessSchema, monthlyClosureDates } = load('data/schema', { '@/da
 
 test('Store number and WhatsApp agree while the grievance number stays separate', () => {
   const business = localBusinessSchema(new Date('2026-12-25T08:00:00Z'));
+  assert.equal(business.name, 'MOBILE WORLD');
+  assert.equal(shop.phone.display, '093152 12131');
+  const address = 'shop no 3896/661, 29, Gurudwara Rd, Block F, Jawahar Colony, Faridabad, Haryana 121005';
+  assert.equal(shopModule.fullAddress, address);
+  const { streetAddress, addressLocality, addressRegion, postalCode } = business.address;
+  assert.equal([streetAddress, addressLocality, addressRegion + ' ' + postalCode].join(', '), address);
+  assert.deepEqual(business.geo, { '@type':'GeoCoordinates', latitude:28.3623195, longitude:77.2879336 });
+  assert.equal(new URL(business.hasMap).searchParams.get('query_place_id'), 'ChIJw6bWIk_dDDkRR9Rx0-q8xVE');
+  const info = readFileSync(new URL('../public/llms.txt',import.meta.url),'utf8');
+  for (const value of [business.name, address, shop.phone.display]) assert.ok(info.includes(value));
   assert.equal(shop.phone.whatsapp, 'https://wa.me/919315212131');
   assert.equal(business.contactPoint.url, shop.phone.whatsapp);
   assert.equal('tel:' + business.telephone, shop.phone.tel);

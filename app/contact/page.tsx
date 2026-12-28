@@ -1,7 +1,7 @@
 import { MotionHeading } from "@/components/MotionHeading";
 import { withSocialMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
-import { shop } from "@/data/shop";
+import { shop, fullAddress } from "@/data/shop";
 import { whatsappGeneral } from "@/data/content";
 import { IconArrow, IconWhatsApp, IconPhone, IconPin } from "@/components/Icons";
 import { FollowUs } from "@/components/FollowUs";
@@ -96,10 +96,7 @@ export default function Contact() {
           <address style={{ fontStyle: "normal", fontSize: 14.5, lineHeight: 1.85,
                             color: "var(--ink-2)", margin: 0 }}>
             <strong style={{ color: "var(--ink)" }}>{shop.name}</strong><br />
-            {shop.address.street},<br />
-            {shop.address.landmark},<br />
-            {shop.address.locality}, {shop.address.city}, {shop.address.state},
-            {" "}India – {shop.address.postalCode}
+            {fullAddress}
           </address>
           <div className="btns" style={{ marginTop: 14 }}>
             <a className="btn btn-o" href={shop.social.googleMaps} target="_blank" rel="noopener">
@@ -142,15 +139,17 @@ export default function Contact() {
             <dd>{shop.name}</dd>
           </div>
           <div>
+            <dt>Business Categories</dt>
+            <dd>{shop.businessCategories.join(" · ")}</dd>
+          </div>
+          <div>
             <dt>कौन से Products हैं</dt>
             <dd>{shop.tagline}</dd>
           </div>
           <div>
             <dt>Store का पता</dt>
             <dd>
-              {shop.address.street}, {shop.address.landmark},<br />
-              {shop.address.locality}, {shop.address.city}, {shop.address.state},
-              {" "}India – {shop.address.postalCode}
+              {fullAddress}
             </dd>
           </div>
           <div>

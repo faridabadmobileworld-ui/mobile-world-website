@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 990" width="800" height="990" role="img" aria-labelledby="title desc">
+  <title id="title">Camera Demo की checklist</title>
+  <desc id="desc">दो Phone से एक ही रोशनी में selfie, zoom और video की तुलना करें।</desc>
+  <rect width="800" height="990" rx="30" fill="#092334"/>
+  <g font-family="Arial, Noto Sans Devanagari, sans-serif" fill="#fff">
+    <text x="56" y="80" fill="#81edd8" font-size="28" font-weight="700" letter-spacing="4">MOBILE WORLD</text>
+    <text x="56" y="164" font-size="49" font-weight="700">Camera Demo की checklist</text>
+    <text x="56" y="225" font-size="29">दोनों Phone में एक ही जगह और रोशनी रखिए।</text>
+    <path d="M56 273h688M56 452h688M56 630h688M56 811h688" stroke="#477080" stroke-width="2"/>
+    <path d="M57 320h38v38H57ZM57 498h38v38H57ZM57 676h38v38H57Z" fill="none" stroke="#81edd8" stroke-width="4"/>
+    <g font-size="35" font-weight="700" fill="#81edd8">
+      <text x="130" y="352">Selfie में रंग</text>
+      <text x="130" y="530">Zoom में बारीकियाँ</text>
+      <text x="130" y="708">चलते हुए Video</text>
+    </g>
+    <g font-size="26">
+      <text x="130" y="405">चेहरे का रंग किसमें ज़्यादा natural लगता है?</text>
+      <text x="130" y="583">Photo को बड़ा करके बाल और कपड़े देखिए।</text>
+      <text x="130" y="761">10 सेकंड की clip में झटके और file size देखिए।</text>
+      <text x="56" y="881">Jawahar Colony, Faridabad</text>
+      <text x="56" y="936" font-weight="700">WhatsApp  093152 12131</text>
+    </g>
+  </g>
+</svg>

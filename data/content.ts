@@ -8,7 +8,7 @@
  * में है। दोनों को मिलाओ मत।
  */
 
-import { shop, categories } from "@/data/shop";
+import { shop, fullAddress, categories } from "@/data/shop";
 import { vivoV80FePost } from "./vivoV80FePost";
 import { birthdayPost } from "./birthdayPost";
 import { xiaomi17TPost } from "./xiaomi17TPost";
@@ -578,7 +578,7 @@ export const posts: Post[] = [
     image: "/images/mobile-world-storefront-on-gurudwara-road-ja-a182b026.webp",
     imageW: 720,
     imageH: 340,
-    alt: "Gurudwara Road, Jawahar Colony पर Mobile World की दुकान",
+    alt: "Gurudwara Rd, Jawahar Colony पर Mobile World की दुकान",
     body: `
 <p class="lead">हर सफ़र की शुरुआत एक भरोसे से होती है। हमारे परिवार के business की कहानी अब एक गाने में है। <strong>Mobile World Faridabad का Official Rap Song</strong> परिवार की मेहनत, अपने काम के प्रति सम्मान और वर्षों से हमारे साथ जुड़े ग्राहकों को समर्पित है।</p>
 
@@ -758,7 +758,7 @@ export const posts: Post[] = [
 <h3>मेरे phone की कितनी value मिलेगी?</h3><p>सिर्फ़ model के नाम से पक्का दाम नहीं बताया जा सकता। Screen, battery और काम करने की हालत देखकर value तय होती है।</p>
 <h3>टूटी screen या खराब phone लिया जाएगा?</h3><p>हमें पहले अपना model और दिक्कत बताइए। Phone की हालत देखकर ही हम बता पाएँगे कि उसका exchange हो सकता है या नहीं।</p>
 <h3>Bill और box दोनों नहीं हैं तो?</h3><p>दुकान के नियम के अनुसार bill या original box में से एक ज़रूरी है। दोनों में से कुछ भी न हो तो phone नहीं लिया जा सकेगा।</p>
-<h3>Mobile World कहाँ है और कब आ सकते हैं?</h3><p>हमारी दुकान Mobile World, Gurudwara Road, Jawahar Colony, NIT Faridabad में है। आप सुबह 10 बजे से रात 10 बजे तक हमसे मिल सकते हैं। हर महीने की आख़िरी तारीख़ को छुट्टी रहती है। <a href="/visit">पूरा पता और रास्ता देखिए</a>।</p>
+<h3>Mobile World कहाँ है और कब आ सकते हैं?</h3><p>हमारी दुकान का पता ${fullAddress} है। आप सुबह 10 बजे से रात 10 बजे तक हमसे मिल सकते हैं। हर महीने की आख़िरी तारीख़ को छुट्टी रहती है। <a href="/visit">पूरा पता और रास्ता देखिए</a>।</p>
 <h2 id="niyam">Exchange की पूरी शर्तें कहाँ पढ़ें?</h2>
 <p>Exchange, return और refund की पूरी शर्तें <a href="/returns">Return और Exchange</a> वाले page पर एक जगह लिखी हैं।</p>
 <p>अपना पुराना phone लेकर आ जाइए। हालत देखकर उसी वक़्त बता देंगे कि कितनी value बनती है।</p>`,

@@ -48,7 +48,7 @@ export const xiaomi17TPost: Post = {
 
 <h2 id="faridabad-demo">Faridabad में Xiaomi 17T का Demo कैसे लें?</h2>
 <p><strong>Camera आज़माने के लिए Best Mobile Store in Jawahar Colony कैसे चुनें?</strong> मेरी सलाह है, अपना काम साथ लेकर जाइए। कपड़े की छोटी सी कतरन, कढ़ाई वाला रुमाल या अपनी घड़ी। ऐसी चीज़ जिसकी बारीकियाँ आपको पहले से पता हैं।</p>
-<p><a href="/visit">Jawahar Colony, NIT Faridabad में हमारे Mobile World</a> पर आने से पहले WhatsApp पर <strong>“Xiaomi 17T का Camera Demo मिलेगा?”</strong> लिखकर भेज दीजिए। Demo उपलब्ध हुआ तो हमारी team आपको Phone हाथ में देकर यही दोनों shots लेने में मदद करेगी। रंग और storage के लिए <a href="/phones/xiaomi-17t">Xiaomi 17T के India variants</a> में अपनी पसंद भी देख सकते हैं।</p>
+<p><a href="/visit">Jawahar Colony, Faridabad में हमारे Mobile World</a> पर आने से पहले WhatsApp पर <strong>“Xiaomi 17T का Camera Demo मिलेगा?”</strong> लिखकर भेज दीजिए। Demo उपलब्ध हुआ तो हमारी team आपको Phone हाथ में देकर यही दोनों shots लेने में मदद करेगी। रंग और storage के लिए <a href="/phones/xiaomi-17t">Xiaomi 17T के India variants</a> में अपनी पसंद भी देख सकते हैं।</p>
 <p>और हाँ, मम्मी को फूल की Close-up photo के साथ पूरे सूट वाली भी भेज देना। वरना अगला Voice Note आएगा, “कढ़ाई तो अच्छी है, बेटा। सूट भी दिखा देता!”</p>
 
 <p class="mw-phone-sources"><strong>Camera और Phone की जानकारी</strong> · Xiaomi India के <a href="https://www.mi.com/in/product/xiaomi-17t/">30 cm Close-up के उदाहरण</a>, <a href="https://www.mi.com/in/product/xiaomi-17t/faq/">Optical और AI Zoom के जवाब</a> और <a href="https://www.mi.com/in/product/xiaomi-17t/specs/">17T की पूरी Specifications</a>। ये जानकारी 27 दिसंबर 2026 को जाँची गई। ऊपर का Photo Test आप ख़ुद आज़मा सकते हैं।</p>

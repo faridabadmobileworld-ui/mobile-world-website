@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { IconArrow } from '@/components/Icons';
 import { notFound } from 'next/navigation';
 import { categoryGuides, type GuideCategory } from '@/data/category-guides';
-import { shop } from '@/data/shop';
+import { shop, fullAddress } from '@/data/shop';
 import { items, ask } from '@/data/content';
 import { BrandMark, BrandRanges } from '@/components/BrandRanges';
 import { ranges, rangeHref } from '@/data/departments';
@@ -109,6 +109,6 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       <Link className="mw-text-link" href={guide.article.href}>{guide.article.label} <IconArrow /></Link>
     </section>
     <section className="mw-section prose" id="category-questions"><MotionHeading as="h2">Product चुनने से जुड़े सवाल</MotionHeading>{guide.faq.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
-    <section className="mw-section prose" id="local-store"><MotionHeading as="h2">Mobile World कब आएँ?</MotionHeading><p>{shop.address.street}, {shop.address.landmark}, {shop.address.locality}, {shop.address.city}। दुकान की Timing सुबह 10 से रात 10 बजे तक है। हर महीने की आख़िरी तारीख़ को छुट्टी रहती है।</p><p>अपनी ज़रूरत के हिसाब से models की तुलना कीजिए। ख़रीदने से पहले product की हालत देखिए और पूछ लीजिए कि उस पर कोई Warranty है या नहीं।</p><div className="btns"><Link className="shopping-primary" href="/visit">Store का पता और रास्ता</Link><Link className="shopping-secondary" href="/finance">EMI की जानकारी</Link><a className="shopping-secondary" href={shop.phone.tel}>Call कीजिए</a></div></section>
+    <section className="mw-section prose" id="local-store"><MotionHeading as="h2">Mobile World कब आएँ?</MotionHeading><p>{fullAddress}। दुकान की Timing सुबह 10 से रात 10 बजे तक है। हर महीने की आख़िरी तारीख़ को छुट्टी रहती है।</p><p>अपनी ज़रूरत के हिसाब से models की तुलना कीजिए। ख़रीदने से पहले product की हालत देखिए और पूछ लीजिए कि उस पर कोई Warranty है या नहीं।</p><div className="btns"><Link className="shopping-primary" href="/visit">Store का पता और रास्ता</Link><Link className="shopping-secondary" href="/finance">EMI की जानकारी</Link><a className="shopping-secondary" href={shop.phone.tel}>Call कीजिए</a></div></section>
   </div>;
 }

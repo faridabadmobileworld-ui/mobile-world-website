@@ -1,5 +1,5 @@
 import type { Post } from "./content";
-import { shop } from "./shop";
+import { shop, fullAddress } from "./shop";
 
 // OPPO India product and specifications pages, checked 10 October 2026.
 export const oppoF35ProPost: Post = {
@@ -60,7 +60,7 @@ function storeVisit(model: string) {
   return `<h2 id="store-visit">आज दुकान पर कौन से variants हैं?</h2>
 <p>अपना पसंदीदा colour और storage बताइए। ${model} का दाम, उपलब्धता और लागू finance विकल्प हमारी team से पूछिए।</p>
 <div class="rcta"><b>आपकी अपनी Mobile World · ${shop.address.city}</b>
-<p>${shop.address.street}, ${shop.address.landmark}, ${shop.address.locality}, ${shop.address.city}, ${shop.address.state} – ${shop.address.postalCode}</p>
+<p>${fullAddress}</p>
 <p>Store सुबह 10:00 बजे से रात 10:00 बजे तक खुला है। हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है।</p>
 <div class="btns"><a class="btn btn-d" href="${shop.social.googleMaps}" target="_blank" rel="noopener noreferrer">Google Maps पर रास्ता देखिए ↗</a><a class="btn btn-w" href="${whatsapp}" target="_blank" rel="noopener noreferrer">आज का stock पूछिए</a></div></div>`;
 }

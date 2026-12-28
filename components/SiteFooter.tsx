@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { shop } from "@/data/shop";
+import { shop, fullAddress } from "@/data/shop";
 import { MotionHeading } from "./MotionHeading";
 import { IconYouTube, IconInstagram, IconFacebook, IconPin, IconWhatsApp, IconPhone, IconClock } from "./Icons";
 import { onlineOrderingEnabled } from "@/lib/commerce/availability";
@@ -16,7 +16,6 @@ const channels = [
 ];
 
 export function SiteFooter() {
-  const { street, locality, city, state, postalCode } = shop.address;
   return (
     <footer className="ftr mw-footer mw-end">
       <div className="wrap">
@@ -26,7 +25,7 @@ export function SiteFooter() {
               <i><Image src="/images/mobile-world-logo-8986c6f2.webp" alt="" width={100} height={100} sizes="44px" /></i>
               <span>{shop.name}<small>{shop.tagline}</small></span>
             </Link>
-            <p>आपकी अपनी दुकान<br />जवाहर कॉलोनी, NIT Faridabad में</p>
+            <p>आपकी अपनी दुकान<br />जवाहर कॉलोनी, Faridabad में</p>
             <div className="mw-networks">
               {channels.map(({ href, name, Icon }) => (
                 <a key={href} href={href} target="_blank" rel="noopener noreferrer"
@@ -57,7 +56,7 @@ export function SiteFooter() {
             <MotionHeading as="h2">हमारी दुकान</MotionHeading>
             <address>
               <a href={shop.phone.tel}><IconPhone />{shop.phone.display}</a>
-              <Link href="/visit"><IconPin /><span>{street}, {locality}, {city}, {state} {postalCode}</span></Link>
+              <Link href="/visit"><IconPin /><span>{fullAddress}</span></Link>
               <div><IconClock /><span>10 AM – 10 PM<small>हर महीने की आख़िरी तारीख़ को बंद</small></span></div>
             </address>
           </div>

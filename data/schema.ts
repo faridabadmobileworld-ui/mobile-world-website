@@ -77,6 +77,7 @@ export function localBusinessSchema(now: Date = new Date()) {
     "@id": `${shop.siteUrl}/#store`,
     name: shop.name,
     legalName: shop.registeredName,
+    description: shop.businessCategories.join(" · "),
     founder: { "@type": "Person", name: shop.owner },
     // Mobile World 2016 में शुरू हुई। 1973 परिवार के business की शुरुआत है
     // — वो कहानी About page पर है, schema की foundingDate में नहीं।
@@ -95,14 +96,14 @@ export function localBusinessSchema(now: Date = new Date()) {
     paymentAccepted: shop.paymentMethods.join(", "),
     address: {
       "@type": "PostalAddress",
-      streetAddress: `${shop.address.street}, ${shop.address.landmark}, ${shop.address.locality}`,
+      streetAddress: `${shop.address.street}, ${shop.address.locality}`,
       addressLocality: shop.address.city,
       addressRegion: shop.address.state,
       postalCode: shop.address.postalCode,
       addressCountry: shop.address.country,
     },
     ...geoBlock(),
-    areaServed: ["Faridabad", "NIT Faridabad", "Jawahar Colony", "Ballabgarh", "Delhi NCR"],
+    areaServed: ["Faridabad", "Jawahar Colony", "Ballabgarh", "Delhi NCR"],
     openingHoursSpecification: groupedOpeningHours(),
 
     // हर महीने की आख़िरी तारीख़ की छुट्टी। opens और closes दोनों 00:00 का

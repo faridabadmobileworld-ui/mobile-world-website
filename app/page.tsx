@@ -20,11 +20,11 @@ import { CurrentOffers } from "./CurrentOffers";
 /* Home page ka saara content ab `components/HomeBody.tsx` mein hai, taaki
    `/showcase` bhi bilkul wahi content dikha sake — do jagah likhe bina. */
 
-const homeTitle = 'Mobile World Faridabad | मोबाइल और इलेक्ट्रॉनिक्स, जवाहर कॉलोनी';
+const homeTitle = 'MOBILE WORLD Faridabad | मोबाइल और इलेक्ट्रॉनिक्स, जवाहर कॉलोनी';
 export const metadata = {
   ...withSocialMetadata({
     title: homeTitle,
-    description: 'गुरुद्वारा रोड, जवाहर कॉलोनी, NIT फ़रीदाबाद में Phones, Laptops और Home Appliances देखिए। पसंद का model, stock, EMI और exchange के बारे में हमसे पूछिए।',
+    description: 'Gurudwara Rd, Jawahar Colony, Faridabad में Phones, Laptops और Home Appliances देखिए। पसंद का model, stock, EMI और exchange के बारे में हमसे पूछिए।',
     alternates: { canonical: '/' },
   }),
   title: { absolute: homeTitle },

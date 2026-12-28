@@ -1,5 +1,6 @@
 "use client";
 
+import { fullAddress } from "@/data/shop";
 import { useEffect, useRef } from "react";
 
 /* Wahi scrub engine jo /showcase par chal raha tha, ab ek component ke andar.
@@ -277,7 +278,7 @@ export function CineHero() {
 
         <div className="sc-bands">
           <div className="sc-band" data-band="0,0.27">
-            <span className="sc-kick">Gurudwara Road, Jawahar Colony</span>
+            <span className="sc-kick">Gurudwara Rd, Jawahar Colony</span>
             <p className="sc-h" data-split>Open till 10 PM, every day</p>
             <p className="sc-sub">The rest of the market winds down. Our lights stay on.</p>
           </div>
@@ -297,7 +298,7 @@ export function CineHero() {
           <div className="sc-band sc-settle" data-band="0.835,1">
             <span className="sc-kick">Come and see</span>
             <p className="sc-h" data-split>We&rsquo;ll be at the counter</p>
-            <p className="sc-sub">Shop No. 3896/661/29, Gurudwara Road, Block F, Jawahar Colony, NIT Faridabad.</p>
+            <p className="sc-sub">{fullAddress}</p>
           </div>
         </div>
 

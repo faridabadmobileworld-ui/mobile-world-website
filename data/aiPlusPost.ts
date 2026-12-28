@@ -22,7 +22,7 @@ export const aiPlusPost: Post = {
 <p>चलिए, मैं आपके सामने Ai+ के दो Phone रखता हूँ। एक के डिब्बे पर लिखा है <strong>4/128</strong>। दूसरे पर भी <strong>4/128</strong>। अब बताइए, इनमें से 5G वाला कौन सा है?</p>
 <p>अगर आपका जवाब है, “भाई, दोनों पर 4 लिखा है तो दोनों 4G होंगे”, फिर तो 8 GB RAM वाला लेते ही हमें 8G मिल जाना चाहिए! 😄</p>
 <p>चलिए, अब डिब्बे घुमाते हैं। पहले में <strong>Ai+ Pulse 2 है, जिसमें 4G चलता है।</strong> दूसरे में <strong>Ai+ Nova 2 5G</strong> है। दोनों में 4 GB RAM और 128 GB storage का option है। 4 से पता चली RAM और 128 से storage। Network जानने के लिए पूरा model नाम और उसके specs देखिए।</p>
-<p><strong>अपने Mobile World, Jawahar Colony, NIT Faridabad में आपको Ai+ के सभी 8 models मिलते हैं।</strong> मैंने नीचे हर Phone के साथ एक ऐसी बात लिखी है जो दुकान पर आपके काम आएगी। आने से पहले अपनी पसंद का colour, RAM और storage एक बार पूछ लीजिएगा।</p>
+<p><strong>अपने Mobile World, Jawahar Colony, Faridabad में आपको Ai+ के सभी 8 models मिलते हैं।</strong> मैंने नीचे हर Phone के साथ एक ऐसी बात लिखी है जो दुकान पर आपके काम आएगी। आने से पहले अपनी पसंद का colour, RAM और storage एक बार पूछ लीजिएगा।</p>
 
 <figure class="mw-aura-figure">
   <img src="${cover}" alt="बाएँ से Pulse 2 FE, Nova 2 5G, Neo, Pro और Ultra के boxes का illustration" width="1672" height="941" loading="lazy" decoding="async" />

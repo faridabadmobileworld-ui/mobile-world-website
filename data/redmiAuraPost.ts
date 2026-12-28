@@ -67,10 +67,10 @@ export const redmiAuraPost: Post = {
 <h2 id="before-you-buy">Best Mobile Shop in Faridabad कैसे चुनें?</h2>
 <p>मेरे हिसाब से इसका जवाब आपको Demo के वक़्त ही मिल जाता है। <strong>Phone आपको चलाना है, तो Demo भी आपके हाथ में होना चाहिए।</strong></p>
 <p>हमारे यहाँ आकर बस इतना बताइए कि आप नए Phone में सबसे ज़्यादा क्या इस्तेमाल करेंगे। हमारी team पहले वो feature चलाकर दिखाएगी। फिर अपनी पसंद के दो उपलब्ध Demo Phone हाथ में लेकर देखिए। कौन सा पकड़ने में अच्छा लग रहा है? एक हाथ से Camera खोलकर photo खींचना किसमें आसान है?</p>
-<p>आप अपनी selfie लीजिए या अपने साथ आए दोस्त की photo खींचिए। फिर दोनों में zoom करके देखिए कि चेहरे की बारीकियाँ किसमें साफ़ दिख रही हैं और रंग किसमें ज़्यादा natural लग रहे हैं। थोड़ा चलकर दस-दस सेकंड का video बनाइए। मैं आपके साथ दोनों clips चलाकर दिखाऊँगा कि किसमें झटके कम हैं और किसकी file कितनी जगह ले रही है। <a href="/images/best-mobile-shop-in-faridabad-redmi-camera-checklist.webp" download>ये तीनों बातें याद रखने के लिए Camera checklist save कर लीजिए</a>।</p>
+<p>आप अपनी selfie लीजिए या अपने साथ आए दोस्त की photo खींचिए। फिर दोनों में zoom करके देखिए कि चेहरे की बारीकियाँ किसमें साफ़ दिख रही हैं और रंग किसमें ज़्यादा natural लग रहे हैं। थोड़ा चलकर दस-दस सेकंड का video बनाइए। मैं आपके साथ दोनों clips चलाकर दिखाऊँगा कि किसमें झटके कम हैं और किसकी file कितनी जगह ले रही है। <a href="/images/camera-demo-checklist.svg" download>ये तीनों बातें याद रखने के लिए Camera checklist save कर लीजिए</a>।</p>
 <p>DP के लिए मेरी पसंदीदा trick भी यहीं आज़मा लीजिए। एक बार group photo से चेहरा Crop कीजिए और फिर उसी जगह Portrait Mode में अलग photo लीजिए। दोनों को गोल DP में लगाकर देखिए। जिसमें आपको अपनी मुस्कान ज़्यादा पसंद आए, वही आपकी DP!</p>
 <aside class="mw-aura-store">
-  <div><img src="/images/mobile-world-logo-8986c6f2.webp" alt="" width="62" height="62" loading="lazy" /><strong>Mobile World<small>जवाहर कॉलोनी · NIT फ़रीदाबाद</small></strong></div>
+  <div><img src="/images/mobile-world-logo-8986c6f2.webp" alt="" width="62" height="62" loading="lazy" /><strong>Mobile World<small>जवाहर कॉलोनी · फ़रीदाबाद</small></strong></div>
   <h3>अपने नए Phone में पुरानी यादें भी साथ रखिए</h3>
   <p>हमारे यहाँ Phone लेते समय हमारी team से data transfer में मदद ले सकते हैं। पुराने Phone से कुछ भी हटाने से पहले नए Phone में अपना favourite album खोलिए और दो-तीन पुरानी photos और video चलाकर देख लीजिए।</p>
   <p>आप चाहें तो दुकान पर हम आपको <a href="/returns#exchange">Exchange की शर्तें</a> और <a href="/finance">EMI की पूरी जानकारी</a> भी समझा देंगे।</p>

@@ -10,15 +10,13 @@
  */
 
 export type Address = {
-  /** "Shop No. 3896/661/29, Gurudwara Road, Block F" */
+  /** "shop no 3896/661, 29, Gurudwara Rd, Block F" */
   street: string;
-  /** सिर्फ़ सड़क का नाम — "Gurudwara Road"। Short lines में काम आता है। */
+  /** सिर्फ़ सड़क का नाम — "Gurudwara Rd"। Short lines में काम आता है। */
   road: string;
-  /** पास की पहचान — "Near Bada Gurudwara and Disposal Chowk" */
-  landmark: string;
   /** मोहल्ला — "Jawahar Colony" */
   locality: string;
-  /** शहर — "NIT Faridabad" */
+  /** शहर — "Faridabad" */
   city: string;
   state: string;
   postalCode: string;
@@ -27,7 +25,7 @@ export type Address = {
 };
 
 export type Phone = {
-  /** Screen पर दिखाने के लिए — "+91 93152 12131" */
+  /** Screen पर दिखाने के लिए — "093152 12131" */
   display: string;
   /**
    * Tarun Gupta जी का सीधा नंबर — सिर्फ़ शिकायत (grievance) के लिए।
@@ -49,7 +47,7 @@ export type Social = {
   instagram: string;
   facebook: string;
   whatsappChannel: string;
-  /** TODO (owner): Google Maps listing का पूरा URL। तब तक खाली। */
+  /** Google Maps में इसी दुकान की Place ID। */
   googleMaps: string;
 };
 
@@ -88,6 +86,7 @@ export type Shop = {
    * इसलिए website के title, header, footer और schema में भी यही जाता है।
    */
   tagline: string;
+  businessCategories: string[];
   registeredName: string;
   owner: string;
   siteUrl: string;
@@ -237,9 +236,10 @@ function resolveSiteUrl(): string {
 
 export const shop: Shop = {
   /** Public नाम — website पर हर जगह यही। Owner ने 27 Aug 2026 को final किया। */
-  name: "Mobile World",
+  name: "MOBILE WORLD",
   /** Board वाला दूसरा हिस्सा। Title और header में naam के साथ जाता है। */
   tagline: "Mobile • Laptop • Electronics • Home Appliances",
+  businessCategories: ["Cell phone store", "Appliance store", "Electronics store"],
   /** Registered नाम — सिर्फ़ legal/footer के लिए। */
   registeredName: "Aggarwal Kiryana And Communication",
   owner: "Tarun Gupta",
@@ -247,20 +247,19 @@ export const shop: Shop = {
   siteUrl: resolveSiteUrl(),
 
   address: {
-    street: "Shop No. 3896/661/29, Gurudwara Road, Block F",
-    road: "Gurudwara Road",
-    landmark: "Near Bada Gurudwara and Disposal Chowk",
+    street: "shop no 3896/661, 29, Gurudwara Rd, Block F",
+    road: "Gurudwara Rd",
     locality: "Jawahar Colony",
-    city: "NIT Faridabad",
+    city: "Faridabad",
     state: "Haryana",
     postalCode: "121005",
     country: "IN",
   },
 
-  // तीनों एक ही नंबर के अलग-अलग रूप हैं: +91 93152 12131
+  // तीनों एक ही नंबर के अलग-अलग रूप हैं: 093152 12131
   // (owner ने 24 Aug 2026 को confirm किया — यही चालू नंबर है)
   phone: {
-    display: "+91 93152 12131",
+    display: "093152 12131",
     tel: "tel:+919315212131",
     grievanceDisplay: "+91 99533 35535",
     grievanceTel: "tel:+919953335535",
@@ -272,13 +271,13 @@ export const shop: Shop = {
     youtube: "https://youtube.com/@mobileworldfaridabad",
     instagram: "https://www.instagram.com/mobileworldfaridabad",
     facebook: "https://www.facebook.com/mobileworldfaridabad/",
-    googleMaps: "https://maps.app.goo.gl/zivMudFFatYYF3yf7",
+    googleMaps: "https://www.google.com/maps/search/?api=1&query=MOBILE+WORLD+Faridabad&query_place_id=ChIJw6bWIk_dDDkRR9Rx0-q8xVE",
   },
 
-  // Owner ने 24 Aug 2026 को दिए। LocalBusiness JSON-LD schema में जाते हैं।
+  // Google Maps India listing, checked 28 December 2026.
   geo: {
-    latitude: 28.36249,
-    longitude: 77.28786,
+    latitude: 28.3623195,
+    longitude: 77.2879336,
   },
 
   // Mobile World 2016 में शुरू हुई। 1973 परिवार के business की शुरुआत है —
@@ -330,10 +329,9 @@ export const shop: Shop = {
  */
 export const fullAddress = [
   shop.address.street,
-  shop.address.landmark,
   shop.address.locality,
   shop.address.city,
-  `${shop.address.state} – ${shop.address.postalCode}`,
+  `${shop.address.state} ${shop.address.postalCode}`,
 ].join(", ");
 
 /**
@@ -381,7 +379,7 @@ export const legacy: Milestone[] = [
   },
   {
     year: "2016",
-    name: "Mobile World",
+    name: "MOBILE WORLD",
     tag: "विरासत वही, सोच नई, सेवा बेहतर",
     body: "नए दौर की technology, आपके विश्वास के साथ आगे बढ़ते क़दम।",
   },

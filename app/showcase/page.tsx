@@ -9,7 +9,7 @@ import { shop } from "@/data/shop";
    video hero lagta hai aur poore page par `.cine` ki gehri, 3D wali chaal. */
 
 export const metadata: Metadata = {
-  title: "हमारा सफ़र — Mobile World, NIT Faridabad",
+  title: "हमारा सफ़र — Mobile World, Faridabad",
   description:
     "1973 की किराना दुकान से आज के showroom तक — scroll के साथ चलती हुई दुकान की "
     + "कहानी, और पूरी दुकान एक ही page पर। रोज़ 10 से 10, सातों दिन।",

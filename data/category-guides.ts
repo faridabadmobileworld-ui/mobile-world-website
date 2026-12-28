@@ -1,7 +1,7 @@
 import type { guideSlugs } from "./category-links";
 export const categoryGuides = {
   smartphones: {
-    title: 'Mobile Phones in Jawahar Colony, NIT Faridabad',
+    title: 'Mobile Phones in Jawahar Colony, Faridabad',
     heading: 'अपने लिए सही smartphone कैसे चुनें?',
     article: { href: '/posts/phone-exchange-guide', label: 'पुराना Phone exchange करने की तैयारी' },
     description: 'Mobile World, Jawahar Colony में Phone चुनने से पहले camera, battery, RAM और storage की तुलना कीजिए। अपनी पसंद के variant की उपलब्धता पूछिए।',
@@ -111,7 +111,7 @@ export const categoryGuides = {
     ],
   },
   'inverters-batteries': {
-    title: 'Inverters & Batteries in NIT Faridabad',
+    title: 'Inverters & Batteries in Faridabad',
     heading: 'बिजली जाने पर घर में क्या-क्या चलाना है?',
     article: { href: '/contact#abhi-baat', label: 'अपने उपकरणों की list के साथ दुकान से बात करें' },
     description: 'Inverter और battery चुनने के लिए घर के ज़रूरी उपकरण, उनका load और backup के घंटे लिखिए। पहले से लगे inverter की compatibility भी जाँचिए।',
@@ -147,7 +147,7 @@ export const categoryGuides = {
     ],
   },
   'kitchen-appliances': {
-    title: 'Kitchen & Home Appliances in NIT Faridabad',
+    title: 'Kitchen & Home Appliances in Faridabad',
     heading: 'घर और Kitchen के लिए क्या चाहिए?',
     article: { href: '/contact#abhi-baat', label: 'अपने काम और उपलब्ध जगह के हिसाब से विकल्प पूछिए' },
     description: 'जवाहर कॉलोनी, Faridabad में Mixer, Air fryer, Geyser, Iron या Water purifier ढूँढ़ रहे हैं? घर के काम के हिसाब से brand और model चुनकर हमारी team से पूछिए।',

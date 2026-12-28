@@ -40,7 +40,7 @@ ${comparePlans}
 
 <h2 id="visit">दुकान आने से पहले क्या पूछें?</h2>
 <p>WhatsApp पर हमें अपनी पसंद का colour और storage भेज दीजिए। साथ में पूछिए, “इस iPhone 17 पर कौन से Finance plan में Hotline Plus HTL-3001 Air Fryer वाला gift मिलेगा?” हमारी team से Phone और gift की उपलब्धता, plan और <a href="/finance#documents">ज़रूरी documents</a> एक बार में पूछ सकते हैं।</p>
-<p>जिसके नाम पर Finance होना है, वो ख़ुद साथ आएँ। हमारे <a href="/visit">गुरुद्वारा रोड, Jawahar Colony, NIT Faridabad वाले store का रास्ता और timing</a> यहाँ देख लीजिए। महीने की आख़िरी तारीख़ को दुकान बंद रहती है।</p>
+<p>जिसके नाम पर Finance होना है, वो ख़ुद साथ आएँ। हमारे <a href="/visit">गुरुद्वारा रोड, Jawahar Colony, Faridabad वाले store का रास्ता और timing</a> यहाँ देख लीजिए। महीने की आख़िरी तारीख़ को दुकान बंद रहती है।</p>
 <p>हमारे <a href="/offers">Offers page पर बचा हुआ समय</a> भी देख लीजिएगा। और हाँ, नए iPhone से पहली photo लेनी हो तो Camera पहले ही खोल लेना। घर में गरम टिक्कियाँ group photo के लिए ज़्यादा देर रुकती नहीं हैं! 🍽️</p>
 `,
 };

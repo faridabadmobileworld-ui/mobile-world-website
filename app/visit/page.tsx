@@ -3,7 +3,7 @@ import { withSocialMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { shop } from "@/data/shop";
+import { shop, fullAddress } from "@/data/shop";
 import { whatsappGeneral } from "@/data/content";
 import { IconWhatsApp, IconPin, IconPhone } from "@/components/Icons";
 import { FollowUs } from "@/components/FollowUs";
@@ -18,10 +18,7 @@ import { LiveBadge, NextClosure } from "@/components/StoreStatus";
 export const metadata: Metadata = withSocialMetadata({
   title: "जवाहर कॉलोनी, फ़रीदाबाद में Mobile World का पता और समय",
   description:
-    // ⚠️ Google 155-160 अक्षर के बाद काट देता है — यह 210 की थी (7 Sep 2026)
-    `${shop.name} — ${shop.address.street}, ` +
-    `${shop.address.locality}, ${shop.address.city} – ${shop.address.postalCode}। ` +
-    `रोज़ सुबह 10 से रात 10। महीने की आख़िरी तारीख़ बंद।`,
+    `${shop.name} — ${fullAddress}। रोज़ सुबह 10 से रात 10। महीने की आख़िरी तारीख़ बंद।`,
   alternates: { canonical: "/visit" },
 });
 
@@ -49,8 +46,7 @@ const faq: QA[] = [
   },
   {
     q: "Mobile World का पता क्या है?",
-    a: "Shop No. 3896/661/29, गुरुद्वारा रोड, Block F, बड़े गुरुद्वारे और Disposal " +
-       "Chowk के पास, जवाहर कॉलोनी, NIT फ़रीदाबाद, हरियाणा – 121005।",
+    a: fullAddress,
   },
   {
     q: "Payment के कौन-कौन से तरीक़े चलते हैं?",
@@ -84,15 +80,11 @@ export default function Visit() {
             <Image src="/images/icon-shop-2b14210e.webp" alt="" width={200} height={200} sizes="96px" />
           </span>
           <MotionHeading as="h2" id="pata">{shop.name}</MotionHeading>
-          <p>
-            {shop.address.street}<br />
-            {shop.address.landmark}<br />
-            {shop.address.locality}, {shop.address.city}, {shop.address.state} {shop.address.postalCode}
-          </p>
+          <p>{fullAddress}</p>
           <p style={{ marginTop: 12, fontSize: "clamp(14px,2.1vw,15.5px)",
                       lineHeight: 1.85, color: "var(--ink)", maxWidth: "48ch",
                       marginInline: "auto" }}>
-            गुरुद्वारा रोड पर बड़े गुरुद्वारे और डिस्पोज़ल चौक के पास {shop.name} का board देखिए।
+            Google Maps पर {shop.name} का pin खोलिए।
             रास्ते में मदद चाहिए तो नीचे दिए नंबर पर Call कीजिए।
           </p>
           <p style={{ marginTop: 12 }}><LiveBadge /></p>
@@ -132,7 +124,7 @@ export default function Visit() {
           <div className="panel rv in">
             <MotionHeading as="h2" id="pehchan" style={{ fontSize: "1.05rem", margin: "0 0 8px" }}>पहचान</MotionHeading>
             <p style={{ fontSize: 14.5, color: "var(--ink-2)", margin: 0 }}>
-              {shop.address.landmark}। {shop.address.road} पर, {shop.address.locality} में।
+              {shop.address.road} पर {shop.name} का board देखिए।
             </p>
           </div>
         </div>

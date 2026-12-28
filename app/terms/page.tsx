@@ -2,7 +2,7 @@ import { MotionHeading } from "@/components/MotionHeading";
 import { withSocialMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { shop } from "@/data/shop";
+import { shop, fullAddress } from "@/data/shop";
 import { TableOfContents, type TocItem } from "@/components/TableOfContents";
 import { MoreLinks } from "@/components/MoreLinks";
 import { PageFoot, Byline } from "@/components/PageFoot";
@@ -217,9 +217,7 @@ export default function Terms() {
             <a href={shop.phone.tel} style={{ color: "var(--brand)", fontWeight: 700 }}>
               {shop.phone.display}
             </a><br />
-            <strong>पता:</strong> {shop.address.street}, {shop.address.landmark},
-            {" "}{shop.address.locality}, {shop.address.city}, {shop.address.state},
-            {" "}India – {shop.address.postalCode}
+            <strong>पता:</strong> {fullAddress}
           </p>
         </div>
       </section>

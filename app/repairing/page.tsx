@@ -13,7 +13,7 @@ import { Faq, type QA } from "@/components/Faq";
 import { IconWhatsApp, IconPhone } from "@/components/Icons";
 
 export const metadata: Metadata = withSocialMetadata({
-  title: "Jawahar Colony, NIT Faridabad में Mobile Repair",
+  title: "Jawahar Colony, Faridabad में Mobile Repair",
   description:
     `${shop.address.locality}, ${shop.address.city} में Mobile Repair की जानकारी लें। Screen, ` +
     `battery, charging port और software की दिक़्क़त के लिए दुकान पर आइए।`,
