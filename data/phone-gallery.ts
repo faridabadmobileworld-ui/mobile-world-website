@@ -179,4 +179,22 @@ export const phoneGalleries: Record<string, PhoneGallery> = {
       {"src": "/images/vivo-v80-sunrise-official.png", "width": 640, "height": 640, "label": "Display", "alt": "vivo V80 5G · Sunrise Anthem में Phone का Display", "crop": {"aspectRatio": "275/588", "width": "232.72727%", "left": "-97.81818%", "top": "-4.42177%"}},
     ],
   },
+  "apple-iphone-18-pro": {
+    name: "iPhone 18 Pro",
+    hero: {"view": 1, "from": "#F4F6FE", "to": "#CEDAE5", "x": 51, "y": 51, "size": 78, "tilt": -6},
+    views: [
+      {"src": "/images/iphone-18-pro-official-rear.jpg", "width": 346, "height": 784, "label": "Back", "alt": "iPhone 18 Pro · Silver में Phone का Back"},
+      {"src": "/images/iphone-18-pro-official.jpg", "width": 724, "height": 540, "label": "Camera", "alt": "iPhone 18 Pro · Silver में Camera की झलक"},
+      {"src": "/images/iphone-18-pro-official-rear.jpg", "width": 346, "height": 784, "label": "Finish", "alt": "iPhone 18 Pro · Silver में Apple Logo और Back की Finish", "crop": {"aspectRatio": "222/235", "width": "155.85586%", "left": "-27.92793%", "top": "-210.21277%"}},
+    ],
+  },
+  "apple-iphone-18-pro-max": {
+    name: "iPhone 18 Pro Max",
+    hero: {"view": 1, "from": "#FBE8ED", "to": "#EAC6D1", "x": 49, "y": 50, "size": 78, "tilt": 6},
+    views: [
+      {"src": "/images/iphone-18-pro-max-official-rear.jpg", "width": 346, "height": 784, "label": "Back", "alt": "iPhone 18 Pro Max · Burgundy में Phone का Back"},
+      {"src": "/images/iphone-18-pro-max-official.jpg", "width": 724, "height": 540, "label": "Camera", "alt": "iPhone 18 Pro Max · Burgundy में Camera की झलक"},
+      {"src": "/images/iphone-18-pro-max-official-rear.jpg", "width": 346, "height": 784, "label": "Finish", "alt": "iPhone 18 Pro Max · Burgundy में Apple Logo और Back की Finish", "crop": {"aspectRatio": "222/235", "width": "155.85586%", "left": "-27.92793%", "top": "-210.21277%"}},
+    ],
+  },
 };
