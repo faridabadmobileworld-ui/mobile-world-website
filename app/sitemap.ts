@@ -1,5 +1,6 @@
 import { publicGallery } from "@/lib/gallery/store";
 import { categoryGuides } from "@/data/category-guides";
+import { phoneGalleries } from "@/data/phone-gallery";
 import type { MetadataRoute } from "next";
 import { shop } from "@/data/shop";
 import { publishedPosts } from "@/data/editorial";
@@ -18,18 +19,18 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Do not tell crawlers an unchanged page was modified on every request.
   const pages: MetadataRoute.Sitemap = [
-    { url: `${shop.siteUrl}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${shop.siteUrl}/`, lastModified: "2026-12-28", changeFrequency: "weekly", priority: 1 },
     { url: `${shop.siteUrl}/products`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${shop.siteUrl}/offers`, changeFrequency: "daily", priority: 0.8 },
-    { url: `${shop.siteUrl}/visit`, images: [shop.siteUrl + "/shop-exterior.webp"], changeFrequency: "monthly", priority: 0.8 },
-    { url: `${shop.siteUrl}/contact`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${shop.siteUrl}/about`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${shop.siteUrl}/repairing`, images: [shop.siteUrl + "/images/repairing-mez-par-khula-phone-aur-auzaar.webp"], changeFrequency: "monthly", priority: 0.8 },
+    { url: `${shop.siteUrl}/visit`, lastModified: "2026-12-28", images: [shop.siteUrl + "/shop-exterior.webp"], changeFrequency: "monthly", priority: 0.8 },
+    { url: `${shop.siteUrl}/contact`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${shop.siteUrl}/about`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.6 },
+    { url: `${shop.siteUrl}/repairing`, lastModified: "2026-12-28", images: [shop.siteUrl + "/images/repairing-mez-par-khula-phone-aur-auzaar.webp"], changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/after-sales-support`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${shop.siteUrl}/finance`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/team`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${shop.siteUrl}/posts`, changeFrequency: "daily", priority: 0.6 },
-    { url: `${shop.siteUrl}/privacy`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${shop.siteUrl}/privacy`, lastModified: "2026-12-28", changeFrequency: "yearly", priority: 0.2 },
     { url: `${shop.siteUrl}/terms`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${shop.siteUrl}/returns`, changeFrequency: "yearly", priority: 0.3 },
   ];
@@ -49,9 +50,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(Number.isFinite(Date.parse(product.updatedAt)) ? { lastModified: new Date(product.updatedAt) } : {}),
     changeFrequency: 'weekly', priority: 0.7,
   }));
-  const phoneGuides: MetadataRoute.Sitemap = publicPhoneGuides().map(product => ({
-    url: shop.siteUrl + '/phones/' + product.slug, images: [new URL(product.image, shop.siteUrl).href], lastModified: new Date(product.updatedAt), changeFrequency: 'monthly', priority: 0.7,
-  }));
+  const phoneGuides: MetadataRoute.Sitemap = publicPhoneGuides().map(product => {
+    // Several detail crops may share a single full-resolution image.
+    const views = phoneGalleries[product.id]?.views ?? [];
+    const sources = [product.image, ...views.map(view => view.src).filter(src => src.startsWith('/images/'))];
+    return {
+      url: shop.siteUrl + '/phones/' + product.slug,
+      images: [...new Set(sources.map(src => new URL(src, shop.siteUrl).href))],
+      lastModified: new Date(product.updatedAt), changeFrequency: 'monthly', priority: 0.7,
+    };
+  });
   const entries = await publicGallery().catch(() => []);
   const gallery: MetadataRoute.Sitemap = [
     { url: shop.siteUrl + '/gallery', changeFrequency: 'daily' },

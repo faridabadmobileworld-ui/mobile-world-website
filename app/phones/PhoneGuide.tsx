@@ -39,13 +39,16 @@ export function PhoneGuide({ product, path, children }: {
 }) {
   const name = productDisplayName(product);
   const url = shop.siteUrl + path;
+  const image = new URL(product.image, shop.siteUrl).href;
   // This page is a model guide. All shopping enquiries go directly to the shop.
   const page = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     '@id': url + '#webpage',
     url, name, inLanguage: 'hi-IN',
-    image: new URL(product.image, shop.siteUrl).href,
+    image,
+    primaryImageOfPage: { '@type': 'ImageObject', url: image, caption: product.imageAlt },
+    ...(Number.isFinite(Date.parse(product.updatedAt)) && { dateModified: new Date(product.updatedAt).toISOString() }),
     description: guideDescription(product),
     breadcrumb: breadcrumbSchema(path, name, parents),
   };

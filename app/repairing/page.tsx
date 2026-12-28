@@ -22,6 +22,7 @@ export const metadata: Metadata = withSocialMetadata({
 
 const toc: TocItem[] = [
   { id: "list", label: "क्या-क्या Repair होता है?" },
+  { id: "mic-check", label: "Mic की जाँच" },
   { id: "approach", label: "ख़र्च और Warranty" },
   { id: "privacy", label: "Phone देने से पहले" },
   { id: "aaiye", label: "दुकान की Timing" },
@@ -110,6 +111,13 @@ export default function Repairing() {
             </li>
           </ul>
 
+          <MotionHeading as="h2" id="mic-check">Call पर आपकी आवाज़ नहीं जा रही है?</MotionHeading>
+          <ol>
+            <li>पहले देखिए कि Call पर Mic mute तो नहीं है। Bluetooth बंद करके एक बार Phone से सीधे बात करके देखिए।</li>
+            <li>Phone के Recorder में अपनी आवाज़ कुछ सेकंड record कीजिए। फिर उसी Phone पर सुनिए कि आवाज़ साफ़ है या बीच में कट रही है।</li>
+            <li>अगर सिर्फ़ एक App में दिक़्क़त है, तो Settings में उस App की Microphone permission देखिए।</li>
+          </ol>
+          <p>दुकान पर बस इतना बताइए कि दिक़्क़त सामान्य Call, WhatsApp Call या recording में कब आती है। हमें आपकी निजी recording भेजने की ज़रूरत नहीं है।</p>
           <MotionHeading as="h2" id="approach">Repair का ख़र्च कितना होगा और Warranty मिलेगी?</MotionHeading>
           <p>
             Phone की जाँच के बाद हम आपको ख़र्च और समय का अंदाज़ा बताएँगे। आपकी सहमति के बाद ही काम शुरू होगा।

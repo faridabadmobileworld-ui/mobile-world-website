@@ -15,6 +15,8 @@ import { Banner } from "@/components/Banner";
 import { GoogleQR } from "@/components/GoogleQR";
 import { LiveBadge, NextClosure } from "@/components/StoreStatus";
 
+const demoMessage = "मुझे ___ model में ___ GB RAM और ___ GB storage चाहिए। क्या ___ रंग और इस Phone का Demo मिल जाएगा?";
+
 export const metadata: Metadata = withSocialMetadata({
   title: "जवाहर कॉलोनी, फ़रीदाबाद में Mobile World का पता और समय",
   description:
@@ -132,7 +134,12 @@ export default function Visit() {
 
       <section className="sec">
         <div className="panel rv in">
-          <MotionHeading as="h2">आने से पहले</MotionHeading>
+          <MotionHeading as="h2">आने से पहले Phone का Demo कैसे पूछें?</MotionHeading>
+          <p>एक ही model में कई variants हो सकते हैं। WhatsApp पर नीचे दिया message खोलिए और खाली जगह अपनी पसंद भरकर भेजिए।</p>
+          <p>“{demoMessage}”</p>
+          <p><a className="btn btn-w" href={`${shop.phone.whatsapp}?text=${encodeURIComponent(demoMessage)}`} target="_blank" rel="noopener">
+            <IconWhatsApp /> Demo के लिए message खोलिए
+          </a></p>
           <p>नया Phone देखना है तो <Link href="/products/smartphones">अलग-अलग models के features</Link> मिलाकर देखिए।
             पुराना Phone साथ ला रहे हैं तो <Link href="/posts/phone-exchange-guide">exchange की तैयारी</Link> या{" "}
             <Link href="/repairing">repair से पहले की सावधानियाँ</Link> पढ़ लें।</p>

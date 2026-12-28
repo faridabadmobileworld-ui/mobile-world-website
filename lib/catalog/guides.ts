@@ -1,5 +1,6 @@
 import 'server-only';
 import publication from '@/data/published-phone-guides.json';
+import { phoneGalleries } from '@/data/phone-gallery';
 import { referenceDraft } from './references';
 import { publicProduct, validatePublication, type PublicProduct } from './core';
 
@@ -12,7 +13,11 @@ export function publicPhoneGuides(): PublicProduct[] {
     const product = referenceDraft(id);
     if (!product) throw new Error(`Published phone guide has no reference: ${id}`);
     validatePublication(product);
-    return publicProduct(product, modelUpdates[id] ?? publication.updatedAt);
+    // Keep model verification separate from publication of the photo galleries.
+    const verified = modelUpdates[id] ?? publication.updatedAt;
+    const revised = phoneGalleries[id]?.views.length && Date.parse(publication.galleryUpdatedAt) > Date.parse(verified)
+      ? publication.galleryUpdatedAt : verified;
+    return publicProduct(product, revised);
   });
 }
 

@@ -54,7 +54,7 @@ test('Editorial and CMS pages describe a WebPage with a matching breadcrumb, nev
   for (const section of ['phones', 'catalog']) {
     const route = load('app/' + section + '/[slug]/page');
     const products = section === 'phones' ? guides : [guides[0]];
-    for (const { slug } of products) {
+    for (const { slug, updatedAt, image, imageAlt } of products) {
       const params = Promise.resolve({ slug });
       const href = '/' + section + '/' + slug;
       const metadata = await route.generateMetadata({ params });
@@ -64,6 +64,15 @@ test('Editorial and CMS pages describe a WebPage with a matching breadcrumb, nev
       assert.match(metadata.description, /उपलब्धता/);
       const page = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
       assert.equal(page['@type'], 'WebPage');
+      assert.equal(page.dateModified, new Date(updatedAt).toISOString());
+      assert.ok(Date.parse(updatedAt) >= Date.parse(load('data/published-phone-guides.json').galleryUpdatedAt));
+      assert.deepEqual(page.primaryImageOfPage, {
+        '@type': 'ImageObject', url: new URL(image, shop.siteUrl).href, caption: imageAlt,
+      });
+      assert.doesNotMatch(html, /schema\.org\/Product\b/);
+      for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+        assert.doesNotMatch(JSON.stringify(JSON.parse(json)), /"Product"|"Offer"|"AggregateRating"/);
+      }
       assert.equal(page.description, metadata.description);
       assert.equal(page.url, shop.siteUrl + href);
       assert.ok(html.includes(shop.phone.whatsapp + '?text='));

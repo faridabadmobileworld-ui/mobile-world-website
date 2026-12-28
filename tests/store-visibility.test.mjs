@@ -94,12 +94,23 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
       {slug:'arrival', dateISO:'2026-11-01'},
     ]},
     '@/lib/catalog/sanity': { publicProducts:async()=>[] },
-    '@/lib/catalog/guides': { publicPhoneGuides:()=>[] },
+    '@/lib/catalog/guides': { publicPhoneGuides:()=>[
+      { id: 'abc', slug: 'a', image: '/images/front.webp', updatedAt: '2026-12-28T02:35:41Z' },
+    ] },
+    '@/data/phone-gallery': { phoneGalleries: { abc: { views: [
+      {src:'/images/front.webp'}, {src:'/images/back.webp'}, {src:'/images/back.webp'},
+      {src:'https://example.com/image.webp'},
+    ] } } },
   }).default;
   const entries = await sitemap();
   const rows = new Map(entries.map(r => [r.url.slice(shop.siteUrl.length), r]));
   assert.equal(rows.size, entries.length);
-  for (const path of ['/', '/visit', '/repairing', '/products/smartphones', '/gallery', '/gallery/notice']) {
+  for (const path of ['/', '/visit', '/repairing', '/contact', '/about', '/privacy']) {
+    assert.equal(rows.get(path).lastModified, '2026-12-28');
+  }
+  assert.deepEqual(rows.get('/phones/a').images, ['/images/front.webp','/images/back.webp'].map(src => shop.siteUrl + src));
+  assert.equal(rows.get('/phones/a').lastModified.toISOString(), '2026-12-28T02:35:41.000Z');
+  for (const path of ['/products/smartphones', '/gallery', '/gallery/notice']) {
     assert.ok(rows.has(path) && !rows.get(path).lastModified);
   }
   assert.equal([...rows.keys()].filter(path => path.startsWith('/products/')).length, 9);
