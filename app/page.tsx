@@ -15,7 +15,6 @@ import { HomeProductVideo } from "@/components/HomeProductVideo";
 import { ShoppingCategories } from "@/components/ShoppingCategories";
 import { HomeBody } from "@/components/HomeBody";
 import { LatestPost } from "@/components/LatestPost";
-import { DiwaliWinners, FestivalHighlights } from "@/components/CampaignHighlights";
 import { IphoneOffer } from "@/components/IphoneOffer";
 import { CurrentOffers } from "./CurrentOffers";
 
@@ -46,10 +45,8 @@ export default async function Home() {
       <IphoneOffer placement="home" />
       {festive && <NewYear />}
       <CurrentOffers settings={campaigns} belowGreeting={festive} />
-      <ShoppingHero hiddenCampaigns={[...(!live("vivo-v80-fe") ? ["vivo-v80-fe"] : []), ...(!live("gifts") ? ["gifts"] : []), ...(festive ? ["wedding"] : [])]} />
+      <ShoppingHero hiddenCampaigns={[...(!live("vivo-v80-fe") ? ["vivo-v80-fe"] : []), ...(festive ? ["wedding"] : [])]} />
       <div className="wrap shopping-home">
-        {/* Only the confirmed announcement survives an owner settings outage here. */}
-        {(live("diwali") || "settingsUnavailable" in campaigns) && <DiwaliWinners note={campaigns.items.diwali.note} />}
         <ShoppingCategories />
         <section className="mw-home-compare" aria-labelledby="home-compare">
           <div><h2 id="home-compare">कौन सा model आपके लिए सही है?</h2>
@@ -80,7 +77,6 @@ export default async function Home() {
             </span>
           </a>
         </section>
-        <FestivalHighlights settings={campaigns} />
         <LatestPost />
         <HomeBody current="/" section="details" />
       </div>

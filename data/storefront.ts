@@ -39,15 +39,6 @@ export const shoppingSlides = [
     cta: "Products देखिए", href: "/products", topic: "Mobile, Electronics और Home Appliances",
   },
   {
-    id: "gifts", label: "Festival Gifts", eyebrow: "FESTIVAL SPECIAL · ख़ुशियाँ बाँटिए",
-    heading: "अपनों के लिए ख़रीदारी.\nGifts की बात भी हो जाए।",
-    body: "Trolley bag, smartwatch, soundbar और दूसरे festival gifts की जानकारी पूछिए। कौन सा offer आपकी ख़रीदारी पर लागू है, team से समझिए।",
-    image: "/images/mw-festival-gifts-2026.webp",
-    alt: "Festival gift theme में cycle, trolley bag, smartwatches, headphones, soundbar और gift boxes",
-    theme: "light", detail: "Gift, eligibility और offer dates की पुष्टि ज़रूरी है।",
-    cta: "Gifts की जानकारी", href: "#festival-highlights", topic: "Festival gifts और current offer eligibility",
-  },
-  {
     id: "accessories", label: "Accessories", eyebrow: "APPLE · SAMSUNG · ACCESSORIES",
     heading: "आपके phone के साथ,\nसही accessories भी।",
     body: "Charger, cable, earbuds या smartwatch चुनिए। अपने Apple या Samsung device पर कौन सा accessory offer लागू है, यह दुकान से पूछिए।",

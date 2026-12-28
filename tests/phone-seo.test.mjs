@@ -250,23 +250,19 @@ test('The installed app and privacy page reflect the store hours, family history
   assert.doesNotMatch(html,/YouTube का embedded player|youtube-nocookie|Instagram के server/);
 });
 
-test('Diwali results point to official channels without promising a timeline or overriding the owner update', () => {
-  const { DiwaliWinners, FestivalHighlights } = load('components/CampaignHighlights');
-  const html = renderToStaticMarkup(createElement(DiwaliWinners, {note:""}));
-  assert.match(html,/Result कैसे पता करें/);
-  assert.match(html,/official channels/);
-  assert.ok(html.includes('href="'+shop.phone.whatsapp+'"'));
-  assert.doesNotMatch(html,/घोषणा जल्द होगी|Social Media पर Live|पूरी list इसी website पर/);
-  assert.match(html,/id="diwali-winners"/);
-  for (const channel of ['youtube','instagram','facebook','whatsappChannel']) {
-    assert.ok(html.includes('href="'+shop.social[channel]+'"'));
+test('Retired prize announcements, fallback, slide and artwork are absent without removing independent offers', () => {
+  const home = fs.readFileSync(path.join(root,'app/page.tsx'),'utf8');
+  const { shoppingSlides } = load('data/storefront');
+  const hero = renderToStaticMarkup(createElement(load('components/ShoppingHero').ShoppingHero));
+  const retired = /diwali|दिवाली|विजेता|festival-highlights|FestivalHighlights|mw-festival-gifts|Result कैसे पता करें|Helicopter यात्रा/i;
+  for (const text of [home, hero, JSON.stringify(shoppingSlides)]) assert.doesNotMatch(text,retired);
+  assert.match(home,/<IphoneOffer /);
+  assert.match(home,/<CurrentOffers /);
+  for (const id of ['accessories','finance','exchange']) assert.ok(shoppingSlides.some(slide => slide.id === id));
+  for (const file of ['images/mw-diwali-2026','images/mw-festival-gifts-2026','festival-v2/helicopter',
+    'festival-v2/pilgrimage-panorama','wedding-season/mandap-4k','wedding-season/rings-card']) {
+    assert.equal(fs.existsSync(path.join(root,'public',file+'.webp')),false,file);
   }
-  const cards = renderToStaticMarkup(createElement(FestivalHighlights));
-  assert.match(cards,/href="#diwali-winners"/);
-  assert.doesNotMatch(cards,/नतीजे पूछिए/);
-  const updated = renderToStaticMarkup(createElement(DiwaliWinners,{note:'नया संदेश'}));
-  assert.match(updated,/नया संदेश/);
-  assert.doesNotMatch(updated,/Result कैसे पता करें|घोषणा जल्द होगी|Social Media पर Live/);
 });
 
 test('Retired phone questionnaire is absent from home, navigation and catalogue', () => {

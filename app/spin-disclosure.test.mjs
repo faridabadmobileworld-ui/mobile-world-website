@@ -37,31 +37,37 @@ test('Public game, preview, issuance and former dashboard routes are absent', ()
   assert.match(route, /force-dynamic/);
   assert.match(route, /await adminSnapshot\(\)/);
 });
-test('Persisted settings, old forms, cached reads and storage failure cannot re-enable issuance', async () => {
+test('Persisted settings, old forms, cached reads and storage failure cannot revive retired campaigns', async () => {
   const saved = core.defaultCampaigns();
   saved.items.spin = { enabled: true, start: '', end: '', note: 'obsolete' };
-  saved.items.gifts.enabled = false;
+  saved.items.diwali = { ...saved.items.spin };
+  saved.items.gifts = { ...saved.items.spin };
+  saved.items.redmi.enabled = false;
   saved.revision = 9;
-  let fail = false;
+  let fail = false, stale = false;
   const store = load('../lib/campaigns/store.ts', {
-    'server-only': {}, './core': core, 'next/cache': { unstable_cache: f => f },
+    'server-only': {}, './core': core, 'next/cache': { unstable_cache: f => () => stale ? saved : f() },
     '@/app/spin-store': { readPrivate: async () => { if (fail) throw new Error('offline'); return { value: saved }; } },
   });
+  stale = true;
+  const fromOldCache = await store.publicCampaigns();
+  stale = false;
   for (const items of [
+    fromOldCache.items,
     core.defaultCampaigns().items, core.validateCampaigns(saved.items, saved.items),
     (await store.readCampaigns()).items, (await store.publicCampaigns()).items, (await store.publicCampaigns(true)).items,
   ]) {
-    assert.equal(Object.hasOwn(items, 'spin'), false);
+    for (const id of ['spin', 'diwali', 'gifts']) assert.equal(Object.hasOwn(items, id), false);
     assert.equal(JSON.stringify(items).includes('obsolete'), false);
   }
   assert.equal((await store.readCampaigns()).revision, 9);
-  assert.equal((await store.publicCampaigns()).items.gifts.enabled, false);
+  assert.equal((await store.publicCampaigns()).items.redmi.enabled, false);
   assert.equal(saved.items.spin.enabled, true);
-  saved.items.gifts.note = 'Galaxy A56 38999';
-  assert.equal((await store.publicCampaigns()).items.gifts.note, '');
-  assert.equal((await store.readCampaigns()).items.gifts.note, 'Galaxy A56 38999');
+  saved.items.redmi.note = 'Galaxy A56 38999';
+  assert.equal((await store.publicCampaigns()).items.redmi.note, '');
+  assert.equal((await store.readCampaigns()).items.redmi.note, 'Galaxy A56 38999');
   fail = true;
-  assert.equal(Object.hasOwn((await store.publicCampaigns()).items, 'spin'), false);
+  assert.deepEqual((await store.publicCampaigns()).items, Object.fromEntries(core.campaignIds.map(id => [id, { enabled: core.isFeaturedModel(id), start: '', end: '', note: '' }])));
 });
 test('Browser copy appears only for an existing receipt without a form, demo, new grant or network request', () => {
   const render = raw => {

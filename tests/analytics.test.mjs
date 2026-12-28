@@ -95,12 +95,22 @@ test('Owner login unlocks reports; campaign expiry is enforced without invalidat
  assert.equal((await admin.setupAdmin(setupKey,'test-password-for-owner-only')).ok,true);
  const report=await actions.analyticsReport(today,today);assert.equal(report.pageViews,2);
  const camp=load('lib/campaigns/core');let config=camp.defaultCampaigns();
+ const { CAMPAIGN_PATH, readCampaigns } = load('lib/campaigns/store');
+ const previous = camp.defaultCampaigns();
+ previous.items.diwali = { enabled:true, start:'', end:'', note:'private archive' };
+ files.set(CAMPAIGN_PATH, { text:JSON.stringify(previous), etag:'owner-fixture' });
  // A stale owner tab can still send an enabled row from a previous release.
+ config.items.diwali={...previous.items.diwali,note:'outdated form'};
+ config.items.gifts={...previous.items.diwali};
  config.items.spin={enabled:true,start:'',end:'',note:'retired'};
  config=await load('app/admin/campaigns/actions').saveCampaigns(config.items,0);assert.equal(config.revision,1);
  await assert.rejects(load('app/admin/campaigns/actions').saveCampaigns(config.items,0),/दूसरे tab/);
- assert.equal(Object.hasOwn(config.items,'spin'),false);
- assert.equal(Object.hasOwn((await load('lib/campaigns/store').readCampaigns()).items,'spin'),false);
+ const archived = JSON.parse(files.get(CAMPAIGN_PATH).text).items;
+ assert.deepEqual(archived.diwali,previous.items.diwali);
+ assert.equal(Object.hasOwn(archived,'gifts'),false);
+ for (const items of [config.items,(await readCampaigns()).items]) {
+   for (const id of ['spin','diwali','gifts']) assert.equal(Object.hasOwn(items,id),false);
+ }
  const code='MW26-8AFED6-C62487-6B48F7-12C6EE'; // Signed with this test's isolated fixture key.
  assert.equal((await admin.inspectAdminCoupon(code,'9999900000')).ok,true);
  assert.equal(camp.campaignIsLive({enabled:true,start:'2026-10-24',end:'2026-10-24',note:''},Date.parse('2026-10-24T23:59:59.999+05:30')),true);

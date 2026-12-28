@@ -15,17 +15,17 @@ export async function readCampaigns() {
   }
   return { revision: saved.revision, updatedAt: saved.updatedAt, items: defaults.items };
 }
-const cached = unstable_cache(readCampaigns, ['mw-campaign-settings-v4'], { revalidate: 60, tags: ['mw-campaigns'] });
+const cached = unstable_cache(readCampaigns, ['mw-campaign-settings-v5'], { revalidate: 60, tags: ['mw-campaigns'] });
 export async function publicCampaigns(fresh = false) {
   try {
     const source = fresh ? await readCampaigns() : await cached();
     // Never mutate the cached record or the owner's copy of a legacy note.
-    const items = { ...source.items };
+    const items = defaultCampaigns(false).items;
     for (const id of campaignIds) {
       const row = source.items[id];
-      if (containsPublicPrice(row.note)) items[id] = { ...row, note: '' };
+      items[id] = containsPublicPrice(row.note) ? { ...row, note: '' } : row;
     }
-    return { ...source, items };
+    return { revision: source.revision, updatedAt: source.updatedAt, items };
   }
   catch {
     const fallback = defaultCampaigns(false);

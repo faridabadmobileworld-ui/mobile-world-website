@@ -42,15 +42,13 @@ const sectionTitles = Object.fromEntries([
   ['selected-models', 'Brands और selected models'], ['services', 'EMI, exchange और services'],
   ['current-offers', 'Current offers'], ['spin-wheel', 'पुराने कूपन'], ['phone-finder', 'पुराना फ़ोन चयन फ़ॉर्म'],
   ['category-products', 'Category के products'], ['buying-checklist', 'खरीदने से पहले checklist'],
-  ['visit', 'दुकान की जानकारी'], ['festival-highlights', 'Festival highlights'],
-  ['इस Diwali, ख़ुशियाँ घर लाइए।', 'Diwali slide'],
+  ['visit', 'दुकान की जानकारी'],
   ['Phone से पूरे घर तक. पसंद सबकी, जगह एक।', 'सभी Products slide'],
   ['देखिए, समझिए, फिर चुनिए।', 'Product catalogue'],
   ['खरीदारी से पहले category समझिए।', 'Category guides'],
   ['आपको क्या चाहिए?', 'Product categories'],
   ['सिर्फ़ ख़रीदारी नहीं, एक पहचान भी।', 'Customers और community'],
   ['Featured Post', 'Featured article'],
-  ['आस्था का सफ़र।ख़ुशियों की उड़ान।', 'Diwali यात्रा'],
   ['थोड़ी जानकारी। बेहतर फ़ैसला।', 'ख़रीदारी की guides'],
 ].map(([key, title]) => [sectionKey(key), title]));
 const sectionTitle = (name: string) => sectionTitles[sectionKey(name)] ?? name;

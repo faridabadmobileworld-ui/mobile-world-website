@@ -3,10 +3,10 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
-const cards = '.offer-card,.mw-model-card,.mw-featured,.pc,.shopping-category,.mw-brand-logo,.mw-service-card,.mw-guide,.post,.festival-card,.mw-latest-link,.mw-related a,.mw-about-timeline li';
+const cards = '.offer-card,.mw-model-card,.mw-featured,.pc,.shopping-category,.mw-brand-logo,.mw-service-card,.mw-guide,.post,.mw-latest-link,.mw-related a,.mw-about-timeline li';
 const headings = 'h1,h2,h3';
 const images = 'img';
-const content = 'p,.shopping-overline,.campaign-eyebrow,.mp-spec-section dl>div,.mp-prices dl>div,details,.btns,.campaign-actions,.campaign-social-links>a,.mw-footer-top>div';
+const content = 'p,.shopping-overline,.campaign-eyebrow,.mp-spec-section dl>div,.mp-prices dl>div,details,.btns,.campaign-actions,.mw-footer-top>div';
 const candidates = [cards, headings, images, content].join(',');
 const exclude = '.sr,.sr-only,[inert],[aria-hidden="true"],dialog,[role="dialog"],.mp-thumbnails,.mp-zoom,.mw-home-video,.av,.shopping-drawer,.mw-compare-tray,[data-motion="off"]';
 const ease = 'cubic-bezier(.22,1,.36,1)';

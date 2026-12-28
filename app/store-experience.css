@@ -36,7 +36,7 @@ body .campaign-hero { background:white; max-width:calc(100% - 56px); width:1384p
 .campaign-hero .wedding-services svg { color:var(--brand); }
 .campaign-hero .wedding-services small { color:var(--ink-2); }
 .campaign-hero .wedding-services a:hover { background:#fff; border-radius:14px; }
-.shopping-home :is(.mw-section,.shopping-categories,.current-offers,.festival-section) { padding-block:clamp(30px,3.8vw,52px); }
+.shopping-home :is(.mw-section,.shopping-categories,.current-offers) { padding-block:clamp(30px,3.8vw,52px); }
 .shopping-home .shopping-section-heading { margin-bottom:22px; }
 .shopping-home .shopping-section-heading h2 { font-size:clamp(24px,2.6vw,36px); font-weight:700; line-height:1.45; }
 .shopping-home .shopping-overline { color:var(--brand); font-weight:700; }

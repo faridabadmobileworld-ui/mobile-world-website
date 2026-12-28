@@ -119,31 +119,6 @@ body.wedding-season { background: var(--wedding-ivory); }
 .wedding-season .campaign-tabs button.is-active { color: var(--wedding-wine); border-bottom-color: var(--wedding-wine); }
 .wedding-season .campaign-count { color: #604e45; }
 
-.wedding-season .campaign-social {
-  position: relative; isolation: isolate; overflow: hidden;
-  background: #fff3d9; border: 1px solid #dfc296; border-radius: 18px;
-  grid-template-columns: minmax(0,1.25fr) minmax(195px,.75fr); padding-inline: clamp(26px,7vw,115px);
-}
-.wedding-social-art { z-index: -2; object-fit: fill; pointer-events: none; }
-.wedding-season .campaign-social::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, #fff3dd38, #fff3dfed 17%, #fff4e0e8 82%, #fff3dd28);
-}
-.wedding-winners-copy h2 { color: var(--wedding-wine); text-wrap: balance; }
-.wedding-winners-copy p { color: #46362f; overflow-wrap: anywhere; }
-#diwali-winners { scroll-margin-top: 100px; }
-.wedding-winners-copy .diwali-edition {
-  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px;
-  font-weight: 700; color: #853015; font-size: .79rem; text-transform: uppercase; letter-spacing: .1em;
-}
-.diwali-edition::before { content: ""; width: 26px; height: 2px; background: #bd7a32; }
-.wedding-winners-copy p { max-width: 52ch; }
-.wedding-season .campaign-social-links { grid-template-columns: 1fr; gap: 6px; }
-.wedding-season .campaign-social-links a { min-height: 44px; background: #fffcf7; border-color: #e8d6bd; padding-block: 6px; box-shadow: 0 2px 5px #6742280e; }
-.wedding-season .campaign-social-links a:nth-child(1) svg { color: #b92864; }
-.wedding-season .campaign-social-links a:nth-child(2) svg { color: #c82131; }
-.wedding-season .campaign-social-links a:nth-child(3) svg { color: #1c5cab; }
-.wedding-season .campaign-social-links a:nth-child(4) svg { color: #137944; }
 .wedding-season .shopping-section-heading h2 { color: var(--wedding-wine); }
 .wedding-season .shopping-category { background: #fffcf6; border-color: #e7d9c5; }
 .wedding-season .shopping-category-image { background: transparent; }
@@ -156,7 +131,6 @@ body.wedding-season { background: var(--wedding-ivory); }
 .wedding-selection-heading::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#fff5e7ee,#fff4e685 44%,transparent 65%); }
 .wedding-selection-heading > div { max-width: 56%; }
 .wedding-selection-heading > a { color: var(--wedding-wine); min-height: 44px; align-items: center; }
-.wedding-prizes-art { aspect-ratio: 3/1; background: #f7e7cb url('/wedding-season/rings-card.webp') center / cover; }
 
 /* Keep the in-store finance photograph beside the live copy on wide screens. */
 .campaign-counter .campaign-art { left: 46%; max-width: none; }
@@ -199,9 +173,6 @@ body.wedding-season { background: var(--wedding-ivory); }
   .wedding-services a:nth-child(n+3) { border-top: 1px solid #eddfc9; }
   .wedding-season .campaign-controls { gap: 0; }
   .wedding-season .campaign-tabs button { min-height: 44px; font-size: .84rem; }
-  .wedding-season .campaign-social { grid-template-columns: 1fr; padding: 23px 17px 19px; gap: 14px; }
-  .wedding-season .campaign-social::before { background: #fff4e4e8; }
-  .wedding-season .campaign-social-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .wedding-selection-heading > div { max-width: 68%; }
   .wedding-selection-heading::before { background: linear-gradient(90deg,#fff5e7ed,#fff3dfc4 52%,transparent 83%); }
   .wedding-selection-heading .shopping-overline { font-size: .76rem; }
