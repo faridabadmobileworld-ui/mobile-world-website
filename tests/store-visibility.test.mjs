@@ -80,8 +80,27 @@ test('Month-end closure rolls at midnight in Faridabad, including leap years', (
   assert.deepEqual(monthlyClosureDates(new Date('2028-01-31T18:30:00Z'), 2), ['2028-02-29','2028-03-31']);
 });
 
+test('The editorial birthday video appears once in Gallery without writing to the owner feed', () => {
+  const { withTribute, tributeId } = load('lib/gallery/editorial');
+  const { browse, postCover, galleryPriceIssue } = load('lib/gallery/core', {
+    './media-rules': load('lib/gallery/media-rules'),
+    '../catalog/public-price': load('lib/catalog/public-price'),
+  });
+  const managed = Object.freeze([{ id:'update', title:'Notice', caption:'', media:[] }]);
+  const posts = withTribute(managed);
+  assert.equal(posts[0].id, tributeId);
+  assert.deepEqual(posts.slice(1), managed);
+  assert.deepEqual(withTribute(posts), posts);
+  assert.equal(galleryPriceIssue(posts[0]), '');
+  assert.equal(browse(posts, 'videos', 'vivo Tarun', 1).total, 1);
+  assert.equal(browse(posts, 'photos', 'vivo', 1).total, 0);
+  assert.equal(postCover(posts[0]), '/images/vivo-tarun-birthday-2026.webp');
+  assert.equal(posts[0].media[0].src, '/videos/vivo-tarun-birthday-2026.mp4');
+});
+
 test('Sitemap advertises only genuine content dates, public URLs and published gallery covers', async () => {
   const sitemap = load('app/sitemap', {
+    '@/lib/gallery/editorial': load('lib/gallery/editorial'),
     '@/data/shop': shopModule,
     '@/data/team': load('data/team'),
     '@/lib/gallery/store': { publicGallery: async () => [
@@ -128,5 +147,7 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
   assert.equal(rows.get('/posts/exchange').lastModified.toISOString().slice(0,10), '2026-10-26');
   assert.equal(rows.get('/posts/arrival').lastModified.toISOString().slice(0,10), '2026-11-01');
   assert.deepEqual(rows.get('/gallery/visit').images, [shop.siteUrl + '/cover.jpg']);
+  assert.deepEqual(rows.get('/gallery/vivo-tarun-birthday-2026').images,
+    [shop.siteUrl + '/images/vivo-tarun-birthday-2026.webp']);
   assert.ok(entries.every(e => e.url.startsWith(shop.siteUrl + '/') && !e.url.includes('/admin')));
 });

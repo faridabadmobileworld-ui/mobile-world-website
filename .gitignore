@@ -31,3 +31,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Assembled from the tracked source clips during build and dev
+/public/videos/vivo-tarun-birthday-2026.mp4

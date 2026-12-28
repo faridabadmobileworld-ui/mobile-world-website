@@ -8,6 +8,7 @@ import { breadcrumbSchema, jsonLdScript } from '@/data/schema';
 import { withSocialMetadata } from '@/lib/page-metadata';
 import { galleryForDisplay } from '@/lib/gallery/store';
 import { galleryView } from '@/lib/gallery/highlights';
+import { withTribute } from '@/lib/gallery/editorial';
 import { browse, filters, type Filter } from '@/lib/gallery/core';
 import { Tile, PhotoIcon } from './Tile';
 import { Share } from './Interactions';
@@ -18,6 +19,11 @@ type Props = {searchParams: Promise<{type?:string;q?:string;page?:string}>};
 const title = 'जवाहर कॉलोनी, फ़रीदाबाद की Store Gallery';
 const labels = {all:'सभी posts',photos:'Photos',videos:'Videos',updates:'Updates'};
 const icons = {all:IconGrid,photos:PhotoIcon,videos:IconPlay,updates:IconPost};
+async function galleryListing() {
+  const view = galleryView(await galleryForDisplay());
+  return { ...view, posts: withTribute(view.posts) };
+}
+
 function href(type:Filter,q:string,page=1) {
   const params=new URLSearchParams();
   if(type!=='all') params.set('type',type);
@@ -32,7 +38,7 @@ export async function generateMetadata({searchParams}:Props): Promise<Metadata> 
   // Match browse() when a previously valid page empties after an archive.
   // publicGallery is memoized for this render, including generateMetadata.
   const paginated=Number.isSafeInteger(requested) && requested>1 && !params.q && !params.type;
-  const page=paginated ? browse(galleryView(await galleryForDisplay()).posts,'','',requested).current : 1;
+  const page=paginated ? browse((await galleryListing()).posts,'','',requested).current : 1;
   const paged=page>1;
   return withSocialMetadata({
     title: title + (paged?' · '+page:''),
@@ -45,7 +51,7 @@ export async function generateMetadata({searchParams}:Props): Promise<Metadata> 
 export default async function Page({searchParams}:Props) {
   const params=await searchParams;
   const q=typeof params.q==='string' ? params.q.trim().slice(0,100) : '';
-  const {posts,showingHighlights}=galleryView(await galleryForDisplay());
+  const {posts,showingHighlights}=await galleryListing();
   const {filter,items,current,pages,total}=browse(posts,params.type || '',q,Number(params.page));
   const link=href(filter,q,current);
   const schema={
@@ -74,7 +80,7 @@ export default async function Page({searchParams}:Props) {
       </div>
     </header>
     {showingHighlights && <p className={s.notice} role="status">
-      नई posts अभी उपलब्ध नहीं हैं। हमारी Website की चुनिंदा photos और videos देखिए या <a href={href(filter,q,current)}>Gallery फिर खोलिए</a>।
+      अभी पूरी Gallery उपलब्ध नहीं है। हमारी Website की चुनिंदा photos और videos देखिए या <a href={href(filter,q,current)}>Gallery फिर खोलिए</a>।
     </p>}
     <div className={s.tools}>
       <nav aria-label="Posts को filter कीजिए">{filters.map(f=>{

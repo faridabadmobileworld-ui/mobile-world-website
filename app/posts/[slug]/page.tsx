@@ -1,3 +1,5 @@
+import { VivoTribute } from "@/components/VivoTribute";
+import { vivoTributePost } from "@/data/vivoTributePost";
 import styles from "@/components/Birthday.module.css";
 import { BirthdayLetter } from "@/components/Birthday";
 import { birthdayPost } from "@/data/birthdayPost";
@@ -68,6 +70,7 @@ export default async function PostPage({ params }: Params) {
   const campaignId: CampaignId | undefined = slug.startsWith("redmi-17c-") ? "redmi" : slug === "vivo-v80-prebooking-offers-specifications-faridabad" ? "vivo" : slug.startsWith("oppo-f35-") ? "oppo" : undefined;
   const campaign = campaignId ? (await publicCampaigns()).items[campaignId] : undefined;
   const birthday = slug === birthdayPost.slug;
+  const tribute = slug === vivoTributePost.slug;
   const preview = phonePreviews.find(item => item.articleSlug === slug);
   const archive = post.launchArchive;
   const enquiry = archive
@@ -105,6 +108,12 @@ export default async function PostPage({ params }: Params) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
+    ...(tribute ? { video: {
+      "@type": "VideoObject", name: post.title, description: post.excerpt,
+      thumbnailUrl: shop.siteUrl + "/images/" + slug + ".webp",
+      contentUrl: shop.siteUrl + "/videos/" + slug + ".mp4",
+      uploadDate: post.dateISO, duration: "PT2M5.613S",
+    } } : {}),
     ...(post.topics?.length ? { keywords: post.topics } : {}),
     description: post.excerpt,
     datePublished: post.publishAt ?? post.dateISO,
@@ -128,7 +137,7 @@ export default async function PostPage({ params }: Params) {
           <article className={birthday ? "reader " + styles.birthdayReader : "reader"} data-gift-story={slug === iphoneOffer.slug || undefined} data-product-guide={post.imageFit === "contain" ? "true" : undefined}>
             <Link className="btn btn-o btn-s rback" href="/posts">Tech Blog &amp; Guides पर वापस जाएँ</Link>
 
-            {birthday ? <BirthdayLetter /> : <>
+            {birthday ? <BirthdayLetter /> : tribute ? <VivoTribute /> : <>
             {(archive || campaign) && (
               <aside className="mw-offer-validity" role="note">
                 <strong>{archive?.notice ?? "इस post में उस वक़्त की जानकारी है जब यह publish हुई थी।"}</strong>

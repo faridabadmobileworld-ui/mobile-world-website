@@ -5,7 +5,8 @@ import { shop } from '@/data/shop';
 import { breadcrumbSchema, jsonLdScript } from '@/data/schema';
 import { IconChevL,IconChevR,IconWhatsApp,IconPin } from '@/components/Icons';
 import { postCover } from '@/lib/gallery/core';
-import { galleryDetail } from '@/lib/gallery/highlights';
+import { galleryDetail, galleryView } from '@/lib/gallery/highlights';
+import { tributeId, withTribute } from '@/lib/gallery/editorial';
 import { galleryForDisplay } from '@/lib/gallery/store';
 import { Album,Share } from '../Interactions';
 import { PostDate,Tile } from '../Tile';
@@ -15,10 +16,19 @@ export const dynamic='force-dynamic';
 type Props = { params: Promise<{id:string}> };
 
 async function getDetail(id: string) {
-  const detail = galleryDetail(await galleryForDisplay(), id);
+  const managed = await galleryForDisplay();
+  if (id === tributeId) {
+    const posts = withTribute(galleryView(managed).posts);
+    return {
+      posts, post: posts[0], position: 0, showingHighlights: false,
+      more: { href: '/posts/' + tributeId, label: 'हमारी Thank You Post पढ़िए' },
+    };
+  }
+  const detail = galleryDetail(managed, id);
   if (detail === 'gallery') redirect('/gallery');
   if (detail === 'missing') notFound();
-  return detail;
+  const posts = withTribute(detail.posts);
+  return { ...detail, posts, position: posts.findIndex(post => post.id === id) };
 }
 
 export async function generateMetadata({params}:Props):Promise<Metadata>{
@@ -67,14 +77,14 @@ export default async function Page({params}:Props){
         {position<posts.length-1 && <Link prefetch={false} href={'/gallery/'+posts[position+1].id} aria-label={'अगली post · '+posts[position+1].title}><IconChevR/></Link>}
       </div>}
     </nav>
-    <article className={s.detail}>
+    <article className={s.detail} data-portrait={post.id === tributeId || undefined}>
       {post.media.length>0 && <Album key={post.id} media={post.media}/>}
       <div className={s.info}>
         <div className={s.byline}>{shop.name} · फ़रीदाबाद <PostDate date={post.publishedAt}/></div>
         <h1>{post.title}</h1>
         {post.caption && <p>{post.caption}</p>}
         <div className={s.actions}>
-          <a href={shop.phone.whatsapp+'?text='+encodeURIComponent('नमस्ते, इस post के बारे में जानकारी चाहिए। '+url)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/>WhatsApp</a>
+          {post.id !== tributeId && <a href={shop.phone.whatsapp+'?text='+encodeURIComponent('नमस्ते, इस post के बारे में जानकारी चाहिए। '+url)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/>WhatsApp</a>}
           {more && <Link href={more.href}>{more.label}</Link>}
           <Link href="/visit"><IconPin/>Store का रास्ता</Link>
           <Share title={post.title} path={path}/>

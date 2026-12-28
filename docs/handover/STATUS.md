@@ -363,3 +363,20 @@ The owner superseded the former reference-price requirement. No customer-facing 
 
 - Team release 4562531c2aa136ed54eba4d2f86d08706a3c2327, dpl_4NMaLFvY6Axr9JZQNmdofyg73Uyv READY on www and apex. Verified https://www.mobileworldfaridabad.com/team returned 200 with all nine names, Xiaomi/Redmi Specialist, Miss. Pooja and Bajaj. Pre-team rollback 6b98176390d20c1760009858b0519e4af1684d04 / dpl_D6tfPuEScGTExLNA6qrkhk4CMGxL.
 - Owner requested the supplied calendar look for the public notice. Turn the page to New Year's Day by tap or keyboard. Both dates and reopening hour remain visible without interaction. Existing IST expiry and store hours unchanged. Local production build, lint, type check and all 129 tests passed. Chromium 320/390/768/1440 checked layout, calendar controls, IST expiry, New Year greeting, visit, contact, business settings and team. Pre-calendar rollback is the Team release above.
+
+- Calendar production evidence · fc0f56bbe601ce3b4f4495093048501a9a9b3def, tree 6611cd776395e652125450d0c8cd3bebcc6d744f, dpl_6uVDkZdm8Lk6X7MkkEQgLDCFSN6f, READY on both domains. Apex redirects to www with 308. GET https://www.mobileworldfaridabad.com/ returned 200 with पन्ना पलटें, 31 दिसंबर 2026 and 1 जनवरी 2027.
+
+## 29 दिसंबर 2026 · अगली Tech Master posts के लिए
+
+Owner ने [27 दिसंबर का Prabhat Khabar roundup](https://www.prabhatkhabar.com/technology/tech-news-27-december-redmi-note-17-aura-nothing-phone-4c-samsung-galaxy-s27-iqoo-16r-xiaomi/amp) ख़बरें समझाने के ढंग के लिए चुना है। भाषा अपनी रखनी है।
+
+- Headline में model और ख़बर साफ़ हो। शुरुआत में वही सवाल उठाएँ जो ग्राहक counter पर पूछता है। हमारी Tech Master वाली हल्की शरारत रहे। मसलन, “फ़ोन 100W की रफ़्तार से चार्ज होता है। बढ़िया है भाई, लेकिन डिब्बे में Charger भी उतनी ही रफ़्तार वाला आया है क्या?”
+- हर model की अलग heading में बताएँ कि ख़बर launch, sale, teaser या leak की है। छोटे paragraphs में तारीख़, India variant, काम के features और रोज़ के इस्तेमाल में उनका फ़र्क़ समझाएँ। जहाँ लागू हो वहाँ launch, pre-booking और पहली sale की तारीख़ अलग-अलग लिखें। Global ख़बर को India की घोषणा न बनाएँ।
+- Manufacturer की पुष्टि और report के अनुमान अलग रखें। जो पता नहीं है उसे खुलकर लिखें। Source link, image credit और update की तारीख़ दें। मौजूदा website के price और offers वाले नियम जारी रहेंगे। इस उदाहरण की ख़बरों को नई जाँच के बिना दोबारा इस्तेमाल न करें।
+- अंत में ग्राहक के लिए एक काम की बात छोड़ें। अभी देखने लायक़ क्या है, किस जानकारी का इंतज़ार है और अगली तारीख़ कौन सी है। Roundup हो तो अगले हफ़्ते की छोटी watchlist भी दें। निजी धन्यवाद और Team की कहानियाँ उनके अपने अंदाज़ में लिखें।
+
+## 29 December 2026 IST · vivo Team Leader birthday recording
+
+- Owner requested immediate publication of the supplied store birthday recording on /gallery, /gallery/vivo-tarun-birthday-2026, /posts and /posts/vivo-tarun-birthday-2026. Retain role without inventing a name. The story links to the birthday letter. Three real frames are used for share cards and one for the player. Audio and video elementary stream hashes match the supplied recording. Two source parts under assets/vivo-birthday fit the transfer limit. Build, dev and preview combine and verify them before Next runs. The public URL is /videos/vivo-tarun-birthday-2026.mp4. Managed Gallery uploads remain untouched.
+- Rollback before this release is the Calendar production deployment above.
+- Production build, typecheck, lint and 130 tests passed. Chromium on the production build played the complete-format H.264/AAC asset on the story and in the Gallery. Verified cold seek, all three chapter controls, 206 byte range, poster, both listings and player layouts at 320, 390, 768 and 1440 px.

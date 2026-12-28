@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { IconPlay, IconPost, IconArrow } from '@/components/Icons';
 import { postCover, type GalleryPost } from '@/lib/gallery/core';
+import { tributeId } from '@/lib/gallery/editorial';
 import s from './gallery.module.css';
 
 export function PostDate({date}: {date:string|null}) {
@@ -19,7 +20,7 @@ export function Tile({post, related=false}: {post: GalleryPost; related?:boolean
   ].filter(Boolean).join(' · ');
   const Heading=related?'h3':'h2';
   return <Link prefetch={false} href={'/gallery/'+post.id} className={s.tile}>
-    <div className={s.frame} data-text={text}>
+    <div className={s.frame} data-text={text} data-portrait={post.id === tributeId || undefined}>
       {src && <Image unoptimized className={s.cover} src={src} alt={post.media.find(m=>m.src===src || m.poster===src)?.alt || post.title} fill/>}
       {text && <div className={s.update}><IconPost/><p>{post.caption}</p></div>}
       {!text && <span className={s.badge}>{videos ? <IconPlay/> : <PhotoIcon/>}{count}</span>}

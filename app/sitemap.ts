@@ -1,4 +1,5 @@
 import { publicGallery } from "@/lib/gallery/store";
+import { withTribute } from "@/lib/gallery/editorial";
 import { categoryGuides } from "@/data/category-guides";
 import { phoneGalleries } from "@/data/phone-gallery";
 import type { MetadataRoute } from "next";
@@ -62,7 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(product.updatedAt), changeFrequency: 'monthly', priority: 0.7,
     };
   });
-  const entries = await publicGallery().catch(() => []);
+  const entries = withTribute(await publicGallery().catch(() => []));
   const gallery: MetadataRoute.Sitemap = [
     { url: shop.siteUrl + '/gallery', changeFrequency: 'daily' },
     ...entries.map(p => ({

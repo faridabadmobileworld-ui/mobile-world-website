@@ -150,3 +150,20 @@
 .notice { margin:22px 0 0; line-height:1.65; font-size:14px; color:var(--muted) }
 .notice a { color:var(--wine); font-weight:650; text-decoration:underline; text-underline-offset:3px }
 .notice + .tools { margin-top:10px }
+
+/* Preserve the full portrait. Keep the Play icon away from the singer. */
+.frame[data-portrait] {
+  background:repeating-radial-gradient(circle at center,transparent 0 18px,#fff2 19px,transparent 20px),
+    linear-gradient(130deg,#211638,#922242 65%,#441528);
+}
+.frame[data-portrait] .cover { object-fit:contain; transform:none }
+.frame[data-portrait] .play { inset:auto auto 7% 5%; width:clamp(32px,11%,44px); height:auto; aspect-ratio:1 }
+.frame[data-portrait] .play svg { width:52%; height:52% }
+.frame[data-portrait] .badge { top:6%; right:5%; font-size:11px; padding:4px 7px }
+.detail[data-portrait] { align-items:center; max-width:980px; margin-inline:auto }
+.detail[data-portrait] .album { width:min(100%,480px,41.5svh); justify-self:center }
+.detail[data-portrait] .stage { height:auto; max-height:none; aspect-ratio:480/854 }
+.detail[data-portrait] .stage video { display:block }
+@media(min-width:941px) {
+  .detail[data-portrait]:has(.album) { grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr) }
+}
