@@ -15,7 +15,7 @@ export function FestivalHighlights({ settings = defaultCampaigns() }: { settings
         <div className="wedding-prizes-art" aria-hidden="true" />
         <div className="festival-copy"><p className="shopping-overline">DIWALI OFFER</p><h3>दिवाली के Gifts</h3>
           <p>इस Offer के इनामों में जोड़ों के लिए Helicopter यात्रा, Fridge, Washing Machine, TV और Oven शामिल थे।</p>
-          <a className="mw-text-link" href="#diwali-winners">Winners के बारे में जानिए <IconArrow /></a></div>
+          <a className="mw-text-link" href="#diwali-winners">Result की जानकारी लीजिए <IconArrow /></a></div>
       </article>}
       {gifts && <article className="festival-card">
         <div className="festival-image"><Image src="/images/mw-festival-gifts-2026.webp" alt="Trolley bag, cycle, soundbar और smartwatch का festival gift display" fill sizes="(max-width:767px) 160vw, 850px" /></div>
@@ -39,8 +39,12 @@ export function DiwaliWinners({ note }: { note: string }) {
       <Image className="wedding-social-art" src="/wedding-season/mandap-4k.webp" alt="" fill sizes="(min-width:1440px) 1440px, 100vw" />
       <div className="wedding-winners-copy">
         <span className="diwali-edition" lang="en">Diwali Offer 2026</span>
-        <h2 id="winners-title">{note.trim() ? "विजेताओं की जानकारी" : "विजेताओं की घोषणा जल्द होगी"}</h2>
-        <p>{note.trim() || "हम Social Media पर Live आकर विजेताओं के नाम बताएँगे। घोषणा के बाद पूरी list इसी website पर भी मिलेगी।"}</p>
+        <h2 id="winners-title">{note.trim() ? "विजेताओं की जानकारी" : "Result कैसे पता करें?"}</h2>
+        <p>{note.trim() || <>
+          विजेताओं की जानकारी के लिए{" "}
+          <a href={shop.phone.whatsapp} target="_blank" rel="noopener noreferrer"><u>हमारी team से WhatsApp पर पूछिए</u></a>।
+          Diwali Offer के updates के लिए हमारे official channels भी देख सकते हैं।
+        </>}</p>
       </div>
       <nav className="campaign-social-links" aria-label="Mobile World के official social channels">
         {links.map(({ name, href, Icon }) => (

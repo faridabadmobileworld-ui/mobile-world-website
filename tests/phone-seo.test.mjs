@@ -227,12 +227,24 @@ test('Header and catalogue support shop spellings without crossing departments o
   assert.equal(findRanges('refrigerators','Sony').length,0);
 });
 
-test('Diwali announcement points to the official channels until a confirmed owner update replaces it', () => {
+test('The installed app and privacy page reflect the store hours, family history and current offsite links', () => {
+  const manifest = load('app/manifest').default();
+  assert.equal(manifest.id, '/');
+  assert.match(manifest.description, /सुबह 10 से रात 10 बजे तक। हर महीने की आख़िरी तारीख़ को बंद/);
+  const html = renderToStaticMarkup(createElement(load('app/privacy/page').default));
+  assert.ok(html.includes('हमारे परिवार का business '+shop.legacyStartYear+' में एक छोटी सी किराना दुकान से शुरू हुआ'));
+  assert.match(html,/YouTube का link/);
+  assert.match(html,/Instagram पर हमारी photos/);
+  assert.doesNotMatch(html,/YouTube का embedded player|youtube-nocookie|Instagram के server/);
+});
+
+test('Diwali results point to official channels without promising a timeline or overriding the owner update', () => {
   const { DiwaliWinners, FestivalHighlights } = load('components/CampaignHighlights');
   const html = renderToStaticMarkup(createElement(DiwaliWinners, {note:""}));
-  assert.match(html,/विजेताओं की घोषणा जल्द होगी/);
-  assert.match(html,/Social Media पर Live/);
-  assert.match(html,/पूरी list इसी website पर/);
+  assert.match(html,/Result कैसे पता करें/);
+  assert.match(html,/official channels/);
+  assert.ok(html.includes('href="'+shop.phone.whatsapp+'"'));
+  assert.doesNotMatch(html,/घोषणा जल्द होगी|Social Media पर Live|पूरी list इसी website पर/);
   assert.match(html,/id="diwali-winners"/);
   for (const channel of ['youtube','instagram','facebook','whatsappChannel']) {
     assert.ok(html.includes('href="'+shop.social[channel]+'"'));
@@ -242,7 +254,7 @@ test('Diwali announcement points to the official channels until a confirmed owne
   assert.doesNotMatch(cards,/नतीजे पूछिए/);
   const updated = renderToStaticMarkup(createElement(DiwaliWinners,{note:'नया संदेश'}));
   assert.match(updated,/नया संदेश/);
-  assert.doesNotMatch(updated,/घोषणा जल्द होगी|Social Media पर Live/);
+  assert.doesNotMatch(updated,/Result कैसे पता करें|घोषणा जल्द होगी|Social Media पर Live/);
 });
 
 test('Retired phone questionnaire is absent from home, navigation and catalogue', () => {

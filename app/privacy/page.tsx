@@ -10,10 +10,10 @@ import { PageFoot, Byline } from "@/components/PageFoot";
 import { FollowUs } from "@/components/FollowUs";
 
 export const metadata: Metadata = withSocialMetadata({
-  title: "Privacy Policy — आपका data सुरक्षित है",
+  title: "Privacy Policy — हम आपका data कैसे सँभालते हैं?",
   description:
-    `${shop.name} ${shop.address.locality} की Privacy Policy। हम आपके personal ` +
-    `data की पूरी respect करते हैं — साफ़ और पारदर्शी नियम।`,
+    `${shop.name} ${shop.address.locality} की Privacy Policy। जानिए हमारी website पर कौन सा data दर्ज होता है, ` +
+    `analytics कैसे बंद करें और अपनी जानकारी में बदलाव के लिए किससे बात करें।`,
   alternates: { canonical: "/privacy" },
 });
 
@@ -48,8 +48,8 @@ export default function Privacy() {
             स्वागत है।
           </p>
           <p>
-            जैसे {shop.legacyStartYear} से हमने आपके परिवार का भरोसा जीता है, वैसे ही
-            digital world में भी हम आपकी privacy का पूरा सम्मान करते हैं।
+            हमारे परिवार का business {shop.legacyStartYear} में एक छोटी सी किराना दुकान से शुरू हुआ।
+            आज आप हमारी दुकान पर आएँ या website पर कोई product देखें, आपकी privacy हमारे लिए ज़रूरी है।
           </p>
           <p>
             यह page आपको साफ़-साफ़ बताने के लिए है कि जब आप हमारी website
@@ -63,7 +63,7 @@ export default function Privacy() {
         <div className="prose">
           <MotionHeading as="h2" id="collect">1. हम कौन सी information collect करते हैं?</MotionHeading>
           <p>
-            Account बनाए बिना website देख सकते हैं। Analytics में सिर्फ़ पहचाने गए shopping terms दर्ज होते हैं।
+            Account बनाए बिना website देख सकते हैं। Website पर कुछ ढूँढ़ते हैं तो उस search में से सिर्फ़ पहचाने गए shopping terms ही analytics में दर्ज होते हैं।
           </p>
           <p>दुकान पर खरीदारी या हमसे संपर्क करने पर ज़रूरत के अनुसार हम यह जानकारी इस्तेमाल करते हैं।</p>
           <ul>
@@ -123,26 +123,16 @@ export default function Privacy() {
 
           <MotionHeading as="h2" id="third-party">5. Third-party links</MotionHeading>
           <p>
-            हमारी website पर हमारे social media pages (Instagram, Facebook, YouTube),
-            WhatsApp और Google Maps के links हैं।
+            हमारी website पर YouTube, Instagram, Facebook, WhatsApp और Google Maps के links हैं।
+            जैसे ही आप किसी link से दूसरे platform पर पहुँचते हैं, वहाँ उस platform की Privacy Policy लागू होती है।
           </p>
           <p>
-            उन links पर click करके आप उन platforms पर चले जाते हैं, जहाँ उनकी अपनी
-            privacy policy लागू होती है — हमारी नहीं।
+            उदाहरण के लिए, Home पर हमारा Rap सुनने के लिए आप YouTube का link खोलते हैं।
+            Instagram पर हमारी photos देखने के लिए भी आप सीधे हमारे profile पर जाते हैं।
           </p>
           <p>
-            <strong>YouTube वाले video:</strong> home page और कुछ articles में
-            YouTube का embedded player है। यह <em>Privacy Enhanced Mode</em>
-            {" "}(youtube-nocookie.com) इस्तेमाल करता है। Player या उसकी तस्वीर
-            load होने पर आपका browser YouTube के servers से जुड़ सकता है।
-            Video आप Play दबाकर चलाते हैं। Player के इस्तेमाल पर Google और
-            YouTube की अपनी privacy policy लागू होती है।
-          </p>
-          <p>
-            <strong>एक बात साफ़-साफ़:</strong> home page पर हमारी Instagram वाली पट्टी
-            में जो तस्वीरें दिखती हैं, वो सीधे <strong>Instagram के server से</strong>
-            {" "}आती हैं। यानी उतनी देर के लिए Instagram को इतना पता चल जाता है कि
-            किसी ने वो तस्वीर खोली। Instagram की अपनी privacy policy लागू होती है। हमारी website analytics की जानकारी ऊपर दी गई है।
+            कुछ WhatsApp links खोलने पर product का नाम और आपकी चुनी हुई details पहले से message में भरी मिल सकती हैं।
+            हमारी team को message तभी मिलता है जब आप उसे भेजते हैं।
           </p>
 
           <MotionHeading as="h2" id="rights">6. आपके अधिकार</MotionHeading>
@@ -205,7 +195,7 @@ export default function Privacy() {
           <MotionHeading as="h2" id="photos">9. Photos, videos और नाम</MotionHeading>
           <p>
             <Link href="/gallery">Gallery</Link> में publish हुई post कोई भी देख और share कर सकता है।
-            ग्राहक की photo, video या नाम उनकी अनुमति से ही प्रकाशित करें। Draft और Archive वाली
+            आपकी photo, video या नाम publish करने से पहले हम आपकी अनुमति लेते हैं। Draft और Archive वाली
             posts सार्वजनिक Gallery में दिखाई नहीं देतीं।
           </p>
           <p>
@@ -244,7 +234,7 @@ export default function Privacy() {
             पर दिया गया है।
           </p>
           <p style={{ color: "var(--ink-3)", fontSize: "13px" }}>
-            आख़िरी बार बदला: 10 दिसंबर 2026
+            आख़िरी update <time dateTime="2026-12-28">28 दिसंबर 2026</time>
           </p>
         </div>
       </section>

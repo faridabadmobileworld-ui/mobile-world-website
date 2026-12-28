@@ -21,7 +21,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: shop.name,
     description:
       `${shop.tagline} — ${shop.address.road}, ${shop.address.locality}, ` +
-      `${shop.address.city}। रोज़ सुबह 10 से रात 10 बजे तक।`,
+      `${shop.address.city}। सुबह 10 से रात 10 बजे तक। हर महीने की आख़िरी तारीख़ को बंद।`,
     lang: "hi",
     dir: "ltr",
     start_url: "/",
