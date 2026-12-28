@@ -1,6 +1,7 @@
 import { CompareLink } from '@/components/commerce/CompareLink';
 import { withSocialMetadata } from "@/lib/page-metadata";
 import { BirthdayFeature } from "@/components/Birthday";
+import { DecemberClosure } from "@/components/DecemberClosure";
 import { MotionHeading } from "@/components/MotionHeading";
 import { publicCampaigns } from "@/lib/campaigns/store";
 import { campaignIsLive } from "@/lib/campaigns/core";
@@ -41,6 +42,7 @@ export default async function Home() {
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(localBusinessSchema()) }} />
 
+      <DecemberClosure />
       <BirthdayFeature placement="home" />
       <IphoneOffer placement="home" />
       {festive && <NewYear />}

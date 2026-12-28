@@ -544,3 +544,21 @@ test('Auxiliary phone and comparison links have their own descriptions without i
     assert.equal(meta.description, meta.twitter.description);
   }
 });
+
+test('December closure matches the store calendar and expires at midnight in Faridabad', () => {
+  const { DecemberClosure } = load('components/DecemberClosure');
+  const { monthlyClosureDates } = load('data/schema');
+  const render = iso => renderToStaticMarkup(createElement(DecemberClosure, { now: Date.parse(iso) }));
+  assert.equal(render('2026-12-28T18:29:59.999Z'), '');
+  for (const iso of ['2026-12-28T18:30:00Z', '2026-12-30T08:00:00Z', '2026-12-31T18:29:59.999Z']) {
+    const html = render(iso);
+    const [day] = monthlyClosureDates(new Date(iso), 1);
+    assert.ok(html.includes('dateTime="' + day + '"'));
+    assert.match(html, /गुरुवार, 31 दिसंबर 2026/);
+    assert.match(html, /Mobile World पूरे दिन बंद रहेगा/);
+    assert.match(html, /शुक्रवार, 1 जनवरी 2027 को सुबह 10 बजे/);
+    assert.match(html, /href="\/visit"/);
+  }
+  assert.equal(render('2026-12-31T18:30:00Z'), '');
+  assert.equal(render('2027-12-31T00:00:00Z'), '');
+});
