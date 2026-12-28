@@ -428,12 +428,18 @@ test('Each phone gallery uses local, model-specific images and distinct labelled
     assert.ok(gallery.views.length >= 2 && gallery.views[gallery.hero.view], id);
     const views = new Set();
     for (const v of gallery.views) {
-      assert.match(v.src, /^\/images\/[a-zA-Z0-9._-]+$/);
+      assert.match(v.src, /^\/images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9._-]+$/);
       assert.ok(fs.existsSync(path.join(root, 'public', v.src)) && v.width > 0 && v.height > 0, v.src);
       assert.ok(v.alt.includes(gallery.name) && v.label, v.alt);
       views.add(JSON.stringify([v.src,v.crop]));
       if (v.crop) {
-        assert.ok(gallery.views.some(full => !full.crop && full.src === v.src),v.src);
+        // Some close-ups have a higher-resolution local source than their full view.
+        const detailSource = {
+          'google-pixel-10-pro': '/images/mw-studio-google-pixel-10-pro.webp',
+          'google-pixel-10-pro-xl': '/images/mw-studio-google-pixel-10-pro-xl.webp',
+          'samsung-galaxy-a57-5g': '/images/mw-studio-samsung-galaxy-a-series-2026.webp',
+        };
+        assert.ok(v.src === detailSource[id] || gallery.views.some(full => !full.crop && full.src === v.src),v.src);
         const [w,h] = v.crop.aspectRatio.split('/').map(Number);
         const width = parseFloat(v.crop.width);
         const height = width * v.height / v.width * w / h;

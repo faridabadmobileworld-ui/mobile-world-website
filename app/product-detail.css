@@ -160,3 +160,5 @@
 .pg-enlarged,.pg-open { touch-action:pan-y pinch-zoom; }
 .pg-lightbox .pg-controls { padding-bottom:0; }
 @media(max-width:760px){.pg-open .pg-frame{max-width:min(78vw,350px)}.pg-strip{gap:5px}.pg-expand{right:7px;bottom:7px}}
+.pg-poster { isolation:auto; }
+.pg-enlarged { overflow:hidden; border-radius:14px; }

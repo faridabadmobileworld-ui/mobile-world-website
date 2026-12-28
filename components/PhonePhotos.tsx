@@ -5,6 +5,7 @@ import { useRef, useState, type TouchEvent } from 'react';
 import type { PhoneGallery, PhoneGalleryView } from '@/data/phone-gallery';
 
 type Hero = PhoneGallery['hero'];
+const posterBackground = (hero: Hero) => 'linear-gradient(135deg,' + hero.from + ',' + hero.to + ')';
 
 // Keep every detail frame tied to its source image, even when the buyer changes colour.
 function Frame({ view, hero, thumbnail, priority }: {
@@ -14,7 +15,7 @@ function Frame({ view, hero, thumbnail, priority }: {
   const ratio = crop?.aspectRatio ?? width + '/' + height;
   const [w, h] = ratio.split('/').map(Number);
   const size = (hero?.size ?? 94) + '%';
-  const gradient = hero && 'linear-gradient(135deg,' + hero.from + ',' + hero.to + ')';
+  const gradient = thumbnail && hero ? posterBackground(hero) : undefined;
   return <span className={'pg-frame' + (hero ? ' pg-poster' : '')} style={{background:gradient}}>
     <span className="pg-fit" style={{
       aspectRatio:ratio, ...(w >= h ? {width:size} : {height:size}),
@@ -70,6 +71,7 @@ export function PhonePhotos({ gallery, selected }: {
       move(event.key === 'ArrowLeft' ? -1 : 1);
     }}>
     <button type="button" className="pg-open" aria-label={view.alt + ' की Photo बड़ी देखिए'}
+      style={poster ? {background:posterBackground(hero)} : undefined}
       {...gesture} onPointerDown={() => { swiped.current = false; }}
       onClick={event => { if (!swiped.current || event.detail === 0) dialog.current?.showModal(); }}>
       <Frame view={view} hero={poster ? hero : undefined} priority />
@@ -87,7 +89,7 @@ export function PhonePhotos({ gallery, selected }: {
     <dialog className="pg-lightbox" ref={dialog} aria-label={name + ' की बड़ी Photo'}
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       <button className="pg-close" type="button" onClick={() => dialog.current?.close()} aria-label="Photo बंद कीजिए" autoFocus>×</button>
-      <div className="pg-enlarged" {...gesture}><Frame view={view} hero={poster ? hero : undefined}/></div>
+      <div className="pg-enlarged" style={poster ? {background:posterBackground(hero)} : undefined} {...gesture}><Frame view={view} hero={poster ? hero : undefined}/></div>
       {controls}
     </dialog>
   </div>;
