@@ -420,7 +420,9 @@ test('Specific appliance requests match one label, offer a shop enquiry and disc
 test('Each phone gallery uses local, model-specific images and distinct labelled frames', async () => {
   const { phoneGalleries } = load('data/phone-gallery');
   const { phoneModels, catalogueGuideReference } = load('data/catalog');
-  assert.ok(phoneGalleries['xiaomi-xiaomi-17t']);
+  const exactModels = phoneModels.filter(model => !catalogueGuideReference(model).isSeries);
+  assert.deepEqual(Object.keys(phoneGalleries).sort(), exactModels.map(model => model.id).sort());
+  for (const guide of guides) assert.ok(phoneGalleries[guide.id],guide.id);
   for (const [id, gallery] of Object.entries(phoneGalleries)) {
     const model = phoneModels.find(m => m.id === id);
     assert.ok(model && !catalogueGuideReference(model).isSeries, id);

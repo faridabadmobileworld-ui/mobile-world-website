@@ -197,4 +197,153 @@ export const phoneGalleries: Record<string, PhoneGallery> = {
       {"src": "/images/iphone-18-pro-max-official-rear.jpg", "width": 346, "height": 784, "label": "Finish", "alt": "iPhone 18 Pro Max · Burgundy में Apple Logo और Back की Finish", "crop": {"aspectRatio": "222/235", "width": "155.85586%", "left": "-27.92793%", "top": "-210.21277%"}},
     ],
   },
+  "nothing-nothing-phone-3": {
+    name: "Nothing Phone (3)",
+    hero: {"view": 0, "from": "#F3F4FA", "to": "#CAD9E7", "x": 51, "y": 50, "size": 92, "tilt": 9},
+    views: [
+      {"src": "/images/nothing-phone-3-official-white.png", "width": 1352, "height": 1352, "label": "Back", "alt": "Nothing Phone (3) · White में Phone का Back"},
+      {"src": "/images/nothing-phone-3-official-white.png", "width": 1352, "height": 1352, "label": "Camera और Glyph", "alt": "Nothing Phone (3) · White में Camera और Glyph की झलक", "crop": {"aspectRatio": "486/365", "width": "278.1893%", "left": "-89.09465%", "top": "-55.61644%"}},
+    ],
+  },
+  "nothing-nothing-phone-3a": {
+    name: "Nothing Phone (3a)",
+    hero: {"view": 0, "from": "#E6EDFC", "to": "#BDCDD9", "x": 49, "y": 50, "size": 92, "tilt": -8},
+    views: [
+      {"src": "/images/nothing-phone-3a-official-black.png", "width": 1352, "height": 1352, "label": "Back", "alt": "Nothing Phone (3a) · Black में Phone का Back"},
+      {"src": "/images/mw-studio-nothing-nothing-phone-3a.webp", "width": 1352, "height": 1352, "label": "White", "alt": "Nothing Phone (3a) · White में Phone का Front और Back"},
+      {"src": "/images/nothing-phone-3a-official-black.png", "width": 1352, "height": 1352, "label": "Camera", "alt": "Nothing Phone (3a) · Black में Camera की झलक", "crop": {"aspectRatio": "514/419", "width": "263.03502%", "left": "-81.51751%", "top": "-48.44869%"}},
+    ],
+  },
+  "oppo-f35-pro-5g": {
+    name: "OPPO F35 Pro 5G",
+    hero: {"view": 0, "from": "#FFF1DE", "to": "#F8CAAD", "x": 49, "y": 50, "size": 80, "tilt": -5},
+    views: [
+      {"src": "/images/oppo-f35-pro-colours-official.png", "width": 1042, "height": 720, "label": "Colours", "alt": "OPPO F35 Pro 5G · Twilight Brown, Wave Blue और Sunrise Orange में Phone का Front और Back"},
+      {"src": "/images/oppo-f35-pro-colours-official.png", "width": 1042, "height": 720, "label": "Display", "alt": "OPPO F35 Pro 5G · Phone का Display", "crop": {"aspectRatio": "344/720", "width": "302.90698%", "left": "-202.90698%", "top": "0%"}},
+      {"src": "/images/oppo-f35-pro-colours-official.png", "width": 1042, "height": 720, "label": "Camera", "alt": "OPPO F35 Pro 5G · Sunrise Orange में Camera की झलक", "crop": {"aspectRatio": "229/245", "width": "455.02183%", "left": "-204.80349%", "top": "0%"}},
+    ],
+  },
+  "oppo-reno16-5g": {
+    name: "OPPO Reno16 5G",
+    hero: {"view": 1, "from": "#FCF4FF", "to": "#C5D8F2", "x": 50, "y": 50, "size": 85, "tilt": 6},
+    views: [
+      {"src": "/images/oppo-reno16-india.png", "width": 1339, "height": 720, "label": "Colours", "alt": "OPPO Reno16 5G · Stellar Purple, Twilight Violet और Starry White में Phone का Front और Back"},
+      {"src": "/images/mw-studio-oppo-oppo-reno-series-2026.webp", "width": 440, "height": 440, "label": "Front और Back", "alt": "OPPO Reno16 5G · Starry White में Phone का Front और Back"},
+      {"src": "/images/oppo-reno16-india.png", "width": 1339, "height": 720, "label": "Display", "alt": "OPPO Reno16 5G · Phone का Display", "crop": {"aspectRatio": "348/720", "width": "384.77011%", "left": "-200%", "top": "0%"}},
+      {"src": "/images/oppo-reno16-india.png", "width": 1339, "height": 720, "label": "Camera", "alt": "OPPO Reno16 5G · Starry White में Camera की झलक", "crop": {"aspectRatio": "227/252", "width": "589.86784%", "left": "-206.60793%", "top": "0%"}},
+    ],
+  },
+  "oppo-reno16c-5g": {
+    name: "OPPO Reno16c 5G",
+    hero: {"view": 1, "from": "#F7F0FF", "to": "#C5DBFA", "x": 51, "y": 50, "size": 81, "tilt": 6},
+    views: [
+      {"src": "/images/oppo-reno16c-india.png", "width": 1339, "height": 720, "label": "Colours", "alt": "OPPO Reno16c 5G · Stellar Purple, Twilight Violet और Starry White में Phone का Front और Back"},
+      {"src": "/images/oppo-reno16c-india.png", "width": 1339, "height": 720, "label": "Back", "alt": "OPPO Reno16c 5G · Stellar Purple, Twilight Violet और Starry White में Phone के Back की झलक", "crop": {"aspectRatio": "696/720", "width": "192.38506%", "left": "0%", "top": "0%"}},
+      {"src": "/images/oppo-reno16c-india.png", "width": 1339, "height": 720, "label": "Display", "alt": "OPPO Reno16c 5G · Phone का Display", "crop": {"aspectRatio": "348/720", "width": "384.77011%", "left": "-200%", "top": "0%"}},
+      {"src": "/images/oppo-reno16c-india.png", "width": 1339, "height": 720, "label": "Camera", "alt": "OPPO Reno16c 5G · Starry White में Camera की झलक", "crop": {"aspectRatio": "227/252", "width": "589.86784%", "left": "-206.60793%", "top": "0%"}},
+    ],
+  },
+  "google-pixel-10-pro": {
+    name: "Google Pixel 10 Pro",
+    hero: {"view": 0, "from": "#F9F6ED", "to": "#CBD6E9", "x": 50, "y": 42, "size": 95, "tilt": -7},
+    views: [
+      {"src": "/images/pixel-10-pro-official-moonstone.webp", "width": 608, "height": 484, "label": "Front और Back", "alt": "Google Pixel 10 Pro · Moonstone में Phone का Front और Back"},
+      {"src": "/images/mw-studio-google-pixel-10-pro.webp", "width": 1472, "height": 1176, "label": "Camera Bar", "alt": "Google Pixel 10 Pro · Moonstone में Camera Bar की झलक", "crop": {"aspectRatio": "280/270", "width": "525.71429%", "left": "-152.5%", "top": "-152.59259%"}},
+      {"src": "/images/mw-studio-google-pixel-10-pro.webp", "width": 1472, "height": 1176, "label": "Display", "alt": "Google Pixel 10 Pro · Moonstone में Phone का Display", "crop": {"aspectRatio": "323/741", "width": "455.72755%", "left": "-218.88545%", "top": "-57.08502%"}},
+    ],
+  },
+  "google-pixel-10-pro-xl": {
+    name: "Google Pixel 10 Pro XL",
+    hero: {"view": 0, "from": "#E8EFFF", "to": "#B9CFE2", "x": 50, "y": 43, "size": 94, "tilt": 8},
+    views: [
+      {"src": "/images/pixel-10-pro-xl-official-moonstone.webp", "width": 608, "height": 484, "label": "Front और Back", "alt": "Google Pixel 10 Pro XL · Moonstone में Phone का Front और Back"},
+      {"src": "/images/mw-studio-google-pixel-10-pro-xl.webp", "width": 1472, "height": 1176, "label": "Camera Bar", "alt": "Google Pixel 10 Pro XL · Moonstone में Camera Bar की झलक", "crop": {"aspectRatio": "295/259", "width": "498.98305%", "left": "-134.57627%", "top": "-145.17375%"}},
+      {"src": "/images/mw-studio-google-pixel-10-pro-xl.webp", "width": 1472, "height": 1176, "label": "Display", "alt": "Google Pixel 10 Pro XL · Moonstone में Phone का Display", "crop": {"aspectRatio": "353/776", "width": "416.99717%", "left": "-200.28329%", "top": "-50%"}},
+    ],
+  },
+  "google-pixel-10": {
+    name: "Google Pixel 10",
+    hero: {"view": 0, "from": "#F4F0FF", "to": "#B9D6FA", "x": 48, "y": 37, "size": 99, "tilt": -7},
+    views: [
+      {"src": "/images/mw-studio-google-pixel-10.webp", "width": 1472, "height": 1176, "label": "Front और Back", "alt": "Google Pixel 10 · Indigo में Phone का Front और Back"},
+      {"src": "/images/mw-studio-google-pixel-10.webp", "width": 1472, "height": 1176, "label": "Camera Bar", "alt": "Google Pixel 10 · Indigo में Camera Bar की झलक", "crop": {"aspectRatio": "280/270", "width": "525.71429%", "left": "-152.5%", "top": "-152.59259%"}},
+      {"src": "/images/mw-studio-google-pixel-10.webp", "width": 1472, "height": 1176, "label": "Display", "alt": "Google Pixel 10 · Indigo में Phone का Display", "crop": {"aspectRatio": "323/741", "width": "455.72755%", "left": "-218.88545%", "top": "-57.08502%"}},
+    ],
+  },
+  "samsung-galaxy-a07-5g": {
+    name: "Samsung Galaxy A07 5G",
+    hero: {"view": 0, "from": "#F4EEFF", "to": "#D8D0FC", "x": 49, "y": 50, "size": 82, "tilt": -6},
+    views: [
+      {"src": "/images/samsung-galaxy-a07-india.png", "width": 330, "height": 330, "label": "Front और Back", "alt": "Samsung Galaxy A07 5G · Light Violet में Phone का Front और Back"},
+      {"src": "/images/samsung-galaxy-a07-india.png", "width": 330, "height": 330, "label": "Display", "alt": "Samsung Galaxy A07 5G · Light Violet में Phone का Display", "crop": {"aspectRatio": "142/330", "width": "232.39437%", "left": "-102.11268%", "top": "0%"}},
+    ],
+  },
+  "samsung-galaxy-a08-lte": {
+    name: "Samsung Galaxy A08 LTE",
+    hero: {"view": 0, "from": "#D9FAFA", "to": "#B0D0EF", "x": 51, "y": 49, "size": 80, "tilt": 6},
+    views: [
+      {"src": "/images/samsung-galaxy-a08-india.png", "width": 330, "height": 330, "label": "Front और Back", "alt": "Samsung Galaxy A08 LTE · Dark Blue में Phone का Front और Back"},
+      {"src": "/images/samsung-galaxy-a08-india.png", "width": 330, "height": 330, "label": "Display", "alt": "Samsung Galaxy A08 LTE · Dark Blue में Phone का Display", "crop": {"aspectRatio": "152/330", "width": "217.10526%", "left": "-93.42105%", "top": "0%"}},
+    ],
+  },
+  "samsung-galaxy-a17-5g": {
+    name: "Samsung Galaxy A17 5G",
+    hero: {"view": 0, "from": "#E9F4FF", "to": "#C0DBFA", "x": 49, "y": 51, "size": 82, "tilt": -7},
+    views: [
+      {"src": "/images/samsung-galaxy-a17-india.png", "width": 330, "height": 330, "label": "Front और Back", "alt": "Samsung Galaxy A17 5G · Black में Phone का Front और Back"},
+      {"src": "/images/samsung-galaxy-a17-india.png", "width": 330, "height": 330, "label": "Display", "alt": "Samsung Galaxy A17 5G · Black में Phone का Display", "crop": {"aspectRatio": "142/330", "width": "232.39437%", "left": "-102.11268%", "top": "0%"}},
+    ],
+  },
+  "samsung-galaxy-a27-5g": {
+    name: "Samsung Galaxy A27 5G",
+    hero: {"view": 0, "from": "#F4FEF5", "to": "#BDE1E0", "x": 51, "y": 51, "size": 83, "tilt": 6},
+    views: [
+      {"src": "/images/samsung-galaxy-a27-india.png", "width": 330, "height": 330, "label": "Front और Back", "alt": "Samsung Galaxy A27 5G · Black में Phone का Front और Back"},
+      {"src": "/images/samsung-galaxy-a27-india.png", "width": 330, "height": 330, "label": "Display", "alt": "Samsung Galaxy A27 5G · Black में Phone का Display", "crop": {"aspectRatio": "142/330", "width": "232.39437%", "left": "-102.11268%", "top": "0%"}},
+    ],
+  },
+  "samsung-galaxy-a37-5g": {
+    name: "Samsung Galaxy A37 5G",
+    hero: {"view": 0, "from": "#FBEBFA", "to": "#CDD5F9", "x": 50, "y": 49, "size": 80, "tilt": -8},
+    views: [
+      {"src": "/images/samsung-galaxy-a37-india.png", "width": 330, "height": 330, "label": "Front और Back", "alt": "Samsung Galaxy A37 5G · Awesome Charcoal में Phone का Front और Back"},
+      {"src": "/images/samsung-galaxy-a37-india.png", "width": 330, "height": 330, "label": "Display", "alt": "Samsung Galaxy A37 5G · Awesome Charcoal में Phone का Display", "crop": {"aspectRatio": "152/330", "width": "217.10526%", "left": "-93.42105%", "top": "0%"}},
+    ],
+  },
+  "samsung-galaxy-a57-5g": {
+    name: "Samsung Galaxy A57 5G",
+    hero: {"view": 1, "from": "#F3F8FF", "to": "#B9D8ED", "x": 50, "y": 50, "size": 82, "tilt": 8},
+    views: [
+      {"src": "/images/samsung-galaxy-a57-india.png", "width": 330, "height": 330, "label": "Front और Back", "alt": "Samsung Galaxy A57 5G · Awesome Icyblue में Phone का Front और Back"},
+      {"src": "/images/mw-studio-samsung-galaxy-a-series-2026.webp", "width": 1600, "height": 864, "label": "Back", "alt": "Samsung Galaxy A57 5G · Awesome Icyblue में एक तरफ़ से Phone का Back", "crop": {"aspectRatio": "400/864", "width": "400%", "left": "-244%", "top": "0%"}},
+      {"src": "/images/mw-studio-samsung-galaxy-a-series-2026.webp", "width": 1600, "height": 864, "label": "Camera", "alt": "Samsung Galaxy A57 5G · Awesome Icyblue में Camera की झलक", "crop": {"aspectRatio": "256/320", "width": "625%", "left": "-100%", "top": "-13.4375%"}},
+      {"src": "/images/mw-studio-samsung-galaxy-a-series-2026.webp", "width": 1600, "height": 864, "label": "Display", "alt": "Samsung Galaxy A57 5G · Awesome Icyblue में Phone का Display", "crop": {"aspectRatio": "368/769", "width": "434.78261%", "left": "-139.13043%", "top": "-6.76203%"}},
+    ],
+  },
+  "samsung-galaxy-s26-ultra": {
+    name: "Samsung Galaxy S26 Ultra",
+    hero: {"view": 1, "from": "#F3F1FF", "to": "#CFCBF3", "x": 48, "y": 51, "size": 80, "tilt": -6},
+    views: [
+      {"src": "/images/mw-studio-samsung-galaxy-s26-ultra.webp", "width": 1600, "height": 864, "label": "Front और Back", "alt": "Samsung Galaxy S26 Ultra · Cobalt Violet में Phone का Front और Back"},
+      {"src": "/images/mw-studio-samsung-galaxy-s26-ultra.webp", "width": 1600, "height": 864, "label": "Back", "alt": "Samsung Galaxy S26 Ultra · Cobalt Violet में एक तरफ़ से Phone का Back", "crop": {"aspectRatio": "416/812", "width": "384.61538%", "left": "-234.61538%", "top": "-3.20197%"}},
+      {"src": "/images/mw-studio-samsung-galaxy-s26-ultra.webp", "width": 1600, "height": 864, "label": "Camera", "alt": "Samsung Galaxy S26 Ultra · Cobalt Violet में Camera की झलक", "crop": {"aspectRatio": "272/363", "width": "588.23529%", "left": "-123.52941%", "top": "-14.32507%"}},
+      {"src": "/images/mw-studio-samsung-galaxy-s26-ultra.webp", "width": 1600, "height": 864, "label": "Display", "alt": "Samsung Galaxy S26 Ultra · Cobalt Violet में Phone का Display", "crop": {"aspectRatio": "352/769", "width": "454.54545%", "left": "-172.72727%", "top": "-6.76203%"}},
+    ],
+  },
+  "motorola-motorola-edge-70-max": {
+    name: "Motorola edge 70 max",
+    hero: {"view": 0, "from": "#FAF2EA", "to": "#CAD5D5", "x": 51, "y": 50, "size": 85, "tilt": 5},
+    views: [
+      {"src": "/images/motorola-edge-70-max-official.png", "width": 1000, "height": 1000, "label": "Front और Back", "alt": "Motorola edge 70 max · Phone का Front और Back"},
+      {"src": "/images/motorola-edge-70-max-official.png", "width": 1000, "height": 1000, "label": "Camera", "alt": "Motorola edge 70 max · Camera की झलक", "crop": {"aspectRatio": "300/240", "width": "333.33333%", "left": "-50%", "top": "-33.33333%"}},
+    ],
+  },
+  "motorola-motorola-razr-fold": {
+    name: "Motorola razr fold",
+    hero: {"view": 0, "from": "#F3F6EE", "to": "#B7D1CA", "x": 50, "y": 49, "size": 84, "tilt": -5},
+    views: [
+      {"src": "/images/motorola-razr-fold-official.png", "width": 1000, "height": 1000, "label": "दोनों Display", "alt": "Motorola razr fold · Phone के दोनों Display"},
+      {"src": "/images/motorola-razr-fold-official.png", "width": 1000, "height": 1000, "label": "Cover Display", "alt": "Motorola razr fold · Phone का Cover Display", "crop": {"aspectRatio": "280/740", "width": "357.14286%", "left": "-196.42857%", "top": "-27.02703%"}},
+    ],
+  },
 };
