@@ -210,31 +210,45 @@ test('Public staff profiles are reachable from header search and use local portr
   const { buildSearchIndex, searchIn } = load('data/search');
   const index = buildSearchIndex();
   const team = renderToStaticMarkup(createElement(load('app/team/page').default));
-  for (const query of ['Satish', 'सतीश जी', 'Satish Nagar', 'Mr. Satish Nagar', 'सतीश नागर', 'Floor Manager']) {
-    const [result] = searchIn(index, query);
-    assert.equal(result?.h, '/team#satish', query);
-    assert.equal(result.t, 'Mr. Satish Nagar');
-  }
-  for (const [id, queries] of Object.entries({
-    pooja: ['Miss. Pooja', 'पूजा जी'],
-    sona: ['Sona Jangra', 'सोना जांगड़ा'],
-    gaurav: ['Gaurav Thakur', 'गौरव ठाकुर'],
-    yogesh: ['Yogesh Goyal', 'योगेश गोयल'],
-    manoj: ['Manoj Gola', 'मनोज गोला', 'Samsung Promoter'],
-    gajender: ['Gajender Chauhan', 'गजेंद्र चौहान', 'Motorola Promoter'],
-    ranveer: ['Ranveer Singh Rana', 'राणा जी', 'Whirlpool Promoter'],
-    ankush: ['Ankush Arora', 'अंकुश अरोड़ा', 'Bajaj Finance Executive', 'बजाज फाइनेंस अंकुश'],
-  })) {
-    for (const query of queries) assert.equal(searchIn(index, query)[0]?.h, '/team#' + id, query);
-  }
+  const queries = {
+    satish: ["Satish", "Mr. Satish Nagar", "Floor Manager", "सतीश नागर", "सतीश जी", "Satish Nagar", "फ्लोर मैनेजर"],
+    pooja: ["Miss. Pooja", "पूजा जी", "Puja social media", "पूजा फ्लोर"],
+    sona: ["Sona Jangra", "सोना जांगड़ा", "सोना स्टोर", "Sona posts"],
+    gaurav: ["Gaurav Thakur", "गौरव ठाकुर", "MI Specialist", "Redmi Specialist", "शाओमी विशेषज्ञ", "गौरव कैमरा", "Gourav Redmi", "Xiaomi/Redmi Specialist"],
+    yogesh: ["Yogesh Goyal", "योगेश गोयल", "MI promoter", "Xiaomi Brand Promoter", "Redmi storage Yogesh", "योगेश स्टोरेज"],
+    manoj: ["Manoj Gola", "मनोज गोला", "Samsung Promoter", "मनोज गैलेक्सी", "Samsung Manoj"],
+    gajender: ["Gajender Chauhan", "गजेंद्र चौहान", "Motorola Promoter", "Gajendra Moto", "गजेन्द्र मोटोरोला"],
+    ranveer: ["Ranveer Singh Rana", "राणा जी", "Whirlpool Promoter", "रणवीर सिंह राणा", "Ranvir Whirlpool", "Rana washing machine", "राणा फ़्रिज", "राणा वॉशिंग मशीन", "Whirlpool refrigerator Rana"],
+    ankush: ["Ankush Arora", "अंकुश अरोड़ा", "Bajaj Finance Executive", "बजाज फाइनेंस अंकुश", "Bajaj EMI", "अंकुश पेपर"],
+  };
   const members = load('data/team').teamMembers;
-  assert.equal(new Set(members.map(member => member.portrait)).size, members.length);
+  assert.deepEqual(members.map(m => m.id), Object.keys(queries));
+  // Product queries keep their product or guide first and also surface the right team member.
+  for (const [query, id] of [['Redmi storage', 'yogesh'], ['Whirlpool refrigerator', 'ranveer']]) {
+    const hits = searchIn(index, query);
+    assert.ok(hits.some(hit => hit.h === '/team#' + id), query);
+    assert.ok(!hits[0].h.startsWith('/team#'), query);
+  }
+  const portraits = members.map(m => m.portrait).filter(Boolean);
+  assert.equal(portraits.length, 9);
+  assert.equal(new Set(portraits).size, portraits.length);
+  assert.equal(index.filter(e => e.h.startsWith('/team#')).length, members.length);
+  assert.equal(members.find(m => m.id === 'satish').name, 'Mr. Satish Nagar');
+  assert.equal(members.find(m => m.id === 'pooja').name, 'Miss. Pooja');
+  assert.equal(members.find(m => m.id === 'gaurav').role, 'Xiaomi/Redmi Specialist');
+  assert.equal(members.find(m => m.id === 'ranveer').role, 'Whirlpool Brand Promoter');
   for (const member of members) {
+    for (const query of [member.name, ...queries[member.id]]) {
+      const [hit] = searchIn(index, query);
+      assert.equal(hit?.h, '/team#' + member.id, query);
+      assert.equal(hit?.t, member.name, query);
+      assert.equal(hit?.k, member.role, query);
+    }
     assert.ok(team.includes(`href="#${member.id}"`));
     assert.equal(team.split(`id="${member.id}"`).length, 2);
     assert.ok(team.includes(renderToStaticMarkup(member.name)) && team.includes(renderToStaticMarkup(member.role)));
-    assert.ok(member.bio.length > 0);
-    for (const paragraph of member.bio) assert.ok(team.includes(paragraph));
+    assert.equal(member.bio.length, 2);
+    for (const paragraph of member.bio) assert.ok(team.includes(renderToStaticMarkup(paragraph)));
     assert.ok(team.includes(encodeURIComponent(member.portrait)) || team.includes(member.portrait));
     assert.ok(fs.existsSync(path.join(root, 'public', member.portrait)));
   }

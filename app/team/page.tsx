@@ -17,7 +17,7 @@ import { MoreLinks } from "@/components/MoreLinks";
 export const metadata: Metadata = withSocialMetadata({
   title: "हमारी Team",
   description:
-    `${shop.address.locality}, ${shop.address.city} में ${shop.name} की team से मिलिए। जानिए Phones, Home Appliances और Bajaj Finance से जुड़े सवालों के लिए showroom में किससे मिलें।`,
+    `${shop.address.locality}, ${shop.address.city} में ${shop.name} की team से मिलिए। जानिए Smartphones, Home Appliances, Bajaj Finance और Social Media के लिए किससे बात करें।`,
   alternates: { canonical: "/team" },
 });
 
@@ -42,7 +42,7 @@ export default function Team() {
           {teamMembers.map(({ id, name, role, portrait, bio }) => (
             <article key={id} id={id} className={styles.profile} aria-labelledby={`${id}-name`}>
               <Image className={styles.portrait} src={portrait} width={640} height={640} unoptimized
-                alt={`${shop.name} के ${role} ${name} की तस्वीर`} />
+                alt={`${name} · ${role} · ${shop.name}`} />
               <div className={styles.details}>
                 <div className={styles.role} lang="en">{role}</div>
                 <h2 id={`${id}-name`}>{name}</h2>
