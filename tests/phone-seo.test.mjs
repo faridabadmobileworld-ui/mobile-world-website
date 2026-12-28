@@ -144,6 +144,9 @@ test('Catalogue, comparison and cart summary render without public amounts', asy
     renderToStaticMarkup(createElement(OrderSummary, { lines: choices.map(choice => ({ ...choice, quantity: 1 })) })),
   ];
   assert.match(html[0], /Xiaomi 17T/);
+  for (const category of navCategories) {
+    assert.equal(html[0].split('id="' + category.slug + '"').length, 2, category.slug);
+  }
   assert.match(html[1], /<table>/);
   assert.match(html[2], /Shopping summary/);
   for (const text of [...html, JSON.stringify(listings), JSON.stringify(guides)]) {
@@ -481,5 +484,33 @@ test('Each phone gallery uses local, model-specific images and distinct labelled
       assert.match(html,/class="pg-open"/);
       assert.equal((html.match(/class="pg-strip"/g) || []).length,1);
     }
+  }
+});
+
+test('Store hours stay accurate before hydration, even on the alternate home page', () => {
+  const { LiveBadge, NextClosure } = load('components/StoreStatus');
+  assert.equal(renderToStaticMarkup(createElement(NextClosure)), '');
+  assert.doesNotMatch(renderToStaticMarkup(createElement(LiveBadge)), /रोज़|<i[ >]/);
+  for (const key of ['showcase', 'visit']) {
+    const { metadata } = load('app/' + key + '/page');
+    assert.match(metadata.description, /आख़िरी तारीख़/);
+    assert.equal(metadata.description, metadata.openGraph.description);
+    assert.equal(metadata.description, metadata.twitter.description);
+    if (key === 'showcase') assert.equal(metadata.robots.index, false);
+  }
+});
+
+test('Auxiliary phone and comparison links have their own descriptions without indexing them', async () => {
+  const { phoneModels, modelDisplayName } = load('data/catalog');
+  const { generateMetadata } = load('app/products/guide/[id]/page');
+  const compare = load('app/compare/page').metadata;
+  assert.match(compare.description, /features/);
+  assert.equal(compare.robots.index, false);
+  for (const phone of phoneModels.filter(model => !guides.some(g => g.id === model.id))) {
+    const meta = await generateMetadata({params: Promise.resolve({id:phone.id})});
+    assert.equal(meta.robots.index, false);
+    assert.ok(meta.description.includes(modelDisplayName(phone)));
+    assert.equal(meta.description, meta.openGraph.description);
+    assert.equal(meta.description, meta.twitter.description);
   }
 });

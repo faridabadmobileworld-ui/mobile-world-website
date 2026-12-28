@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JourneyScroll } from "@/components/JourneyScroll";
 import { HomeBody } from "@/components/HomeBody";
+import { withSocialMetadata } from "@/lib/page-metadata";
 import { shop } from "@/data/shop";
 
 /* /showcase — bilkul wahi home page, lekin cinematic.
@@ -8,16 +9,15 @@ import { shop } from "@/data/shop";
    par jo bhi jud'ta hai wo yahan apne aap aa jaata hai. Upar scroll wala
    video hero lagta hai aur poore page par `.cine` ki gehri, 3D wali chaal. */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocialMetadata({
   title: "हमारा सफ़र — Mobile World, Faridabad",
   description:
-    "1973 की किराना दुकान से आज के showroom तक — scroll के साथ चलती हुई दुकान की "
-    + "कहानी, और पूरी दुकान एक ही page पर। रोज़ 10 से 10, सातों दिन।",
+    "हमारे परिवार का किराना कारोबार 1973 में शुरू हुआ। आज का showroom देखने के लिए scroll कीजिए। Store सुबह 10 से रात 10 बजे तक खुलता है। महीने की आख़िरी तारीख़ को छुट्टी रहती है।",
   alternates: { canonical: `${shop.siteUrl}/` },
   // Yeh page home page ka hi doosra roop hai. Dono ko index karvaana
   // duplicate content ban jaata aur asli home page ki local ranking girata.
   robots: { index: false, follow: true },
-};
+});
 
 export default function Showcase() {
   return (

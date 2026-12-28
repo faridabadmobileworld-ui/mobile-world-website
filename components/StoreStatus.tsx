@@ -64,13 +64,13 @@ export function LiveBadge() {
   const s = useStoreStatus();
   return (
     <span className="live">
-      <i className={s && !s.open ? "shut" : undefined} />
-      <span>{s ? s.label : "रोज़ 10 AM – 10 PM"}</span>
+      {s && <i className={s.open ? undefined : "shut"} />}
+      <span>{s ? s.label : "Store · 10 AM – 10 PM"}</span>
     </span>
   );
 }
 
 export function NextClosure() {
   const s = useStoreStatus();
-  return <b>{s ? s.nextClosure : "—"}</b>;
+  return s ? <> अगली छुट्टी <b>{s.nextClosure}</b> को है।</> : null;
 }

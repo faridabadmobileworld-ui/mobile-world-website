@@ -1,3 +1,4 @@
+import { withSocialMetadata } from '@/lib/page-metadata';
 import { phoneGalleries } from '@/data/phone-gallery';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -14,7 +15,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const model = phoneModels.find(item => item.id === id);
   if (!model) return { title: 'Guide नहीं मिली', robots: { index: false, follow: false } };
-  return { title: modelDisplayName(model) + ' · Catalogue guide', alternates: { canonical: catalogueGuidePath(id) }, robots: { index: false, follow: true } };
+  const name = modelDisplayName(model);
+  const description = catalogueGuideReference(model).isSeries
+    ? `${name} में कौन सा model चाहिए? अपनी पसंद की RAM, storage और रंग लिखकर हमसे WhatsApp पर पूछिए।`
+    : `${name} की तस्वीर देखिए। दुकान आने से पहले WhatsApp पर अपनी पसंद के variant और रंग के बारे में पूछिए।`;
+  return withSocialMetadata({
+    title: name + ' · Catalogue guide', description,
+    alternates: { canonical: catalogueGuidePath(id) }, robots: { index: false, follow: true },
+  });
 }
 
 export default async function GuidePage({ params }: Props) {

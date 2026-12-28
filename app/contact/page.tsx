@@ -51,7 +51,7 @@ export default function Contact() {
           <p style={{ marginBottom: 4 }}><LiveBadge /></p>
           <p>दुकान की <strong>Timing</strong> सुबह 10:00 बजे से रात 10:00 बजे तक है।</p>
           <p style={{ marginTop: 2 }}>
-            हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है। अगली छुट्टी <NextClosure /> को है।
+            हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है।<NextClosure />
           </p>
           <div className="btns" style={{ justifyContent: "center" }}>
             <a className="btn btn-w" href={whatsappGeneral} target="_blank" rel="noopener">
@@ -166,7 +166,7 @@ export default function Contact() {
           </div>
           <div>
             <dt>छुट्टी</dt>
-            <dd>हर महीने की आख़िरी तारीख़। अगली छुट्टी <NextClosure />।</dd>
+            <dd>हर महीने की आख़िरी तारीख़।<NextClosure /></dd>
           </div>
           <div>
             <dt>Payment के तरीक़े</dt>

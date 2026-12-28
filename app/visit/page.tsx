@@ -20,7 +20,7 @@ const demoMessage = "मुझे ___ model में ___ GB RAM और ___ GB s
 export const metadata: Metadata = withSocialMetadata({
   title: "जवाहर कॉलोनी, फ़रीदाबाद में Mobile World का पता और समय",
   description:
-    `${shop.name} — ${fullAddress}। रोज़ सुबह 10 से रात 10। महीने की आख़िरी तारीख़ बंद।`,
+    `${shop.name} — ${fullAddress}। Store की Timing सुबह 10 से रात 10 बजे तक है। हर महीने की आख़िरी तारीख़ को छुट्टी रहती है।`,
   alternates: { canonical: "/visit" },
 });
 
@@ -42,7 +42,7 @@ const faq: QA[] = [
   },
   {
     q: "Mobile World कितने बजे से कितने बजे तक खुली रहती है?",
-    a: "रोज़ सुबह 10 बजे से रात 10 बजे तक, सातों दिन। कोई weekly off नहीं है। " +
+    a: "सुबह 10 बजे से रात 10 बजे तक। हमारी दुकान का कोई weekly off नहीं है। " +
        "सिर्फ़ हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है — 28, 29, 30 या 31, " +
        "जो भी उस महीने की आख़िरी तारीख़ हो।",
   },
@@ -91,8 +91,7 @@ export default function Visit() {
           </p>
           <p style={{ marginTop: 12 }}><LiveBadge /></p>
           <p style={{ marginTop: 6 }}>
-            <b>रोज़ सुबह 10 से रात 10, सातों दिन।</b> सिर्फ़ हर महीने की आख़िरी
-            तारीख़ को बंद — अगली छुट्टी <NextClosure />।
+            <b>Store की Timing सुबह 10 से रात 10 बजे तक है।</b> हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है।<NextClosure />
           </p>
 
           <GoogleQR />
@@ -114,13 +113,13 @@ export default function Visit() {
           <div className="panel rv in">
             <MotionHeading as="h2" id="kab-khuli" style={{ fontSize: "1.05rem", margin: "0 0 8px" }}>कब खुली रहती है</MotionHeading>
             <p style={{ fontSize: 14.5, color: "var(--ink-2)", margin: 0 }}>
-              सातों दिन, सुबह 10 से रात 10। कोई weekly off नहीं।
+              सुबह 10 से रात 10 बजे तक। कोई weekly off नहीं है।
             </p>
           </div>
           <div className="panel rv in">
             <MotionHeading as="h2" id="kab-band" style={{ fontSize: "1.05rem", margin: "0 0 8px" }}>कब बंद रहती है</MotionHeading>
             <p style={{ fontSize: 14.5, color: "var(--ink-2)", margin: 0 }}>
-              हर महीने की आख़िरी तारीख़ को Mobile World बंद रहती है। अगली छुट्टी <NextClosure /> है।
+              हर महीने की आख़िरी तारीख़ को Mobile World बंद रहती है।<NextClosure />
             </p>
           </div>
           <div className="panel rv in">
