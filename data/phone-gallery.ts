@@ -155,4 +155,28 @@ export const phoneGalleries: Record<string, PhoneGallery> = {
       {"src": "/images/mw-studio-xiaomi-redmi-note-15-pro.webp", "width": 1600, "height": 1600, "label": "Back finish", "alt": "REDMI Note 15 Pro+ 5G · Back की Finish", "crop": {"aspectRatio": "470/740", "width": "340.42553%", "left": "-199.57447%", "top": "-109.32432%"}},
     ],
   },
+  "vivo-v80-fe": {
+    name: "vivo V80 FE",
+    hero: {"view": 0, "from": "#FFE6EA", "to": "#EDBABA", "x": 51, "y": 49, "size": 83, "tilt": 8},
+    views: [
+      {"src": "/images/vivo-v80-fe-canyon-red.webp", "width": 640, "height": 640, "label": "Canyon Red", "alt": "vivo V80 FE · Canyon Red में Phone का Front और Back"},
+      {"src": "/images/vivo-v80-fe-canyon-red.webp", "width": 640, "height": 640, "label": "Canyon Red · Camera", "alt": "vivo V80 FE · Canyon Red में Camera की झलक", "crop": {"aspectRatio": "192/205", "width": "333.33333%", "left": "-40.10417%", "top": "-9.26829%"}},
+      {"src": "/images/vivo-v80-fe-canyon-red.webp", "width": 640, "height": 640, "label": "Canyon Red · Display", "alt": "vivo V80 FE · Canyon Red में Phone का Display", "crop": {"aspectRatio": "275/588", "width": "232.72727%", "left": "-97.81818%", "top": "-4.42177%"}},
+      {"src": "/images/vivo-v80-fe-mist-green.webp", "width": 640, "height": 640, "label": "Mist Green", "alt": "vivo V80 FE · Mist Green में Phone का Front और Back"},
+      {"src": "/images/vivo-v80-fe-mist-green.webp", "width": 640, "height": 640, "label": "Mist Green · Camera", "alt": "vivo V80 FE · Mist Green में Camera की झलक", "crop": {"aspectRatio": "192/205", "width": "333.33333%", "left": "-40.10417%", "top": "-9.26829%"}},
+      {"src": "/images/vivo-v80-fe-mist-green.webp", "width": 640, "height": 640, "label": "Mist Green · Display", "alt": "vivo V80 FE · Mist Green में Phone का Display", "crop": {"aspectRatio": "275/588", "width": "232.72727%", "left": "-97.81818%", "top": "-4.42177%"}},
+      {"src": "/images/vivo-v80-fe-space-black.webp", "width": 640, "height": 640, "label": "Space Black", "alt": "vivo V80 FE · Space Black में Phone का Front और Back"},
+      {"src": "/images/vivo-v80-fe-space-black.webp", "width": 640, "height": 640, "label": "Space Black · Camera", "alt": "vivo V80 FE · Space Black में Camera की झलक", "crop": {"aspectRatio": "192/205", "width": "333.33333%", "left": "-40.10417%", "top": "-9.26829%"}},
+      {"src": "/images/vivo-v80-fe-space-black.webp", "width": 640, "height": 640, "label": "Space Black · Display", "alt": "vivo V80 FE · Space Black में Phone का Display", "crop": {"aspectRatio": "275/588", "width": "232.72727%", "left": "-97.81818%", "top": "-4.42177%"}},
+    ],
+  },
+  "vivo-vivo-v80-5g": {
+    name: "vivo V80 5G",
+    hero: {"view": 0, "from": "#FFF1CF", "to": "#FFCCAB", "x": 49, "y": 50, "size": 84, "tilt": -7},
+    views: [
+      {"src": "/images/vivo-v80-sunrise-official.png", "width": 640, "height": 640, "label": "Front और Back", "alt": "vivo V80 5G · Sunrise Anthem में Phone का Front और Back"},
+      {"src": "/images/vivo-v80-sunrise-official.png", "width": 640, "height": 640, "label": "Camera", "alt": "vivo V80 5G · Sunrise Anthem में Camera की झलक", "crop": {"aspectRatio": "192/205", "width": "333.33333%", "left": "-40.10417%", "top": "-9.26829%"}},
+      {"src": "/images/vivo-v80-sunrise-official.png", "width": 640, "height": 640, "label": "Display", "alt": "vivo V80 5G · Sunrise Anthem में Phone का Display", "crop": {"aspectRatio": "275/588", "width": "232.72727%", "left": "-97.81818%", "top": "-4.42177%"}},
+    ],
+  },
 };
