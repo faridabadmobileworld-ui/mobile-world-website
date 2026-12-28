@@ -147,3 +147,6 @@
   .albumNav .preview { padding:0 9px; font-size:12px }
   .actions a,.shell .actions .share { font-size:12px; padding:0 8px }
 }
+.notice { margin:22px 0 0; line-height:1.65; font-size:14px; color:var(--muted) }
+.notice a { color:var(--wine); font-weight:650; text-decoration:underline; text-underline-offset:3px }
+.notice + .tools { margin-top:10px }

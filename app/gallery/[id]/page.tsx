@@ -5,6 +5,7 @@ import { shop } from '@/data/shop';
 import { breadcrumbSchema, jsonLdScript } from '@/data/schema';
 import { IconChevL,IconChevR,IconWhatsApp,IconPin } from '@/components/Icons';
 import { postCover } from '@/lib/gallery/core';
+import { galleryDetail } from '@/lib/gallery/highlights';
 import { galleryForDisplay } from '@/lib/gallery/store';
 import { Album,Share } from '../Interactions';
 import { PostDate,Tile } from '../Tile';
@@ -13,17 +14,21 @@ import s from '../gallery.module.css';
 export const dynamic='force-dynamic';
 type Props = { params: Promise<{id:string}> };
 
+async function getDetail(id: string) {
+  const detail = galleryDetail(await galleryForDisplay(), id);
+  if (detail === 'gallery') redirect('/gallery');
+  if (detail === 'missing') notFound();
+  return detail;
+}
+
 export async function generateMetadata({params}:Props):Promise<Metadata>{
-  const {id}=await params;
-  const posts=await galleryForDisplay();
-  if (!posts) redirect('/gallery');
-  const post=posts.find(p=>p.id===id);
-  if (!post) notFound();
+  const {post,showingHighlights}=await getDetail((await params).id);
   const title=post.title, description=(post.caption || post.media[0]?.alt || title).slice(0,155);
   const path='/gallery/'+post.id;
   const cover=postCover(post)||'/og-image.jpg';
   const alt=post.media.find(m=>m.src===cover || m.poster===cover)?.alt || title;
   return {
+    ...(showingHighlights && {robots:{index:false,follow:true}}),
     title,description,alternates:{canonical:path},
     openGraph:{type:'article',title,description,url:path,siteName:shop.name,locale:'hi_IN',
       images:[{url:cover,alt}],publishedTime:post.publishedAt ?? undefined,
@@ -33,16 +38,14 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 }
 export default async function Page({params}:Props){
   const {id}=await params;
-  const posts=await galleryForDisplay();
-  if (!posts) redirect('/gallery');
-  const position=posts.findIndex(p=>p.id===id);
-  const post=posts[position];
-  if (!post) notFound();
+  const {posts,post,position,more,showingHighlights}=await getDetail(id);
   const path='/gallery/'+post.id;
   const url=shop.siteUrl+path;
   const breadcrumb=breadcrumbSchema(path,post.title,[{name:'दुकान की Gallery',href:'/gallery'}]);
   const related=posts.filter(p=>p.id!==id).slice(0,3);
-  const schema={
+  const schema=showingHighlights ? {
+    '@context':'https://schema.org','@type':'WebPage',name:post.title,description:post.caption,url,
+  } : {
     '@context':'https://schema.org','@type':'SocialMediaPosting',headline:post.title,
     ...(post.caption && {articleBody:post.caption}),url,mainEntityOfPage:url,
     ...(post.publishedAt && {datePublished:post.publishedAt}),
@@ -72,6 +75,7 @@ export default async function Page({params}:Props){
         {post.caption && <p>{post.caption}</p>}
         <div className={s.actions}>
           <a href={shop.phone.whatsapp+'?text='+encodeURIComponent('नमस्ते, इस post के बारे में जानकारी चाहिए। '+url)} target="_blank" rel="noopener noreferrer"><IconWhatsApp/>WhatsApp</a>
+          {more && <Link href={more.href}>{more.label}</Link>}
           <Link href="/visit"><IconPin/>Store का रास्ता</Link>
           <Share title={post.title} path={path}/>
         </div>
