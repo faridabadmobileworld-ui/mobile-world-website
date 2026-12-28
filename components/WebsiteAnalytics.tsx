@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
+import { canDeliver, clearDelay, delayDelivery } from '@/lib/analytics/delivery';
 import { safeLabel, searchTopic, publicPath, istDay, type Visit, type EventType } from '@/lib/analytics/core';
 
 const preferenceKey = 'mw-analytics-optout';
@@ -12,7 +13,7 @@ function disabled() { try { return localStorage.getItem(preferenceKey) === '1' |
 export function trackAction(type: EventType, label: string) { window.dispatchEvent(new CustomEvent(actionEvent, { detail: { type, label } })); }
 export function AnalyticsPrivacy() {
   const off = useSyncExternalStore(subscribe, disabled, () => true);
-  return <div className="mw-privacy-choice"><p>इस browser में website analytics: <strong>{off ? 'बंद' : 'चालू'}</strong></p><button className="btn btn-o" onClick={() => { try { localStorage.setItem(preferenceKey, off ? '0' : '1'); if (!off) { localStorage.removeItem('mw-visitor-v1'); localStorage.removeItem('mw-session-v1'); } window.dispatchEvent(new Event(preferenceEvent)); } catch { /* Browser storage may be disabled. */ } }}>{off ? 'Analytics की अनुमति दीजिए' : 'Analytics बंद कीजिए'}</button><p className="mw-small">Browser का Do Not Track या Global Privacy Control चालू हो, तो analytics बंद ही रहेगा।</p></div>;
+  return <div className="mw-privacy-choice"><p>इस browser में website analytics: <strong>{off ? 'बंद' : 'चालू'}</strong></p><button className="btn btn-o" onClick={() => { try { localStorage.setItem(preferenceKey, off ? '0' : '1'); if (!off) { localStorage.removeItem('mw-visitor-v1'); localStorage.removeItem('mw-session-v1'); clearDelay(); } window.dispatchEvent(new Event(preferenceEvent)); } catch { /* Browser storage may be disabled. */ } }}>{off ? 'Analytics की अनुमति दीजिए' : 'Analytics बंद कीजिए'}</button><p className="mw-small">Browser का Do Not Track या Global Privacy Control चालू हो, तो analytics बंद ही रहेगा।</p></div>;
 }
 export function WebsiteAnalytics() {
   const pathname = usePathname();
@@ -43,8 +44,11 @@ export function WebsiteAnalytics() {
     } catch { /* Referrers and storage may be unavailable. */ }
     const state: Visit = { id: uuid(), visitor: visitor.id, session: session.id, started: now, updated: now, path: publicPath(pathname), source, medium, campaign,
       device: /ipad|tablet/i.test(navigator.userAgent) ? 'tablet' : /mobile|android/i.test(navigator.userAgent) ? 'mobile' : 'desktop', country: '', active: 0, depth: 0, sections: {}, counts: {}, events: [] };
-    let lastTick = performance.now(), lastActivity = Date.now(), sessionActivity = now, dirty = true, disposed = false, pending = false;
-    let clickTimer: ReturnType<typeof setTimeout> | undefined, searchTimer: ReturnType<typeof setTimeout> | undefined;
+    let lastTick = performance.now(), lastActivity = Date.now(), sessionActivity = now, dirty = true, left = false, pending = 0;
+    // A short visit needs only its last snapshot. Longer visits checkpoint
+    // accumulated time and counts, coalescing actions into the same write.
+    let checkpoint = now + 15_000, actionDue = Infinity, earliest = now;
+    let searchTimer: ReturnType<typeof setTimeout> | undefined;
     const sentSearches = new Set<string>();
     function currentSection() {
       const nodes = [...document.querySelectorAll<HTMLElement>('main section, main article[data-analytics-section], main [data-analytics-section]')];
@@ -58,37 +62,47 @@ export function WebsiteAnalytics() {
       // Resume after a long idle period in the same page without carrying the old session.
       const current = Date.now();
       if (current - sessionActivity > 30 * 60_000 || istDay(state.started) !== istDay(current)) {
-        flush(true, false);
+        flush(true);
+        checkpoint = current + 15_000; actionDue = Infinity; earliest = current; dirty = true;
         let nextSession = uuid();
         try { const saved = JSON.parse(localStorage.getItem('mw-session-v1') ?? 'null'); if (saved?.last > current - 30 * 60_000 && /^[a-z0-9-]{36}$/i.test(saved.id)) nextSession = saved.id; } catch { /* A new anonymous session is safe. */ }
         Object.assign(state, { id: uuid(), session: nextSession, started: current, updated: current, active: 0, depth: 0, sections: {}, counts: {}, events: [] });
         sentSearches.clear();
       }
       sessionActivity = current;
-      state.active += seconds; dirty = true;
+      state.active += seconds;
+      if (seconds >= 0.5) dirty = true;
       const element = currentSection();
       if (element) { const key = safeLabel(element.dataset.analyticsSection || element.id || element.querySelector('h2,h3')?.textContent || 'Page content'); if (Object.keys(state.sections).length < 40 || key in state.sections) state.sections[key] = (state.sections[key] ?? 0) + seconds; }
       const height = document.documentElement.scrollHeight;
       state.depth = Math.max(state.depth, Math.min(100, Math.round((window.scrollY + window.innerHeight) / Math.max(height, window.innerHeight) * 100)));
       try { localStorage.setItem('mw-session-v1', JSON.stringify({ id: state.session, last: Date.now() })); } catch { /* Analytics never blocks browsing. */ }
     }
-    function flush(beacon = false, countTime = true) {
-      if (!dirty || disabled()) return;
-      if (countTime) tick();
-      const body = JSON.stringify(state);
-      if (beacon) { const accepted = navigator.sendBeacon('/api/analytics/collect', new Blob([body], { type: 'application/json' })); if (accepted) dirty = false; return; }
-      if (pending) return;
-      pending = true; dirty = false;
+    function flush(final = false) {
+      const time = Date.now();
+      if (!dirty || disabled() || (!final && pending) || !canDeliver(time)) return;
+      const body = JSON.stringify(state), id = state.id;
+      // keepalive lets the final snapshot outlive the page and still exposes
+      // Retry-After to the next view during client-side navigation.
+      pending++; dirty = false;
+      checkpoint = time + 120_000; actionDue = Infinity; earliest = time + 30_000;
+      function failed(status: number, retryAfter: string | null) {
+        if (disabled()) return;
+        delayDelivery(status, retryAfter);
+        if (state.id === id) { dirty = true; earliest = checkpoint = 0; }
+      }
       void fetch('/api/analytics/collect', { method: 'POST', body, headers: { 'Content-Type': 'application/json' }, keepalive: true, credentials: 'same-origin' })
-        .then(r => { if (!r.ok) dirty = true; }).catch(() => { dirty = true; }).finally(() => { pending = false; });
+        .then(r => { if (r.status === 429 || r.status >= 500) failed(r.status, r.headers.get('Retry-After')); })
+        .catch(() => failed(0, null)).finally(() => { pending--; });
     }
     function action(type: EventType, raw: string) {
+      if (disabled() || left) return;
       lastActivity = Date.now(); tick();
       const label = type === 'search' ? searchTopic(raw) : safeLabel(raw);
       const key = `${type}|${label}`;
       if (Object.keys(state.counts).length < 100 || key in state.counts) state.counts[key] = Math.min(500, (state.counts[key] ?? 0) + 1);
       state.events.push({ id: uuid(), at: Date.now(), type, label }); state.events = state.events.slice(-40); dirty = true; lastActivity = Date.now();
-      clearTimeout(clickTimer); clickTimer = setTimeout(() => flush(), 1200);
+      actionDue = lastActivity + 10_000;
     }
     function click(event: MouseEvent) {
       const element = event.target instanceof Element ? event.target.closest<HTMLElement>('a,button') : null;
@@ -114,21 +128,29 @@ export function WebsiteAnalytics() {
       if (!input || input.value.trim().length < 2) return;
       clearTimeout(searchTimer); const topic = searchTopic(input.value);
       if (!sentSearches.has(topic)) { sentSearches.add(topic); action('search', topic); }
-      flush(true);
     }
     const custom = (event: Event) => { const d = (event as CustomEvent<{ type: EventType; label: string }>).detail; if (d) action(d.type, d.label); };
     const activity = () => { lastActivity = Date.now(); };
-    const leave = () => { tick(); flush(true); };
-    const visibility = () => { tick(); if (document.hidden) flush(true); else { lastTick = performance.now(); lastActivity = Date.now(); } };
-    const start = setTimeout(() => flush(), 1500);
-    const ticker = setInterval(tick, 2000), sender = setInterval(() => { if (!disposed) flush(); }, 30_000);
+    const leave = () => {
+      if (left || disabled()) return;
+      left = true;
+      tick(); flush(true);
+    };
+    const resume = () => { left = false; lastTick = performance.now(); lastActivity = Date.now(); };
+    const visibility = () => { if (document.hidden) leave(); else resume(); };
+    const ticker = setInterval(() => {
+      if (left || document.hidden || disabled()) return;
+      tick();
+      const current = Date.now();
+      if (current >= earliest && current >= Math.min(checkpoint, actionDue)) flush();
+    }, 2000);
     document.addEventListener('click', click, true); document.addEventListener('input', search); document.addEventListener('submit', submitSearch, true); document.addEventListener('visibilitychange', visibility);
-    window.addEventListener(actionEvent, custom); window.addEventListener('pagehide', leave);
+    window.addEventListener(actionEvent, custom); window.addEventListener('pagehide', leave); window.addEventListener('pageshow', resume);
     const activities = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
     activities.forEach(name => window.addEventListener(name, activity, { passive: true }));
-    return () => { leave(); disposed = true; clearTimeout(start); clearTimeout(clickTimer); clearTimeout(searchTimer); clearInterval(ticker); clearInterval(sender);
+    return () => { leave(); clearTimeout(searchTimer); clearInterval(ticker);
       document.removeEventListener('click', click, true); document.removeEventListener('input', search); document.removeEventListener('submit', submitSearch, true); document.removeEventListener('visibilitychange', visibility);
-      window.removeEventListener(actionEvent, custom); window.removeEventListener('pagehide', leave); activities.forEach(name => window.removeEventListener(name, activity)); };
+      window.removeEventListener(actionEvent, custom); window.removeEventListener('pagehide', leave); window.removeEventListener('pageshow', resume); activities.forEach(name => window.removeEventListener(name, activity)); };
   }, [off, pathname]);
   return null;
 }

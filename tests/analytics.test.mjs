@@ -5,6 +5,7 @@ import path from 'node:path';
 import Module, { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
+import { runInNewContext } from 'node:vm';
 import ts from 'typescript';
 import { BlobError, BlobPreconditionFailedError } from '@vercel/blob';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -308,4 +309,121 @@ test('Recovery validation reaches the client without leaking provider failures',
  writeFailure=true;const unavailable=await business.updateEnquiry(crypto.randomUUID(),row,0);writeFailure=false;
  assert.equal(unavailable.ok,false);assert.match(unavailable.error,/retry/);assert.equal(unavailable.error.includes('provider-internal'),false);
  await admin.adminLogout();
+});
+
+test('A paused Blob gets a real 503 with finite backoff, rate limits stay distinct', async t => {
+  let time = now, attempts = 0;
+  t.mock.method(Date, 'now', () => time);
+  const log = t.mock.method(console, 'error', () => {});
+  t.mock.method(store, 'saveVisit', async () => {
+    attempts++;
+    if (attempts === 1) throw new Error('Vercel Blob: Failed to fetch blob: 403 Forbidden');
+    return attempts > 2;
+  });
+  const send = () => route.POST(request(input()));
+  const paused = await send();
+  assert.equal(paused.status, 503);
+  assert.equal(paused.headers.get('Retry-After'), '300');
+  assert.equal(log.mock.calls.length, 1);
+  time += 90_000;
+  const blocked = await send();
+  assert.equal(blocked.status, 503);
+  assert.equal(blocked.headers.get('Retry-After'), '210');
+  assert.equal(attempts, 1);
+  assert.equal((await route.POST(request(input(), {origin:'https://wrong.example'}))).status,403);
+  time += 210_000;
+  const limited = await send();
+  assert.equal(limited.status, 429);
+  assert.equal(limited.headers.get('Retry-After'), '60');
+  assert.equal((await send()).status, 204);
+  assert.equal(attempts, 3);
+});
+
+test('Retry-After handles dates and bounds invalid or excessively long delays', () => {
+  const {retryDelay} = load('lib/analytics/delivery');
+  assert.equal(retryDelay(429, null, now), 60_000);
+  assert.equal(retryDelay(503, 'invalid', now), 300_000);
+  assert.equal(retryDelay(503, '9999999', now), 3600_000);
+  assert.equal(retryDelay(503, new Date(123000).toUTCString(), 3000), 120_000);
+});
+
+// Exercise the real component effect with isolated timers, storage and network.
+function client() {
+  let time = Date.parse('2026-12-15T11:00:00+05:30'), effect, pulse;
+  const requests = [], replies = [], items = new Map();
+  const storage = {getItem:k => items.get(k) ?? null,setItem:(k,v) => items.set(k,v),removeItem:k => items.delete(k)};
+  const window = Object.assign(new EventTarget(), {location:{href:'https://example.test/products'},innerHeight:800,scrollY:0});
+  const document = Object.assign(new EventTarget(), {hasFocus:()=>true,querySelectorAll:()=>[],documentElement:{scrollHeight:1500},hidden:false,visibilityState:'visible'});
+  const context = {window, document, crypto, localStorage:storage, sessionStorage:storage, URL,
+    Date:class extends Date { static now() {return time;} }, performance:{now:()=>time}, navigator:{userAgent:'test'},
+    clearInterval(){},clearTimeout(){},setInterval:fn=>{pulse=fn;},CustomEvent,
+    fetch:async (url,options) => {
+      requests.push({url,keepalive:options.keepalive,body:JSON.parse(options.body)});
+      return replies.shift() ?? new Response(null,{status:204});
+    },
+    require(id) {
+      if (id === 'react') return {useEffect:fn=>{effect=fn;},useSyncExternalStore:(_,get)=>get()};
+      if (id === 'next/navigation') return {usePathname:()=>'/products'};
+      if (id === '@/lib/analytics/core') return core;
+      if (id === '@/lib/analytics/delivery') return delivery;
+      return createRequire(import.meta.url)(id);
+    },
+  };
+  function compile(filename) {
+    const exports = {};
+    const compiled = ts.transpileModule(fs.readFileSync(path.join(root,filename),'utf8'), {compilerOptions:{
+      target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,
+    }}).outputText;
+    runInNewContext(compiled,{...context,exports});
+    return exports;
+  }
+  let delivery = compile('lib/analytics/delivery.ts');
+  const analytics = compile('components/WebsiteAnalytics.tsx');
+  return {
+    mount() {analytics.WebsiteAnalytics();return effect();},
+    reload() {delivery = compile('lib/analytics/delivery.ts');const next = compile('components/WebsiteAnalytics.tsx');next.WebsiteAnalytics();return effect();},
+    advance(ms) {time+=ms;pulse();},
+    use:analytics.trackAction,
+    hide() {document.hidden=true;document.visibilityState='hidden';document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('pagehide'));},
+    items,replies,requests,
+  };
+}
+test('Clicks coalesce and leaving via hide, pagehide and unmount delivers one final snapshot', () => {
+  const c=client(), leave=c.mount();
+  c.advance(2000);c.use('call','Call');c.advance(3000);c.use('whatsapp','WhatsApp');
+  c.advance(2000);
+  assert.equal(c.requests.length,0);
+  c.hide();leave();
+  assert.equal(c.requests.length,1);
+  assert.equal(c.requests[0].keepalive,true);
+  assert.deepEqual(c.requests[0].body.counts,{'call|Call':1,'whatsapp|WhatsApp':1});
+});
+test('A paused collector backs off across page views and a reload without queueing visit data on disk', async () => {
+  const c=client(), leave=c.mount();
+  c.replies.push(new Response(null,{status:503,headers:{'Retry-After':'300'}}));
+  c.advance(16000);
+  await new Promise(resolve=>setImmediate(resolve));
+  c.use('product','First model');leave();
+  const next=c.reload();
+  c.use('product','Next model');c.advance(299000);
+  assert.equal(c.requests.length,1);
+  assert.equal(JSON.stringify([...c.items]).includes('model'),false);
+  c.advance(1000);
+  assert.equal(c.requests.length,2);
+  assert.equal(c.requests[1].body.counts['product|Next model'],1);
+  c.items.set('mw-analytics-optout','1');
+  next();
+  assert.equal(c.requests.length,2);
+});
+test('After inactivity a new session preserves the first visit on rollover and the second on exit', () => {
+  const c=client(), leave=c.mount();
+  c.use('category','Phones');
+  c.advance(31*60_000);
+  c.use('category','Appliances');
+  leave();
+  assert.equal(c.requests.length,2);
+  const [a,b]=c.requests.map(r=>r.body);
+  assert.notEqual(a.session,b.session);
+  assert.deepEqual(a.counts,{'category|Phones':1});
+  assert.deepEqual(b.counts,{'category|Appliances':1});
 });

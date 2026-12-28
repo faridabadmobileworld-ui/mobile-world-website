@@ -3,7 +3,14 @@ import { saveVisit } from '@/lib/analytics/store';
 import { shop } from '@/data/shop';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-const response = (status: number) => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });
+// A Blob access denial is shared by the warm instance. Avoid hitting a
+// paused store on every visit, but retry automatically after a short interval.
+let blobRetryAt = 0;
+const response = (status: number, retrySeconds?: number) => {
+  const headers = new Headers({ 'Cache-Control': 'no-store' });
+  if (retrySeconds) headers.set('Retry-After', String(retrySeconds));
+  return new Response(null, { status, headers });
+};
 export async function POST(request: Request) {
   const origin = request.headers.get('origin');
   const expected = process.env.NODE_ENV === 'production' ? new URL(shop.siteUrl).origin : new URL(request.url).origin;
@@ -20,13 +27,17 @@ export async function POST(request: Request) {
     const visit = normalizeVisit(body);
     if (!visit) return response(400);
     visit.country = /^[A-Z]{2}$/.test(request.headers.get('x-vercel-ip-country') ?? '') ? request.headers.get('x-vercel-ip-country')! : '';
+    const remaining = blobRetryAt - Date.now();
+    if (remaining > 0) return response(503, Math.ceil(remaining / 1000));
     const ok = await saveVisit(visit, request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown');
-    return response(ok ? 204 : 429);
+    return ok ? response(204) : response(429, 60);
   } catch (error) {
     // Provider failures must be observable without logging visits, IDs or secrets.
     const name = error instanceof Error ? error.name : 'UnknownError';
     const message = error instanceof Error ? error.message.replace(/vercel_blob_rw_\S+|[A-Za-z0-9_-]{32,}|[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi, '[redacted]').slice(0, 240) : 'No provider details';
     console.error('analytics_collect_failed', name, message);
-    return response(503);
+    const denied = /failed to fetch blob: 403 forbidden/i.test(message);
+    if (denied) blobRetryAt = Date.now() + 300_000;
+    return response(503, denied ? 300 : 60);
   }
 }
