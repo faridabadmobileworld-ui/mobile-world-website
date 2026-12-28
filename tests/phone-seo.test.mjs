@@ -215,10 +215,24 @@ test('Public staff profiles are reachable from header search and use local portr
     assert.equal(result?.h, '/team#satish', query);
     assert.equal(result.t, 'Mr. Satish Nagar');
   }
-  for (const member of load('data/team').teamMembers) {
+  for (const [id, queries] of Object.entries({
+    pooja: ['Miss. Pooja', 'पूजा जी'],
+    sona: ['Sona Jangra', 'सोना जांगड़ा'],
+    gaurav: ['Gaurav Thakur', 'गौरव ठाकुर'],
+    yogesh: ['Yogesh Goyal', 'योगेश गोयल'],
+    manoj: ['Manoj Gola', 'मनोज गोला', 'Samsung Promoter'],
+    gajender: ['Gajender Chauhan', 'गजेंद्र चौहान', 'Motorola Promoter'],
+    ranveer: ['Ranveer Singh Rana', 'राणा जी', 'Whirlpool Promoter'],
+    ankush: ['Ankush Arora', 'अंकुश अरोड़ा', 'Bajaj Finance Executive', 'बजाज फाइनेंस अंकुश'],
+  })) {
+    for (const query of queries) assert.equal(searchIn(index, query)[0]?.h, '/team#' + id, query);
+  }
+  const members = load('data/team').teamMembers;
+  assert.equal(new Set(members.map(member => member.portrait)).size, members.length);
+  for (const member of members) {
     assert.ok(team.includes(`href="#${member.id}"`));
     assert.equal(team.split(`id="${member.id}"`).length, 2);
-    assert.ok(team.includes(member.name) && team.includes(member.role));
+    assert.ok(team.includes(renderToStaticMarkup(member.name)) && team.includes(renderToStaticMarkup(member.role)));
     assert.ok(member.bio.length > 0);
     for (const paragraph of member.bio) assert.ok(team.includes(paragraph));
     assert.ok(team.includes(encodeURIComponent(member.portrait)) || team.includes(member.portrait));

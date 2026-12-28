@@ -17,7 +17,7 @@ import { MoreLinks } from "@/components/MoreLinks";
 export const metadata: Metadata = withSocialMetadata({
   title: "हमारी Team",
   description:
-    `${shop.address.locality}, ${shop.address.city} में ${shop.name} की team से मिलिए। जानिए कैसे हमारे Floor Manager Mr. Satish Nagar showroom में सभी counters के बीच तालमेल रखते हैं।`,
+    `${shop.address.locality}, ${shop.address.city} में ${shop.name} की team से मिलिए। जानिए Phones, Home Appliances और Bajaj Finance से जुड़े सवालों के लिए showroom में किससे मिलें।`,
   alternates: { canonical: "/team" },
 });
 

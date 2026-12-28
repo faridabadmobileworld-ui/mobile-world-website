@@ -109,7 +109,7 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
   for (const path of ['/', '/visit', '/repairing', '/contact', '/about', '/privacy', '/team']) {
     assert.equal(rows.get(path).lastModified, '2026-12-28');
   }
-  assert.ok(rows.get('/team').images.includes(shop.siteUrl + '/images/satish-floor-manager.webp'));
+  assert.deepEqual(rows.get('/team').images, load('data/team').teamMembers.map(member => shop.siteUrl + member.portrait));
   assert.deepEqual(rows.get('/phones/a').images, ['/images/front.webp','/images/back.webp'].map(src => shop.siteUrl + src));
   assert.equal(rows.get('/phones/a').lastModified.toISOString(), '2026-12-28T02:35:41.000Z');
   for (const path of ['/products/smartphones', '/gallery', '/gallery/notice']) {
