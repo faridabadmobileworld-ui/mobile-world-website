@@ -9,6 +9,7 @@
  */
 
 import { shop, fullAddress, categories } from "@/data/shop";
+import { tvSoundbarPost } from "./tvSoundbarPost";
 import { vivoV80FePost } from "./vivoV80FePost";
 import { birthdayPost } from "./birthdayPost";
 import { xiaomi17TPost } from "./xiaomi17TPost";
@@ -565,6 +566,7 @@ export function livePosts(now: Date = new Date()): Post[] {
 }
 
 export const posts: Post[] = [
+  tvSoundbarPost,
   birthdayPost,
   xiaomi17TPost,
   aiPlusPost,
