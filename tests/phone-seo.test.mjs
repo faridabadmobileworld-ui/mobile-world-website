@@ -416,3 +416,41 @@ test('Specific appliance requests match one label, offer a shop enquiry and disc
     }
   }
 });
+
+test('Each phone gallery uses local, model-specific images and distinct labelled frames', async () => {
+  const { phoneGalleries } = load('data/phone-gallery');
+  const { phoneModels, catalogueGuideReference } = load('data/catalog');
+  assert.ok(phoneGalleries['xiaomi-xiaomi-17t']);
+  for (const [id, gallery] of Object.entries(phoneGalleries)) {
+    const model = phoneModels.find(m => m.id === id);
+    assert.ok(model && !catalogueGuideReference(model).isSeries, id);
+    const guide = guides.find(p => p.id === id);
+    assert.ok(gallery.views.length >= 2 && gallery.views[gallery.hero.view], id);
+    const views = new Set();
+    for (const v of gallery.views) {
+      assert.match(v.src, /^\/images\/[a-zA-Z0-9._-]+$/);
+      assert.ok(fs.existsSync(path.join(root, 'public', v.src)) && v.width > 0 && v.height > 0, v.src);
+      assert.ok(v.alt.includes(gallery.name) && v.label, v.alt);
+      views.add(JSON.stringify([v.src,v.crop]));
+      if (v.crop) {
+        assert.ok(gallery.views.some(full => !full.crop && full.src === v.src),v.src);
+        const [w,h] = v.crop.aspectRatio.split('/').map(Number);
+        const width = parseFloat(v.crop.width);
+        const height = width * v.height / v.width * w / h;
+        for (const [length,start] of [[width,v.crop.left],[height,v.crop.top]]) {
+          assert.ok(parseFloat(start) <= 0 && length + parseFloat(start) >= 99.98, v.alt);
+        }
+      }
+    }
+    assert.equal(views.size, gallery.views.length);
+    if (guide) {
+      for (const src of [guide.image, ...guide.variants.filter(v => v.imageVerified && v.image).map(v => v.image)]) {
+        assert.ok(gallery.views.some(v => v.src === src && !v.crop),src);
+      }
+      const route = load('app/phones/[slug]/page');
+      const html = renderToStaticMarkup(await route.default({params:Promise.resolve({slug:guide.slug})}));
+      assert.match(html,/class="pg-open"/);
+      assert.equal((html.match(/class="pg-strip"/g) || []).length,1);
+    }
+  }
+});

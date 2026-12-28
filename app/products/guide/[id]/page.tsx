@@ -1,3 +1,4 @@
+import { phoneGalleries } from '@/data/phone-gallery';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
@@ -31,6 +32,6 @@ export default async function GuidePage({ params }: Props) {
     .map(product => ({ name: product.name, href: '/phones/' + product.slug }));
   return <div className="wrap mp-page">
     <nav aria-label="Breadcrumb" className="mp-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/products">Products</Link><span>/</span><span>{modelDisplayName(model)}</span></nav>
-    <CatalogueGuide model={model} isSeries={isSeries} source={source} related={related} />
+    <CatalogueGuide model={model} photos={phoneGalleries[model.id]} isSeries={isSeries} source={source} related={related} />
   </div>;
 }

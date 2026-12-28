@@ -2,6 +2,8 @@
 
 import { CompareLink } from '@/components/commerce/CompareLink';
 import { useState } from 'react';
+import { PhonePhotos } from './PhonePhotos';
+import type { PhoneGallery } from '@/data/phone-gallery';
 import Image from 'next/image';
 import Link from 'next/link';
 import { modelDisplayName, modelEnquiry, type PhoneModel } from '@/data/catalog';
@@ -10,9 +12,9 @@ import { IconArrow, IconWhatsApp } from './Icons';
 import { FavouriteButton } from './commerce/ShoppingControls';
 import { onlineOrderingEnabled } from '@/lib/commerce/availability';
 
-type Props = { model: PhoneModel; isSeries: boolean; source: string; related: { name: string; href: string }[] };
+type Props = { photos?: PhoneGallery; model: PhoneModel; isSeries: boolean; source: string; related: { name: string; href: string }[] };
 
-export function CatalogueGuide({ model, isSeries, source, related }: Props) {
+export function CatalogueGuide({ photos, model, isSeries, source, related }: Props) {
   const [imageIndex, setImageIndex] = useState(0);
   const gallery = model.gallery?.length ? model.gallery : [{ src: model.image, alt: model.imageAlt }];
   const image = gallery[imageIndex] ?? gallery[0];
@@ -25,11 +27,12 @@ export function CatalogueGuide({ model, isSeries, source, related }: Props) {
       <MotionHeading as="h1">{name}</MotionHeading>
       <CompareLink choice={model.id} name={name}/>
     </header>
+    {photos && !isSeries ? <div className="mp-gallery"><PhonePhotos gallery={photos} /></div> :
     <figure className="mp-gallery mp-guide-media">
       <Image src={image.src} alt={image.alt} width={850} height={850} sizes="(max-width:760px) 92vw, 46vw" priority />
       {gallery.length > 1 && <div className="mp-thumbnails" role="group" aria-label="Catalogue images">{gallery.map((item, index) => <button type="button" key={item.src} aria-label={'Image ' + (index + 1)} aria-pressed={imageIndex === index} onClick={() => setImageIndex(index)}><Image src={item.src} alt="" width={75} height={80} /></button>)}</div>}
       <figcaption>{model.imageCaption || (isSeries ? 'इस range की catalogue image।' : 'Catalogue में इस model की तस्वीर।')}</figcaption>
-    </figure>
+    </figure>}
     <div className="mp-intro">
       {related.length > 0 && <section className="mp-published">
         <MotionHeading as="h2">अपना model चुनिए</MotionHeading>

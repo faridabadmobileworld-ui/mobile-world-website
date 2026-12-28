@@ -1,6 +1,8 @@
 'use client';
 import { CompareLink } from '@/components/commerce/CompareLink';
 import { MotionHeading } from "@/components/MotionHeading";
+import { PhonePhotos } from './PhonePhotos';
+import type { PhoneGallery } from '@/data/phone-gallery';
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { shop } from '@/data/shop';
@@ -25,8 +27,8 @@ function Options({ label, values, active, onChoose }: {label:string; values:stri
       <span>{value || 'बाद में चुनें'}</span></label>)}</div></fieldset>;
 }
 
-export function DetailedProduct({ product, productPath = '/catalog/' + product.slug, stock, preview }: {
-  product: PublicProduct; productPath?: string;
+export function DetailedProduct({ product, photos: modelPhotos, productPath = '/catalog/' + product.slug, stock, preview }: {
+  product: PublicProduct; photos?: PhoneGallery; productPath?: string;
   preview?: { id: string; content: React.ReactNode };
   stock?: { checkedOn: string; dateLabel: string; specsUrl: string };
 }) {
@@ -48,6 +50,7 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
   const variantColours = product.variants.filter(v => v.ram === variant?.ram && v.storage === variant?.storage).map(v => v.colour).filter(Boolean);
   const colours = variantColours.length ? [...new Set(variantColours)] : item.colours;
   const photo = choicePicture(item,choice);
+  const useModelPhotos = modelPhotos?.views.some(view => view.src === photo.src && !view.crop);
   const photos = [{src:item.image,alt:item.imageAlt}, ...colourPhotos(item.id),
     ...item.variants.filter(v => v.image).map(v => ({src:v.image!,alt:[item.name,v.colour].filter(Boolean).join(' · ')}))];
   const gallery = [...new Map(photos.map(p => [p.src,p])).values()];
@@ -93,6 +96,10 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
         </nav>
       </header>
       <div className="mp-gallery">
+        {modelPhotos && useModelPhotos ? <>
+          <PhonePhotos key={lineKey(choice)} gallery={modelPhotos} selected={photo} />
+          {choice.colour && photo.src === item.image && !variant?.image && <p className="mw-small">यह model की reference photo है। चुना हुआ colour नीचे दिया है।</p>}
+        </> : <>
         <button type="button" className="mp-main-image" onClick={() => dialog.current?.showModal()} aria-label={name + ' की image बड़ी देखिए'}>
           <Image src={shown.src} alt={shown.alt} width={900} height={1000} sizes="(max-width:760px) 90vw, 48vw" priority />
           <span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
@@ -101,6 +108,7 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
         </button>
         {gallery.length > 1 && <div className="mp-thumbnails" role="group" aria-label="Product photos">{gallery.map(p => <button type="button" key={p.src} aria-label={p.alt + ' की photo देखिए'} aria-pressed={shown.src === p.src} onClick={() => setGalleryImage(p.src)}><Image src={p.src} alt="" width={80} height={90}/></button>)}</div>}
         {galleryImage && shown.src !== photo.src ? <p className="mw-small">Photo में {shown.alt}। आपकी चुनी हुई पसंद नीचे है।</p> : choice.colour && photo.src === item.image && !variant?.image && <p className="mw-small">यह model की reference photo है। चुना हुआ colour नीचे दिया है।</p>}
+        </>}
       </div>
       <div className="mp-intro">
         {stock && <section className="mp-local-stock" aria-label="दुकान में उपलब्धता">
@@ -145,6 +153,6 @@ export function DetailedProduct({ product, productPath = '/catalog/' + product.s
         <dl>{section.fields.map(field => <div key={field.key} id={'phone-' + field.key} data-spec={field.key}><dt>{field.label}</dt><dd>{field.key === 'spec_006' && field.value.includes(' · ') ? <ul className="mp-value-list">{field.value.split(' · ').map(value => <li key={value}>{value}</li>)}</ul> : field.value}</dd></div>)}</dl>
       </section>)}
     </section>}
-    <dialog ref={dialog} className="mp-zoom" aria-label={name + ' product image'} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}><button type="button" className="mp-close" onClick={() => dialog.current?.close()} autoFocus aria-label="Image बंद कीजिए">×</button><Image src={shown.src} alt={shown.alt} width={1400} height={1600} sizes="90vw" /></dialog>
+    {!useModelPhotos && <dialog ref={dialog} className="mp-zoom" aria-label={name + ' product image'} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}><button type="button" className="mp-close" onClick={() => dialog.current?.close()} autoFocus aria-label="Image बंद कीजिए">×</button><Image src={shown.src} alt={shown.alt} width={1400} height={1600} sizes="90vw" /></dialog>}
   </>;
 }
