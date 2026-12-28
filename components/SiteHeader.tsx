@@ -241,6 +241,7 @@ function SearchBox({ id, index, onDone }:
     if (!v) return;
     // कोई नतीजा चुना हुआ है तो सीधे वहीं, वरना पूरी list वाले page पर।
     if (open && sel >= 0 && hits[sel]) return go(hits[sel].h);
+    if (open && hits.length === 1 && hits[0].h.startsWith("/team#")) return go(hits[0].h);
     go(`/products?q=${encodeURIComponent(v)}`);
   }
 

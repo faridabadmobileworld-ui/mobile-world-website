@@ -3,6 +3,7 @@ import { categoryGuides } from "@/data/category-guides";
 import { phoneGalleries } from "@/data/phone-gallery";
 import type { MetadataRoute } from "next";
 import { shop } from "@/data/shop";
+import { teamMembers } from "@/data/team";
 import { publishedPosts } from "@/data/editorial";
 import { navCategories } from "@/data/content";
 import { publicProducts } from '@/lib/catalog/sanity';
@@ -28,7 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${shop.siteUrl}/repairing`, lastModified: "2026-12-28", images: [shop.siteUrl + "/images/repairing-mez-par-khula-phone-aur-auzaar.webp"], changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/after-sales-support`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${shop.siteUrl}/finance`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${shop.siteUrl}/team`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${shop.siteUrl}/team`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.5,
+      images: teamMembers.map(member => shop.siteUrl + member.portrait) },
     { url: `${shop.siteUrl}/posts`, changeFrequency: "daily", priority: 0.6 },
     { url: `${shop.siteUrl}/privacy`, lastModified: "2026-12-28", changeFrequency: "yearly", priority: 0.2 },
     { url: `${shop.siteUrl}/terms`, changeFrequency: "yearly", priority: 0.2 },

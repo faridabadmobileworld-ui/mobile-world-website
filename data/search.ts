@@ -4,6 +4,7 @@ import { phoneBrands, phoneModels } from "@/data/catalog";
 import { categories } from "@/data/shop";
 import { items, livePosts } from "@/data/content";
 import { sitePages } from "@/data/pages";
+import { teamMembers } from "@/data/team";
 
 /**
  * Search की हल्की list — जो header के search box में तुरंत नतीजे दिखाती है।
@@ -113,6 +114,9 @@ export function buildSearchIndex(articles = livePosts()): SearchEntry[] {
   }
 
   out.push({t:"Products की तुलना करें", k:"Compare", h:"/compare", s:"compare comparison तुलना फर्क फ़र्क़ मिलाएं"});
+  for (const { id, name, role } of teamMembers) {
+    out.push({ t: name, k: role, h: `/team#${id}`, s: key(id, name, role, "staff team जी ji") });
+  }
   // 4. बाक़ी सारे page
   for (const pg of sitePages) {
     out.push({

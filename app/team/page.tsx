@@ -1,4 +1,9 @@
 import { BirthdayFeature } from "@/components/Birthday";
+import Image from "next/image";
+import Link from "next/link";
+import { IconArrow, IconPin } from "@/components/Icons";
+import { teamMembers } from "@/data/team";
+import styles from "./team.module.css";
 import { MotionHeading } from "@/components/MotionHeading";
 import { withSocialMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
@@ -12,36 +17,42 @@ import { MoreLinks } from "@/components/MoreLinks";
 export const metadata: Metadata = withSocialMetadata({
   title: "हमारी Team",
   description:
-    `${shop.name} ${shop.address.locality} की team से मिलिए। Tarun Gupta जी की ` +
-    `direct guidance में काम करने वाली team, जो हमेशा आपकी service के लिए तैयार है।`,
+    `${shop.address.locality}, ${shop.address.city} में ${shop.name} की team से मिलिए। हमारे Floor Manager सतीश जी और दुकान के मालिक ${shop.owner} जी को जानिए।`,
   alternates: { canonical: "/team" },
 });
 
 const toc: TocItem[] = [
-  { id: "samarpan", label: "हमारी Team का समर्पण और आपका भरोसा" },
-  { id: "leadership", label: "Leadership — Tarun Gupta जी" },
-  { id: "values", label: "हमारी Team के Core Values" },
+  ...teamMembers.map(({ id, name }) => ({ id, label: name })),
+  { id: "samarpan", label: "हमारी Team" },
+  { id: "leadership", label: `${shop.owner} जी` },
+  { id: "values", label: "हमारे उसूल" },
 ];
 
 export default function Team() {
   return (
-    <div className="wrap">
+    <div className={`wrap ${styles.team}`}>
       <section className="sec">
         <MotionHeading as="h1" style={{ fontSize: "clamp(1.4rem,4vw,2rem)", fontWeight: 800,
                      letterSpacing: "-.03em", margin: "0 0 10px" }}>
-          हमारी Team — वो चेहरे जो {shop.name} की असली ताक़त हैं ❤️
+          हमारी Team से मिलिए
         </MotionHeading>
         <TableOfContents items={toc} />
 
-        <div className="prose">
-          <p>
-            एक बेहतरीन business सिर्फ़ walls या counters से नहीं बनता, उसे बनाने
-            वाले लोगों के dedication से बनता है।
-          </p>
-          <p>
-            जब आप {shop.address.locality} की हमारी दुकान पर आते हैं, तो आपको वही
-            जाने-पहचाने चेहरे और अपनापन हमेशा मिलेगा।
-          </p>
+        <div className={styles.directory}>
+          {teamMembers.map(({ id, name, role, portrait, guidance }) => (
+            <article key={id} id={id} className={styles.profile} aria-labelledby={`${id}-name`}>
+              <Image className={styles.portrait} src={portrait} width={640} height={640} unoptimized
+                alt={`${shop.name} के ${role} ${name} की तस्वीर`} />
+              <div className={styles.details}>
+                <div className={styles.role} lang="en">{role}</div>
+                <h2 id={`${id}-name`}>{name}</h2>
+                <p>{guidance}</p>
+                <Link href="/visit#pata" className={styles.location}>
+                  <IconPin /> {shop.address.locality}, {shop.address.city} <IconArrow />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

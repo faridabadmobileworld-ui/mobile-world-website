@@ -1,0 +1,96 @@
+.team:global(.wrap) {
+  max-width: 960px;
+}
+
+.team :global(.toc) {
+  margin: 14px 0 20px;
+}
+
+.team :global(.toc-g) > li {
+  flex: 1 1 20%;
+}
+
+.team :global(.toc-g) > li a {
+  flex-direction: row;
+  justify-content: center;
+  height: 100%;
+}
+
+.directory {
+  display: grid;
+  gap: 20px;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: clamp(160px, 30vw, 260px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 48px);
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(105deg, #f2f4f8, #fff 62%);
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r);
+}
+
+.role {
+  color: var(--brand);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+}
+
+.details h2 {
+  margin: 5px 0 8px;
+  font-size: clamp(1.65rem, 4vw, 2.1rem);
+  font-weight: 750;
+}
+
+.details p {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--ink-2);
+  line-height: 1.75;
+}
+
+.location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 10px;
+  color: var(--brand);
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+.location:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 680px) {
+  .team :global(.toc-g) > li {
+    flex-basis: 44%;
+  }
+}
+
+@media (max-width: 520px) {
+  .profile {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 16px;
+    padding-block: 20px 12px;
+    background: linear-gradient(#f2f4f8, #fff 58%);
+  }
+
+  .portrait {
+    max-width: 176px;
+  }
+}

@@ -206,6 +206,22 @@ test('Each retail range has its own real page, anchor and store enquiry without 
   }
 });
 
+test('Public staff profiles are reachable from header search and use local portraits', () => {
+  const { buildSearchIndex, searchIn } = load('data/search');
+  const index = buildSearchIndex();
+  const team = renderToStaticMarkup(createElement(load('app/team/page').default));
+  for (const query of ['Satish', 'सतीश', 'Floor Manager']) {
+    assert.equal(searchIn(index, query)[0]?.h, '/team#satish');
+  }
+  for (const member of load('data/team').teamMembers) {
+    assert.ok(team.includes(`href="#${member.id}"`));
+    assert.equal(team.split(`id="${member.id}"`).length, 2);
+    assert.ok(team.includes(member.name) && team.includes(member.role));
+    assert.ok(team.includes(encodeURIComponent(member.portrait)) || team.includes(member.portrait));
+    assert.ok(fs.existsSync(path.join(root, 'public', member.portrait)));
+  }
+});
+
 test('Header and catalogue support shop spellings without crossing departments or merging TV brands', () => {
   const {buildSearchIndex,searchIn} = load('data/search');
   const {findRanges} = load('data/departments');
