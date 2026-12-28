@@ -210,13 +210,17 @@ test('Public staff profiles are reachable from header search and use local portr
   const { buildSearchIndex, searchIn } = load('data/search');
   const index = buildSearchIndex();
   const team = renderToStaticMarkup(createElement(load('app/team/page').default));
-  for (const query of ['Satish', 'सतीश', 'Floor Manager']) {
-    assert.equal(searchIn(index, query)[0]?.h, '/team#satish');
+  for (const query of ['Satish', 'सतीश जी', 'Satish Nagar', 'Mr. Satish Nagar', 'सतीश नागर', 'Floor Manager']) {
+    const [result] = searchIn(index, query);
+    assert.equal(result?.h, '/team#satish', query);
+    assert.equal(result.t, 'Mr. Satish Nagar');
   }
   for (const member of load('data/team').teamMembers) {
     assert.ok(team.includes(`href="#${member.id}"`));
     assert.equal(team.split(`id="${member.id}"`).length, 2);
     assert.ok(team.includes(member.name) && team.includes(member.role));
+    assert.ok(member.bio.length > 0);
+    for (const paragraph of member.bio) assert.ok(team.includes(paragraph));
     assert.ok(team.includes(encodeURIComponent(member.portrait)) || team.includes(member.portrait));
     assert.ok(fs.existsSync(path.join(root, 'public', member.portrait)));
   }

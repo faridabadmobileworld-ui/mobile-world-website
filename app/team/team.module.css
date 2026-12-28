@@ -53,9 +53,13 @@
 
 .details p {
   margin: 0;
-  max-width: 46ch;
+  max-width: 58ch;
   color: var(--ink-2);
   line-height: 1.75;
+}
+
+.details p + p {
+  margin-top: 12px;
 }
 
 .location {
@@ -78,9 +82,7 @@
   .team :global(.toc-g) > li {
     flex-basis: 44%;
   }
-}
 
-@media (max-width: 520px) {
   .profile {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -92,5 +94,9 @@
 
   .portrait {
     max-width: 176px;
+  }
+
+  .details p {
+    text-align: left;
   }
 }

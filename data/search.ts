@@ -114,8 +114,8 @@ export function buildSearchIndex(articles = livePosts()): SearchEntry[] {
   }
 
   out.push({t:"Products की तुलना करें", k:"Compare", h:"/compare", s:"compare comparison तुलना फर्क फ़र्क़ मिलाएं"});
-  for (const { id, name, role } of teamMembers) {
-    out.push({ t: name, k: role, h: `/team#${id}`, s: key(id, name, role, "staff team जी ji") });
+  for (const { id, name, role, searchAliases } of teamMembers) {
+    out.push({ t: name, k: role, h: `/team#${id}`, s: key(id, name, role, searchAliases, "staff team जी ji") });
   }
   // 4. बाक़ी सारे page
   for (const pg of sitePages) {

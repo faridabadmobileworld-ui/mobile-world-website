@@ -17,7 +17,7 @@ import { MoreLinks } from "@/components/MoreLinks";
 export const metadata: Metadata = withSocialMetadata({
   title: "हमारी Team",
   description:
-    `${shop.address.locality}, ${shop.address.city} में ${shop.name} की team से मिलिए। हमारे Floor Manager सतीश जी और दुकान के मालिक ${shop.owner} जी को जानिए।`,
+    `${shop.address.locality}, ${shop.address.city} में ${shop.name} की team से मिलिए। जानिए कैसे हमारे Floor Manager Mr. Satish Nagar showroom में सभी counters के बीच तालमेल रखते हैं।`,
   alternates: { canonical: "/team" },
 });
 
@@ -39,14 +39,14 @@ export default function Team() {
         <TableOfContents items={toc} />
 
         <div className={styles.directory}>
-          {teamMembers.map(({ id, name, role, portrait, guidance }) => (
+          {teamMembers.map(({ id, name, role, portrait, bio }) => (
             <article key={id} id={id} className={styles.profile} aria-labelledby={`${id}-name`}>
               <Image className={styles.portrait} src={portrait} width={640} height={640} unoptimized
                 alt={`${shop.name} के ${role} ${name} की तस्वीर`} />
               <div className={styles.details}>
                 <div className={styles.role} lang="en">{role}</div>
                 <h2 id={`${id}-name`}>{name}</h2>
-                <p>{guidance}</p>
+                {bio.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 <Link href="/visit#pata" className={styles.location}>
                   <IconPin /> {shop.address.locality}, {shop.address.city} <IconArrow />
                 </Link>
