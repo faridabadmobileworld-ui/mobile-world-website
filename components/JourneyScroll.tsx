@@ -22,8 +22,8 @@ const ERAS: Era[] = [
     poster: "/journey/era-1973.jpg", a: 0,    b: 0.5  },
   { year: "2006", src: "/journey/era-2006.mp4", srcSm: "/journey/era-2006-sm.mp4",
     poster: "/journey/era-2006.jpg", a: 0.5,  b: 0.75 },
-  { year: "2016", src: "/journey/era-2016.mp4", srcSm: "/journey/era-2016-sm.mp4",
-    poster: "/journey/era-2016.jpg", a: 0.75, b: 1    },
+  { year: "today", src: "/journey/era-today.mp4", srcSm: "/journey/era-today-sm.mp4",
+    poster: "/journey/era-today.jpg", a: 0.75, b: 1    },
 ];
 
 /* चारों पड़ाव — कौन सा कब दिखे। 1973 और 1996 दोनों पहली video पर। */

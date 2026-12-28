@@ -79,9 +79,6 @@ export function localBusinessSchema(now: Date = new Date()) {
     legalName: shop.registeredName,
     description: shop.businessCategories.join(" · "),
     founder: { "@type": "Person", name: shop.owner },
-    // Mobile World 2016 में शुरू हुई। 1973 परिवार के business की शुरुआत है
-    // — वो कहानी About page पर है, schema की foundingDate में नहीं।
-    foundingDate: String(shop.foundingYear),
     url: `${shop.siteUrl}/`,
     telephone: shop.phone.tel.replace(/^tel:/, ""),
     contactPoint: {

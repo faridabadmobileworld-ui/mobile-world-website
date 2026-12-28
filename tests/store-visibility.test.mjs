@@ -37,11 +37,41 @@ test('Store number and WhatsApp agree while the grievance number stays separate'
   assert.equal('tel:' + business.telephone, shop.phone.tel);
   assert.equal(business.contactPoint.telephone, '+919315212131');
   assert.ok(!JSON.stringify(business).includes(shop.phone.grievanceTel.slice(4)));
-  assert.equal(business.foundingDate, '2016');
+  assert.ok(!Object.hasOwn(business, 'foundingDate'));
+  assert.ok(!Object.hasOwn(shop, 'foundingYear'));
+  assert.deepEqual(shopModule.legacy.map(entry => entry.year), ['1973', '1996', '2006', 'आज']);
+  assert.doesNotMatch(info, /2016|2018/);
   assert.equal(business.legalName, shop.registeredName);
   assert.equal(business.openingHoursSpecification[0].dayOfWeek.length, 7);
   assert.deepEqual(business.specialOpeningHoursSpecification.slice(0,3).map(x => x.validThrough),
     ['2026-12-31','2027-01-31','2027-02-28']);
+});
+
+test('Previously saved showroom clips use the current public files without editing the saved gallery', async () => {
+  const collection = load('lib/gallery/collection', { '@/data/shop': shopModule });
+  const saved = collection.initialGallery();
+  const story = saved.posts.find(post => post.id === 'our-story');
+  const current = structuredClone(saved);
+  const clip = story.media.at(-1);
+  assert.equal(clip.src, '/journey/era-today.mp4');
+  assert.equal(clip.poster, '/journey/era-today.jpg');
+  clip.src = '/journey/era-2016.mp4';
+  clip.poster = '/journey/era-2016.jpg';
+  const { readGallery } = load('lib/gallery/store', {
+    'server-only': {}, react: { cache: fn => fn },
+    '@/app/spin-store': { readPrivate: async () => ({ value: saved }) },
+    './collection': collection, './core': {},
+  });
+  const prior = process.env.BLOB_STORE_ID;
+  try {
+    process.env.BLOB_STORE_ID = 'local-fixture';
+    assert.deepEqual(await readGallery(), current);
+    assert.equal(clip.src, '/journey/era-2016.mp4');
+    assert.equal(clip.poster, '/journey/era-2016.jpg');
+  } finally {
+    if (prior === undefined) delete process.env.BLOB_STORE_ID;
+    else process.env.BLOB_STORE_ID = prior;
+  }
 });
 
 test('Month-end closure rolls at midnight in Faridabad, including leap years', () => {

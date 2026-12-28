@@ -277,6 +277,8 @@ export const items: Item[] = [
   },
 ];
 
+export const officialRapUrl = "https://www.youtube.com/watch?v=OhNIewPYwuY";
+
 /** Home page का hero slider। */
 export type Slide = {
   kicker: string;
@@ -315,9 +317,9 @@ export const slides: Slide[] = [
   {
     kicker: "हमारा सफ़र",
     heading: "हर सफ़र की शुरुआत\nएक भरोसे से होती है",
-    body: `${shop.legacyStartYear} में Aggarwal Kiryana Store से शुरू हुआ परिवार का business सफ़र, और ${shop.foundingYear} से Mobile World।`,
-    image: "/images/hero-hamara-safar-bffea417.webp",
-    alt: "1973 Aggarwal Kiryana, 2006 Aggarwal Kiryana & Communication, 2016 Mobile World",
+    body: `${shop.legacyStartYear} में Aggarwal Kiryana Store से हमारे परिवार का business शुरू हुआ। जानिए आज के showroom तक हम कैसे पहुँचे।`,
+    image: "/images/mobile-world-storefront-on-gurudwara-road-ja-a182b026.webp",
+    alt: "रात में Mobile World की दुकान का रोशन signboard",
     bg: "#2A1E12",
     focus: "center 58%",
   },
@@ -574,7 +576,7 @@ export const posts: Post[] = [
     date: "16 October 2026",
     dateISO: "2026-10-16",
     title: "Mobile World Faridabad Rap Song | 1973 से आज तक भरोसे का सफ़र",
-    excerpt: "1973 में Aggarwal Kiryana Store से शुरू हुआ परिवार का सफ़र, 2016 में Mobile World की शुरुआत और आपके भरोसे की कहानी—अब हमारे Official Rap Song में। Video इसी page पर देखिए।",
+    excerpt: "1973 में एक किराना दुकान से हमारे परिवार का business शुरू हुआ। आज के showroom तक का सफ़र पढ़िए और हमारा Official Rap YouTube पर सुनिए।",
     image: "/images/mobile-world-storefront-on-gurudwara-road-ja-a182b026.webp",
     imageW: 720,
     imageH: 340,
@@ -582,18 +584,15 @@ export const posts: Post[] = [
     body: `
 <p class="lead">हर सफ़र की शुरुआत एक भरोसे से होती है। हमारे परिवार के business की कहानी अब एक गाने में है। <strong>Mobile World Faridabad का Official Rap Song</strong> परिवार की मेहनत, अपने काम के प्रति सम्मान और वर्षों से हमारे साथ जुड़े ग्राहकों को समर्पित है।</p>
 
-<h2 id="official-rap">Official Rap Song यहीं देखिए</h2>
-<p>नीचे YouTube player में Play दबाइए। गाना इसी website पर चलेगा। अगर player में Premiere का समय दिखे, तो video उस समय से उपलब्ध होगा।</p>
-<div class="mw-rap-embed">
-<iframe src="https://www.youtube-nocookie.com/embed/OhNIewPYwuY?rel=0&amp;playsinline=1" title="Mobile World Faridabad Official Rap Song" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-</div>
+<h2 id="official-rap">हमारा Rap कहाँ सुनें?</h2>
+<p><a href="${officialRapUrl}" target="_blank" rel="noopener noreferrer">YouTube पर Mobile World का Official Rap सुनिए ↗</a></p>
 
 <h2 id="family-journey">हमारे family business के चार पड़ाव</h2>
 <ul>
 <li><strong>1973:</strong> स्व. श्री बाबू लाल जी ने Aggarwal Kiryana Store की नींव रखी। यह हमारे परिवार के business की शुरुआत थी।</li>
 <li><strong>1996:</strong> Tarun Gupta जी अपने आदरणीय पिताजी के साथ इस पारिवारिक व्यापार से जुड़े और उसे आगे बढ़ाया।</li>
 <li><strong>2006:</strong> यह सफ़र Aggarwal Kiryana &amp; Communication के रूप में आगे बढ़ा।</li>
-<li><strong>2016:</strong> इसी विरासत को आगे बढ़ाते हुए Mobile World की शुरुआत हुई।</li>
+<li><strong>आज</strong> हम उसी पारिवारिक business को Mobile World के साथ आगे बढ़ा रहे हैं।</li>
 </ul>
 <p>नाम और products बदलते गए, लेकिन अपने ग्राहकों के साथ रिश्ता इस सफ़र का हिस्सा बना रहा। आज Mobile World में Mobile, Laptop, Electronics और Home Appliances के लिए आप हमसे मिल सकते हैं।</p>
 
@@ -710,7 +709,7 @@ export const posts: Post[] = [
 <h2 id="dukaan-se"><span class="hn">08</span>दुकान पर Phone लेते समय क्या देखें?</h2>
 <p>हमारे यहाँ Demo उपलब्ध हो तो Phone अपने हाथ में लीजिए और देखिए कि उसका size, वज़न और रंग आपको कैसे लगते हैं। नए phone का GST bill सँभालकर रखिए। Data transfer के लिए पहले backup ले लें। कौन-सी files और apps transfer होंगी, यह दोनों phones पर निर्भर करता है।</p>
 <p>बाद में कुछ समझना हो या कोई दिक़्क़त आए, तो आमने-सामने कभी भी मिल सकते हैं, या call और message पर बात कर सकते हैं — ज़्यादा जानकारी के लिए <a href="/after-sales-support">After Sales Support</a> या <a href="/after-sales-support#warranty">warranty</a> वाला हिस्सा भी पढ़ सकते हैं।</p>
-<p>हमारे परिवार का कारोबार 1973 में शुरू हुआ। 2016 में हमने Mobile World की शुरुआत की।</p>
+<p>हमारे परिवार का business 1973 में एक किराना दुकान से शुरू हुआ। <a href="/about">हमारे showroom तक के सफ़र की कहानी पढ़िए।</a></p>
 <p><a href="/phones/redmi-17-5g">Redmi 17 5G की पूरी specifications देखिए</a> या <a href="/visit">दुकान का रास्ता और समय जानिए</a>।</p>`,
   },
   {

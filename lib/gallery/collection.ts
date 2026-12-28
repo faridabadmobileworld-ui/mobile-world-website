@@ -2,7 +2,7 @@ import { shop } from '@/data/shop';
 import type { GalleryMedia, GalleryPost, GalleryState } from './core';
 
 const photo = (name: string, alt: string): GalleryMedia => ({kind:'photo',src:'/images/' + name, alt});
-const journey = (year: number, alt: string): GalleryMedia => ({
+const journey = (year: 1973 | 2006 | 'today', alt: string): GalleryMedia => ({
   kind:'video',src:'/journey/era-' + year + '.mp4',poster:'/journey/era-' + year + '.jpg',alt,
 });
 
@@ -16,7 +16,7 @@ const collection: Pick<GalleryPost,'id'|'title'|'caption'|'media'>[] = [
   {
     id:'our-story',title:'एक दुकान, तीन दौर',
     caption:'किराना की दुकान से recharge counter और फिर Mobile World तक। हमारे परिवार की कहानी के तीन छोटे video देखिए। ये सफ़र को दिखाने के लिए बनाए गए चित्रण हैं।',
-    media:[journey(1973,'किराना की दुकान का चित्रण'),journey(2006,'किराना और recharge counter का चित्रण'),journey(2016,'Mobile World showroom का चित्रण')],
+    media:[journey(1973,'किराना की दुकान का चित्रण'),journey(2006,'किराना और recharge counter का चित्रण'),journey('today','Mobile World showroom का चित्रण')],
   },
   {
     id:'phone-display',title:'Display counter पर क्या देखें?',

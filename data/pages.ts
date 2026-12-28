@@ -73,7 +73,7 @@ export const sitePages: SitePage[] = [
   },
   {
     href: "/about", label: "हमारे बारे में", short: "About", emoji: "❤️", tone: "#D93A5C",
-    blurb: "1973 की किराना दुकान से 2016 की Mobile World तक का सफ़र।",
+    blurb: "1973 की किराना दुकान से आज के showroom तक हमारे परिवार का सफ़र।",
   },
   {
     href: "/team", label: "हमारी Team", short: "Team", emoji: "👥", tone: "#B4690E",

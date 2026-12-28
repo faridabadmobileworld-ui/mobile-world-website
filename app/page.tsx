@@ -5,6 +5,8 @@ import { MotionHeading } from "@/components/MotionHeading";
 import { publicCampaigns } from "@/lib/campaigns/store";
 import { campaignIsLive } from "@/lib/campaigns/core";
 import Link from "next/link";
+import Image from "next/image";
+import { officialRapUrl } from "@/data/content";
 import { localBusinessSchema, jsonLdScript } from "@/data/schema";
 import { NewYear, showNewYear } from "@/components/NewYear";
 import { FeaturedRedmi } from "@/components/FeaturedRedmi";
@@ -63,22 +65,20 @@ export default async function Home() {
           <div className="mw-rap-heading">
             <p className="mw-rap-kicker">MOBILE WORLD ORIGINAL · OFFICIAL RAP</p>
             <MotionHeading as="h2" id="mw-rap-title">अपनी कहानी। अपना Rap।</MotionHeading>
-            <p>1973 में परिवार ने एक छोटी सी किराना दुकान से शुरुआत की थी। उस दिन से आज की Mobile World तक का सफ़र सुनिए हमारे Rap में।</p>
-            <span className="mw-rap-hint">पूरा गाना इसी player में सुनिए और देखिए।</span>
+            <p>1973 में एक छोटी सी किराना दुकान से हमारे परिवार का business शुरू हुआ। आज के showroom तक के सफ़र में आप भी हमारे साथ रहे। ये Rap आप सबके नाम है।</p>
             <Link className="mw-rap-story" href="/posts/mobile-world-faridabad-official-rap-song">इस Rap के पीछे की कहानी पढ़िए →</Link>
           </div>
-          <div className="mw-rap-embed">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/OhNIewPYwuY?rel=0&playsinline=1"
-              title="Mobile World Faridabad Rap Song | 1973 से आज तक भरोसे का सफ़र"
-              width={1280}
-              height={720}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
+          <a className="mw-rap-cover" href={officialRapUrl} target="_blank" rel="noopener noreferrer">
+            <Image src="/images/mobile-world-storefront-on-gurudwara-road-ja-a182b026.webp"
+              alt="Mobile World की दुकान का रोशन signboard" width={720} height={340}
+              sizes="(max-width:760px) 95vw, (max-width:1280px) 48vw, 610px" />
+            <span>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M5 3.5v13l11-6.5z" />
+              </svg>
+              YouTube पर Rap सुनिए ↗
+            </span>
+          </a>
         </section>
         <FestivalHighlights settings={campaigns} />
         <LatestPost />

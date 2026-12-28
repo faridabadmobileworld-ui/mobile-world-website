@@ -102,11 +102,6 @@ export type Shop = {
   monthlyClosure: "last-calendar-date";
   services: Services;
   /**
-   * Mobile World किस साल शुरू हुई — 2016।
-   * Google को schema में यही तारीख़ जाती है।
-   */
-  foundingYear: number;
-  /**
    * परिवार का business किस साल शुरू हुआ — 1973।
    * यह दुकान की कहानी है, Mobile World की founding date नहीं।
    * इसे schema की `foundingDate` में कभी मत डालो।
@@ -280,9 +275,6 @@ export const shop: Shop = {
     longitude: 77.2879336,
   },
 
-  // Mobile World 2016 में शुरू हुई। 1973 परिवार के business की शुरुआत है —
-  // दोनों अलग बातें हैं, मिलाना मत (ऊपर `legacy` का note देखिए)।
-  foundingYear: 2016,
   legacyStartYear: 1973,
 
   /**
@@ -335,15 +327,8 @@ export const fullAddress = [
 ].join(", ");
 
 /**
- * दुकान का सफ़र — तीन पड़ाव।
- *
- * ये तीनों owner के approved brand post से हैं (25 Aug 2026)। नाम बिलकुल
- * वैसे ही लिखे हैं जैसे owner लिखते हैं।
- *
- * ⚠️ सबसे ज़रूरी बात — इन्हें कभी मिलाकर मत लिखो:
- *
- *   1973 = परिवार के business की शुरुआत (Aggarwal Kiryana Store)
- *   2016 = Mobile World की शुरुआत
+ * परिवार के business के चार पड़ाव। आख़िरी पड़ाव में आज की दुकान दिखाएँ।
+ * सिर्फ़ परिवार के business की शुरुआत का साल बताना है।
  *
  * "Mobile World 1973 में शुरू हुई" या "Aggarwal Kiryana & Communication
  * 1973 में खुली" — दोनों ग़लत हैं। दुकान 1973 से इसी पते पर है, ये भी
@@ -378,10 +363,10 @@ export const legacy: Milestone[] = [
     body: "किराने के साथ जुड़ी communication सेवाएँ — आपकी हर ज़रूरत, एक ही जगह।",
   },
   {
-    year: "2016",
+    year: "आज",
     name: "MOBILE WORLD",
     tag: "विरासत वही, सोच नई, सेवा बेहतर",
-    body: "नए दौर की technology, आपके विश्वास के साथ आगे बढ़ते क़दम।",
+    body: "आज हमारी team आपको Phone, Laptop और Home Appliances चुनने में मदद करती है।",
   },
 ];
 

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function Showcase() {
   return (
     <div className="cine">
-      {/* ऊपर सफ़र ही hero है — owner की भेजी तीन videos (1973 · 2006 · 2016)।
+      {/* ऊपर सफ़र ही hero है — owner की भेजी तीन videos (1973 · 2006 · आज)।
           इसीलिए नीचे HomeBody को दोबारा वही हिस्सा नहीं दिखाना है।
           पुराना cinematic hero (`components/CineHero.tsx` +
           `public/showcase/assets/hero-scrub.mp4`) repo में जस का तस पड़ा है —

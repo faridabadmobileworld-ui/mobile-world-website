@@ -49,6 +49,18 @@ const launches = [
 ];
 const misleading = /pre-booking खुली है|pre-bookings भी अभी|sale शुरू हो चुकी|sale खुलेगी|variant pre-book कीजिए|live demo दुकान पर उपलब्ध|sale offer भी जानिए|pre-booking benefits भी देखिए|₹17 Customer Processing Fee<\/strong> का offer है/i;
 
+test('Family history is separate from the store founding date and the rap opens on YouTube', async () => {
+  campaigns = defaultCampaigns();
+  const { officialRapUrl, slides } = load('data/content');
+  assert.equal(officialRapUrl, 'https://www.youtube.com/watch?v=OhNIewPYwuY');
+  const slug = 'mobile-world-faridabad-official-rap-song';
+  const html = await render(slug);
+  assert.ok(html.includes('href="' + officialRapUrl + '"'));
+  assert.match(html, /1973[\s\S]*1996[\s\S]*2006/);
+  assert.doesNotMatch(html, /<iframe|2016|2018/);
+  assert.doesNotMatch(JSON.stringify([slides, livePosts(), await article.generateMetadata(params(slug))]), /2016|2018/);
+});
+
 test('Launch archives retain their URLs, dates, dated cards and WhatsApp shares', async () => {
   campaigns = defaultCampaigns();
   const index = renderToStaticMarkup(load('app/posts/page').default());
