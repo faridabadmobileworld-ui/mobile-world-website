@@ -63,7 +63,7 @@ function key(...parts: (string | undefined)[]): string {
  */
 export function buildSearchIndex(articles = livePosts()): SearchEntry[] {
   const out: SearchEntry[] = phoneModels.map(p => ({
-    t: p.slug ? p.name : `${p.brand} ${p.name}`, k: "Model की जानकारी",
+    t: p.slug || p.name.toLowerCase().startsWith(p.brand.toLowerCase() + " ") ? p.name : `${p.brand} ${p.name}`, k: "Model की जानकारी",
     h: p.slug ? '/phones/' + p.slug : `/products?model=${p.id}`,
     s: key(p.brand, p.name, p.searchAliases, p.processor, "phone mobile मोबाइल"),
   }));
