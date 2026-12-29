@@ -48,17 +48,17 @@
   border-radius: 15px;
   overflow: hidden;
   margin: 0;
-  background: #1f1c18;
+  background: #08142a;
   color: #fff;
 }
 .station[hidden] { display: none; }
-.station img { display: block; width: 100%; height: clamp(180px, 36vw, 286px); object-fit: cover; }
+.station img { display: block; width: 100%; height: auto; }
 .station figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  background: linear-gradient(transparent, #0a0a0cd9 72%);
+  position: relative;
+  margin-top: -16%;
+  background: linear-gradient(transparent, #08142a 48%);
   display: grid;
-  padding: 42px clamp(9px, 2vw, 18px) 12px;
+  padding: 12% clamp(9px, 2vw, 18px) 12px;
   color: white;
   line-height: 1.5;
 }
@@ -87,5 +87,6 @@
   .action button { width: 100%; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .station img { transition: opacity .2s ease; }
+  :global(html:not([data-festival-motion="paused"])) .station img { transition: opacity .2s ease, transform .4s ease; }
+  :global(html:not([data-festival-motion="paused"])) .station[data-active=true] img { transform: scale(1.036); }
 }

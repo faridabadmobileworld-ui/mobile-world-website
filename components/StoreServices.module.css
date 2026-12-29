@@ -30,39 +30,33 @@
   text-wrap: balance;
 }
 
-/* A continuous photographic triptych. Keep the guidance available without hover. */
+/* Preserve the full 3:2 scene at each card width. */
 .spread {
   display: flex;
-  gap: 2px;
-  border-radius: clamp(18px, 2vw, 28px);
-  overflow: hidden;
-  background: #f9f6ef;
-  isolation: isolate;
+  gap: clamp(8px, 1.15vw, 18px);
 }
 .spread .feature {
-  --stage: clamp(172px, 16vw, 246px);
+  --night: #08142a;
   position: relative;
   display: flex;
+  border-radius: clamp(18px, 2vw, 28px);
   min-width: 0;
   flex: 1 1 0;
   flex-direction: column;
-  justify-content: flex-end;
   isolation: isolate;
-  background: #22201e;
+  background: var(--night);
   color: #fffaf1;
   text-decoration: none;
   overflow: hidden;
 }
 .photo {
-  position: absolute;
-  inset: 0 0 auto;
-  height: calc(var(--stage) + 56px);
-  z-index: -1;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  flex: none;
   overflow: hidden;
 }
 .photo img {
   object-fit: cover;
-  object-position: center 38%;
   width: 100%;
   height: 100%;
 }
@@ -70,14 +64,14 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent calc(100% - 132px), rgb(34 32 30 / 76%) calc(100% - 56px), #22201e 99%);
+  background: linear-gradient(transparent 70%, var(--night) 100%);
 }
 .copy {
   display: grid;
   gap: 9px;
   grid-template-rows: auto 1fr auto;
   flex: 1;
-  padding: var(--stage) clamp(18px, 2vw, 32px) clamp(22px, 2.3vw, 34px);
+  padding: 4px clamp(18px, 2vw, 32px) clamp(22px, 2.3vw, 34px);
 }
 .copy h3 {
   color: inherit;
@@ -90,7 +84,7 @@
   text-shadow: 0 2px 12px #19171588;
 }
 .copy p {
-  color: #eee9df;
+  color: #d5deef;
   margin: 0;
   font-size: clamp(14px, 1.05vw, 16px);
   line-height: 1.6;
@@ -134,11 +128,23 @@
   :global(html:not([data-festival-motion="paused"])) .feature:is(:hover,:focus-visible) .photo img { scale: 1.055; }
   :global(html:not([data-festival-motion="paused"])) .copy > span svg { transition: rotate .3s, background-color .25s; }
 }
+@keyframes settle {
+  from { transform: perspective(800px) rotateX(8deg) scale(1.14); }
+  to { transform: perspective(800px) rotateX(0) scale(1); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-festival-motion="paused"])) .photo img {
+      animation: settle 1s linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
 @media (max-width: 760px) {
-  .spread { flex-direction: column; gap: 1px; }
-  .spread .feature { --stage: clamp(138px, 42vw, 242px); flex: none; }
-  .photo img { object-position: center 30%; }
-  .copy { padding: var(--stage) clamp(18px, 5vw, 32px) 17px; gap: 7px; }
+  .spread { flex-direction: column; gap: 16px; }
+  .spread .feature { flex: none; }
+  .copy { padding: 4px clamp(18px, 5vw, 32px) 17px; gap: 7px; }
   .copy h3 { font-size: clamp(21px, 5.6vw, 26px); }
   .copy p { max-width: 46ch; }
   .copy > span { margin-top: 4px; padding-top: 10px; }

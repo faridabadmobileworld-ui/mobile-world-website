@@ -12,7 +12,7 @@ import { LiveBadge } from "./StoreStatus";
 export function HomeBody({ journey = true, section = "all" }: { current?: string; journey?: boolean; section?: "all" | "discovery" | "details" }) {
   const guideSlugs = ["new-phones", "best-laptops-students", "phone-exchange-guide"];
   const guides = guideSlugs.flatMap((slug) => livePosts().filter((p) => p.slug === slug));
-  const guideImages = ["/images/iphone-display-at-the-mobile-world-counter-346d3e71.webp", "/images/laptop-for-study-and-office-a146b020.webp", "/images/counter-exchange.webp"];
+  const guideImages = ["/images/iphone-display-at-the-mobile-world-counter-346d3e71.webp", "/images/laptop-for-study-and-office-a146b020.webp", "/images/counter-exchange-portal.webp"];
   return <>
     {section !== "details" && <>
     <section className="mw-section" id="selected-models">
@@ -34,17 +34,17 @@ export function HomeBody({ journey = true, section = "all" }: { current?: string
       <div className={services.spread}>
         {[
           {
-            photo: "/images/counter-emi.webp", href: "/finance", title: "EMI पर ख़रीदना है?",
+            photo: "/images/counter-emi-orbit.webp", href: "/finance", title: "EMI पर ख़रीदना है?",
             tip: "Card EMI और Paper Finance की शर्तें देखिए। मंज़ूरी आपका Bank या Finance Partner देता है।",
             link: "ज़रूरी Documents देखिए",
           },
           {
-            photo: "/images/counter-exchange.webp", href: "/posts/phone-exchange-guide", title: "पुराना Phone बदलना है?",
+            photo: "/images/counter-exchange-portal.webp", href: "/posts/phone-exchange-guide", title: "पुराना Phone बदलना है?",
             tip: "पहले Backup ले लीजिए। दुकान पर Phone की जाँच के बाद ही Exchange Value तय होगी।",
             link: "Exchange की तैयारी",
           },
           {
-            photo: "/images/counter-repair.webp", href: "/repairing", title: "Phone में दिक्कत है?",
+            photo: "/images/counter-repair-orbit.webp", href: "/repairing", title: "Phone में दिक्कत है?",
             tip: "कौन सा Model है और परेशानी कब से है? हमारी Team को दोनों बातें बताइए।",
             link: "Repair के बारे में पूछिए",
           },

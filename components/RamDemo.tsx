@@ -5,8 +5,8 @@ import { useState } from "react";
 import s from "./RamDemo.module.css";
 
 const stations = [
-  { dish: "पराठा", image: "/images/ram-paratha.webp", alt: "चकले पर आधा बेला हुआ आलू का पराठा और बेलन" },
-  { dish: "सैंडविच", image: "/images/ram-sandwich.webp", alt: "ब्रेड, हरी चटनी, खीरे और टमाटर के साथ सैंडविच की तैयारी" },
+  { dish: "पराठा", image: "/images/ram-paratha-orbit.webp", alt: "RAM Chip पर चकला और बेलन, उनके ऊपर हवा में पराठा और मक्खन" },
+  { dish: "सैंडविच", image: "/images/ram-sandwich-orbit.webp", alt: "RAM Chip के ऊपर हवा में ब्रेड, चटनी, टमाटर और खीरे की परतें" },
 ];
 
 function Kitchen({ large, sandwich }: { large: boolean; sandwich: boolean }) {
@@ -16,7 +16,7 @@ function Kitchen({ large, sandwich }: { large: boolean; sandwich: boolean }) {
         const active = index === Number(sandwich);
         return (
           <figure className={s.station} key={image} data-active={active} hidden={!large && !active}>
-            <Image src={image} alt={alt} width={760} height={570}
+            <Image src={image} alt={alt} width={900} height={900}
               sizes={large ? "(max-width: 840px) 44vw, 380px" : "(max-width: 650px) 280px, 390px"} />
             <figcaption>
               <strong>{dish}</strong>

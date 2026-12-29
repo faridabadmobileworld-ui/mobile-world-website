@@ -13,6 +13,7 @@ import { NewYear, showNewYear } from "@/components/NewYear";
 import { FeaturedRedmi } from "@/components/FeaturedRedmi";
 import { ShoppingHero } from "@/components/ShoppingHero";
 import { HomeProductVideo } from "@/components/HomeProductVideo";
+import { Journey } from "@/components/Journey";
 import { ReviewSlides } from "@/components/ReviewSlides";
 import { ShoppingCategories } from "@/components/ShoppingCategories";
 import { HomeBody } from "@/components/HomeBody";
@@ -63,6 +64,7 @@ export default async function Home() {
       </div>
       <FeaturedRedmi belowGreeting />
       <HomeProductVideo />
+      <Journey />
       <div className="wrap shopping-home">
         <section id="mobile-world-rap" className="mw-rap-highlight" aria-labelledby="mw-rap-title">
           <div className="mw-rap-heading">

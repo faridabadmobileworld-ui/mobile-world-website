@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { shop, fullAddress, writeReviewUrl } from "@/data/shop";
 import { MotionHeading } from "./MotionHeading";
-import { IconPin, IconWhatsApp, IconPhone, IconClock } from "./Icons";
+import { IconPin, IconPhone, IconClock } from "./Icons";
 import { onlineOrderingEnabled } from "@/lib/commerce/availability";
 import { SocialLinks } from "./SocialLinks";
 import "./store-footer.css";
