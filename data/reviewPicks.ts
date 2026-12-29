@@ -8,11 +8,11 @@ export const googleRating = {
 // IDs are public links. Keep them stable when changing display names or order.
 export const reviewPicks = [
   { id: "manisha-thakur", name: "Manisha Thakur", stars: 5, comment: "I like that place because a very good service", url: "https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s102465893431041207626!2s0x390cdd4f22d6a6c3:0x51c5bcead371d447" },
-  { id: "lavkesh-singh", name: "Lavkesh Singh", stars: 5, comment: "I purchased poco c71 with good deal", url: googleRating.url },
-  { id: "karan-khatri", name: "Karan Khatri", stars: 5, comment: "Nice deal 🤝🤝😁😁I am fully happy", url: googleRating.url },
-  { id: "satinder-bharti", name: "Satinder Bharti", stars: 5, comment: "Best place to buy phone with best deals go and meet karan bhai", url: googleRating.url },
-  { id: "umesh-rajput", name: "umesh rajput", stars: 5, comment: "Nice deal with mobile world staff", url: googleRating.url },
-  { id: "ravi-kumar", name: "Ravi Kumar", stars: 5, comment: "I am satisfied all staff behaviour and brand quilety verry good price range.", url: "https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s111481051179930609540!2s0x390cdd4f22d6a6c3:0x51c5bcead371d447" },
+  { id: "lavkesh-singh", name: "Lavkesh Singh", stars: 5, comment: "I purchased poco c71 with good deal", url: "https://maps.app.goo.gl/JTZUTcj5yfmZaSji8" },
+  { id: "karan-khatri", name: "Karan Khatri", stars: 5, comment: "Nice deal 🤝🤝😁😁I am fully happy", url: "https://maps.app.goo.gl/HrnighyVquEaCsrU7" },
+  { id: "satinder-bharti", name: "Satinder Bharti", stars: 5, comment: "Best place to buy phone with best deals go and meet karan bhai", url: "https://maps.app.goo.gl/nEVWg1x4xUzSQcpx5" },
+  { id: "umesh-rajput", name: "umesh rajput", stars: 5, comment: "Nice deal with mobile world staff", url: "https://maps.app.goo.gl/XXRYwGpV4bkALSadA" },
+  { id: "ravi-kumar", name: "Ravi Kumar", stars: 5, comment: "I am satisfied all staff behaviour and brand quilety verry good price range. Love y buy from u guys", url: "https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s111481051179930609540!2s0x390cdd4f22d6a6c3:0x51c5bcead371d447" },
 ] as const;
 
 export type ReviewPick = (typeof reviewPicks)[number];
