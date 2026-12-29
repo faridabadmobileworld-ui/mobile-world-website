@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
+import { ReviewShare } from "./ReviewShare";
 import { useEffect, useRef, useState } from "react";
-import { googleRating, reviewPicks } from "@/data/reviewPicks";
-import { IconChevL, IconChevR, IconPause, IconPlay } from "./Icons";
+import { googleRating, reviewPicks, type ReviewPick } from "@/data/reviewPicks";
+import { IconArrow, IconChevL, IconChevR, IconList, IconPause, IconPlay } from "./Icons";
 import s from "./ReviewSlides.module.css";
 
 const picks = reviewPicks.filter(review => review.stars === 5 && review.comment.trim());
@@ -24,7 +26,38 @@ function Stars({ count }: { count: number }) {
   </div>;
 }
 
-export function ReviewSlides() {
+function ReviewCard({ review, duplicate = false, list = false, onRead, onLeave }: {
+  review: ReviewPick;
+  duplicate?: boolean;
+  list?: boolean;
+  onRead?: () => void;
+  onLeave?: () => void;
+}) {
+  return (
+    <figure id={list ? review.id : undefined} className={s.card}
+      onFocus={event => {
+        if (!duplicate && event.target.matches(":focus-visible")) onRead?.();
+      }}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) onLeave?.();
+      }}>
+      <Stars count={review.stars} />
+      <blockquote dir="auto" lang="en">{review.comment}</blockquote>
+      <figcaption>
+        <a className={s.reviewer} href={review.url} target="_blank" rel="noopener noreferrer"
+          tabIndex={duplicate ? -1 : 0} aria-label={review.name + " · Google Maps खोलें"}>
+          <span className={s.avatar} aria-hidden="true">{review.name.split(" ").map(part => part[0]).slice(0, 2).join("").toUpperCase()}</span>
+          {review.name}
+          <span className={s.arrow} aria-hidden="true">↗</span>
+        </a>
+        <ReviewShare review={review} duplicate={duplicate} />
+      </figcaption>
+    </figure>
+  );
+}
+
+export function ReviewSlides({ page = false }: { page?: boolean }) {
+  const [list, setList] = useState(page);
   const track = useRef<HTMLDivElement>(null);
   const animation = useRef<Animation | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -33,12 +66,13 @@ export function ReviewSlides() {
   const [allowed, setAllowed] = useState(true);
   const [visible, setVisible] = useState(false);
   const [reading, setReading] = useState(false);
+  const [hovering, setHovering] = useState(false);
   const playing = choice ?? allowed;
-  const running = visible && playing && !reading;
+  const running = !list && visible && playing && !reading && !hovering;
 
   useEffect(() => {
     const element = track.current;
-    if (!element || total < 2) return;
+    if (list || !element || total < 2) return;
     // Two equal-width groups, including the spacing at the join, form one seamless loop.
     const player = element.animate?.(
       [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(-50%,0,0)" }],
@@ -72,7 +106,7 @@ export function ReviewSlides() {
       window.removeEventListener("mw-festival-motion", syncMotion);
       reduced.removeEventListener("change", syncMotion);
     };
-  }, []);
+  }, [list]);
 
   useEffect(() => {
     if (running) animation.current?.play();
@@ -97,7 +131,7 @@ export function ReviewSlides() {
   const { average, count, asOf, url } = googleRating;
   return <section id="google-reviews" className={s.shell} aria-labelledby="reviews-heading"
     data-motion="off" data-running={running} onKeyDown={event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLAnchorElement) return;
+      if (list || event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLAnchorElement) return;
       if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
         event.preventDefault();
         move(event.key === "ArrowRight" ? 1 : -1);
@@ -105,57 +139,73 @@ export function ReviewSlides() {
     }}>
     <header className={s.summary}>
       <div className={s.intro}>
-        <p className={s.eyebrow}><span aria-hidden="true" />Google Reviews</p>
-        <h2 id="reviews-heading">आपके शब्दों में <em>Mobile World</em></h2>
+        <p className={s.eyebrow}><span aria-hidden="true" />{page ? "Mobile World · Faridabad" : "Google Reviews"}</p>
+        {page ? <h1 id="reviews-heading">Reviews और <em>Ratings</em></h1>
+          : <h2 id="reviews-heading">आपके शब्दों में <em>Mobile World</em></h2>}
       </div>
       <div className={s.rating}>
         <span aria-hidden="true" className={s.emblem} />
         <strong>{average}<span>/5</span></strong>
-        <div>{new Intl.NumberFormat("en-IN").format(count)} Reviews
+        <div>{new Intl.NumberFormat("en-IN").format(count)} {page && "Google "}Reviews
           <small>{asOf} तक</small>
         </div>
       </div>
     </header>
-    <div className={s.viewport} dir="ltr" onTouchStart={event => {
-      const point = event.touches[0];
-      touch.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
-    }} onTouchCancel={() => { touch.current = null; }} onTouchEnd={event => {
-      const start = touch.current;
-      touch.current = null;
-      if (!start) return;
-      const dx = event.changedTouches[0].clientX - start.x;
-      const dy = event.changedTouches[0].clientY - start.y;
-      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
-    }}>
-      <div ref={track} className={s.track} data-review-track="">
-        {[0, 1].map(copy => <div key={copy} className={s.group} data-review-group="" aria-hidden={copy === 1}>
-          {picks.map((review, i) => (
-            <figure key={review.name} className={s.card}>
-              <Stars count={review.stars} />
-              <blockquote dir="auto" lang="en">{review.comment}</blockquote>
-              <figcaption>
-                <a href={review.url} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : 0}
-                  aria-label={review.name + " · Google Maps खोलें"}
-                  onFocus={event => {
-                    if (!copy && event.currentTarget.matches(":focus-visible")) {
-                      animation.current?.pause();
-                      setReading(true);
-                      align(i, true);
-                    }
-                  }} onBlur={() => setReading(false)}>
-                  <span className={s.avatar} aria-hidden="true">{review.name.split(" ").map(part => part[0]).slice(0, 2).join("").toUpperCase()}</span>
-                  {review.name}
-                  <span className={s.arrow} aria-hidden="true">↗</span>
-                </a>
-              </figcaption>
-            </figure>
-          ))}
-        </div>)}
-      </div>
+    <div className={s.toolbar}>
+      {page ? (
+        <div className={s.views}>
+          <span>{total} चुने हुए Reviews</span>
+          <button type="button" className={s.open} data-view-toggle="" onClick={() => {
+            setHovering(false);
+            setReading(false);
+            setList(!list);
+          }}>
+            {list ? <><IconPlay /> Slider में देखें</> : <><IconList /> List में पढ़ें</>}
+          </button>
+        </div>
+      ) : (
+        <Link className={s.open} href="/reviews">Reviews और Ratings देखें <IconArrow size={18} /></Link>
+      )}
+      <ReviewShare />
     </div>
+    {list ? (
+      <div className={s.list}>
+        {picks.map(review => <ReviewCard key={review.id} review={review} list />)}
+      </div>
+    ) : (
+      <div className={s.viewport} dir="ltr"
+        onPointerMove={event => { if (event.pointerType === "mouse") setHovering(true); }}
+        onPointerLeave={() => setHovering(false)}
+        onTouchStart={event => {
+          const point = event.touches[0];
+          touch.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
+        }} onTouchCancel={() => { touch.current = null; }} onTouchEnd={event => {
+          const start = touch.current;
+          touch.current = null;
+          if (!start) return;
+          const dx = event.changedTouches[0].clientX - start.x;
+          const dy = event.changedTouches[0].clientY - start.y;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+        }}>
+        <div ref={track} className={s.track} data-review-track="">
+          {[0, 1].map(copy => <div key={copy} className={s.group} data-review-group="" aria-hidden={copy === 1}>
+            {picks.map((review, i) => (
+              <ReviewCard key={review.id} review={review} duplicate={copy === 1}
+                onRead={() => {
+                  animation.current?.pause();
+                  setReading(true);
+                  align(i, true);
+                }}
+                onLeave={() => setReading(false)} />
+            ))}
+          </div>)}
+        </div>
+      </div>
+    )}
     <div className={s.bottom}>
       <a href={url} className={s.all} target="_blank" rel="noopener noreferrer">Google पर सभी Reviews देखें <span aria-hidden="true">↗</span></a>
-      {total > 1 && <div className={s.controls}>
+      {list && <a href="#google-reviews" className={s.back}>ऊपर जाएँ ↑</a>}
+      {!list && total > 1 && <div className={s.controls}>
         <button type="button" aria-label="पिछला Review" onClick={() => move(-1)}><IconChevL /></button>
         <button type="button" className={s.toggle} aria-label={playing ? "Reviews रोकें" : "Reviews चलाएँ"}
           onClick={() => {

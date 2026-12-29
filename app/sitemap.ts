@@ -21,7 +21,8 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Do not tell crawlers an unchanged page was modified on every request.
   const pages: MetadataRoute.Sitemap = [
-    { url: `${shop.siteUrl}/`, lastModified: "2026-12-28", changeFrequency: "weekly", priority: 1 },
+    { url: `${shop.siteUrl}/`, lastModified: "2026-12-29", changeFrequency: "weekly", priority: 1 },
+    { url: `${shop.siteUrl}/reviews`, lastModified: "2026-12-29", changeFrequency: "weekly", priority: 0.7 },
     { url: `${shop.siteUrl}/products`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${shop.siteUrl}/offers`, changeFrequency: "daily", priority: 0.8 },
     { url: `${shop.siteUrl}/visit`, lastModified: "2026-12-28", images: [shop.siteUrl + "/shop-exterior.webp"], changeFrequency: "monthly", priority: 0.8 },

@@ -107,6 +107,11 @@ export function WebsiteAnalytics() {
     function click(event: MouseEvent) {
       const element = event.target instanceof Element ? event.target.closest<HTMLElement>('a,button') : null;
       if (!element) return;
+      // Sharing a public review is not a WhatsApp enquiry to the store.
+      if (element.closest('[data-review-share]')) {
+        action('click', element instanceof HTMLAnchorElement ? 'Review WhatsApp share' : element.hasAttribute('data-copy') ? 'Review link copy' : 'Review share');
+        return;
+      }
       const text = safeLabel(element.getAttribute('aria-label') || element.textContent || element.tagName.toLowerCase());
       if (element instanceof HTMLAnchorElement) {
         const href = element.getAttribute('href') || '';

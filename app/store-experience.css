@@ -85,3 +85,6 @@ main .reader .rback { background:var(--brand-soft); color:var(--brand-2); border
   .campaign-hero .wedding-services svg { display:none; }
 }
 @media print { .store-ribbon { display:none; } }
+
+/* Open a shared review in place, without a second animated jump as the page loads. */
+html:has(#google-reviews:target, #google-reviews :target) { scroll-behavior:auto; }

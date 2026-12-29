@@ -3,6 +3,8 @@
   position:relative;
   isolation:isolate;
   overflow:hidden;
+  /* Clip the large decorative arcs without creating a second scrollable area for links. */
+  overflow:clip;
   scroll-margin-top:90px;
   margin:clamp(28px,4vw,58px) auto 0;
   max-width:1700px;
@@ -35,7 +37,7 @@
 }
 .shell::before {bottom:60%}
 .shell::after {top:84%;transform:rotate(-8deg)}
-.summary,.intro,.rating,.bottom,.controls,.stars,.card a,.all {display:flex;align-items:center}
+.summary,.intro,.rating,.bottom,.controls,.stars,.reviewer,.all {display:flex;align-items:center}
 .summary,.bottom {justify-content:space-between;gap:16px;padding-inline:4cqw}
 .summary {padding-block:24px 22px}
 .intro {flex-direction:column;align-items:flex-start;gap:10px}
@@ -60,7 +62,7 @@
   transform:rotate(45deg);
   background:#ffe1a1;
 }
-.summary h2 {font-size:clamp(25px,3cqw,40px);line-height:1.26;color:white;margin:0;font-weight:700;letter-spacing:-.02em}
+.summary :is(h1,h2) {font-size:clamp(25px,3cqw,40px);line-height:1.26;color:white;margin:0;font-weight:700;letter-spacing:-.02em}
 .summary em {color:#ffdb96;font-weight:550;font-style:normal;white-space:nowrap}
 .rating {gap:16px;white-space:nowrap;font-size:16px;font-weight:650}
 .rating strong {font-size:clamp(50px,5.9cqw,76px);line-height:1;font-weight:650;letter-spacing:-.055em}
@@ -131,7 +133,7 @@
 .stars svg {width:clamp(29px,2.95cqw,36px);height:auto}
 .card blockquote {color:#f7f9ff;font-size:clamp(17px,1.65cqw,21px);line-height:1.46;font-weight:500;letter-spacing:-.01em;margin:20px 0 24px}
 .card figcaption {margin-top:auto;border-top:1px solid #d2dfef30;padding-top:15px}
-.card a {gap:12px;min-height:44px;color:#fff;font-size:16px;font-weight:650;text-decoration:none}
+.reviewer {gap:12px;min-height:44px;color:#fff;font-size:16px;font-weight:650;text-decoration:none}
 .avatar {
   display:grid;
   flex:none;
@@ -148,6 +150,97 @@
 .card:nth-child(3n+2) .avatar {background:linear-gradient(145deg,#245f69,#092438)}
 .card:nth-child(3n) .avatar {background:linear-gradient(145deg,#70496b,#231a36)}
 .arrow {color:#e8d09f;margin-left:auto;font-size:18px}
+.toolbar,.views,.share,.open,.back,.share :is(a,button) {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.toolbar,.views {flex-wrap:wrap;justify-content:space-between;gap:12px}
+.toolbar {margin:0 4cqw clamp(18px,2cqw,30px)}
+.views {color:#e1e8f5;font-size:15px;font-weight:550;gap:18px}
+.open,.back,.share :is(a,button) {
+  justify-content:center;
+  min-width:44px;
+  min-height:44px;
+  padding:6px 12px;
+  border:1px solid #7391b680;
+  background:#182e4b;
+  color:#f6f9ff;
+  border-radius:12px;
+  font:600 14px/1.35 var(--font-inter),var(--font-hindi),sans-serif;
+  text-decoration:none;
+  cursor:pointer;
+}
+.shell .open {
+  background:linear-gradient(130deg,#ffedc1,#f4c575);
+  color:#10203a;
+  border-color:#ffdf97;
+  padding-inline:18px;
+  font-size:16px;
+}
+.share {container:sharing / inline-size;position:relative;justify-content:flex-end}
+.toolbar > .share {width:min(100%,350px)}
+.card .share {margin-top:14px;justify-content:flex-start}
+.share .whatsapp {color:#c3ffdf;background:#094939;border-color:#57e8ad85}
+.share .whatsapp svg {color:#68f4b6}
+.share :is(a,button) {white-space:nowrap;gap:6px}
+.share svg,.open svg {flex:none}
+.notice:not(:empty) {
+  position:absolute;
+  right:0;
+  bottom:calc(100% + 5px);
+  background:#effdf7;
+  color:#084a36;
+  border-radius:9px;
+  padding:6px 12px;
+  font-size:14px;
+  font-weight:650;
+  box-shadow:0 4px 16px #0004;
+  pointer-events:none;
+}
+@container sharing (max-width:348px) {
+  .share [data-copy] span {display:none}
+  .share [data-copy] {padding-inline:0}
+  .share .whatsapp {flex:1}
+}
+@container sharing (max-width:278px) {
+  .share [data-share] span {display:none}
+  .share [data-share] {padding-inline:0}
+  .share .whatsapp {padding-inline:5px}
+}
+.list {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,1.6cqw,24px);
+  margin:0 4cqw;
+}
+.list .card {width:100%;min-width:0}
+.shell .list .card[id] {scroll-margin-block:clamp(70px,15vh,150px)}
+.list .card:target {outline:3px solid #ffd47e;outline-offset:3px;box-shadow:0 0 28px #f8b45238}
+@media (hover:hover) {
+  .shell .open:hover,.share :is(a,button):hover,.back:hover {text-decoration:none;filter:brightness(1.15);border-color:#fff}
+}
+@container (max-width:1050px) {
+  .list {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:760px) {
+  .toolbar {flex-direction:column;justify-content:center}
+  .toolbar > .share {justify-content:center}
+  .views {gap:10px}
+}
+@container (max-width:640px) {
+  .list {grid-template-columns:minmax(0,1fr)}
+  .views {width:min(100%,350px);font-size:14px}
+  .toolbar .open {font-size:14px;padding-inline:12px}
+  .toolbar > .open {width:min(100%,350px)}
+  .share {gap:6px}
+}
+@container (max-width:340px) {
+  .rating div {white-space:normal}
+  .views {justify-content:center;gap:6px}
+  .share {gap:4px}
+  .card .share :is(a,button) {font-size:13px}
+}
 .bottom {padding-block:22px 25px;flex-wrap:wrap}
 .all {min-height:44px;color:#ffde9c;font-weight:600;font-size:16px;gap:9px;text-decoration:none}
 .all span {font-size:20px}
@@ -181,7 +274,7 @@
   .eyebrow {font-size:11px}
   .eyebrow span {display:none}
   .summary {flex-direction:column;gap:14px;text-align:center;padding-block:26px 17px}
-  .summary h2 {font-size:clamp(20px,5.9cqw,26px)}
+  .summary :is(h1,h2) {font-size:clamp(20px,5.9cqw,26px)}
   .summary em {display:inline}
   .rating {text-align:left;gap:9px;font-size:14px}
   .rating strong {font-size:clamp(39px,12.5cqw,54px)}
@@ -192,7 +285,7 @@
   .card::after {font-size:80px;top:6px;right:15px}
   .card blockquote {margin-block:15px 18px}
   .card figcaption {padding-top:11px}
-  .card a {font-size:15px;gap:9px}
+  .reviewer {font-size:15px;gap:9px}
   .bottom {gap:8px;padding-block:16px}
   .controls {gap:6px}
   .all {font-size:14px;gap:5px}

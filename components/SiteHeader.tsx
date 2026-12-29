@@ -110,6 +110,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
           <Link href="/posts" aria-current={path.startsWith("/posts") ? "page" : undefined}>Blogs और Posts</Link>
           <Link href="/offers" aria-current={path === "/offers" ? "page" : undefined}>Offers</Link>
           <Link href="/gallery" aria-current={path.startsWith("/gallery") ? "page" : undefined}>Gallery</Link>
+          <Link href="/reviews" aria-current={path === "/reviews" ? "page" : undefined}>Reviews</Link>
           {primaryCategories.map((category) => (
             <Link key={category.slug} href={categoryHref(category.slug)}>{category.shortName ?? category.name}</Link>
           ))}
@@ -169,7 +170,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
             <Link className="d" key={page.href} href={page.href} aria-current={path === page.href ? "page" : undefined} onClick={() => setOpen(false)}>{page.label}</Link>
           ))}
           <MotionHeading as="h2" className="dh">Mobile World के बारे में</MotionHeading>
-          {sitePages.filter((page) => ["/", "/about", "/team", "/gallery", "/posts", "/terms", "/privacy"].includes(page.href)).map((page) => (
+          {sitePages.filter((page) => ["/", "/about", "/reviews", "/team", "/gallery", "/posts", "/terms", "/privacy"].includes(page.href)).map((page) => (
             <Link className="d" key={page.href} href={page.href} aria-current={path === page.href ? "page" : undefined} onClick={() => setOpen(false)}>{page.label}</Link>
           ))}
 

@@ -40,6 +40,7 @@ export function SiteFooter() {
             <Link href="/compare">Products Compare करें</Link>
             {onlineOrderingEnabled && <><Link href="/cart">मेरा Cart</Link><Link href="/favourites">मेरी Favourites</Link><Link href="/orders">मेरे orders</Link></>}
             <Link href="/gallery">दुकान की Gallery</Link>
+            <Link href="/reviews">Reviews और Ratings</Link>
             <Link href="/posts">Blogs, Articles और Posts</Link>
             <Link href="/about">हमारा सफ़र</Link>
             <Link href="/team">हमारी Team</Link>

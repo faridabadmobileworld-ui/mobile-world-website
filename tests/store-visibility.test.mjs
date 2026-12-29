@@ -125,7 +125,10 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
   const entries = await sitemap();
   const rows = new Map(entries.map(r => [r.url.slice(shop.siteUrl.length), r]));
   assert.equal(rows.size, entries.length);
-  for (const path of ['/', '/visit', '/repairing', '/contact', '/about', '/privacy', '/team']) {
+  for (const path of ['/', '/reviews']) {
+    assert.equal(rows.get(path).lastModified, '2026-12-29');
+  }
+  for (const path of ['/visit', '/repairing', '/contact', '/about', '/privacy', '/team']) {
     assert.equal(rows.get(path).lastModified, '2026-12-28');
   }
   assert.deepEqual(rows.get('/team').images, load('data/team').teamMembers.map(member => shop.siteUrl + member.portrait));
@@ -150,4 +153,23 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
   assert.deepEqual(rows.get('/gallery/vivo-tarun-birthday-2026').images,
     [shop.siteUrl + '/images/vivo-tarun-birthday-2026.webp']);
   assert.ok(entries.every(e => e.url.startsWith(shop.siteUrl + '/') && !e.url.includes('/admin')));
+});
+
+test('Review links open the selected card and WhatsApp lets the visitor pick a recipient', () => {
+  const { reviewPicks, reviewShare } = load('data/reviewPicks', { './shop': shopModule });
+  const page = shop.siteUrl + '/reviews';
+  const ids = new Set();
+  for (const review of [undefined, ...reviewPicks]) {
+    const { url, text, whatsapp } = reviewShare(review);
+    const link = new URL(whatsapp);
+    assert.equal(url, review ? page + '#' + review.id : page);
+    assert.equal(link.origin + link.pathname, 'https://api.whatsapp.com/send');
+    assert.deepEqual([...link.searchParams], [['text', text + '\n' + url]]);
+    if (!review) continue;
+    assert.match(review.id, /^[a-z0-9-]+$/);
+    assert.ok(!ids.has(review.id));
+    ids.add(review.id);
+    assert.ok(text.includes(review.name) && text.includes(review.comment));
+  }
+  assert.ok(ids.size > 0);
 });

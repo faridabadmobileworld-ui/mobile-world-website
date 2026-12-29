@@ -76,6 +76,10 @@ export const sitePages: SitePage[] = [
     blurb: "1973 की किराना दुकान से आज के showroom तक हमारे परिवार का सफ़र।",
   },
   {
+    href: "/reviews", label: "Reviews और Ratings", short: "Reviews", emoji: "⭐", tone: "#172D4A",
+    blurb: "ग्राहकों के चुने हुए Google Reviews पढ़िए और दुकान की Rating देखिए।",
+  },
+  {
     href: "/team", label: "हमारी Team", short: "Team", emoji: "👥", tone: "#B4690E",
     blurb: "वो चेहरे जो counter पर आपको हमेशा मिलेंगे।",
   },

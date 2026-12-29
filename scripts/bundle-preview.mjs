@@ -48,6 +48,7 @@ const PAGES = [
   ["/posts", "posts/index.html"],
   ...postPages(),
   ["/team", "team/index.html"],
+  ["/reviews", "reviews/index.html"],
   ["/repairing", "repairing/index.html"],
   ["/after-sales-support", "after-sales-support/index.html"],
   ["/privacy", "privacy/index.html"],

@@ -19,7 +19,7 @@ const numeric = (v: unknown, max: number) => typeof v === 'number' && Number.isF
 export function publicPath(value: unknown) {
   if (typeof value !== 'string') return '/';
   const path = value.split(/[?#]/)[0];
-  return /^\/(?:products(?:\/[a-z0-9-]{1,90})?|posts(?:\/[a-z0-9-]{1,100})?|about|team|visit|contact|finance|repairing|returns|after-sales-support|privacy|terms|showcase)?\/?$/.test(path) ? path : '/other';
+  return /^\/(?:products(?:\/[a-z0-9-]{1,90})?|posts(?:\/[a-z0-9-]{1,100})?|about|team|reviews|visit|contact|finance|repairing|returns|after-sales-support|privacy|terms|showcase)?\/?$/.test(path) ? path : '/other';
 }
 export function safeLabel(value: unknown, fallback = 'other') {
   if (typeof value !== 'string') return fallback;
