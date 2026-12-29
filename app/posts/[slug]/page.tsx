@@ -13,6 +13,8 @@ import { notFound } from "next/navigation";
 import { shop } from "@/data/shop";
 import { AutoVideo } from "@/components/AutoVideo";
 import { PageFoot, Byline } from "@/components/PageFoot";
+import { RamDemo } from "@/components/RamDemo";
+import { StorageCalculator } from "@/components/StorageCalculator";
 import { TableOfContents, type TocItem } from "@/components/TableOfContents";
 import { publishedPosts } from "@/data/editorial";
 import { publishTimeLabel } from "@/data/content";
@@ -189,6 +191,8 @@ export default async function PostPage({ params }: Params) {
               <Image src="/images/hotline-plus-htl-3001.webp" alt="Hotline Plus HTL-3001 का चित्र" width={115} height={115}/>
               <div><strong>Hotline Plus HTL-3001</strong><span>Air Fryer · 5.5 L · 1500 W</span></div>
             </div>}
+            {slug === "ram-kya-hai-phone-memory" && <div id="ram-demo" style={{ scrollMarginTop: 112 }}><RamDemo /></div>}
+            {slug === "rom-kya-hai-phone-storage" && <div id="video-calculator" style={{ scrollMarginTop: 112 }}><StorageCalculator /></div>}
             <TableOfContents items={toc} />
 
             <div className="rbody" dangerouslySetInnerHTML={{ __html: post.body }} />

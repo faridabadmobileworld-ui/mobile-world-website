@@ -1,0 +1,53 @@
+.demo {
+  margin: 20px 0 24px;
+  padding: clamp(12px, 2.6vw, 20px);
+  background: #fff7e9;
+  border: 1px solid #eedcc1;
+  border-radius: 20px;
+  color: #3c261e;
+}
+.controls, .action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.controls strong { color: #124d44; font-size: clamp(16px, 3vw, 21px); font-weight: 800; }
+.controls div { display: flex; background: #f5e5cd; border-radius: 13px; padding: 3px; }
+.demo button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 6px 13px;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #573220;
+}
+.controls button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 5px #78431a24; color: #135146; }
+.demo button:focus-visible { outline: 3px solid #b83816; outline-offset: 2px; }
+.scene { display: block; width: min(100%, 442px); height: auto; margin: 6px auto 10px; }
+.bench { transform-origin: 210px 0; }
+.action p { flex: 1 1 230px; font-size: 16px; font-weight: 600; line-height: 1.55; margin: 0; }
+.action button { min-width: 178px; background: #124d44; color: #fff; }
+.action button:hover { background: #08392f; }
+.demo .note { border-top: 1px solid #e4cdad; margin: 14px 0 0; padding-top: 10px; font-size: 14px; line-height: 1.55; }
+@media (max-width: 545px) {
+  .controls { gap: 5px; }
+  .controls button { font-size: 14px; padding-inline: 9px; }
+  .action { gap: 8px; }
+  .action p { text-align: center; font-size: 15px; }
+  .action button { width: 100%; }
+}
+@media (max-width: 355px) {
+  .controls { justify-content: center; }
+  .controls button { min-width: 98px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bench, .marker { transition: transform .24s ease-out; }
+  .station { transition: transform .24s ease-out, opacity .16s linear; }
+}

@@ -433,3 +433,33 @@ test('The team letter stays readable after the IST birthday feature expires', as
   assert.equal((html.match(/<h1>/g)||[]).length, 1);
   assert.equal((await article.generateMetadata(params(birthdayPost.slug))).alternates.canonical, birthdayPath);
 });
+
+test('29 December lessons open independently at 08:00 and 19:00 IST, with no early metadata or links', async t => {
+  const { publishedPosts } = load('data/editorial');
+  const times = [
+    ['2026-12-29T02:30:00Z', 'ram-kya-hai-phone-memory'],
+    ['2026-12-29T13:30:00Z', 'rom-kya-hai-phone-storage'],
+  ];
+  const hub = () => renderToStaticMarkup(load('app/posts/page').default());
+  const latest = () => renderToStaticMarkup(load('components/LatestPost').LatestPost());
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse(times[0][0]) - 1 });
+  for (const [instant, slug] of times) {
+    const time = Date.parse(instant);
+    t.mock.timers.setTime(time - 1);
+    assert.ok(!publishedPosts().some(p => p.slug === slug));
+    assert.ok(!hub().includes(slug) && !latest().includes(slug));
+    assert.deepEqual(await article.generateMetadata(params(slug)), {});
+    await assert.rejects(render(slug), /Not found/);
+    t.mock.timers.setTime(time);
+    const post = publishedPosts().find(p => p.slug === slug);
+    assert.equal(Date.parse(post.publishAt), time);
+    assert.equal(publishedPosts().filter(p => p.slug === slug).length, 1);
+    assert.ok(hub().includes('/posts/' + slug) && latest().includes('/posts/' + slug));
+    assert.equal((await article.generateMetadata(params(slug))).openGraph.publishedTime, post.publishAt);
+    assert.ok(fs.existsSync(path.join(root, 'public', post.image)));
+    const html = await render(slug);
+    assert.ok(html.includes('"datePublished":"' + post.publishAt + '"'));
+    if (slug === times[0][1]) assert.ok(!html.includes(times[1][1]));
+    else assert.ok(html.includes('/posts/' + times[0][1]));
+  }
+});

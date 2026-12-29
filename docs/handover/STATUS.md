@@ -390,3 +390,8 @@ Owner ने [27 दिसंबर का Prabhat Khabar roundup](https://www.p
 - Both Xiaomi roles match on production and Rana is Whirlpool Specialist. Rollback for this release is 9a07a4365d1cfdb8b23d1c977ef09d7888d3d06b, READY dpl_97o18BtJKPt6YvPCdnQ1i73YkEvM. Both aliases and /team verified.
 - Home #google-reviews separates the dated store average and count from six verbatim public five-star selections. Two direct Maps links and the public listing are used. No inbox links. #device-picks uses six published phone guides with verified gallery media. No product star scores, inventory, or sales rankings inferred.
 - 130 tests, lint, type checking, production build and Chromium checks at 320/390/768/1440 passed. Swipe, previous/next, keyboard, pause, auto rotation and reduced motion covered. External link arrows use the same supported glyph as the device cards.
+
+## 29 December 2026 · Timed guides on memory and storage
+- Rollback d84ba46c9a9de5e5dd31db05de526df0cabb51ae, Vercel dpl_5WwfVZoSXm42nWpyBj1DrgRkf88o, READY on both domains. Home returned 200 with both sliders, review attribution, snapshot and product.
+- 08:00 IST /posts/ram-kya-hai-phone-memory and 19:00 IST /posts/rom-kya-hai-phone-storage. Server-only publication clock filters the stories, metadata and discovery. Original illustrations, kitchen demo, video storage calculator. No personal files read by demos.
+- Passed 131 tests including both time boundaries, lint, typecheck and build. A local-only simulated evening using a Date wrapper preserving the native static methods verified both published page responses, cover decoding, buttons, input validation and no overflow in Chromium at 320/390/768/1440. No simulated clock is included in the release. Confirm the actual published routes at each slot.
