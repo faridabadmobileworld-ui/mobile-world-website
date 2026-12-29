@@ -279,6 +279,7 @@ export const items: Item[] = [
   },
 ];
 
+export const rapCover = "/images/mobile-world-rap-OhNIewPYwuY.jpg";
 export const officialRapUrl = "https://www.youtube.com/watch?v=OhNIewPYwuY";
 
 /** Home page का hero slider। */
@@ -581,10 +582,11 @@ export const posts: Post[] = [
     dateISO: "2026-10-16",
     title: "Mobile World Faridabad Rap Song | 1973 से आज तक भरोसे का सफ़र",
     excerpt: "1973 में एक किराना दुकान से हमारे परिवार का business शुरू हुआ। आज के showroom तक का सफ़र पढ़िए और हमारा Official Rap YouTube पर सुनिए।",
-    image: "/images/mobile-world-storefront-on-gurudwara-road-ja-a182b026.webp",
-    imageW: 720,
-    imageH: 340,
-    alt: "Gurudwara Rd, Jawahar Colony पर Mobile World की दुकान",
+    image: rapCover,
+    imageW: 1280,
+    imageH: 720,
+    alt: "Mobile World के Official Rap का YouTube Thumbnail",
+    imageFit: "contain",
     body: `
 <p class="lead">हर सफ़र की शुरुआत एक भरोसे से होती है। हमारे परिवार के business की कहानी अब एक गाने में है। <strong>Mobile World Faridabad का Official Rap Song</strong> परिवार की मेहनत, अपने काम के प्रति सम्मान और वर्षों से हमारे साथ जुड़े ग्राहकों को समर्पित है।</p>
 

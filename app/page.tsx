@@ -7,7 +7,7 @@ import { publicCampaigns } from "@/lib/campaigns/store";
 import { campaignIsLive } from "@/lib/campaigns/core";
 import Link from "next/link";
 import Image from "next/image";
-import { officialRapUrl } from "@/data/content";
+import { officialRapUrl, rapCover } from "@/data/content";
 import { localBusinessSchema, jsonLdScript } from "@/data/schema";
 import { NewYear, showNewYear } from "@/components/NewYear";
 import { FeaturedRedmi } from "@/components/FeaturedRedmi";
@@ -72,8 +72,8 @@ export default async function Home() {
             <Link className="mw-rap-story" href="/posts/mobile-world-faridabad-official-rap-song">इस Rap के पीछे की कहानी पढ़िए →</Link>
           </div>
           <a className="mw-rap-cover" href={officialRapUrl} target="_blank" rel="noopener noreferrer">
-            <Image src="/images/mobile-world-storefront-on-gurudwara-road-ja-a182b026.webp"
-              alt="Mobile World की दुकान का रोशन signboard" width={720} height={340}
+            <Image src={rapCover}
+              alt="Mobile World के Official Rap का YouTube Thumbnail" width={1280} height={720}
               sizes="(max-width:760px) 95vw, (max-width:1280px) 48vw, 610px" />
             <span>
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">

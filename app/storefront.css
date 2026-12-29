@@ -102,3 +102,11 @@ main .panel:hover,main .post:hover,main .pc:hover,main .shot:hover,main .toc:hov
 .mw-rap-cover:hover span{background:#ffe5ea;color:#86132b}
 .mw-rap-cover:focus-visible{outline:3px solid white;outline-offset:-6px}
 @media(max-width:760px){.mw-rap-highlight{grid-template-columns:1fr}.mw-rap-cover{aspect-ratio:2/1;min-height:185px}}
+/* Keep the entire original 16:9 YouTube thumbnail visible, including its lettering. */
+#mobile-world-rap .mw-rap-cover { align-self:center; min-height:0; aspect-ratio:auto; background:transparent; justify-items:center; gap:14px; padding:16px; }
+#mobile-world-rap .mw-rap-cover::before { display:none; }
+#mobile-world-rap .mw-rap-cover img { position:static; z-index:auto; aspect-ratio:16/9; width:100%; height:auto; object-fit:contain; border-radius:14px; }
+#mobile-world-rap .mw-rap-cover span { place-self:center; margin:0; }
+body.mw-premium main .reader .rmedia:has(.rap-video) { aspect-ratio:16/9; padding:0; background:#130c0c; }
+body.mw-premium main .reader .rmedia .rap-video { position:absolute; inset:0; display:block; }
+body.mw-premium main .reader .rmedia .rap-video img { object-fit:contain; padding:0; transform:none; }
