@@ -400,3 +400,8 @@ Owner ने [27 दिसंबर का Prabhat Khabar roundup](https://www.p
 ## 29 December 2026 · Reviews only
 - Owner clarified the request covers the Google Review slides only. Removed the newly introduced device rail and restored the previous HomeBody unchanged. Retained the six five-star customer slides, the separate dated business rating and links. Both Xiaomi/Redmi Specialists and the Whirlpool Specialist confirmed.
 - Rollback d09e2168fdff77bc07572e6d55d432a61b9c4832 on dpl_5CSCHiWsnYb7M69SMJE9E5DGqCBG. Article gates unchanged.
+
+## 29 December 2026 · Homepage Google Reviews
+- Prior production ff07317a9d1885a71328e634dfe03fa05bf36171 on dpl_GQ8GsAdamhuku3PgMYUuPar8EdC8 was READY on both custom domains. Keep this version for rollback.
+- /#google-reviews now scrolls continuously from right to left. Two equal groups share one compositor animation. The second copy is excluded from the accessibility tree and tab sequence. Manual pause, keyboard reading, swipe, reduced motion, hidden pages and offscreen suspension are handled locally. New decorative star artwork is served from /images/google-review-star.webp.
+- Preserved the original six selected five-star reviews, Google Maps links and separate dated 4.9/5 from 3,633 reviews. No change to Google Business Profile, replies, ingest, catalogue, posts or other sliders.

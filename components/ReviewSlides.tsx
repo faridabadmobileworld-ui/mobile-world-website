@@ -1,84 +1,174 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { googleRating, reviewPicks } from "@/data/reviewPicks";
 import { IconChevL, IconChevR, IconPause, IconPlay } from "./Icons";
-import { useSlideRotation } from "./useSlideRotation";
 import s from "./ReviewSlides.module.css";
 
 const picks = reviewPicks.filter(review => review.stars === 5 && review.comment.trim());
 const total = picks.length;
+const cardTime = 9600;
+// Leave a little space inside the edge fade when reading a stationary review.
+const inset = 0.055;
+const cardStart = (index: number) => ((index - inset) % total + total) % total;
+
+function Stars({ count }: { count: number }) {
+  return <div className={s.stars} role="img" aria-label={count + " / 5 Stars"}>
+    {Array.from({ length: count }, (_, index) => (
+      <svg key={index} viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <path d="M16 2 20.5 11 30.5 12.5 23.2 19.5 25 29.5 16 24.8 7 29.5 8.8 19.5 1.5 12.5 11.5 11Z" fill="#ffc454" stroke="#ffda85" strokeLinejoin="round" strokeWidth="1.3" />
+        <path d="M16 2V17L11.5 11ZM1.5 12.5 16 17 11.5 11ZM16 17 20.5 11 30.5 12.5ZM16 17 7 29.5 8.8 19.5Z" fill="#fff0ae" />
+        <path d="M16 17 23.2 19.5 30.5 12.5ZM16 17V24.8L7 29.5ZM16 17 25 29.5 23.2 19.5Z" fill="#e59226" />
+      </svg>
+    ))}
+  </div>;
+}
 
 export function ReviewSlides() {
-  const [reading, setReading] = useState(false);
+  const track = useRef<HTMLDivElement>(null);
+  const animation = useRef<Animation | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
-  const { stage, choose, playing, running, toggle, index } = useSlideRotation(total, 8000, reading);
+  const fallback = useRef(0);
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const [allowed, setAllowed] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const [reading, setReading] = useState(false);
+  const playing = choice ?? allowed;
+  const running = visible && playing && !reading;
+
+  useEffect(() => {
+    const element = track.current;
+    if (!element || total < 2) return;
+    // Two equal-width groups, including the spacing at the join, form one seamless loop.
+    const player = element.animate?.(
+      [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(-50%,0,0)" }],
+      { duration: total * cardTime, iterations: Infinity, easing: "linear" }
+    );
+    player?.pause();
+    if (player) player.currentTime = cardStart(0) * cardTime;
+    animation.current = player ?? null;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => {
+      setAllowed(!reduced.matches && document.documentElement.dataset.festivalMotion !== "paused");
+      setChoice(value => value === false ? false : null);
+    };
+    let inView = typeof IntersectionObserver === "undefined";
+    const syncVisibility = () => setVisible(inView && !document.hidden);
+    const observer = inView ? null : new IntersectionObserver(entries => {
+      inView = entries[entries.length - 1].isIntersecting;
+      syncVisibility();
+    });
+    observer?.observe(element.parentElement ?? element);
+    syncMotion();
+    syncVisibility();
+    document.addEventListener("visibilitychange", syncVisibility);
+    window.addEventListener("mw-festival-motion", syncMotion);
+    reduced.addEventListener("change", syncMotion);
+    return () => {
+      observer?.disconnect();
+      player?.cancel();
+      animation.current = null;
+      document.removeEventListener("visibilitychange", syncVisibility);
+      window.removeEventListener("mw-festival-motion", syncMotion);
+      reduced.removeEventListener("change", syncMotion);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (running) animation.current?.play();
+    else animation.current?.pause();
+  }, [running]);
+
+  function align(index: number, keyboard = false) {
+    const position = keyboard && index === 0 ? 0 : cardStart(index);
+    if (animation.current) animation.current.currentTime = position * cardTime;
+    else if (track.current) {
+      fallback.current = index;
+      track.current.style.transform = "translateX(" + (-50 * position / total) + "%)";
+    }
+  }
+
+  function move(step: number) {
+    const position = animation.current ? Number(animation.current.currentTime) / cardTime + inset : fallback.current;
+    align(Math.round(position) + step);
+  }
+
   if (!total) return null;
   const { average, count, asOf, url } = googleRating;
-
-  return <section id="google-reviews" className={s.shell} aria-labelledby="reviews-heading" aria-roledescription="स्लाइड शो">
+  return <section id="google-reviews" className={s.shell} aria-labelledby="reviews-heading"
+    data-motion="off" data-running={running} onKeyDown={event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLAnchorElement) return;
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        move(event.key === "ArrowRight" ? 1 : -1);
+      }
+    }}>
     <header className={s.summary}>
-      <p>Google Reviews</p>
-      <h2 id="reviews-heading">आपके शब्दों में<br /> Mobile World</h2>
-      {(average != null || count != null) && <div className={s.rating}>
-        {average != null && <strong>{average}<span>/5</span></strong>}
-        <div>{count != null ? new Intl.NumberFormat("en-IN").format(count) + " Reviews" : "औसत Rating"}
-          {asOf && <small>{asOf} तक</small>}
+      <div className={s.intro}>
+        <p className={s.eyebrow}><span aria-hidden="true" />Google Reviews</p>
+        <h2 id="reviews-heading">आपके शब्दों में <em>Mobile World</em></h2>
+      </div>
+      <div className={s.rating}>
+        <span aria-hidden="true" className={s.emblem} />
+        <strong>{average}<span>/5</span></strong>
+        <div>{new Intl.NumberFormat("en-IN").format(count)} Reviews
+          <small>{asOf} तक</small>
         </div>
-      </div>}
-      <a href={url} target="_blank" rel="noopener noreferrer">Google पर सभी Reviews देखें →</a>
+      </div>
     </header>
-    <div ref={stage} className={s.carousel}
-      onKeyDown={event => {
-        if (event.altKey || event.ctrlKey || event.metaKey || total < 2) return;
-        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-          event.preventDefault();
-          choose(index + (event.key === "ArrowRight" ? 1 : -1));
-        }
-      }}>
-      <div className={s.bar}>
-        <span>चुनिंदा 5‑Star Reviews</span>
-        {total > 1 && <div className={s.controls}>
-          <button type="button" aria-label={playing ? "Reviews रोकें" : "Reviews चलाएँ"} onClick={toggle}>{playing ? <IconPause /> : <IconPlay />}</button>
-          <button type="button" aria-label="पिछला Review" onClick={() => choose(index - 1)}><IconChevL /></button>
-          <button type="button" aria-label="अगला Review" onClick={() => choose(index + 1)}><IconChevR /></button>
-        </div>}
+    <div className={s.viewport} dir="ltr" onTouchStart={event => {
+      const point = event.touches[0];
+      touch.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
+    }} onTouchCancel={() => { touch.current = null; }} onTouchEnd={event => {
+      const start = touch.current;
+      touch.current = null;
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start.x;
+      const dy = event.changedTouches[0].clientY - start.y;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+    }}>
+      <div ref={track} className={s.track} data-review-track="">
+        {[0, 1].map(copy => <div key={copy} className={s.group} data-review-group="" aria-hidden={copy === 1}>
+          {picks.map((review, i) => (
+            <figure key={review.name} className={s.card}>
+              <Stars count={review.stars} />
+              <blockquote dir="auto" lang="en">{review.comment}</blockquote>
+              <figcaption>
+                <a href={review.url} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : 0}
+                  aria-label={review.name + " · Google Maps खोलें"}
+                  onFocus={event => {
+                    if (!copy && event.currentTarget.matches(":focus-visible")) {
+                      animation.current?.pause();
+                      setReading(true);
+                      align(i, true);
+                    }
+                  }} onBlur={() => setReading(false)}>
+                  <span className={s.avatar} aria-hidden="true">{review.name.split(" ").map(part => part[0]).slice(0, 2).join("").toUpperCase()}</span>
+                  {review.name}
+                  <span className={s.arrow} aria-hidden="true">↗</span>
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>)}
       </div>
-      <div className={s.stack} aria-live={running ? "off" : "polite"} aria-atomic="true"
-        onPointerEnter={e => { if (e.pointerType === "mouse") setReading(true); }}
-        onPointerLeave={e => { if (e.pointerType === "mouse") setReading(false); }}
-        onTouchStart={e => {
-          const point = e.touches[0];
-          touch.current = e.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
-          setReading(true);
-        }}
-        onTouchCancel={() => { touch.current = null; setReading(false); }}
-        onTouchEnd={e => {
-          setReading(false);
-          const start = touch.current;
-          touch.current = null;
-          if (!start || total < 2) return;
-          const dx = e.changedTouches[0].clientX - start.x;
-          const dy = e.changedTouches[0].clientY - start.y;
-          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.5) choose(index + (dx < 0 ? 1 : -1));
-        }}>
-        {picks.map((review, i) => (
-          <figure key={i} className={s.slide} aria-hidden={i !== index} inert={i !== index}>
-            <div className={s.stars} role="img" aria-label={review.stars + " / 5 Stars"}>
-              {Array.from({length: review.stars}, (_, n) => <svg key={n} viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
-                <path d="M12 2 15 8.6 22 9.4 16.8 14.3 18.2 21.4 12 17.8 5.8 21.4 7.2 14.3 2 9.4 9 8.6Z" fill="currentColor" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
-              </svg>)}
-            </div>
-            <blockquote dir="auto">{review.comment}</blockquote>
-            <figcaption>
-              <a href={review.url || url} tabIndex={i === index ? 0 : -1} target="_blank" rel="noopener noreferrer">
-                <b>{review.name}</b><span>Google Maps →</span>
-              </a>
-              {total > 1 && <span className={s.position}>{i + 1} / {total}</span>}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+    </div>
+    <div className={s.bottom}>
+      <a href={url} className={s.all} target="_blank" rel="noopener noreferrer">Google पर सभी Reviews देखें <span aria-hidden="true">↗</span></a>
+      {total > 1 && <div className={s.controls}>
+        <button type="button" aria-label="पिछला Review" onClick={() => move(-1)}><IconChevL /></button>
+        <button type="button" className={s.toggle} aria-label={playing ? "Reviews रोकें" : "Reviews चलाएँ"}
+          onClick={() => {
+            if (playing) {
+              animation.current?.pause();
+              move(0);
+            }
+            setChoice(!playing);
+          }}>
+          {playing ? <IconPause /> : <IconPlay />}
+        </button>
+        <button type="button" aria-label="अगला Review" onClick={() => move(1)}><IconChevR /></button>
+      </div>}
     </div>
   </section>;
 }
