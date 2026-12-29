@@ -11,11 +11,13 @@ import { withSocialMetadata } from "@/lib/page-metadata";
 import styles from "@/components/PostArchive.module.css";
 
 const title = "Blogs, Articles और Posts";
-export const metadata = withSocialMetadata({
-  title: "Tech Blog & Guides | Phones, Laptop और घर के लिए सही सामान चुनिए",
-  description: `नए Phones के features, Laptop, TV और AC की Buying Guides, Exchange और हमारी दुकान की ख़बरें पढ़िए। ${shop.name}, ${shop.address.locality}, ${shop.address.city}।`,
-  alternates: { canonical: "/posts" },
-});
+export function generateMetadata() {
+  return withSocialMetadata({
+    title: "Tech Blog & Guides | Phones, Laptop और घर के लिए सही सामान चुनिए",
+    description: `नए Phones के features, Laptop, TV और AC की Buying Guides, Exchange और हमारी दुकान की ख़बरें पढ़िए। ${shop.name}, ${shop.address.locality}, ${shop.address.city}।`,
+    alternates: { canonical: "/posts" },
+  }, publishedPosts().find(post => post.image)?.image);
+}
 
 export const dynamic = "force-dynamic";
 

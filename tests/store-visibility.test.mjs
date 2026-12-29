@@ -125,10 +125,10 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
   const entries = await sitemap();
   const rows = new Map(entries.map(r => [r.url.slice(shop.siteUrl.length), r]));
   assert.equal(rows.size, entries.length);
-  for (const path of ['/', '/reviews']) {
+  for (const path of ['/', '/reviews', '/privacy', '/terms']) {
     assert.equal(rows.get(path).lastModified, '2026-12-29');
   }
-  for (const path of ['/visit', '/repairing', '/contact', '/about', '/privacy', '/team']) {
+  for (const path of ['/visit', '/repairing', '/contact', '/about', '/team']) {
     assert.equal(rows.get(path).lastModified, '2026-12-28');
   }
   assert.deepEqual(rows.get('/team').images, load('data/team').teamMembers.map(member => shop.siteUrl + member.portrait));
@@ -162,7 +162,7 @@ test('Review links open the selected card and WhatsApp lets the visitor pick a r
   for (const review of [undefined, ...reviewPicks]) {
     const { url, text, whatsapp } = reviewShare(review);
     const link = new URL(whatsapp);
-    assert.equal(url, review ? page + '#' + review.id : page);
+    assert.equal(url, review ? page + '?review=' + review.id + '#' + review.id : page + '?share=ratings');
     assert.equal(link.origin + link.pathname, 'https://api.whatsapp.com/send');
     assert.deepEqual([...link.searchParams], [['text', text + '\n' + url]]);
     if (!review) continue;
@@ -172,4 +172,35 @@ test('Review links open the selected card and WhatsApp lets the visitor pick a r
     assert.ok(text.includes(review.name) && text.includes(review.comment));
   }
   assert.ok(ids.size > 0);
+});
+
+test('Google review and map actions point to the public store, separate from Get directions', () => {
+  const { googlePlaceId, writeReviewUrl, readReviewsUrl, shopMapEmbedUrl } = shopModule;
+  assert.equal(googlePlaceId, new URL(shop.social.googleMaps).searchParams.get('query_place_id'));
+  assert.equal(writeReviewUrl, 'https://search.google.com/local/writereview?placeid=' + googlePlaceId);
+  const location = '0x390cdd4f22d6a6c3:0x51c5bcead371d447';
+  assert.equal(readReviewsUrl, 'https://www.google.com/maps/place//data=!4m4!3m3!1s' + location + '!9m1!1b1');
+  assert.equal(new URL(shopMapEmbedUrl).pathname, '/maps/embed');
+  assert.ok(new URL(shopMapEmbedUrl).searchParams.get('pb').includes(location));
+});
+
+test('Each public section uses its own real social image and shares preserve the canonical path', () => {
+  const { withSocialMetadata } = load('lib/page-metadata', { '@/data/shop': shopModule });
+  const paths = ['/', '/about', '/team', '/gallery', '/products', '/finance', '/visit', '/contact',
+    '/returns', '/repairing', '/after-sales-support', '/compare', '/reviews', '/posts', '/offers', '/privacy', '/terms'];
+  for (const path of paths) {
+    const meta = withSocialMetadata({ title: 'Mobile World', alternates: { canonical: path } });
+    const [cover] = meta.openGraph.images;
+    assert.equal(meta.twitter.images[0].url, cover.url);
+    assert.equal(cover.url === '/og-image.jpg', path === '/', path);
+    const bytes = readFileSync(new URL('../public' + cover.url, import.meta.url));
+    assert.ok(bytes.length > 0);
+    if (cover.url.startsWith('/share/')) assert.equal(bytes.readUInt16BE(0), 0xffd8);
+  }
+  const page = { title: 'Review', alternates: { canonical: '/reviews' } };
+  const preview = withSocialMetadata(page, undefined, '/reviews?share=ratings');
+  assert.equal(preview.openGraph.images[0].url, '/share/reviews-v2.jpg');
+  assert.equal(preview.openGraph.url, '/reviews?share=ratings');
+  assert.equal(preview.alternates.canonical, '/reviews');
+  assert.equal(withSocialMetadata(page, '/model.jpg').openGraph.images[0].url, '/model.jpg');
 });

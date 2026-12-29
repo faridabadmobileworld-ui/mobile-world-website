@@ -7,7 +7,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { categoryHref } from "@/data/category-links";
-import { shop } from "@/data/shop";
+import { shop, writeReviewUrl } from "@/data/shop";
 import { artForCategory, whatsappGeneral } from "@/data/content";
 import { sitePages } from "@/data/pages";
 import { productMenu } from "@/data/menu";
@@ -111,6 +111,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
           <Link href="/offers" aria-current={path === "/offers" ? "page" : undefined}>Offers</Link>
           <Link href="/gallery" aria-current={path.startsWith("/gallery") ? "page" : undefined}>Gallery</Link>
           <Link href="/reviews" aria-current={path === "/reviews" ? "page" : undefined}>Reviews</Link>
+          <a data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">Google पर Review लिखें ↗</a>
           {primaryCategories.map((category) => (
             <Link key={category.slug} href={categoryHref(category.slug)}>{category.shortName ?? category.name}</Link>
           ))}
@@ -144,6 +145,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
             <Link href="/offers" aria-current={path === "/offers" ? "page" : undefined} onClick={() => setOpen(false)}>Offers <IconArrow /></Link>
             <Link href="/compare" onClick={() => setOpen(false)}>Compare करें <IconArrow /></Link>
           </nav>
+          <a className="d" data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Google पर Review लिखें ↗</a>
           <MotionHeading as="h2" className="dh">अपनी category चुनिए</MotionHeading>
           {productMenu.map((g) => (
             <details className="dsub" key={g.label} open>
@@ -338,6 +340,12 @@ export function MobileBar() {
       )}
       <AskWhatsApp />
       <a href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer"><IconPin />रास्ता</a>
+      <a data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer" aria-label="Google पर Review लिखें">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="#fff0c3" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round">
+          <path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z" />
+        </svg>
+        Review दें
+      </a>
     </nav>
   );
 }

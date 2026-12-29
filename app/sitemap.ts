@@ -34,8 +34,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${shop.siteUrl}/team`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.5,
       images: teamMembers.map(member => shop.siteUrl + member.portrait) },
     { url: `${shop.siteUrl}/posts`, changeFrequency: "daily", priority: 0.6 },
-    { url: `${shop.siteUrl}/privacy`, lastModified: "2026-12-28", changeFrequency: "yearly", priority: 0.2 },
-    { url: `${shop.siteUrl}/terms`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${shop.siteUrl}/privacy`, lastModified: "2026-12-29", changeFrequency: "yearly", priority: 0.2 },
+    { url: `${shop.siteUrl}/terms`, lastModified: "2026-12-29", changeFrequency: "yearly", priority: 0.2 },
     { url: `${shop.siteUrl}/returns`, changeFrequency: "yearly", priority: 0.3 },
   ];
 

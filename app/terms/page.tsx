@@ -173,6 +173,11 @@ export default function Terms() {
               {" "}{shop.name} और proprietor {shop.owner} के हैं। Brand logos, product photographs और third-party सामग्री पर अधिकार उनके संबंधित मालिकों के हैं।
             </li>
             <li>
+              Google Maps और उसके Reviews के इस्तेमाल पर
+              {" "}<a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Maps की शर्तें</a> और
+              {" "}<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Google की सेवा शर्तें</a> लागू होती हैं।
+            </li>
+            <li>
               बिना लिखित इजाज़त के इसे किसी दूसरी commercial website या platform पर
               इस्तेमाल करना मना है।
             </li>

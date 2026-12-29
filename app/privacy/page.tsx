@@ -127,6 +127,12 @@ export default function Privacy() {
             जैसे ही आप किसी link से दूसरे platform पर पहुँचते हैं, वहाँ उस platform की Privacy Policy लागू होती है।
           </p>
           <p>
+            जब आप दुकान का Map या Google से सीधे आने वाले Reviews खोलते हैं, तो आपका browser Google से जुड़ता है।
+            इस दौरान Google को आपका IP address और browser की जानकारी मिल सकती है।
+            Review लिखने के लिए Google पर sign in करना पड़ सकता है। वहाँ आपका नाम, Rating और लिखा हुआ Review सार्वजनिक हो सकते हैं।
+            {" "}<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google की Privacy Policy पढ़ें</a>।
+          </p>
+          <p>
             उदाहरण के लिए, Home पर हमारा Rap सुनने के लिए आप YouTube का link खोलते हैं।
             Instagram पर हमारी photos देखने के लिए भी आप सीधे हमारे profile पर जाते हैं।
           </p>
@@ -234,7 +240,7 @@ export default function Privacy() {
             पर दिया गया है।
           </p>
           <p style={{ color: "var(--ink-3)", fontSize: "13px" }}>
-            आख़िरी update <time dateTime="2026-12-28">28 दिसंबर 2026</time>
+            आख़िरी update <time dateTime="2026-12-29">29 दिसंबर 2026</time>
           </p>
         </div>
       </section>

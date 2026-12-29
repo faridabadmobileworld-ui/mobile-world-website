@@ -107,6 +107,10 @@ export function WebsiteAnalytics() {
     function click(event: MouseEvent) {
       const element = event.target instanceof Element ? event.target.closest<HTMLElement>('a,button') : null;
       if (!element) return;
+      if (element.hasAttribute('data-google-review')) {
+        action('click', element.dataset.googleReview === 'write' ? 'Open Google review form' : 'Read Google reviews');
+        return;
+      }
       // Sharing a public review is not a WhatsApp enquiry to the store.
       if (element.closest('[data-review-share]')) {
         action('click', element instanceof HTMLAnchorElement ? 'Review WhatsApp share' : element.hasAttribute('data-copy') ? 'Review link copy' : 'Review share');

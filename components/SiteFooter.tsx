@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { shop, fullAddress } from "@/data/shop";
+import { shop, fullAddress, writeReviewUrl } from "@/data/shop";
 import { MotionHeading } from "./MotionHeading";
 import { IconYouTube, IconInstagram, IconFacebook, IconPin, IconWhatsApp, IconPhone, IconClock } from "./Icons";
 import { onlineOrderingEnabled } from "@/lib/commerce/availability";
@@ -41,6 +41,7 @@ export function SiteFooter() {
             {onlineOrderingEnabled && <><Link href="/cart">मेरा Cart</Link><Link href="/favourites">मेरी Favourites</Link><Link href="/orders">मेरे orders</Link></>}
             <Link href="/gallery">दुकान की Gallery</Link>
             <Link href="/reviews">Reviews और Ratings</Link>
+            <a data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">Google पर Review लिखें ↗</a>
             <Link href="/posts">Blogs, Articles और Posts</Link>
             <Link href="/about">हमारा सफ़र</Link>
             <Link href="/team">हमारी Team</Link>

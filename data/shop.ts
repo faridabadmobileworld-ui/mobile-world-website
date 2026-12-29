@@ -229,6 +229,11 @@ function resolveSiteUrl(): string {
   return SITE_URL;
 }
 
+export const googlePlaceId = "ChIJw6bWIk_dDDkRR9Rx0-q8xVE";
+export const writeReviewUrl = "https://search.google.com/local/writereview?placeid=" + googlePlaceId;
+export const shopMapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3510.8852224093707!2d77.2879336!3d28.362319499999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdd4f22d6a6c3%3A0x51c5bcead371d447!2sMOBILE%20WORLD!5e0!3m2!1sen!2sin!4v1798558257867!5m2!1sen!2sin";
+export const readReviewsUrl = "https://www.google.com/maps/place//data=!4m4!3m3!1s0x390cdd4f22d6a6c3:0x51c5bcead371d447!9m1!1b1";
+
 export const shop: Shop = {
   /** Public नाम — website पर हर जगह यही। Owner ने 27 Aug 2026 को final किया। */
   name: "MOBILE WORLD",
@@ -266,7 +271,7 @@ export const shop: Shop = {
     youtube: "https://youtube.com/@mobileworldfaridabad",
     instagram: "https://www.instagram.com/mobileworldfaridabad",
     facebook: "https://www.facebook.com/mobileworldfaridabad/",
-    googleMaps: "https://www.google.com/maps/search/?api=1&query=MOBILE+WORLD+Faridabad&query_place_id=ChIJw6bWIk_dDDkRR9Rx0-q8xVE",
+    googleMaps: "https://www.google.com/maps/search/?api=1&query=MOBILE+WORLD+Faridabad&query_place_id=" + googlePlaceId,
   },
 
   // Google Maps India listing, checked 28 December 2026.

@@ -268,7 +268,7 @@ nav.cstrip.mw-nav .wrap > a:is(:hover, [aria-current="page"]) {
 @media screen and (max-width: 999px) {
   nav.mbar.mw-dock {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     inset: auto 0 0;
     background: #fff;
     border: none;
@@ -290,6 +290,7 @@ nav.cstrip.mw-nav .wrap > a:is(:hover, [aria-current="page"]) {
     border-radius: 12px;
     outline-offset: -2px;
   }
+  nav.mbar.mw-dock a[data-google-review] { color: #86500b; white-space: nowrap; }
   nav.mbar.mw-dock a.w { color: #106b48; }
   nav.mbar.mw-dock a[aria-current] { background: var(--nav-soft); color: var(--nav-accent); font-weight: 750; }
   nav.mbar.mw-dock a svg { width: 21px; height: 21px; }

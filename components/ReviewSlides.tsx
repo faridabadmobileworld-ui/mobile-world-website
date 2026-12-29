@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { shop, shopMapEmbedUrl, writeReviewUrl } from "@/data/shop";
+import { GoogleReviews } from "./GoogleReviews";
 import { ReviewShare } from "./ReviewShare";
 import { useEffect, useRef, useState } from "react";
 import { googleRating, reviewPicks, type ReviewPick } from "@/data/reviewPicks";
 import { IconArrow, IconChevL, IconChevR, IconList, IconPause, IconPlay } from "./Icons";
 import s from "./ReviewSlides.module.css";
 
-const picks = reviewPicks.filter(review => review.stars === 5 && review.comment.trim());
+const picks = reviewPicks;
 const total = picks.length;
 const cardTime = 9600;
 // Leave a little space inside the edge fade when reading a stationary review.
@@ -44,7 +46,7 @@ function ReviewCard({ review, duplicate = false, list = false, onRead, onLeave }
       <Stars count={review.stars} />
       <blockquote dir="auto" lang="en">{review.comment}</blockquote>
       <figcaption>
-        <a className={s.reviewer} href={review.url} target="_blank" rel="noopener noreferrer"
+        <a data-google-review="read" className={s.reviewer} href={review.url} target="_blank" rel="noopener noreferrer"
           tabIndex={duplicate ? -1 : 0} aria-label={review.name + " · Google Maps खोलें"}>
           <span className={s.avatar} aria-hidden="true">{review.name.split(" ").map(part => part[0]).slice(0, 2).join("").toUpperCase()}</span>
           {review.name}
@@ -58,6 +60,7 @@ function ReviewCard({ review, duplicate = false, list = false, onRead, onLeave }
 
 export function ReviewSlides({ page = false }: { page?: boolean }) {
   const [list, setList] = useState(page);
+  const [mapOpen, setMapOpen] = useState(false);
   const track = useRef<HTMLDivElement>(null);
   const animation = useRef<Animation | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -131,7 +134,7 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
   const { average, count, asOf, url } = googleRating;
   return <section id="google-reviews" className={s.shell} aria-labelledby="reviews-heading"
     data-motion="off" data-running={running} onKeyDown={event => {
-      if (list || event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLAnchorElement) return;
+      if (list || event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLAnchorElement || (event.target instanceof Element && event.target.closest("[data-places]"))) return;
       if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
         event.preventDefault();
         move(event.key === "ArrowRight" ? 1 : -1);
@@ -151,21 +154,24 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
         </div>
       </div>
     </header>
+    <div className={s.actions}>
+      <a className={s.open} data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">Google पर Review लिखें <span aria-hidden="true">↗</span></a>
+      <a data-google-review="read" className={s.back} href={url} target="_blank" rel="noopener noreferrer">सभी Google Reviews <span aria-hidden="true">↗</span></a>
+    </div>
+    <GoogleReviews />
     <div className={s.toolbar}>
-      {page ? (
-        <div className={s.views}>
-          <span>{total} चुने हुए Reviews</span>
-          <button type="button" className={s.open} data-view-toggle="" onClick={() => {
-            setHovering(false);
-            setReading(false);
-            setList(!list);
-          }}>
-            {list ? <><IconPlay /> Slider में देखें</> : <><IconList /> List में पढ़ें</>}
-          </button>
-        </div>
-      ) : (
-        <Link className={s.open} href="/reviews">Reviews और Ratings देखें <IconArrow size={18} /></Link>
-      )}
+      <div className={s.views}>
+        {page ? <span>{total} चुने हुए Reviews</span> : (
+          <Link className={s.back} href="/reviews">Reviews और Ratings <IconArrow size={16} /></Link>
+        )}
+        <button type="button" className={s.open} data-view-toggle="" onClick={() => {
+          setHovering(false);
+          setReading(false);
+          setList(!list);
+        }}>
+          {list ? <><IconPlay /> Slider में देखें</> : <><IconList /> List में पढ़ें</>}
+        </button>
+      </div>
       <ReviewShare />
     </div>
     {list ? (
@@ -203,7 +209,7 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
       </div>
     )}
     <div className={s.bottom}>
-      <a href={url} className={s.all} target="_blank" rel="noopener noreferrer">Google पर सभी Reviews देखें <span aria-hidden="true">↗</span></a>
+      <a data-google-review="read" href={url} className={s.all} target="_blank" rel="noopener noreferrer">Google पर सभी Reviews देखें <span aria-hidden="true">↗</span></a>
       {list && <a href="#google-reviews" className={s.back}>ऊपर जाएँ ↑</a>}
       {!list && total > 1 && <div className={s.controls}>
         <button type="button" aria-label="पिछला Review" onClick={() => move(-1)}><IconChevL /></button>
@@ -219,6 +225,15 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
         </button>
         <button type="button" aria-label="अगला Review" onClick={() => move(1)}><IconChevR /></button>
       </div>}
+    </div>
+    <div className={s.map}>
+      <button className={s.back} type="button" aria-expanded={mapOpen} aria-controls="store-review-map" onClick={() => setMapOpen(!mapOpen)}>
+        {mapOpen ? "Map बंद करें" : "Google Maps पर दुकान देखें"}
+      </button>
+      <div id="store-review-map" hidden={!mapOpen}>
+        {mapOpen && <iframe src={shopMapEmbedUrl} title={shop.name + ", " + shop.address.city + " · Google Maps"}
+          width="600" height="360" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />}
+      </div>
     </div>
   </section>;
 }

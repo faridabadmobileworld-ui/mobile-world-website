@@ -1,8 +1,8 @@
-import { shop } from "./shop";
+import { shop, readReviewsUrl } from "./shop";
 
-// Dated Google Business Profile snapshot. Keep public review excerpts verbatim.
+// Dated public Google Maps snapshot. Keep published excerpts verbatim.
 export const googleRating = {
-  average: 4.9, count: 3633, asOf: "29 दिसंबर 2026", url: shop.social.googleMaps,
+  average: 4.9, count: 3647, asOf: "29 दिसंबर 2026", url: readReviewsUrl,
 } as const;
 
 // IDs are public links. Keep them stable when changing display names or order.
@@ -17,10 +17,14 @@ export const reviewPicks = [
 
 export type ReviewPick = (typeof reviewPicks)[number];
 
-// A share links back to the selected card. Google Maps URLs are not unique for every review.
+// Fragments scroll the browser but are not sent to link preview crawlers.
+export function reviewSharePath(review?: ReviewPick) {
+  return review ? "/reviews?review=" + review.id : "/reviews?share=ratings";
+}
+
 export function reviewShare(review?: ReviewPick) {
   const title = `${shop.name}, ${shop.address.city} · Google Reviews`;
-  const url = `${shop.siteUrl}/reviews${review ? "#" + review.id : ""}`;
+  const url = `${shop.siteUrl}${reviewSharePath(review)}${review ? "#" + review.id : ""}`;
   const text = review
     ? `${title}\n${review.name} · ${review.stars}/5 ★\n“${review.comment}”`
     : `${title}\nग्राहकों के अनुभव पढ़िए और दुकान की Rating देखिए।`;

@@ -232,7 +232,7 @@
   .list {grid-template-columns:minmax(0,1fr)}
   .views {width:min(100%,350px);font-size:14px}
   .toolbar .open {font-size:14px;padding-inline:12px}
-  .toolbar > .open {width:min(100%,350px)}
+  .views a {font-size:14px;padding-inline:9px}
   .share {gap:6px}
 }
 @container (max-width:340px) {
@@ -293,4 +293,28 @@
 @container (max-width:375px) {
   .bottom {justify-content:center;flex-direction:column-reverse;gap:2px;padding-bottom:9px}
   .controls {gap:16px}
+}
+
+.actions {
+  margin:0 4cqw 18px;
+  padding-bottom:18px;
+  border-bottom:1px solid #ffffff26;
+  display:flex;
+  align-items:stretch;
+  gap:10px;
+}
+.actions .back {font-size:16px}
+.map {margin:0 4cqw 22px}
+.map button {margin-inline:auto}
+.map iframe {display:block;width:100%;margin-top:16px;border:0;border-radius:14px}
+.places {margin:0 4cqw 22px;text-align:center;color:#fff}
+.places button {margin:0 auto 12px}
+.places gmp-advanced-place-details {display:block;margin:auto;width:100%;max-width:480px;color-scheme:light}
+@container (max-width:760px) {
+  .actions {justify-content:center}
+}
+@container (max-width:530px) {
+  .actions {gap:8px}
+  .actions :is(.back,.open) {flex:1;padding:8px 6px;gap:4px;font-size:14px;text-align:center}
+  .actions span {display:none}
 }

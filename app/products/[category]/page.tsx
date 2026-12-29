@@ -28,7 +28,10 @@ export function generateStaticParams() { return Object.keys(categoryGuides).map(
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
   const guide = publishedCategory(category);
-  return withSocialMetadata({ title: guide.title, description: guide.description, alternates: { canonical: `/products/${category}` } });
+  const image = category === 'smartphones'
+    ? '/images/flagship-phones-apple-samsung-xiaomi-vivo-c3df528a.webp'
+    : navCategories.find(item => item.slug === category)?.image;
+  return withSocialMetadata({ title: guide.title, description: guide.description, alternates: { canonical: `/products/${category}` } }, image);
 }
 function PhoneDirectory() {
   const guides = publicPhoneGuides();

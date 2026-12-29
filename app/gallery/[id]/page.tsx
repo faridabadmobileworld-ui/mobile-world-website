@@ -35,7 +35,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const {post,showingHighlights}=await getDetail((await params).id);
   const title=post.title, description=(post.caption || post.media[0]?.alt || title).slice(0,155);
   const path='/gallery/'+post.id;
-  const cover=postCover(post)||'/og-image.jpg';
+  const cover=postCover(post)||'/showcase/assets/customers.webp';
   const alt=post.media.find(m=>m.src===cover || m.poster===cover)?.alt || title;
   return {
     ...(showingHighlights && {robots:{index:false,follow:true}}),

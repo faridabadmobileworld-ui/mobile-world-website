@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return withSocialMetadata({
     title: name + ' · Catalogue guide', description,
     alternates: { canonical: catalogueGuidePath(id) }, robots: { index: false, follow: true },
-  });
+  }, model.image);
 }
 
 export default async function GuidePage({ params }: Props) {
