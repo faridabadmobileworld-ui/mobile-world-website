@@ -115,7 +115,7 @@ export function buildSearchIndex(articles = livePosts()): SearchEntry[] {
 
   out.push({t:"Products की तुलना करें", k:"Compare", h:"/compare", s:"compare comparison तुलना फर्क फ़र्क़ मिलाएं"});
   // Older directory queries still resolve, without assigning a job title.
-  const legacyTerms: Record<string, string> = { manoj: "promoter", gajender: "promoter", ankush: "executive" };
+  const legacyTerms: Record<string, string> = { yogesh: "brand promoter ब्रांड प्रमोटर", ranveer: "brand promoter ब्रांड प्रमोटर", manoj: "promoter", gajender: "promoter", ankush: "executive" };
   for (const { id, name, role, searchAliases } of teamMembers) {
     out.push({ t: name, k: role, h: `/team#${id}`, s: tokenize(key(id, name, role, searchAliases, legacyTerms[id], "staff team टीम स्टाफ जी ji")) });
   }

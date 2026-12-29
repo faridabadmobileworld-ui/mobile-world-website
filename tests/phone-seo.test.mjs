@@ -215,10 +215,10 @@ test('Public staff profiles are reachable from header search and use local portr
     pooja: ["Miss. Pooja", "पूजा जी", "Puja social media", "पूजा फ्लोर"],
     sona: ["Sona Jangra", "सोना जांगड़ा", "सोना स्टोर", "Sona posts"],
     gaurav: ["Gaurav Thakur", "गौरव ठाकुर", "MI Specialist", "Redmi Specialist", "शाओमी विशेषज्ञ", "गौरव कैमरा", "Gourav Redmi", "Xiaomi/Redmi Specialist"],
-    yogesh: ["Yogesh Goyal", "योगेश गोयल", "MI promoter", "Xiaomi Brand Promoter", "Redmi storage Yogesh", "योगेश स्टोरेज"],
+    yogesh: ["Yogesh Goyal", "योगेश गोयल", "MI promoter", "Yogesh Specialist", "Xiaomi Brand Promoter", "Redmi storage Yogesh", "योगेश स्टोरेज"],
     manoj: ["Manoj Gola", "मनोज गोला", "Samsung Promoter", "मनोज गैलेक्सी", "Samsung Manoj"],
     gajender: ["Gajender Chauhan", "गजेंद्र चौहान", "Motorola Promoter", "Gajendra Moto", "गजेन्द्र मोटोरोला"],
-    ranveer: ["Ranveer Singh Rana", "राणा जी", "Whirlpool Promoter", "रणवीर सिंह राणा", "Ranvir Whirlpool", "Rana washing machine", "राणा फ़्रिज", "राणा वॉशिंग मशीन", "Whirlpool refrigerator Rana"],
+    ranveer: ["Ranveer Singh Rana", "राणा जी", "Whirlpool Promoter", "Whirlpool Specialist", "रणवीर सिंह राणा", "Ranvir Whirlpool", "Rana washing machine", "राणा फ़्रिज", "राणा वॉशिंग मशीन", "Whirlpool refrigerator Rana"],
     ankush: ["Ankush Arora", "अंकुश अरोड़ा", "Bajaj Finance Executive", "बजाज फाइनेंस अंकुश", "Bajaj EMI", "अंकुश पेपर"],
   };
   const members = load('data/team').teamMembers;
@@ -236,7 +236,11 @@ test('Public staff profiles are reachable from header search and use local portr
   assert.equal(members.find(m => m.id === 'satish').name, 'Mr. Satish Nagar');
   assert.equal(members.find(m => m.id === 'pooja').name, 'Miss. Pooja');
   assert.equal(members.find(m => m.id === 'gaurav').role, 'Xiaomi/Redmi Specialist');
-  assert.equal(members.find(m => m.id === 'ranveer').role, 'Whirlpool Brand Promoter');
+  assert.equal(members.find(m => m.id === 'yogesh').role, 'Xiaomi/Redmi Specialist');
+  assert.equal(members.find(m => m.id === 'ranveer').role, 'Whirlpool Specialist');
+  for (const id of ['gaurav', 'yogesh']) {
+    assert.ok(searchIn(index, 'Xiaomi/Redmi Specialist').some(hit => hit.h === '/team#' + id));
+  }
   for (const member of members) {
     for (const query of [member.name, ...queries[member.id]]) {
       const [hit] = searchIn(index, query);

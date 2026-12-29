@@ -48,11 +48,11 @@ export const teamMembers = [
   {
     id: "yogesh",
     name: "Mr. Yogesh Goyal",
-    searchAliases: "योगेश गोयल गोएल Goel शाओमी रेडमी एमआई एम आई मी MI Redmi smartphone फ़ोन फोन ब्रांड प्रमोटर RAM storage स्टोरेज",
-    role: "Xiaomi Brand Promoter",
+    searchAliases: "योगेश गोयल गोएल Goel शाओमी रेडमी एमआई एम आई मी MI Redmi smartphone फ़ोन फोन स्पेशलिस्ट विशेषज्ञ RAM storage स्टोरेज",
+    role: "Xiaomi/Redmi Specialist",
     portrait: "/images/yogesh-goyal-xiaomi.webp",
     bio: [
-      "योगेश गोयल जी Xiaomi के Brand Promoter हैं। वे Xiaomi और Redmi के एक ही model के अलग-अलग variants में RAM और storage का फ़र्क समझाते हैं।",
+      "योगेश गोयल जी भी गौरव जी की तरह Xiaomi और Redmi के Phones चुनने में आपकी मदद करते हैं। Camera, Battery और रोज़ के इस्तेमाल के हिसाब से वे अलग-अलग models और उनके RAM व Storage के विकल्प समझाते हैं।",
       "128 GB लें या 256 GB? अपने मौजूदा फ़ोन में photos, videos और apps ने कितनी जगह ली है, यह देखकर योगेश जी के साथ तय कर सकते हैं कि आपके लिए कौन सा विकल्प सही रहेगा।",
     ],
   },
@@ -81,11 +81,11 @@ export const teamMembers = [
   {
     id: "ranveer",
     name: "Mr. Ranveer Singh Rana",
-    searchAliases: "रणवीर रनवीर सिंह राणा राना Ranvir Ranveer Rana व्हर्लपूल वर्लपूल व्हर्लपुल होम अप्लायंसेज़ ब्रांड प्रमोटर फ्रिज फ़्रिज फ्रीज रेफ्रिजरेटर वॉशिंग वाशिंग मशीन fridge refrigerator washing machine washer home appliances",
-    role: "Whirlpool Brand Promoter",
+    searchAliases: "रणवीर रनवीर सिंह राणा राना Ranvir Ranveer Rana व्हर्लपूल वर्लपूल व्हर्लपुल होम अप्लायंसेज़ स्पेशलिस्ट विशेषज्ञ फ्रिज फ़्रिज फ्रीज रेफ्रिजरेटर वॉशिंग वाशिंग मशीन fridge refrigerator washing machine washer home appliances",
+    role: "Whirlpool Specialist",
     portrait: "/images/ranveer-singh-rana-whirlpool.webp",
     bio: [
-      "रणवीर सिंह राणा जी Whirlpool के Brand Promoter हैं। Fridge चुनते समय वे परिवार की ज़रूरत के साथ रसोई में उपलब्ध जगह पर भी ध्यान देते हैं। जगह की चौड़ाई, ऊँचाई और गहराई बताकर आप उनसे अलग-अलग models की तुलना कर सकते हैं।",
+      "रणवीर सिंह राणा जी Whirlpool के Home Appliances की ख़ासियतें समझाते हैं। Fridge चुनते समय वे परिवार की ज़रूरत के साथ रसोई में उपलब्ध जगह पर भी ध्यान देते हैं। जगह की चौड़ाई, ऊँचाई और गहराई बताकर आप उनसे अलग-अलग models की तुलना कर सकते हैं।",
       "Washing Machine कितने किलो की लें? राणा जी को बताइए कि आप रोज़ थोड़े कपड़े धोते हैं या हफ़्ते भर के एक साथ। चादरें और तौलिए भी उसी में धोने हैं तो उनका ज़िक्र ज़रूर कीजिए।",
     ],
   },
