@@ -35,6 +35,7 @@ export function DetailedProduct({ product, photos: modelPhotos, productPath = '/
   const item = useMemo(() => modelListing(product,productPath),[product,productPath]);
   const [choice,setChoice] = useState(() => defaultChoice(item));
   const [galleryImage,setGalleryImage] = useState('');
+  const [focusKey, setFocusKey] = useState('');
   const [specSearch,setSpecSearch] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -58,6 +59,7 @@ export function DetailedProduct({ product, photos: modelPhotos, productPath = '/
   const sections = visibleSections(product,variant);
   const fields = sections.flatMap(s => s.fields);
   const highlights = mainFeatures.flatMap(key => fields.filter(f => f.key === key));
+  const featured = highlights.find(field => field.key === focusKey) ?? highlights[0];
   const term = specSearch.trim().toLowerCase();
   const displayed = !term ? sections : sections.map(s => ({...s,fields:s.fields.filter(f =>
     [sectionNames[s.id],f.label,featureLabels[f.key],f.value].join(' ').toLowerCase().includes(term)
@@ -88,12 +90,6 @@ export function DetailedProduct({ product, photos: modelPhotos, productPath = '/
         <p className="shopping-overline">{product.brand}{product.series ? ' · ' + product.series : ''}</p>
         <MotionHeading as="h1">{name}</MotionHeading>
         {stock && <p className="mp-model-summary">{product.description}</p>}
-        <nav className="mp-shortcuts" aria-label="इस model को समझिए">
-          {preview && <a className="mw-text-link" href={"#" + preview.id}>360° में घुमाएँ <IconArrow /></a>}
-          {sections.length > 0 && <a className="mw-text-link" href="#product-specifications">Specifications <IconArrow /></a>}
-          <CompareLink choice={choice} name={name}/>
-          <a className="mw-text-link" href="#model-enquiry">दाम पूछिए <IconArrow /></a>
-        </nav>
       </header>
       <div className="mp-gallery">
         {modelPhotos && useModelPhotos ? <>
@@ -111,6 +107,23 @@ export function DetailedProduct({ product, photos: modelPhotos, productPath = '/
         </>}
       </div>
       <div className="mp-intro">
+        <nav className="mp-shortcuts" aria-label="इस model को समझिए">
+          {preview && <a className="mw-text-link" href={"#" + preview.id}>360° में घुमाएँ <IconArrow /></a>}
+          {sections.length > 0 && <a className="mw-text-link" href="#product-specifications">Specifications <IconArrow /></a>}
+          <CompareLink choice={choice} name={name}/>
+          <a className="mw-text-link" href="#model-enquiry">दाम पूछिए <IconArrow /></a>
+        </nav>
+        {featured && <section className="sr-focus" aria-label="इस Model की ख़ास बातें">
+          <div role="group" aria-label="Feature चुनिए">
+            {highlights.map(field => <button type="button" key={field.key} aria-pressed={featured.key === field.key}
+              aria-controls="sr-feature" onClick={() => setFocusKey(field.key)}>
+              {featureLabels[field.key]}
+            </button>)}
+          </div>
+          <a id="sr-feature" href={'#phone-' + featured.key} onClick={() => setSpecSearch('')}>
+            <span aria-live="polite"><span className="sr">{featureLabels[featured.key]} </span>{featured.value}</span><IconArrow size={20}/>
+          </a>
+        </section>}
         {stock && <section className="mp-local-stock" aria-label="दुकान में उपलब्धता">
           <h2>दुकान का stock update</h2>
           <p>{shop.address.locality}, {shop.address.city} · <time dateTime={stock.checkedOn}>{stock.dateLabel}</time> को इस model के stock की पुष्टि हुई।</p>

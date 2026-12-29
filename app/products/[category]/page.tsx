@@ -38,23 +38,32 @@ function PhoneDirectory() {
   return <>
     <MotionHeading as="h2">भारत में आए Phones की specifications देखिए</MotionHeading>
     <p>रंग और RAM के हिसाब से stock बदल सकता है। दुकान आने से पहले पूछ लीजिए कि आपका पसंदीदा variant मौजूद है या नहीं।</p>
-    <div className="phone-directory">
+    <nav id="sr-brands" aria-label="सीधे Brand पर जाएँ" className="sr-brands">
+      {phoneBrands.map(brand => <a key={brand.slug} href={'#'+brand.slug} aria-label={brand.name + ' के Phones'}>
+        <BrandMark name={brand.name} phoneSlug={brand.slug}/><span>{brand.name}</span>
+      </a>)}
+    </nav>
+    <div className="sr-directory">
       {phoneBrands.map(brand => {
         const models = guides.filter(guide => brand.models.some(model => model.id === guide.id));
-        return <article id={brand.slug} className="mw-service-card" key={brand.slug}>
-          <h3><span className="directory-mark"><BrandMark name={brand.name} phoneSlug={brand.slug}/>{brand.name}</span>
-            {models[0] && <Image src={models[0].image} alt="" width={64} height={64} sizes="64px" />}
-          </h3>
-          {models.length ? <ul>
+        return <article id={brand.slug} className="sr-collection" key={brand.slug}>
+          <header>
+            <h3>{brand.name}</h3>
+            <Link className="mw-text-link" href={`/products?brand=${brand.slug}#smartphones`}>{brand.models.length ? 'पूरा Catalogue' : 'Phone की जानकारी'} <IconArrow /></Link>
+            <a href="#sr-brands" className="sr-change-brand">Brand बदलें ↑</a>
+          </header>
+          {models.length ? <ul className="sr-models">
             {models.map(model => <li key={model.id}>
-              <Link href={'/phones/' + model.slug} prefetch={false}>{productDisplayName(model)} <IconArrow /></Link>
+              <Link href={'/phones/' + model.slug} prefetch={false}>
+                <Image src={model.image} alt="" width={320} height={320} sizes="(max-width: 760px) 40vw, 215px"/>
+                <span>{productDisplayName(model)} <IconArrow /></span>
+              </Link>
               <CompareLink choice={model.id} name={productDisplayName(model)}/>
             </li>)}
           </ul> : brand.models.length ? <p>{brand.models.slice(0, 3).map(model => model.name).join(' · ')}</p> :
             <a className="directory-enquire" data-brand={brand.name} href={phoneBrandEnquiry(brand)} target="_blank" rel="noopener noreferrer">
               {brand.name} के models WhatsApp पर पूछिए <IconArrow/>
             </a>}
-          <Link className="mw-text-link" href={`/products?brand=${brand.slug}#smartphones`}>{brand.models.length ? brand.name + ' का catalogue' : 'Phone की जानकारी'} <IconArrow /></Link>
         </article>;
       })}
     </div>
@@ -97,6 +106,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         <a className="shopping-secondary" href={ask(hero?.label || guide.title)} target="_blank" rel="noopener noreferrer">WhatsApp पर पूछिए</a>
       </div>
     </header>
+    <nav className="sr-jumps" aria-label="इस Category में">
+      <a href="#category-products">{isPhone ? "Phone Brands" : "Products"}</a>
+      <a href="#buying-checklist">ख़रीदारी की Checklist</a>
+      <a href="#category-questions">आम सवाल</a>
+      <a href="#local-store">Store पर आइए</a>
+    </nav>
     <section className="mw-section" id="category-products">
       {isPhone ? <PhoneDirectory /> : <>
         <BrandRanges groups={groups}/>
