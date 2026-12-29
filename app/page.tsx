@@ -13,6 +13,7 @@ import { NewYear, showNewYear } from "@/components/NewYear";
 import { FeaturedRedmi } from "@/components/FeaturedRedmi";
 import { ShoppingHero } from "@/components/ShoppingHero";
 import { HomeProductVideo } from "@/components/HomeProductVideo";
+import { ReviewSlides } from "@/components/ReviewSlides";
 import { ShoppingCategories } from "@/components/ShoppingCategories";
 import { HomeBody } from "@/components/HomeBody";
 import { LatestPost } from "@/components/LatestPost";
@@ -55,6 +56,7 @@ export default async function Home() {
             <p>दो या तीन Phones या appliances चुनिए और उनके features साथ देखिए।</p></div>
           <CompareLink label="Compare करें" />
         </section>
+        <ReviewSlides />
         <HomeBody current="/" section="discovery" />
       </div>
       <FeaturedRedmi belowGreeting />

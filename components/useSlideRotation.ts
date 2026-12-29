@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 
 /** Keep the local play preference separate from temporary visibility and motion constraints. */
-export function useSlideRotation(count: number, duration: number) {
+export function useSlideRotation(count: number, duration: number, suspended = false) {
   const stage = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState({ index: 0, previous: -1 });
   const [preference, setPreference] = useState<boolean | null>(null);
   const [visible, setVisible] = useState(false);
   const [allowed, setAllowed] = useState(true);
   const playing = preference ?? allowed;
-  const running = playing && visible && count > 1;
+  const running = !suspended && playing && visible && count > 1;
 
   useEffect(() => {
     const element = stage.current;

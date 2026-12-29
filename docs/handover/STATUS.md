@@ -385,3 +385,8 @@ Owner ने [27 दिसंबर का Prabhat Khabar roundup](https://www.p
 ## 29 December 2026 · Specialist profiles
 - Same Xiaomi/Redmi Specialist role for Gaurav Thakur and Yogesh Goyal. Whirlpool Specialist for Ranveer Singh Rana. Keep prior search wording for existing customers. On /team and in header search the public label is Specialist.
 - Local production build, typecheck, lint, 130 tests, nine cards and deep links, 27 searches and four responsive widths passed. Before this release roll back to 661509a29dd07e95b7342bd67dcd74d6d917b393 / dpl_4Svm1KnrbxP75Efs7LsRnzV9chok.
+
+## 29 December 2026 · Customer reviews and featured devices
+- Both Xiaomi roles match on production and Rana is Whirlpool Specialist. Rollback for this release is 9a07a4365d1cfdb8b23d1c977ef09d7888d3d06b, READY dpl_97o18BtJKPt6YvPCdnQ1i73YkEvM. Both aliases and /team verified.
+- Home #google-reviews separates the dated store average and count from six verbatim public five-star selections. Two direct Maps links and the public listing are used. No inbox links. #device-picks uses six published phone guides with verified gallery media. No product star scores, inventory, or sales rankings inferred.
+- 130 tests, lint, type checking, production build and Chromium checks at 320/390/768/1440 passed. Swipe, previous/next, keyboard, pause, auto rotation and reduced motion covered. External link arrows use the same supported glyph as the device cards.
