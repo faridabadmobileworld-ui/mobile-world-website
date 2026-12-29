@@ -22,6 +22,7 @@ import "@/components/new-year.css";
 import "./premium.css";
 import "./premium-commerce.css";
 import "./premium-stories.css";
+import "./studio.css";
 import { Cormorant_Garamond, DM_Sans, Noto_Sans_Devanagari } from "next/font/google";
 
 // Retain the existing font token so every shared and route-specific style updates together.
@@ -82,13 +83,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0c1d36",
+  themeColor: "#201d1a",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="hi" data-scroll-behavior="smooth" className={`${inter.variable} ${hindi.variable} ${weddingDisplay.variable}`}>
-      <body className="festival-site wedding-season mw-premium">
+      <body className="festival-site wedding-season mw-premium mw-studio">
         <a className="skip" href="#main">सीधे content पर जाइए</a>
         {/*
           पीछे वाली परत — पूरी site के नीचे टिकी रहती है और धीरे-धीरे हिलती है।

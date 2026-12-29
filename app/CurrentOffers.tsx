@@ -1,4 +1,4 @@
-import { SeriesShowcase } from "@/components/SeriesShowcase";
+import { Flagship } from "@/components/Flagship";
 import { shop } from "@/data/shop";
 import { jsonLdScript } from "@/data/schema";
 import { publicPhoneGuides } from "@/lib/catalog/guides";
@@ -23,7 +23,7 @@ export function CurrentOffers({ settings = defaultCampaigns(), belowGreeting }: 
     if (!guide || !campaignIsLive(settings.items[id])) return [];
     const { slug, name, image, imageAlt } = guide;
     return [{
-      slug, name, image, imageAlt, ...facts[id],
+      id, slug, name, image, imageAlt, ...facts[id],
       enquiry: shop.phone.whatsapp + '?text=' + encodeURIComponent(
         `नमस्ते Mobile World! मुझे ${name} के दाम और उपलब्ध colour व storage की जानकारी चाहिए।`
       ),
@@ -38,9 +38,9 @@ export function CurrentOffers({ settings = defaultCampaigns(), belowGreeting }: 
       '@type': 'ListItem', position: i + 1, name: model.name, url: shop.siteUrl + '/phones/' + model.slug,
     })),
   };
-  return <section id="current-offers" className="phone-spotlight" aria-label="चुनिंदा Phones">
+  return <section id="current-offers" className="studio-cover" aria-label="चुनिंदा Phones">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(list) }} />
-    <SeriesShowcase key={models.map(m => m.slug).join(',')} models={models} store={shop.name} location={location} belowGreeting={belowGreeting} />
+    <Flagship key={models.map(m => m.slug).join(',')} models={models} store={shop.name} location={location} belowGreeting={belowGreeting} />
     <noscript><ul className="wrap">{models.map(m => <li key={m.slug}><a href={'/phones/' + m.slug}>{m.name} Specifications</a></li>)}</ul></noscript>
   </section>;
 }

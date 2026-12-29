@@ -1,6 +1,5 @@
 "use client";
 
-import { CompareIcon } from '@/components/commerce/CompareLink';
 import { MotionHeading } from "@/components/MotionHeading";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,20 +31,27 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
   const headerRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
-  const strip = useRef<HTMLDivElement>(null);
-
-  // Reveal the active section on narrow screens without moving the page vertically.
+  const [searchOpen,setSearchOpen] = useState(false);
+  const searchControl = useRef<HTMLButtonElement>(null);
+  const showSearch = () => {
+    setSearchOpen(true);
+    requestAnimationFrame(() => document.getElementById("q-header")?.focus());
+  };
+  const hideSearch = () => {
+    setSearchOpen(false);
+    searchControl.current?.focus({preventScroll:true});
+  };
   useEffect(() => {
-    const el = strip.current;
-    if (!el || el.scrollWidth <= el.clientWidth) return;
-    const current = el.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!current) { el.scrollLeft = 0; return; }
-    const item = current.getBoundingClientRect();
-    const bar = el.getBoundingClientRect();
-    if (item.left < bar.left + 10 || item.right > bar.right - 16) {
-      el.scrollLeft += item.left - bar.left + (item.width - bar.width) / 2;
-    }
-  }, [path]);
+    const find = (e:KeyboardEvent) => {
+      if (e.key !== "/" || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.defaultPrevented || open) return;
+      if (e.target instanceof Element && e.target.closest("input,textarea,select,[contenteditable]")) return;
+      if (document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]:not([inert] *)')) return;
+      e.preventDefault();
+      showSearch();
+    };
+    window.addEventListener("keydown", find);
+    return () => window.removeEventListener("keydown", find);
+  }, [open]);
 
   // Legacy editorial layouts use the actual header height for their media offsets.
   useEffect(() => {
@@ -96,15 +102,32 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
           <button
             className="iconbtn" type="button" aria-haspopup="dialog" aria-label="Menu खोलिए"
             aria-expanded={open} aria-controls="drawer"
-            onClick={() => setOpen(true)}
+            onClick={() => {setSearchOpen(false);setOpen(true);}}
           ><IconMenu /></button>
 
-          <Link className="logo" href="/">
-            <i><Image src="/images/mobile-world-logo-8986c6f2.webp" alt="" width={240} height={240} sizes="44px" /></i><span>{shop.name}<small>{shop.tagline}</small></span>
+          <Link className="studio-logo" href="/" aria-label={shop.name+" Home"} onClick={()=>setSearchOpen(false)}>
+            <svg viewBox="0 0 50 40" fill="none" width="46" height="37" aria-hidden="true">
+              <path d="M3 30 12 9l7 16L27 7M23 33l8-18 7 16L47 10" stroke="currentColor" strokeWidth="6.3" strokeLinejoin="round"/>
+            </svg>
+            <span>MOBILE<strong>WORLD</strong></span>
           </Link>
+          <nav className="studio-nav" aria-label="मुख्य Menu">
+            <Link href="/products" aria-current={inCatalog(path)?"page":undefined}>Products</Link>
+            <Link href="/offers" aria-current={path==="/offers"?"page":undefined}>Offers</Link>
+            <Link href="/compare" prefetch={false} aria-current={path==="/compare"?"page":undefined}>Compare</Link>
+            <Link href="/posts" aria-current={path.startsWith("/posts")?"page":undefined}>Tech Guides</Link>
+            <Link href="/reviews" aria-current={path==="/reviews"?"page":undefined}>Reviews</Link>
+          </nav>
 
-          <SearchBox id="q-header" index={searchIndex} />
-
+          <div className="studio-search" data-open={searchOpen} id="studio-search"
+            onKeyDown={e=>{if(e.key==="Escape"&&!e.defaultPrevented)hideSearch();}}>
+            <SearchBox id="q-header" index={searchIndex} onDone={()=>setSearchOpen(false)}/>
+            <button type="button" aria-label="Search बंद करें" onClick={hideSearch}>×</button>
+          </div>
+          <button type="button" ref={searchControl} className="studio-find" aria-label="Product खोजें"
+            aria-controls="studio-search" aria-expanded={searchOpen} onClick={()=>searchOpen?hideSearch():showSearch()}>
+            <IconSearch />
+          </button>
           <div className="hdr-a">
             {onlineOrderingEnabled && <HeaderShopping />}
             <a className="iconbtn callbtn" href={shop.phone.tel} aria-label={`दुकान को call कीजिए · ${shop.phone.display}`}>
@@ -117,22 +140,6 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
           </div>
         </div>
       </header>
-
-      <nav className="cstrip shopping-nav mw-nav" aria-label="Products और customer services">
-        <div className="wrap" ref={strip}>
-          <Link className="cs-pages" href="/products" aria-current={inCatalog(path) && path !== "/products/smartphones" ? "page" : undefined}><IconGrid /> सभी Products</Link>
-          <Link href="/products/smartphones" aria-current={path === "/products/smartphones" ? "page" : undefined}>Mobiles</Link>
-          <Link href="/offers" aria-current={path === "/offers" ? "page" : undefined}><span className="mw-offer-dot" aria-hidden="true" />Offers</Link>
-          <Link href="/compare" prefetch={false} aria-current={path === "/compare" ? "page" : undefined}><CompareIcon/>Compare</Link>
-          <Link href="/posts" aria-current={path.startsWith("/posts") ? "page" : undefined}>Tech Guides</Link>
-          <Link href="/gallery" aria-current={path.startsWith("/gallery") ? "page" : undefined}>Gallery</Link>
-          <Link href="/reviews" aria-current={path === "/reviews" ? "page" : undefined}>Reviews</Link>
-          <Link className="shopping-nav-service" href="/finance" aria-current={path === "/finance" ? "page" : undefined}>EMI & Finance</Link>
-          <Link href="/repairing" aria-current={path === "/repairing" ? "page" : undefined}>Repairing</Link>
-          <a className="mw-rate" data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">Review लिखें ↗</a>
-          <Link className="shopping-nav-visit" href="/visit" aria-current={path === "/visit" ? "page" : undefined}><IconPin /> दुकान पर आइए</Link>
-        </div>
-      </nav>
 
       <div className={`drawer shopping-drawer mw-menu${open ? " open" : ""}`} id="drawer" aria-hidden={!open} inert={!open}>
         <div className="veil" onClick={() => setOpen(false)} />
@@ -159,6 +166,10 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
             <Link href="/compare" onClick={() => setOpen(false)}>Compare करें <IconArrow /></Link>
           </nav>
           <a className="d" data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Google पर Review लिखें ↗</a>
+          <nav className="studio-directory" aria-label="दुकान और जानकारी">
+            {[["/products","सभी Products"],["/products/smartphones","Mobiles"],["/posts","Tech Guides"],["/reviews","Reviews"],["/finance","EMI"],["/visit","दुकान पर आइए"]].map(([href,label])=>
+              <Link href={href} key={href} onClick={()=>setOpen(false)}>{label}</Link>)}
+          </nav>
           <MotionHeading as="h2" className="dh">अपनी category चुनिए</MotionHeading>
           {productMenu.map((g) => (
             <details className="dsub" key={g.label} open>
@@ -216,20 +227,6 @@ function SearchBox({ id, index, onDone }:
   const [shut, setShut] = useState(true);
   const router = useRouter();
   const box = useRef<HTMLDivElement>(null);
-
-  // Shortcut stays out of editors, forms and modal dialogs.
-  useEffect(() => {
-    if (id !== "q-header") return;
-    const find = (e: KeyboardEvent) => {
-      if (e.key !== "/" || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.defaultPrevented) return;
-      if (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable]")) return;
-      if (document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]:not([inert] *)')) return;
-      e.preventDefault();
-      document.getElementById(id)?.focus();
-    };
-    window.addEventListener("keydown", find);
-    return () => window.removeEventListener("keydown", find);
-  }, [id]);
 
   const hits = q.trim() ? searchIn(index, q) : [];
   const open = hits.length > 0 && !shut;
