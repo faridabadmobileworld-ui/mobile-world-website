@@ -106,9 +106,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
           ><IconMenu /></button>
 
           <Link className="studio-logo" href="/" aria-label={shop.name+" Home"} onClick={()=>setSearchOpen(false)}>
-            <svg viewBox="0 0 50 40" fill="none" width="46" height="37" aria-hidden="true">
-              <path d="M3 30 12 9l7 16L27 7M23 33l8-18 7 16L47 10" stroke="currentColor" strokeWidth="6.3" strokeLinejoin="round"/>
-            </svg>
+            <Image src="/images/mobile-world-logo-8986c6f2.webp" alt="" width={96} height={96} sizes="48px" />
             <span>MOBILE<strong>WORLD</strong></span>
           </Link>
           <nav className="studio-nav" aria-label="मुख्य Menu">
@@ -165,7 +163,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
             <Link href="/offers" aria-current={path === "/offers" ? "page" : undefined} onClick={() => setOpen(false)}>Offers <IconArrow /></Link>
             <Link href="/compare" onClick={() => setOpen(false)}>Compare करें <IconArrow /></Link>
           </nav>
-          <a className="d" data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Google पर Review लिखें ↗</a>
+          <a className="d" data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Google पर Review लिखें <IconArrow /></a>
           <nav className="studio-directory" aria-label="दुकान और जानकारी">
             {[["/products","सभी Products"],["/products/smartphones","Mobiles"],["/posts","Tech Guides"],["/reviews","Reviews"],["/finance","EMI"],["/visit","दुकान पर आइए"]].map(([href,label])=>
               <Link href={href} key={href} onClick={()=>setOpen(false)}>{label}</Link>)}

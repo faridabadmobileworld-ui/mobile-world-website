@@ -12,7 +12,7 @@ body.mw-studio header.hdr.mw-head>.wrap { display:flex; flex-wrap:nowrap; align-
 body.mw-studio header.hdr.mw-head>.wrap>.iconbtn { background:none; border:0; margin-left:-9px; color:var(--carbon); }
 body.mw-studio header.hdr.mw-head>.wrap>.iconbtn:hover { background:#ede8df; }
 .mw-studio .studio-logo { color:var(--carbon); display:flex; align-items:center; flex:none; gap:9px; font-size:20px; font-weight:900; line-height:.88; letter-spacing:-.052em; }
-.mw-studio .studio-logo svg { color:#dc451e; width:50px; height:auto; }
+.mw-studio .studio-logo img { width:48px; height:48px; object-fit:contain; border-radius:50%; }
 .studio-logo strong { display:block; font:inherit; }
 .mw-studio .studio-nav { display:flex; align-items:center; justify-content:center; gap:clamp(12px,1.85vw,30px); margin-inline:auto; }
 .studio-nav a { display:flex; align-items:center; color:var(--carbon); position:relative; min-height:44px; font-size:15px; font-weight:650; white-space:nowrap; }
@@ -65,7 +65,7 @@ body.mw-studio #december-closure details>div { max-width:1350px; margin-inline:a
   body.mw-studio header.mw-head .hdr-a .btn-w { width:40px; height:40px; min-width:40px; border-radius:50%; }
   body.mw-studio header.mw-head .hdr-a .btn-w svg { width:21px; height:21px; }
   .mw-studio .studio-logo { font-size:17px; gap:6px; margin-left:4px; }
-  .mw-studio .studio-logo svg { width:39px; }
+  .mw-studio .studio-logo img { width:39px; height:39px; }
   body.mw-studio .store-ribbon .store-ribbon__inside { padding-inline:14px; }
 }
 @media(max-width:360px) {
@@ -257,3 +257,24 @@ body.mw-studio nav.mw-dock a svg { margin-bottom:2px; }
 body.mw-studio .mw-menu .panel { background:#fffdf9; }
 body.mw-studio .mw-menu .dsub summary { color:var(--carbon); }
 body.mw-studio .mw-menu .dsub summary i { background:#efeae3; }
+
+body.mw-studio .store-ribbon .mw-social { display:flex; align-items:center; flex:none; gap:3px; }
+body.mw-studio .store-ribbon .mw-social a { width:34px; min-height:38px; justify-content:center; color:white; }
+body.mw-studio :is(.store-ribbon .mw-social,.mw-end .mw-networks) a svg { width:25px; height:25px; padding:4px; box-sizing:border-box; border-radius:9px; color:white; background:#1476e8; flex:none; }
+body.mw-studio .mw-end .mw-networks a { background:none; padding:0; border:0; }
+body.mw-studio .mw-end .mw-networks a svg { width:38px; height:38px; padding:7px; border-radius:13px; }
+body.mw-studio :is(.store-ribbon .mw-social,.mw-end .mw-networks) [title="Instagram"] svg { background:linear-gradient(36deg,#ffa315,#e3205b 42%,#8531df 92%); }
+body.mw-studio :is(.store-ribbon .mw-social,.mw-end .mw-networks) [title="YouTube"] svg { background:#e51524; }
+body.mw-studio :is(.store-ribbon .mw-social,.mw-end .mw-networks) [title="WhatsApp Channel"] svg { background:#068550; }
+body.mw-studio :is(.store-ribbon .mw-social,.mw-end .mw-networks) a:is(:hover,:focus-visible) svg { outline:2px solid white; outline-offset:1px; }
+@media (max-width:1060px) {
+  body.mw-studio .store-ribbon a.store-ribbon__place { display:none; }
+}
+@media (max-width:800px) {
+  body.mw-studio .store-ribbon :is(.store-ribbon__season,.store-ribbon__year,.store-ribbon__hours a) { display:none; }
+}
+@media (max-width:400px) {
+  body.mw-studio .store-ribbon .mw-social { gap:0; }
+  body.mw-studio .store-ribbon .mw-social a { width:31px; }
+  body.mw-studio .store-ribbon .store-ribbon__inside { padding-inline:8px; gap:6px; }
+}

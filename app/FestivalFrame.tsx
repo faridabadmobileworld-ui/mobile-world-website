@@ -1,6 +1,7 @@
 'use client';
 import { useLayoutEffect, useSyncExternalStore } from 'react';
 import { LiveBadge } from '@/components/StoreStatus';
+import { SocialLinks } from '@/components/SocialLinks';
 import Link from 'next/link';
 import { shop } from '@/data/shop';
 import { IconPause, IconPlay, IconPin, IconArrow } from '@/components/Icons';
@@ -40,6 +41,7 @@ export function FestivalFrame() {
   return (
     <div className="store-ribbon">
       <div className="wrap store-ribbon__inside">
+        <SocialLinks compact />
         <a className="store-ribbon__place" href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer">
           <IconPin /><span><span className="store-ribbon__area">{shop.address.locality}, </span>{shop.address.city}</span>
         </a>

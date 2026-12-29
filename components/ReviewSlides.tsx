@@ -25,8 +25,7 @@ function describe(review: ReviewPick) {
   return { review, labels, detail };
 }
 const ordered = reviewPicks.map(describe)
-  .sort((a, b) => b.review.stars - a.review.stars || b.detail - a.detail)
-  .map((item, i) => ({ ...item, rank: i + 1 }));
+  .sort((a, b) => b.review.stars - a.review.stars || b.detail - a.detail);
 const featured = ordered.slice(0, 100);
 
 const cardTime = 9600;
@@ -46,9 +45,8 @@ function Stars({ count }: { count: number }) {
   </div>;
 }
 
-function ReviewCard({ review, rank, duplicate = false, list = false, onRead, onLeave }: {
+function ReviewCard({ review, duplicate = false, list = false, onRead, onLeave }: {
   review: ReviewPick;
-  rank: number;
   duplicate?: boolean;
   list?: boolean;
   onRead?: () => void;
@@ -63,7 +61,6 @@ function ReviewCard({ review, rank, duplicate = false, list = false, onRead, onL
         if (!event.currentTarget.contains(event.relatedTarget)) onLeave?.();
       }}>
       <div className={s.cardTop}>
-        <span className={s.rank}><span className="sr">हमारी पसंद में स्थान </span>{String(rank).padStart(2, "0")}</span>
         <Stars count={review.stars} />
       </div>
       <blockquote dir="auto" lang="en">{review.comment}</blockquote>
@@ -198,10 +195,6 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
       {map}
     </div>}
     <GoogleReviews />
-    <div className={s.selection}>
-      {page ? <h2>{total} चुने हुए Reviews</h2> : <h3>{total} चुने हुए Reviews</h3>}
-      <p>पहले ज़्यादा Stars वाले Reviews। बराबर Rating पर हमने Model, Team या Deal की जानकारी को प्राथमिकता दी है।</p>
-    </div>
     <div className={s.toolbar}>
       <div className={s.views}>
         {!page && (
@@ -224,13 +217,13 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
           {topics.map(label => {
             const size = label === "सभी" ? total : picks.filter(item => item.labels.includes(label)).length;
             return size > 0 && <button key={label} type="button" aria-pressed={topic === label} onClick={() => setTopic(label)}>
-              {label} <span>{size}</span>
+              {label}
             </button>;
           })}
           <span role="status" className="sr">{matches.length} Reviews दिख रहे हैं</span>
         </div>
         <div className={s.list}>
-          {matches.map(({ review, rank }) => <ReviewCard key={review.id} review={review} rank={rank} list />)}
+          {matches.map(({ review }) => <ReviewCard key={review.id} review={review} list />)}
         </div>
       </>
     ) : (
@@ -250,8 +243,8 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
         }}>
         <div ref={track} className={s.track} data-review-track="">
           {[0, 1].map(copy => <div key={copy} className={s.group} data-review-group="" aria-hidden={copy === 1}>
-            {picks.map(({ review, rank }, i) => (
-              <ReviewCard key={review.id} review={review} rank={rank} duplicate={copy === 1}
+            {picks.map(({ review }, i) => (
+              <ReviewCard key={review.id} review={review} duplicate={copy === 1}
                 onRead={() => {
                   animation.current?.pause();
                   setReading(true);

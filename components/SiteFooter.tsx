@@ -2,18 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { shop, fullAddress, writeReviewUrl } from "@/data/shop";
 import { MotionHeading } from "./MotionHeading";
-import { IconYouTube, IconInstagram, IconFacebook, IconPin, IconWhatsApp, IconPhone, IconClock } from "./Icons";
+import { IconPin, IconWhatsApp, IconPhone, IconClock } from "./Icons";
 import { onlineOrderingEnabled } from "@/lib/commerce/availability";
+import { SocialLinks } from "./SocialLinks";
 import "./store-footer.css";
 
 export { MobileBar } from "./SiteHeader";
-
-const channels = [
-  { name: "Instagram", href: shop.social.instagram, Icon: IconInstagram },
-  { name: "YouTube", href: shop.social.youtube, Icon: IconYouTube },
-  { name: "Facebook", href: shop.social.facebook, Icon: IconFacebook },
-  { name: "WhatsApp Channel", href: shop.social.whatsappChannel, Icon: IconWhatsApp },
-];
 
 export function SiteFooter() {
   return (
@@ -26,12 +20,7 @@ export function SiteFooter() {
               <span>{shop.name}<small>{shop.tagline}</small></span>
             </Link>
             <p>आपकी अपनी दुकान<br />जवाहर कॉलोनी, Faridabad में</p>
-            <div className="mw-networks">
-              {channels.map(({ href, name, Icon }) => (
-                <a key={href} href={href} target="_blank" rel="noopener noreferrer"
-                  aria-label={`Mobile World · ${name}`} title={name}><Icon /></a>
-              ))}
-            </div>
+            <SocialLinks />
           </div>
           <nav aria-label="Mobile World">
             <MotionHeading as="h2">Mobile World को जानिए</MotionHeading>
