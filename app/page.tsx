@@ -45,12 +45,14 @@ export default async function Home() {
 
       <DecemberClosure />
       <BirthdayFeature placement="home" />
+      <CurrentOffers settings={campaigns} />
+      <div className="wrap shopping-home mw-departments">
+        <ShoppingCategories />
+      </div>
       <IphoneOffer placement="home" />
       {festive && <NewYear />}
-      <CurrentOffers settings={campaigns} belowGreeting={festive} />
       <ShoppingHero hiddenCampaigns={[...(!live("vivo-v80-fe") ? ["vivo-v80-fe"] : []), ...(festive ? ["wedding"] : [])]} />
       <div className="wrap shopping-home">
-        <ShoppingCategories />
         <section className="mw-home-compare" aria-labelledby="home-compare">
           <div><h2 id="home-compare">कौन सा model आपके लिए सही है?</h2>
             <p>दो या तीन Phones या appliances चुनिए और उनके features साथ देखिए।</p></div>

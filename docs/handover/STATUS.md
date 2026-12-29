@@ -405,3 +405,9 @@ Owner ने [27 दिसंबर का Prabhat Khabar roundup](https://www.p
 - Prior production ff07317a9d1885a71328e634dfe03fa05bf36171 on dpl_GQ8GsAdamhuku3PgMYUuPar8EdC8 was READY on both custom domains. Keep this version for rollback.
 - /#google-reviews now scrolls continuously from right to left. Two equal groups share one compositor animation. The second copy is excluded from the accessibility tree and tab sequence. Manual pause, keyboard reading, swipe, reduced motion, hidden pages and offscreen suspension are handled locally. New decorative star artwork is served from /images/google-review-star.webp.
 - Preserved the original six selected five-star reviews, Google Maps links and separate dated 4.9/5 from 3,633 reviews. No change to Google Business Profile, replies, ingest, catalogue, posts or other sliders.
+
+## 30 December 2026 · Public storefront redesign
+
+- Owner requested a backup before edits. Verified main and production at 7199422f0be260202d8d05e86b47c672711f1424, tree 56cde8fc0d4d3530f74ce7d1e07b63ec20ff87fc. Retained branch backup/pre-redesign-20261230-7199422f and rollback deployment dpl_D6YLU8tRV9jskUWpL62v7YBGQikn. This covers deployed code and assets. No database migration or customer export.
+- Public shell, navigation, search, department shelf and phone showcase on /, plus visual updates for /products, /products/*, /phones/*, /compare, /offers, /posts, /posts/*, /reviews, /visit, /gallery, /team, /finance, /repairing and supporting pages. Reuses published model photos against new original background art. Time limits, campaign visibility, analytics, private routes, catalogue records, review data, CMS and commerce backend are unchanged.
+- Initial production build, lint and 164 tests passed. Browser checks on the home page and 18 inside routes included 320, 390, 768 and 1440 CSS pixels. Review the deployment receipt and confirm the live aliases before treating a build as released.

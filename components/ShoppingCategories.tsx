@@ -4,16 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { navCategories, artForCategory } from "@/data/content";
 import { Art } from "./ArtSprite";
+import { DepartmentShelf } from "./DepartmentShelf";
 import { IconArrow } from "./Icons";
 
 export function ShoppingCategories() {
   return (
     <section className="shopping-categories" aria-labelledby="shop-by-category">
       <div className="shopping-section-heading">
-        <div><p className="shopping-overline">CATEGORIES · अपनी ज़रूरत चुनिए</p><MotionHeading as="h2" id="shop-by-category">आपको क्या चाहिए?</MotionHeading></div>
-        <Link href="/products">सभी products <IconArrow /></Link>
+        <MotionHeading as="h2" id="shop-by-category">अपनी Category चुनिए</MotionHeading>
+        <Link href="/products">सभी Products <IconArrow /></Link>
       </div>
-      <div className="shopping-category-grid">
+      <DepartmentShelf>
         {navCategories.map((category) => (
           <Link href={categoryHref(category.slug)} key={category.slug} className="shopping-category">
             <span className="shopping-category-image">
@@ -24,7 +25,7 @@ export function ShoppingCategories() {
             <span>{category.label}</span>
           </Link>
         ))}
-      </div>
+      </DepartmentShelf>
     </section>
   );
 }

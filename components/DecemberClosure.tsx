@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BirthdayWindow } from "./BirthdayWindow";
 import { YearTurnCalendar } from "./YearTurnCalendar";
-import { IconArrow } from "./Icons";
+import { IconArrow, IconCal } from "./Icons";
 import styles from "./DecemberClosure.module.css";
 
 // One notice in Faridabad time. The recurring last-day rule stays in the store calendar.
@@ -13,7 +13,9 @@ export function DecemberClosure({ now = new Date().getTime() }: { now?: number }
   return (
     <BirthdayWindow until={end}>
       <aside className="wrap" id="december-closure" aria-label="मासिक छुट्टी की सूचना" data-motion="off">
-        <div className={styles.notice}>
+        <details className="mw-notice-detail">
+          <summary><IconCal /><span>31 दिसंबर को दुकान बंद रहेगी। <b>1 जनवरी को सुबह 10 बजे खुलेगी।</b></span><span className="mw-more">विवरण</span></summary>
+          <div className={styles.notice}>
           <YearTurnCalendar />
           <div className={styles.copy}>
             <span className={styles.kicker}>मासिक छुट्टी की सूचना</span>
@@ -21,7 +23,8 @@ export function DecemberClosure({ now = new Date().getTime() }: { now?: number }
             <p>मासिक छुट्टी के बाद दुकान <time dateTime="2027-01-01T10:00:00+05:30">शुक्रवार, 1 जनवरी 2027 को सुबह 10 बजे</time> फिर खुलेगी।</p>
           </div>
           <Link href="/visit" className={styles.visit}>पता और समय देखें <IconArrow /></Link>
-        </div>
+          </div>
+        </details>
       </aside>
     </BirthdayWindow>
   );

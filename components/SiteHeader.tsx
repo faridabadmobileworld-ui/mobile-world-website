@@ -32,6 +32,21 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
   const headerRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
+  const strip = useRef<HTMLDivElement>(null);
+
+  // Reveal the active section on narrow screens without moving the page vertically.
+  useEffect(() => {
+    const el = strip.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    const current = el.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!current) { el.scrollLeft = 0; return; }
+    const item = current.getBoundingClientRect();
+    const bar = el.getBoundingClientRect();
+    if (item.left < bar.left + 10 || item.right > bar.right - 16) {
+      el.scrollLeft += item.left - bar.left + (item.width - bar.width) / 2;
+    }
+  }, [path]);
+
   // Legacy editorial layouts use the actual header height for their media offsets.
   useEffect(() => {
     const el = headerRef.current;
@@ -104,19 +119,17 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
       </header>
 
       <nav className="cstrip shopping-nav mw-nav" aria-label="Products और customer services">
-        <div className="wrap">
-          <Link className="cs-pages" href="/products" aria-current={inCatalog(path) ? "page" : undefined}><IconGrid /> सभी Products</Link>
+        <div className="wrap" ref={strip}>
+          <Link className="cs-pages" href="/products" aria-current={inCatalog(path) && path !== "/products/smartphones" ? "page" : undefined}><IconGrid /> सभी Products</Link>
+          <Link href="/products/smartphones" aria-current={path === "/products/smartphones" ? "page" : undefined}>Mobiles</Link>
+          <Link href="/offers" aria-current={path === "/offers" ? "page" : undefined}><span className="mw-offer-dot" aria-hidden="true" />Offers</Link>
           <Link href="/compare" prefetch={false} aria-current={path === "/compare" ? "page" : undefined}><CompareIcon/>Compare</Link>
-          <Link href="/posts" aria-current={path.startsWith("/posts") ? "page" : undefined}>Blogs और Posts</Link>
-          <Link href="/offers" aria-current={path === "/offers" ? "page" : undefined}>Offers</Link>
+          <Link href="/posts" aria-current={path.startsWith("/posts") ? "page" : undefined}>Tech Guides</Link>
           <Link href="/gallery" aria-current={path.startsWith("/gallery") ? "page" : undefined}>Gallery</Link>
           <Link href="/reviews" aria-current={path === "/reviews" ? "page" : undefined}>Reviews</Link>
-          <a data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">Google पर Review लिखें ↗</a>
-          {primaryCategories.map((category) => (
-            <Link key={category.slug} href={categoryHref(category.slug)}>{category.shortName ?? category.name}</Link>
-          ))}
           <Link className="shopping-nav-service" href="/finance" aria-current={path === "/finance" ? "page" : undefined}>EMI & Finance</Link>
           <Link href="/repairing" aria-current={path === "/repairing" ? "page" : undefined}>Repairing</Link>
+          <a className="mw-rate" data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">Review लिखें ↗</a>
           <Link className="shopping-nav-visit" href="/visit" aria-current={path === "/visit" ? "page" : undefined}><IconPin /> दुकान पर आइए</Link>
         </div>
       </nav>
@@ -200,9 +213,23 @@ function SearchBox({ id, index, onDone }:
   const [q, setQ] = useState("");
   // कौन सा नतीजा चुना हुआ है — तीर वाली key से बदलता है। -1 = कोई नहीं।
   const [sel, setSel] = useState(-1);
-  const [shut, setShut] = useState(false);
+  const [shut, setShut] = useState(true);
   const router = useRouter();
   const box = useRef<HTMLDivElement>(null);
+
+  // Shortcut stays out of editors, forms and modal dialogs.
+  useEffect(() => {
+    if (id !== "q-header") return;
+    const find = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.defaultPrevented) return;
+      if (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable]")) return;
+      if (document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]:not([inert] *)')) return;
+      e.preventDefault();
+      document.getElementById(id)?.focus();
+    };
+    window.addEventListener("keydown", find);
+    return () => window.removeEventListener("keydown", find);
+  }, [id]);
 
   const hits = q.trim() ? searchIn(index, q) : [];
   const open = hits.length > 0 && !shut;
@@ -221,7 +248,7 @@ function SearchBox({ id, index, onDone }:
 
   // बाहर कहीं click हो तो list बंद — वरना वो page के ऊपर टँगी रह जाती है।
   useEffect(() => {
-    if (!q.trim() || shut) return;
+    if (shut) return;
     const away = (e: PointerEvent) => {
       if (!box.current?.contains(e.target as Node)) setShut(true);
     };
@@ -250,7 +277,7 @@ function SearchBox({ id, index, onDone }:
 
   function keys(e: React.KeyboardEvent) {
     if (e.nativeEvent.isComposing) return;
-    if (e.key === "Escape" && !shut && q.trim()) {
+    if (e.key === "Escape" && !shut) {
       e.preventDefault();
       e.stopPropagation();
       setSel(-1);
@@ -281,12 +308,23 @@ function SearchBox({ id, index, onDone }:
           role="combobox" aria-expanded={open} aria-controls={open ? listId : undefined}
           aria-autocomplete="list"
           aria-activedescendant={open && sel >= 0 ? `${id}-option-${sel}` : undefined}
-          placeholder="Phone, TV या model खोजें"
+          placeholder="Phone, Brand या Product खोजें"
         />
+        {id === "q-header" && !q && <kbd aria-hidden="true">/</kbd>}
         <button type="submit" aria-label="ढूँढ़िए"><IconSearch /></button>
       </form>
 
       <span className="sr" role="status">{q.trim() && !shut ? hits.length ? `${hits.length} नतीजे` : "कोई नतीजा नहीं मिला" : ""}</span>
+      {!q.trim() && !shut && (
+        <nav className="sres mw-suggestions" aria-label="Category से खोजिए">
+          <strong>सीधे Category में जाइए</strong>
+          <div>{primaryCategories.map(category => (
+            <Link href={categoryHref(category.slug)} key={category.slug} onClick={() => { setShut(true); onDone?.(); }}>
+              {category.shortName ?? category.name}<IconArrow />
+            </Link>
+          ))}</div>
+        </nav>
+      )}
       {open && (
         <ul className="sres" id={listId} role="listbox">
           {hits.map((h, i) => (

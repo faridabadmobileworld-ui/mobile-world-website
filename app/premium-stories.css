@@ -1,0 +1,324 @@
+/* Editorial surfaces. Use public route and content hooks, never generated CSS Module names. */
+body.mw-premium {
+  --story-rule: #dce4ef;
+  --story-mist: #eaf1ff;
+  --story-blue: #234de3;
+  --story-ink: #0c1d36;
+  --story-copy: #34465f;
+  --story-shadow: 0 12px 35px -24px #12387345;
+}
+
+/* Archive masthead, topical navigation and home feature. */
+body.mw-premium .sec:has(> div > div > [role="search"]) > header {
+  padding: clamp(22px, 4vw, 50px);
+  border-radius: 24px;
+  color: white;
+  background: radial-gradient(ellipse at 100% 0%, #4169ed 0, transparent 56%),
+              linear-gradient(115deg, #0c1d36, #13377a);
+}
+body.mw-premium .sec:has(> div > div > [role="search"]) > header h1 {
+  font-size: clamp(30px, 4vw, 56px);
+  color: white;
+  line-height: 1.32;
+}
+body.mw-premium .sec:has(> div > div > [role="search"]) > header p { color: #e0ebff; }
+body.mw-premium .sec > header p:first-child > span[aria-hidden] { color: #ff996f; }
+body.mw-premium .sec [role="search"]:has(> input[type="search"]) {
+  background: white;
+  border: 1px solid #b7c9e4;
+  border-radius: 15px;
+  color: var(--story-blue);
+}
+body.mw-premium :is(.sec > div > nav:not(.toc), .mw-latest > nav) > a {
+  background: white;
+  border: 1px solid var(--story-rule);
+  border-radius: 24px;
+  color: var(--story-ink);
+}
+body.mw-premium .sec > div > nav > a span { background: var(--story-mist); color: var(--story-blue); }
+body.mw-premium .sec section[aria-labelledby] > h2 {
+  border-inline-start: 4px solid #ff662f;
+  padding-inline-start: 12px;
+  line-height: 1.4;
+}
+body.mw-premium :is(.sec a[id][href^="/posts/"], .mw-latest-link, .reader .posts .post, .mw-related a) {
+  border: 1px solid var(--story-rule);
+  border-radius: 20px;
+  background: white;
+  box-shadow: var(--story-shadow);
+}
+body.mw-premium .sec a[id][href^="/posts/"] h3 { text-wrap: pretty; letter-spacing: -.012em; }
+body.mw-premium .sec a[id][href^="/posts/"] time { color: #52637b; }
+body.mw-premium .sec a[id][href^="/posts/"] div:has(> time) > span,
+body.mw-premium .mw-latest-kicker {
+  background: var(--story-mist);
+  color: #1740be;
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-weight: 700;
+  font-size: 12px;
+}
+body.mw-premium .mw-latest-copy h3 { font-size: clamp(21px, 2.4vw, 34px); line-height: 1.4; }
+body.mw-premium .mw-latest .mw-latest-meta { flex-wrap: wrap; font-size: 13px; }
+body.mw-premium .mw-latest-go { font-size: 15px; color: var(--story-blue); }
+
+/* Reading width, Devanagari leading and the in-page index. Leave custom letters,
+   product viewers, product swatches and article-specific banners intact. */
+body.mw-premium .readerwrap { padding-block: clamp(20px, 3vw, 44px); }
+body.mw-premium .readerwrap article.reader { margin-inline: auto; }
+body.mw-premium .readerwrap article.reader:has(> .rhead) { --measure: 820px; }
+body.mw-premium .readerwrap .reader .rtitle {
+  font-size: clamp(27px, 3.5vw, 44px);
+  font-weight: 740;
+  line-height: 1.35;
+  letter-spacing: -.018em;
+  color: var(--story-ink);
+}
+body.mw-premium .reader .rhead .k { color: var(--story-blue); font-size: 12px; letter-spacing: .065em; }
+body.mw-premium .reader .rmeta { font-size: 13px; color: #536582; row-gap: 8px; }
+body.mw-premium .reader .rmedia { border-radius: 20px; border-color: var(--story-rule); box-shadow: var(--story-shadow); }
+body.mw-premium :is(.rbody, .sec > .prose) > p,
+body.mw-premium :is(.rbody, .sec > .prose) > :is(ul, ol) > li {
+  color: var(--story-copy);
+  font-size: clamp(16px, 1.4vw, 18px);
+  letter-spacing: 0;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+body.mw-premium :is(.rbody, .sec > .prose) > h2 {
+  font-size: clamp(22px, 2.2vw, 29px);
+  line-height: 1.43;
+  font-weight: 720;
+  letter-spacing: -.01em;
+}
+body.mw-premium main :is(.rbody, .sec > .prose) > :is(h2,h3)::after {
+  background: #ff662f;
+  width: 36px;
+  margin-top: 9px;
+  border-radius: 3px;
+  animation: none;
+}
+body.mw-premium :is(.rbody, .sec > .prose) > :is(p,ul,ol) a:not(.btn) {
+  color: #1740be;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-color: #8ca9ee;
+}
+body.mw-premium .reader .rbody table :is(th,td) { white-space: normal; overflow-wrap: anywhere; }
+body.mw-premium .reader .rbody table thead th { background: var(--story-mist); color: var(--story-ink); }
+body.mw-premium .reader :is(.rcta, .shr, .byl) {
+  max-width: none;
+  background: white;
+  border: 1px solid var(--story-rule);
+  border-radius: 20px;
+  box-shadow: none;
+}
+body.mw-premium .reader .rcta { background: var(--story-mist); padding: clamp(18px, 3vw, 30px); }
+body.mw-premium .reader .byl-av { background: var(--story-blue); color: white; }
+body.mw-premium .reader .post h3 { font-size: 16px; line-height: 1.5; }
+body.mw-premium main :is(.sec, .readerwrap) .toc {
+  background: white;
+  border: 1px solid var(--story-rule);
+  border-radius: 20px;
+  box-shadow: none;
+  transform: none;
+}
+/* The existing global TOC sheet uses !important for chip geometry and colours. */
+body.mw-premium main :is(.sec, .readerwrap) .toc .toc-g li a {
+  --tc: var(--story-blue);
+  background: #f4f7fc !important;
+  border-color: var(--story-rule) !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  line-height: 1.48;
+  font-weight: 600;
+  min-width: 0;
+}
+body.mw-premium main :is(.sec, .readerwrap) .toc .toc-n {
+  color: var(--story-blue) !important;
+  font-size: 12px;
+  font-weight: 730;
+}
+body.mw-premium main :is(.sec, .readerwrap) .toc .toc-l { overflow-wrap: anywhere; }
+body.mw-premium main :is(.sec, .readerwrap) .toc .toc-g li a:is(:hover, :focus-visible) {
+  border-color: #99b7fb !important;
+  background: var(--story-mist) !important;
+}
+
+/* The same rating panel serves both views. Keep measured slider widths and touch geometry. */
+body.mw-premium #google-reviews {
+  border-radius: 24px;
+  background: radial-gradient(ellipse 72% 440px at 100% 0%, #23457e, transparent),
+              linear-gradient(125deg, #102846, #0a1830);
+  box-shadow: 0 20px 46px -30px #091e456b;
+}
+body.mw-premium #google-reviews::before,
+body.mw-premium #google-reviews::after { content: none; }
+body.mw-premium #google-reviews header p { color: #c7dcff; letter-spacing: .1em; }
+body.mw-premium #google-reviews header p span { background: #ff8557; height: 3px; border-radius: 3px; }
+body.mw-premium #google-reviews header p span::after { content: none; }
+body.mw-premium #reviews-heading { color: white; line-height: 1.37; }
+body.mw-premium #reviews-heading em { color: #b9d5ff; font-weight: 700; }
+body.mw-premium #google-reviews :is([data-google-review="write"], [data-view-toggle]) {
+  background: var(--story-blue);
+  border-color: #668dff;
+  color: white;
+  border-radius: 14px;
+}
+body.mw-premium #google-reviews [data-view-toggle] { background: var(--story-mist); color: #163b9d; border-color: transparent; }
+body.mw-premium #google-reviews figure {
+  background: #fff;
+  border-color: var(--story-rule);
+  border-radius: 20px;
+  color: var(--story-ink);
+  box-shadow: none;
+}
+body.mw-premium #google-reviews figure::after { color: #d5e4ff; font-size: 70px; }
+body.mw-premium #google-reviews figure:target { outline: 3px solid #ff986e; outline-offset: 3px; }
+body.mw-premium #google-reviews figure [role="img"] svg { width: clamp(21px, 2cqw, 27px); }
+body.mw-premium #google-reviews figure blockquote { color: #203653; line-height: 1.6; font-weight: 500; letter-spacing: 0; }
+body.mw-premium #google-reviews figcaption { border-color: var(--story-rule); }
+body.mw-premium #google-reviews figcaption [data-google-review] { color: var(--story-ink); line-height: 1.45; }
+body.mw-premium #google-reviews figcaption [data-google-review] > span { color: var(--story-blue); }
+body.mw-premium #google-reviews figcaption [data-google-review] > span:first-child {
+  background: var(--story-mist);
+  border: 1px solid #d0e0ff;
+}
+body.mw-premium #google-reviews figcaption [data-review-share] button {
+  background: #f4f6fa;
+  border-color: var(--story-rule);
+  color: #193e85;
+}
+body.mw-premium #google-reviews figure :is(a, button):focus-visible { outline-color: #234de3; }
+
+/* Gallery list and detail share local CSS variables. Keep the album and zoom controls intact. */
+body.mw-premium main > div:has(form[action="/gallery"], > nav > a[href="/gallery"]) {
+  --wine: var(--story-blue);
+  --ink: var(--story-ink);
+  --muted: #50627d;
+  --line: var(--story-rule);
+  --soft: var(--story-mist);
+}
+body.mw-premium main > div:has(form[action="/gallery"]) > header {
+  background: white;
+  border: 1px solid var(--story-rule);
+  border-radius: 24px;
+  padding: clamp(15px, 2.5vw, 30px);
+}
+body.mw-premium main > div:has(form[action="/gallery"]) > header h1 {
+  font-size: clamp(34px, 4.3vw, 60px);
+  line-height: 1.28;
+  letter-spacing: -.025em;
+}
+body.mw-premium main a[href^="/gallery/"]:has(> [data-text]) {
+  background: white;
+  border-radius: 18px;
+  box-shadow: var(--story-shadow);
+  overflow: hidden;
+}
+body.mw-premium main a[href^="/gallery/"] > [data-text] { border-radius: 18px 18px 0 0; }
+body.mw-premium main a[href^="/gallery/"] > [data-text] + div { padding: clamp(10px, 1.5vw, 18px); }
+
+/* People, history, support and directions. */
+body.mw-premium .sec article[aria-labelledby$="-name"] {
+  border-radius: 24px;
+  border-color: var(--story-rule);
+  background: white;
+  box-shadow: var(--story-shadow);
+}
+body.mw-premium .sec article[aria-labelledby$="-name"] > img { border-radius: 18px; }
+body.mw-premium .sec article[aria-labelledby$="-name"] [lang="en"] { color: var(--story-blue); letter-spacing: .02em; }
+body.mw-premium .sec article[aria-labelledby$="-name"] h2 { color: var(--story-ink); line-height: 1.32; }
+body.mw-premium .sec article[aria-labelledby$="-name"]:target { outline: 3px solid #aec8ff; outline-offset: 3px; }
+body.mw-premium .mw-about-intro h1 { font-size: clamp(29px, 3.6vw, 46px); line-height: 1.42; }
+body.mw-premium .mw-about-intro > div p:not(.shopping-overline) { color: var(--story-copy); line-height: 1.83; margin-block: 14px; }
+body.mw-premium .mw-about-photo { border-radius: 22px; box-shadow: var(--story-shadow); }
+body.mw-premium .mw-about-photo img { height: auto; border-radius: 14px; }
+body.mw-premium .mw-about-photo p { font-size: 15px; }
+body.mw-premium .mw-about-timeline li {
+  background: white;
+  border: 1px solid var(--story-rule);
+  border-radius: 18px;
+  padding: clamp(14px, 1.6vw, 24px);
+  overflow-wrap: anywhere;
+}
+body.mw-premium .mw-about-timeline b { font-size: clamp(30px, 3vw, 42px); color: var(--story-blue); }
+body.mw-premium .mw-about-timeline li:last-child { background: var(--story-ink); color: white; }
+body.mw-premium .mw-about-timeline li:last-child b { color: #ff986e; }
+body.mw-premium .mw-about-timeline li:last-child p { color: #dce8fc; }
+body.mw-premium .mw-about-timeline p { font-size: 14px; line-height: 1.7; }
+body.mw-premium .sec :is(.cband,.panel,.gmb > div),
+body.mw-premium :is(.faq,.mw-finance-faq) details {
+  border: 1px solid var(--story-rule);
+  border-radius: 20px;
+  background: white;
+  box-shadow: var(--story-shadow);
+}
+body.mw-premium .sec .cband { background: linear-gradient(160deg, #eaf1ff, white 68%); }
+body.mw-premium .sec .cband p { font-size: 15px; line-height: 1.75; }
+body.mw-premium .sec > .banner { max-width: min(100%, 920px); margin-inline: auto; }
+body.mw-premium .sec .panel { padding: clamp(18px, 2.5vw, 30px); overflow-wrap: anywhere; }
+body.mw-premium .mw-finance-partners li { border-radius: 16px; }
+body.mw-premium :is(.faq,.mw-finance-faq) details[open] { border-color: #bfd2fe; }
+body.mw-premium :is(.faq,.mw-finance-faq) details[open] summary { color: #1644ca; }
+body.mw-premium :is(.faq,.mw-finance-faq) details p { font-size: 15px; line-height: 1.75; }
+body.mw-premium .mw-related b { color: var(--story-ink); font-size: 17px; }
+body.mw-premium .mw-related small { font-size: 14px; line-height: 1.68; }
+body.mw-premium .mw-related svg { color: var(--story-blue); }
+@media (min-width: 930px) {
+  /* Keep the store address readable alongside the QR code. */
+  body.mw-premium .sec .cband:has(> .gqr) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 210px;
+    align-items: center;
+    column-gap: 32px;
+    max-width: 920px;
+    margin-inline: auto;
+  }
+  body.mw-premium .sec .cband:has(> .gqr) > .gqr {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    margin: 0 auto;
+    padding: 18px;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid var(--story-rule);
+  }
+  body.mw-premium .sec .cband:has(> .gqr) > .btns { grid-column: 1 / -1; }
+}
+@media (hover: hover) {
+  body.mw-premium :is(.sec a[id][href^="/posts/"],.mw-latest-link,.reader .post,.mw-related a):hover {
+    border-color: #9bb9ff;
+    box-shadow: 0 14px 36px -20px #19399548;
+  }
+  body.mw-premium :is(.sec > div > nav:not(.toc),.mw-latest > nav) > a:hover {
+    color: #173eb9;
+    background: var(--story-mist);
+  }
+  body.mw-premium #google-reviews figcaption [data-review-share] button:hover {
+    color: #163b9d;
+    background: var(--story-mist);
+    filter: none;
+  }
+}
+@media (max-width: 680px) {
+  body.mw-premium #google-reviews { border-radius: 20px; }
+  body.mw-premium .mw-about-timeline { gap: 10px; }
+  body.mw-premium .mw-about-timeline p { font-size: 13px; }
+  body.mw-premium .toc .toc-g li { max-width: 100%; min-width: 0; }
+  body.mw-premium .sec > div > nav:not(.toc) > a { min-width: 0; padding-inline: 12px; }
+  body.mw-premium .reader .rmeta { gap: 6px; }
+  body.mw-premium .reader .shr-b .btn { flex: 1 1 42%; }
+}
+@media (max-width: 380px) {
+  body.mw-premium .mw-about-timeline { grid-template-columns: minmax(0,1fr); }
+  body.mw-premium .reader .shr-b .btn { flex-basis: 100%; }
+}
+
+body.mw-premium .reader .rback { color:#173992; background:#eaf1ff; border-color:#dce4ef; }
+body.mw-premium .reader .rback:hover { color:#fff; background:#234de3; }
+body.mw-premium .reader .rmedia:has(> img[src*="ram-kya-hai"]) { aspect-ratio:1200 / 630; }
+body.mw-premium .sec article a[href="/visit#pata"],
+body.mw-premium .sec:has([role="search"]) p a[href="/offers"],
+body.mw-premium .mw-finance .mw-page-heading h1 span { color:var(--story-blue); }
+body.mw-premium .mw-finance .shopping-section-heading h2 { color:var(--story-ink); }

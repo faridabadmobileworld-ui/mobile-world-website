@@ -31,7 +31,7 @@ export function OccasionSlides() {
     {pictures.map(({file,alt}, i) => <div key={file} className="occasion__picture" data-photo={i}
       aria-hidden={i !== index} data-outgoing={previous === i && index !== i}>
       <Image src={file} fill alt={alt} sizes={i === 0 ? '(max-width:640px) 150vw, (max-width:1440px) 100vw, 1384px' : '(max-width:700px) 100vw, 60vw'}
-        fetchPriority={i === 0 ? 'high' : 'low'} loading={i === 0 ? 'eager' : 'lazy'} />
+        fetchPriority="low" loading="lazy" />
     </div>)}
     <div className="occasion__controls">
       {pictures.map((p,i) => <button type="button" key={p.file} className="occasion__dot"
