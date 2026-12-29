@@ -105,3 +105,19 @@ body.mw-studio #current-offers:has(.orbit-track) { overflow:clip; background:#0a
   .orbit-track .studio-facts { font-size:12px; }
   .orbit-track .studio-links { gap:8px; }
 }
+
+@media(min-width:760px) {
+  .orbit-track .studio-copy { text-shadow:0 2px 14px #06020d90; }
+  .orbit-track .studio-links { text-shadow:none; }
+  .orbit-track .orbit-hint { text-shadow:0 1px 3px #08051b,0 1px 9px #08051b; }
+}
+@media(min-width:760px) and (max-width:1120px) {
+  .orbit-track .studio-stage:before {
+    background:linear-gradient(90deg,#050615f5,#090919bd 37%,transparent 64%),linear-gradient(0deg,#0a0b17e6,transparent 30%);
+  }
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:760px) and (min-height:680px) {
+  html:not([data-festival-motion=paused]) .orbit-track[data-orbit=true] .studio-stage {
+    height:clamp(515px,calc(100svh - 83px),min(65vw,880px));
+  }
+}

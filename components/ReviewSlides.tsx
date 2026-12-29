@@ -201,6 +201,7 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
         {!page && (
           <Link className={s.back} href="/reviews">Reviews और Ratings <IconArrow size={16} /></Link>
         )}
+        <a className={s.back} href="#review-topics">Model से खोजें <IconArrow size={16} /></a>
         <button type="button" className={s.open} data-view-toggle="" onClick={() => {
           setHovering(false);
           setReading(false);

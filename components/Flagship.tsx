@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Orbit } from "./Orbit";
+import type { Finish } from "./xiaomi17tGeometry";
 import "./orbit.css";
 import { useCallback, useRef, useState } from "react";
 import { IconArrow, IconChevL, IconChevR, IconPause, IconPlay, IconWhatsApp } from "./Icons";
@@ -18,6 +19,13 @@ type Props = { models: Phone[]; store: string; location: string; belowGreeting?:
 
 function digits(n: number) { return String(n).padStart(2, "0"); }
 function choice(p: Phone) { return {productId:p.id,variant:"",colour:""}; }
+
+function priceRequest(phone:Phone,finish:Finish|undefined) {
+  if(phone.slug!=="xiaomi-17t"||!finish)return phone.enquiry;
+  const url=new URL(phone.enquiry);
+  url.searchParams.set("text",`नमस्ते Mobile World! मुझे ${phone.name} का ${finish} Colour पसंद है। क्या यह दुकान पर उपलब्ध है? कृपया Storage के विकल्प और दाम बताइए।`);
+  return url.href;
+}
 
 function StudioPair({ models, first, close }: { models: Phone[]; first: number; close: () => void }) {
   const [pair,setPair] = useState([first,(first+1)%models.length]);
@@ -47,6 +55,7 @@ function StudioPair({ models, first, close }: { models: Phone[]; first: number; 
 
 export function Flagship({ models, store, location, belowGreeting }: Props) {
   const [pair,setPair] = useState(false);
+  const [finish,setFinish] = useState<Finish>();
   const [focus,setFocus] = useState(false);
   const modal=useRef<HTMLDialogElement>(null);
   const touch=useRef<{x:number;y:number}|null>(null);
@@ -80,7 +89,7 @@ export function Flagship({ models, store, location, belowGreeting }: Props) {
       {models.map((p,i)=><div key={p.id} id={"series-"+p.slug} className="studio-panel" role="tabpanel"
         aria-labelledby={"studio-pick-"+i} aria-hidden={index!==i} inert={index!==i}>
         {p.slug==="xiaomi-17t" && index===i ?
-          <Orbit poster={p.image} alt={p.imageAlt} onExplore={explore}/> :
+          <Orbit poster={p.image} alt={p.imageAlt} onExplore={explore} finish={finish ?? "Violet"} setFinish={setFinish}/> :
         <Link className="studio-object" href={"/phones/"+p.slug} tabIndex={-1} aria-label={p.name+" की पूरी जानकारी"}>
           <Image width={800} height={800} src={p.image} alt={p.imageAlt} sizes="(max-width:759px) 68vw,(max-width:1450px) 36vw,600px"
             loading={i===index&&!belowGreeting?"eager":"lazy"} fetchPriority={i===index&&!belowGreeting?"high":"auto"}/>
@@ -92,7 +101,7 @@ export function Flagship({ models, store, location, belowGreeting }: Props) {
           <p className="studio-facts"><span>{p.camera}</span><i/>{p.battery}<small> (typical)</small></p>
           <div className="studio-links">
             <Link href={"/phones/"+p.slug}>Model देखिए <IconArrow size={17}/></Link>
-            <a href={p.enquiry} target="_blank" rel="noopener noreferrer"><IconWhatsApp size={19}/> दाम पूछिए</a>
+            <a href={priceRequest(p,finish)} target="_blank" rel="noopener noreferrer"><IconWhatsApp size={19}/> दाम पूछिए</a>
           </div>
         </div>
       </div>)}

@@ -206,3 +206,5 @@
   .tools, .controls, .skip { display: none; }
   .pane { margin-top: 16px; }
 }
+
+.heading h2 { scroll-margin-block-start:32px; }

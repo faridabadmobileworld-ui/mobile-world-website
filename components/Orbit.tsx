@@ -6,16 +6,16 @@ import { drawXiaomi17T, finishes, type Finish } from './xiaomi17tGeometry';
 import type { orbitRenderer } from './OrbitRenderer';
 
 type Engine=ReturnType<typeof orbitRenderer>;
-type Props={ poster:string; alt:string; onExplore:()=>void };
+type Props={ poster:string; alt:string; onExplore:()=>void; finish:Finish; setFinish:(value:Finish)=>void };
 type View='back'|'front'|'camera';
 const tau=Math.PI*2;
 const clamp=(n:number)=>Math.min(1,Math.max(0,n));
 
-export function Orbit({poster,alt,onExplore}:Props) {
+export function Orbit({poster,alt,onExplore,finish,setFinish}:Props) {
   const control=useRef<HTMLDivElement>(null);
   const gpu=useRef<HTMLCanvasElement>(null);
   const cpu=useRef<HTMLCanvasElement>(null);
-  const [finish,setFinish]=useState<Finish>('Violet');
+  const initial=useRef(finish);
   const [detail,setDetail]=useState(false);
   const change=useRef<(action:View|Finish|number)=>void>(()=>{});
   useEffect(()=>{
@@ -25,7 +25,7 @@ export function Orbit({poster,alt,onExplore}:Props) {
     const mq=matchMedia('(prefers-reduced-motion: reduce)');
     let engine:Engine|undefined,flat:CanvasRenderingContext2D|null=null;
     let visible=false,dead=false,still=true,frame=0,prev=0,progress=0;
-    let name:Finish='Violet',yaw=.47,tilt=-.14,roll=-.205,zoom=0;
+    let name=initial.current,yaw=.47,tilt=-.14,roll=-.205,zoom=0;
     let base=yaw,focus=false,manual=false,dragging=false,px=0,py=0,down=0,start=0,pointer=0;
     let lastMove=0;
     const resize=()=>{
@@ -38,6 +38,10 @@ export function Orbit({poster,alt,onExplore}:Props) {
     const draw=(time:number)=>{
       frame=0;
       if(dead||!visible||document.hidden||(!engine&&!flat))return;
+      // Keep idle reflections lightweight. A direct gesture always renders immediately.
+      if(!manual&&!still&&!dragging&&time-prev<32&&time-lastMove>200&&Math.abs(yaw-(.47+progress*(Math.PI-.18)))<.16) {
+        request();return;
+      }
       const smoothing=still||dragging?1:1-Math.exp(-Math.min((time-prev)||16,55)/100);
       const t=still?0:time/1000,interactive=manual||still||dragging;
       prev=time;
@@ -61,6 +65,7 @@ export function Orbit({poster,alt,onExplore}:Props) {
       const r=track.getBoundingClientRect(),travel=Math.max(1,r.height-stage.offsetHeight);
       const next=still?0:clamp(-r.top/travel);
       if(!still&&Math.abs(next-progress)>.001&&!dragging&&performance.now()-lastMove>500) {
+        if(manual)yaw-=Math.round((yaw-(.47+next*(Math.PI-.18)))/tau)*tau;
         manual=false;
         if(focus){focus=false;setDetail(false);}
       }
@@ -101,7 +106,7 @@ export function Orbit({poster,alt,onExplore}:Props) {
     }
     function end(){dragging=false;px=py=0;request();}
     change.current=action=>{
-      if(typeof action==='string'&&action in finishes)name=action as Finish;
+      if(typeof action==='string'&&action in finishes){name=action as Finish;lastMove=performance.now();}
       else {
         manual=true;lastMove=performance.now();
         focus=action==='camera';setDetail(focus);
