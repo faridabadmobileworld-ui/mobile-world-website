@@ -395,3 +395,8 @@ Owner ने [27 दिसंबर का Prabhat Khabar roundup](https://www.p
 - Rollback d84ba46c9a9de5e5dd31db05de526df0cabb51ae, Vercel dpl_5WwfVZoSXm42nWpyBj1DrgRkf88o, READY on both domains. Home returned 200 with both sliders, review attribution, snapshot and product.
 - 08:00 IST /posts/ram-kya-hai-phone-memory and 19:00 IST /posts/rom-kya-hai-phone-storage. Server-only publication clock filters the stories, metadata and discovery. Original illustrations, kitchen demo, video storage calculator. No personal files read by demos.
 - Passed 131 tests including both time boundaries, lint, typecheck and build. A local-only simulated evening using a Date wrapper preserving the native static methods verified both published page responses, cover decoding, buttons, input validation and no overflow in Chromium at 320/390/768/1440. No simulated clock is included in the release. Confirm the actual published routes at each slot.
+- Production receipt for d09e2168fdff77bc07572e6d55d432a61b9c4832, Vercel dpl_5CSCHiWsnYb7M69SMJE9E5DGqCBG READY and both aliases, tree 58ae075cae3b58fe686723c6f4a1b0a85723e030. Before 08:00 IST, /, /posts, /sitemap.xml returned 200 and excluded the two upcoming slugs. /team returned 200 and reflects both Specialist labels. Both homepage slider anchors and the rating count verified.
+
+## 29 December 2026 · Reviews only
+- Owner clarified the request covers the Google Review slides only. Removed the newly introduced device rail and restored the previous HomeBody unchanged. Retained the six five-star customer slides, the separate dated business rating and links. Both Xiaomi/Redmi Specialists and the Whirlpool Specialist confirmed.
+- Rollback d09e2168fdff77bc07572e6d55d432a61b9c4832 on dpl_5CSCHiWsnYb7M69SMJE9E5DGqCBG. Article gates unchanged.

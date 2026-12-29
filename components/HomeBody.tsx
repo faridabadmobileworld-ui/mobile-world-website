@@ -7,7 +7,6 @@ import { homepageBrands } from "@/data/catalog";
 import "./phone-brands.css";
 import { IconArrow, IconWhatsApp, IconPin, IconPhone } from "./Icons";
 import { LiveBadge } from "./StoreStatus";
-import { DevicePicks } from "./DevicePicks";
 
 export function HomeBody({ journey = true, section = "all" }: { current?: string; journey?: boolean; section?: "all" | "discovery" | "details" }) {
   const guideSlugs = ["new-phones", "best-laptops-students", "phone-exchange-guide"];
@@ -25,8 +24,6 @@ export function HomeBody({ journey = true, section = "all" }: { current?: string
         </Link>)}
       </nav>
     </section>
-
-    <DevicePicks />
 
     <section className="mw-section" id="services">
       <div className="shopping-section-heading"><div><p className="shopping-overline">ख़रीदारी के साथ · हमारी SERVICES</p><MotionHeading as="h2">EMI, Exchange और Repair में मदद</MotionHeading></div></div>
