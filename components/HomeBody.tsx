@@ -5,13 +5,14 @@ import { shop, fullAddress } from "@/data/shop";
 import { livePosts, storePhotos } from "@/data/content";
 import { homepageBrands } from "@/data/catalog";
 import "./phone-brands.css";
+import services from "./StoreServices.module.css";
 import { IconArrow, IconWhatsApp, IconPin, IconPhone } from "./Icons";
 import { LiveBadge } from "./StoreStatus";
 
 export function HomeBody({ journey = true, section = "all" }: { current?: string; journey?: boolean; section?: "all" | "discovery" | "details" }) {
   const guideSlugs = ["new-phones", "best-laptops-students", "phone-exchange-guide"];
   const guides = guideSlugs.flatMap((slug) => livePosts().filter((p) => p.slug === slug));
-  const guideImages = ["/images/iphone-display-at-the-mobile-world-counter-346d3e71.webp", "/images/laptop-for-study-and-office-a146b020.webp", "/images/purana-aur-naya-phone-counter-par.webp"];
+  const guideImages = ["/images/iphone-display-at-the-mobile-world-counter-346d3e71.webp", "/images/laptop-for-study-and-office-a146b020.webp", "/images/counter-exchange.webp"];
   return <>
     {section !== "details" && <>
     <section className="mw-section" id="selected-models">
@@ -25,14 +26,40 @@ export function HomeBody({ journey = true, section = "all" }: { current?: string
       </nav>
     </section>
 
-    <section className="mw-section" id="services">
-      <div className="shopping-section-heading"><div><p className="shopping-overline">ख़रीदारी के साथ · हमारी SERVICES</p><MotionHeading as="h2">EMI, Exchange और Repair में मदद</MotionHeading></div></div>
-      <div className="mw-service-grid">
+    <section className="mw-section" id="services" aria-labelledby="store-service-heading">
+      <header className={services.heading}>
+        <span>STORE SERVICES</span>
+        <MotionHeading as="h2" id="store-service-heading">किस काम में मदद चाहिए?</MotionHeading>
+      </header>
+      <div className={services.spread}>
         {[
-          {n:"01", title:"EMI के लिए क्या चाहिए?", body:"Card EMI और paper finance के लिए ज़रूरी documents जानिए। मंज़ूरी का फ़ैसला bank या finance company करती है।", href:"/finance", link:"EMI की जानकारी लीजिए", mark:<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>},
-          {n:"02", title:"पुराना Phone बदलना है?", body:"Exchange से पहले अपने data का backup ले लीजिए। दुकान पर Phone जाँचने के बाद ही exchange value तय होती है।", href:"/posts/phone-exchange-guide", link:"Exchange समझिए", mark:"↗"},
-          {n:"03", title:"Phone में दिक्कत है?", body:"Settings बदलनी हैं या Phone की repair करानी है? हमारी team को model का नाम और अपनी परेशानी बताइए।", href:"/repairing", link:"Repairing की जानकारी", mark:"+"},
-        ].map((s) => <Link className="mw-service-card" href={s.href} key={s.n}><div className="mw-service-top"><span>{s.mark}</span><small>{s.n}</small></div><h3>{s.title}</h3><p>{s.body}</p><b>{s.link}<IconArrow /></b></Link>)}
+          {
+            photo: "/images/counter-emi.webp", href: "/finance", title: "EMI पर ख़रीदना है?",
+            tip: "Card EMI और Paper Finance की शर्तें देखिए। मंज़ूरी आपका Bank या Finance Partner देता है।",
+            link: "ज़रूरी Documents देखिए",
+          },
+          {
+            photo: "/images/counter-exchange.webp", href: "/posts/phone-exchange-guide", title: "पुराना Phone बदलना है?",
+            tip: "पहले Backup ले लीजिए। दुकान पर Phone की जाँच के बाद ही Exchange Value तय होगी।",
+            link: "Exchange की तैयारी",
+          },
+          {
+            photo: "/images/counter-repair.webp", href: "/repairing", title: "Phone में दिक्कत है?",
+            tip: "कौन सा Model है और परेशानी कब से है? हमारी Team को दोनों बातें बताइए।",
+            link: "Repair के बारे में पूछिए",
+          },
+        ].map(({ photo, href, title, tip, link }) => (
+          <Link key={href} href={href} className={services.feature}>
+            <div className={services.photo}>
+              <Image src={photo} alt="" fill sizes="(max-width: 760px) 94vw, (max-width: 1440px) 35vw, 510px" />
+            </div>
+            <div className={services.copy}>
+              <h3>{title}</h3>
+              <p>{tip}</p>
+              <span>{link}<IconArrow size={18} /></span>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
 

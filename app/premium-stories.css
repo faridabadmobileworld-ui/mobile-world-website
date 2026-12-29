@@ -317,7 +317,7 @@ body.mw-premium .mw-related svg { color: var(--story-blue); }
 
 body.mw-premium .reader .rback { color:#173992; background:#eaf1ff; border-color:#dce4ef; }
 body.mw-premium .reader .rback:hover { color:#fff; background:#234de3; }
-body.mw-premium .reader .rmedia:has(> img[src*="ram-kya-hai"]) { aspect-ratio:1200 / 630; }
+body.mw-premium .reader .rmedia:has(> img[src*="ram-kya-hai"]) { aspect-ratio:1536 / 803; }
 body.mw-premium .sec article a[href="/visit#pata"],
 body.mw-premium .sec:has([role="search"]) p a[href="/offers"],
 body.mw-premium .mw-finance .mw-page-heading h1 span { color:var(--story-blue); }

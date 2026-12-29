@@ -1,0 +1,145 @@
+.heading {
+  margin-bottom: clamp(16px, 1.7vw, 26px);
+  display: grid;
+  gap: 9px;
+  color: #242321;
+}
+.heading > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: .16em;
+  line-height: 1.45;
+  font-weight: 760;
+}
+.heading > span::before {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 3px;
+  background: #e74c25;
+}
+.heading h2 {
+  color: inherit;
+  font-size: clamp(25px, 2.55vw, 38px);
+  line-height: 1.28;
+  letter-spacing: -.025em;
+  font-weight: 730;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* A continuous photographic triptych. Keep the guidance available without hover. */
+.spread {
+  display: flex;
+  gap: 2px;
+  border-radius: clamp(18px, 2vw, 28px);
+  overflow: hidden;
+  background: #f9f6ef;
+  isolation: isolate;
+}
+.spread .feature {
+  --stage: clamp(172px, 16vw, 246px);
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  isolation: isolate;
+  background: #22201e;
+  color: #fffaf1;
+  text-decoration: none;
+  overflow: hidden;
+}
+.photo {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--stage) + 56px);
+  z-index: -1;
+  overflow: hidden;
+}
+.photo img {
+  object-fit: cover;
+  object-position: center 38%;
+  width: 100%;
+  height: 100%;
+}
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent calc(100% - 132px), rgb(34 32 30 / 76%) calc(100% - 56px), #22201e 99%);
+}
+.copy {
+  display: grid;
+  gap: 9px;
+  grid-template-rows: auto 1fr auto;
+  flex: 1;
+  padding: var(--stage) clamp(18px, 2vw, 32px) clamp(22px, 2.3vw, 34px);
+}
+.copy h3 {
+  color: inherit;
+  font-size: clamp(20px, 1.78vw, 28px);
+  margin: 0;
+  line-height: 1.33;
+  letter-spacing: -.02em;
+  font-weight: 720;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px #19171588;
+}
+.copy p {
+  color: #eee9df;
+  margin: 0;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.6;
+  max-width: 38ch;
+}
+.copy > span {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #ffffff36;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #fffaf1;
+  font-weight: 675;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.copy > span svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  color: #22201e;
+  background: #fffaf1;
+  border-radius: 50%;
+  rotate: -35deg;
+}
+.feature:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -7px;
+  z-index: 1;
+}
+.feature:is(:hover,:focus-visible) .copy > span svg {
+  color: white;
+  background: #cc3b17;
+  rotate: 0deg;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  :global(html:not([data-festival-motion="paused"])) .feature .photo img { transition: scale .55s cubic-bezier(.2,.75,.35,1); }
+  :global(html:not([data-festival-motion="paused"])) .feature:is(:hover,:focus-visible) .photo img { scale: 1.055; }
+  :global(html:not([data-festival-motion="paused"])) .copy > span svg { transition: rotate .3s, background-color .25s; }
+}
+@media (max-width: 760px) {
+  .spread { flex-direction: column; gap: 1px; }
+  .spread .feature { --stage: clamp(138px, 42vw, 242px); flex: none; }
+  .photo img { object-position: center 30%; }
+  .copy { padding: var(--stage) clamp(18px, 5vw, 32px) 17px; gap: 7px; }
+  .copy h3 { font-size: clamp(21px, 5.6vw, 26px); }
+  .copy p { max-width: 46ch; }
+  .copy > span { margin-top: 4px; padding-top: 10px; }
+}

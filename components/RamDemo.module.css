@@ -1,10 +1,13 @@
 .demo {
-  margin: 20px 0 24px;
-  padding: clamp(12px, 2.6vw, 20px);
-  background: #fff7e9;
-  border: 1px solid #eedcc1;
-  border-radius: 20px;
-  color: #3c261e;
+  --ink: #14243b;
+  --accent: #174ab6;
+  margin: 24px 0;
+  padding: clamp(12px, 3vw, 24px);
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d6e0ec;
+  border-radius: 22px;
+  box-shadow: 0 12px 36px -22px #12284140;
 }
 .controls, .action {
   display: flex;
@@ -13,41 +16,76 @@
   gap: 12px;
   flex-wrap: wrap;
 }
-.controls strong { color: #124d44; font-size: clamp(16px, 3vw, 21px); font-weight: 800; }
-.controls div { display: flex; background: #f5e5cd; border-radius: 13px; padding: 3px; }
+.controls strong { font-size: clamp(19px, 3vw, 24px); font-weight: 800; }
+.controls div { display: flex; background: #edf2fa; border-radius: 30px; padding: 3px; }
 .demo button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
   min-height: 44px;
-  border-radius: 10px;
-  padding: 6px 13px;
+  border-radius: 26px;
+  padding: 6px 15px;
   font-size: 15px;
-  line-height: 1.35;
+  line-height: 1.4;
   font-weight: 700;
-  color: #573220;
+  color: var(--ink);
+  cursor: pointer;
 }
-.controls button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 5px #78431a24; color: #135146; }
-.demo button:focus-visible { outline: 3px solid #b83816; outline-offset: 2px; }
-.scene { display: block; width: min(100%, 442px); height: auto; margin: 6px auto 10px; }
-.bench { transform-origin: 210px 0; }
+.controls button[aria-pressed="true"] { background: var(--ink); color: white; }
+.demo button:focus-visible { outline: 3px solid #d05b12; outline-offset: 3px; }
+.bench {
+  margin: 16px auto 18px;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  grid-template-columns: min(100%, max(280px, 50% - 7px));
+  gap: clamp(6px, 1.7vw, 14px);
+}
+.bench[data-large=true] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.station {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 0;
+  background: #1f1c18;
+  color: #fff;
+}
+.station[hidden] { display: none; }
+.station img { display: block; width: 100%; height: clamp(180px, 36vw, 286px); object-fit: cover; }
+.station figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #0a0a0cd9 72%);
+  display: grid;
+  padding: 42px clamp(9px, 2vw, 18px) 12px;
+  color: white;
+  line-height: 1.5;
+}
+.station figcaption strong { font-size: clamp(16px, 3vw, 22px); color: white; }
+.station figcaption span { font-size: clamp(12px, 2vw, 14px); font-weight: 550; }
+.station[data-active=true] figcaption span::before {
+  display: inline-block;
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin: 0 5px 1px 0;
+  background: #ffc152;
+}
+.station[data-active=false] img { opacity: .6; }
 .action p { flex: 1 1 230px; font-size: 16px; font-weight: 600; line-height: 1.55; margin: 0; }
-.action button { min-width: 178px; background: #124d44; color: #fff; }
-.action button:hover { background: #08392f; }
-.demo .note { border-top: 1px solid #e4cdad; margin: 14px 0 0; padding-top: 10px; font-size: 14px; line-height: 1.55; }
+.action button { min-width: 178px; background: var(--accent); color: #fff; }
+.action button:hover { background: #11337c; }
+.demo .note { border-top: 1px solid #dce4ef; margin: 17px 0 0; padding-top: 14px; font-size: 14px; color: #43546b; line-height: 1.6; }
 @media (max-width: 545px) {
-  .controls { gap: 5px; }
-  .controls button { font-size: 14px; padding-inline: 9px; }
-  .action { gap: 8px; }
-  .action p { text-align: center; font-size: 15px; }
+  .controls { gap: 9px; }
+  .controls button { font-size: 14px; padding-inline: 10px; flex: 1; }
+  .controls div { width: 100%; }
+  .action { gap: 10px; }
+  .action p { font-size: 15px; }
   .action button { width: 100%; }
 }
-@media (max-width: 355px) {
-  .controls { justify-content: center; }
-  .controls button { min-width: 98px; }
-}
 @media (prefers-reduced-motion: no-preference) {
-  .bench, .marker { transition: transform .24s ease-out; }
-  .station { transition: transform .24s ease-out, opacity .16s linear; }
+  .station img { transition: opacity .2s ease; }
 }

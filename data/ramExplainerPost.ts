@@ -10,10 +10,10 @@ export const ramExplainerPost: Post = {
   title: "RAM क्या है? 12 GB वाला Phone भी 8 GB वाले से धीमा क्यों हो सकता है?",
   excerpt: "आलू के पराठे से समझिए कि Phone की RAM कैसे काम करती है, Apps दोबारा क्यों खुलते हैं और 8 GB + 8 GB पढ़कर आपको कौन सा सवाल पूछना चाहिए।",
   topics: ["RAM क्या है", "8 GB या 12 GB RAM", "Virtual RAM", "Android", "LPDDR", "RAM और Storage"],
-  image: "/images/ram-kya-hai.webp",
-  imageW: 1200,
-  imageH: 630,
-  alt: "Phone की स्क्रीन में बनी छोटी सी रसोई, पराठे की तैयारी और ऊपर लिखे RAM के अक्षर",
+  image: "/images/ram-kya-hai-board.webp",
+  imageW: 1536,
+  imageH: 803,
+  alt: "Smartphone के भीतर Camera, Circuit Board और Chip का सांकेतिक नज़दीकी दृश्य",
   body: `
 <p>“भैया, मेरे Phone में 12 GB RAM है। फिर भी मेरे दोस्त का 8 GB वाला Phone मुझसे पहले Game खोल देता है। ये बची हुई 4 GB किसके काम आ रही है?”</p>
 <p>बड़ा बढ़िया सवाल है। जवाब देने से पहले एक छोटा सा काम कीजिए। <strong>एक आलू का पराठा बनाइए।</strong> 😄</p>
@@ -38,6 +38,7 @@ export const ramExplainerPost: Post = {
 
 <h2 id="photo"><span class="hn">03</span>4 MB की Photo को खोलने में 48 MB कैसे लग सकते हैं?</h2>
 <p>मान लीजिए, आपकी एक JPEG Photo का आकार 4 MB है। उस Photo में 4,000 पिक्सेल चौड़ाई में और 3,000 पिक्सेल ऊँचाई में हैं। पिक्सेल मतलब रंग का एक नन्हा सा बिंदु।</p>
+<figure class="rvid"><img src="/images/ram-photo-memory.webp" alt="Phone की Screen पर मोर की Photo को उँगलियों से बड़ा करके देखते हुए" width="1190" height="670" loading="lazy" decoding="async" /><figcaption>एक ही Photo की छोटी Preview और पूरी बारीकी में खुली तस्वीर अलग-अलग मात्रा में RAM ले सकती हैं।</figcaption></figure>
 <p>Photo को कम जगह में रखने के लिए उसका data समेटकर सेव किया गया था। अब एक Editing App उसे पूरी बारीकी में खोलता है। मान लेते हैं कि वह हर पिक्सेल के लिए 4 bytes इस्तेमाल करता है, जैसा Android के एक आम format ARGB_8888 में होता है।</p>
 <p><strong>4,000 × 3,000 = 1 करोड़ 20 लाख पिक्सेल।</strong><br />हर पिक्सेल के 4 bytes हुए तो कुल 4 करोड़ 80 लाख bytes। यानी सिर्फ़ इस एक खुली तस्वीर के लिए लगभग <strong>48 MB</strong>।</p>
 <p>अब समझ आया कि Gallery में रखी एक ही Photo पर Filter बदलने, पिछला बदलाव वापस लेने और उसकी दूसरी कॉपी बनाने में इतना काम क्यों होता है? छोटी Preview खोलने पर कम जगह लग सकती है। यह हिसाब समझाने के लिए है, किसी ख़ास Phone का Test नहीं है।</p>
@@ -57,6 +58,7 @@ export const ramExplainerPost: Post = {
 
 <h2 id="speed"><span class="hn">06</span>तो दोस्त के 8 GB वाले Phone ने बाज़ी कैसे मार ली?</h2>
 <p>जब कोई Game बिल्कुल शुरू से खुलता है, तो उसकी ज़रूरी files Storage से पढ़नी होती हैं। Processor को उनकी तैयारी करनी होती है और GPU को तस्वीरें बनानी होती हैं। Online Game में Server का जवाब आने में भी समय लग सकता है।</p>
+<figure class="rvid"><img src="/images/ram-gaming.webp" alt="फोन पर पहाड़ी सड़क वाला Racing Game खेलता हुआ व्यक्ति" width="1190" height="670" loading="lazy" decoding="async" /><figcaption>Game पहली बार खोलने और पहले से चल रहे Game पर लौटने में अलग-अलग समय लग सकता है।</figcaption></figure>
 <p>अगर उस समय दोनों Phones में पर्याप्त RAM है, तो इन कामों में आगे रहने वाला Phone पहले Game खोल सकता है। और अगर दोस्त का Game पहले से पीछे खुला था, तो भाई, उसकी तो आधी तैयारी पहले से ही थी! 😄</p>
 <p>Specifications में <strong>LPDDR4X, LPDDR5 या LPDDR5X</strong> भी लिखा दिखेगा। LPDDR का मतलब Low Power Double Data Rate है। ये मोबाइल में इस्तेमाल होने वाली RAM की अलग-अलग पीढ़ियाँ हैं। GB से उसकी जगह का पता चलता है। एक सेकंड में कितना data आ-जा सकता है, इसे <strong>Bandwidth</strong> कहते हैं। यह RAM की तकनीक और Processor से उसके जुड़ने के तरीक़े पर भी निर्भर करता है।</p>
 
