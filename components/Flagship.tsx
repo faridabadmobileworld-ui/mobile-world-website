@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { Orbit } from "./Orbit";
+import "./orbit.css";
+import { useCallback, useRef, useState } from "react";
 import { IconArrow, IconChevL, IconChevR, IconPause, IconPlay, IconWhatsApp } from "./Icons";
 import { CompareIcon } from "./commerce/CompareLink";
 import { useSlideRotation } from "./useSlideRotation";
@@ -50,7 +52,10 @@ export function Flagship({ models, store, location, belowGreeting }: Props) {
   const touch=useRef<{x:number;y:number}|null>(null);
   const rail=useRef<HTMLDivElement>(null);
   const n=models.length;
-  const { index,stage,choose,playing,running,toggle }=useSlideRotation(n,7500,pair||focus);
+  const first3d=models.findIndex(p=>p.slug==="xiaomi-17t");
+  const { index,stage,choose,playing,running,toggle,setPreference }=useSlideRotation(n,7500,pair||focus,Math.max(0,first3d),first3d>=0);
+  const explore=useCallback(()=>setPreference(false),[setPreference]);
+  const orbit=index===first3d;
   const showPair=()=>{ setPair(true); modal.current?.showModal(); };
   const move=(next:number,focusTab=false)=>{
     const i=(next+n)%n;
@@ -58,11 +63,12 @@ export function Flagship({ models, store, location, belowGreeting }: Props) {
     if(focusTab) rail.current?.querySelectorAll("button")[i]?.focus({preventScroll:true});
   };
   const active=models[index];
-  return <div ref={stage} className="studio" data-motion="off" data-playing={running}
+  return <div className="orbit-track" data-orbit={orbit}>
+    <div ref={stage} className="studio" data-motion="off" data-playing={running}
     onFocus={e=>setFocus(e.target.matches(":focus-visible"))} onBlur={()=>setFocus(false)}>
     <h1 className="sr">{store} · {location} में मोबाइल और इलेक्ट्रॉनिक्स की दुकान</h1>
     <div className="studio-stage" data-scene={active.slug}
-      onTouchStart={e=>{const t=e.touches[0];touch.current=e.touches.length===1?{x:t.clientX,y:t.clientY}:null;}}
+      onTouchStart={e=>{if((e.target as Element).closest(".orbit-model")){touch.current=null;return;}const t=e.touches[0];touch.current=e.touches.length===1?{x:t.clientX,y:t.clientY}:null;}}
       onTouchCancel={()=>{touch.current=null;}}
       onTouchEnd={e=>{const t=e.changedTouches[0],start=touch.current;touch.current=null;
         if(!start||!t)return;
@@ -73,14 +79,16 @@ export function Flagship({ models, store, location, belowGreeting }: Props) {
       <div className="studio-counter"><span>{digits(index+1)}</span><i/> {digits(n)}</div>
       {models.map((p,i)=><div key={p.id} id={"series-"+p.slug} className="studio-panel" role="tabpanel"
         aria-labelledby={"studio-pick-"+i} aria-hidden={index!==i} inert={index!==i}>
+        {p.slug==="xiaomi-17t" && index===i ?
+          <Orbit poster={p.image} alt={p.imageAlt} onExplore={explore}/> :
         <Link className="studio-object" href={"/phones/"+p.slug} tabIndex={-1} aria-label={p.name+" की पूरी जानकारी"}>
           <Image width={800} height={800} src={p.image} alt={p.imageAlt} sizes="(max-width:759px) 68vw,(max-width:1450px) 36vw,600px"
-            loading={i===0&&!belowGreeting?"eager":"lazy"} fetchPriority={i===0&&!belowGreeting?"high":"auto"}/>
-        </Link>
+            loading={i===index&&!belowGreeting?"eager":"lazy"} fetchPriority={i===index&&!belowGreeting?"high":"auto"}/>
+        </Link>}
         <div className="studio-copy">
-          <div className="studio-kicker"><i/> PHONE SPOTLIGHT</div>
+          <div className="studio-kicker"><i/> {p.slug==="xiaomi-17t"?"MOBILE WORLD   /   3D STUDIO":"MOBILE WORLD   /   SPOTLIGHT"}</div>
           <h2 lang="en">{p.name}</h2>
-          <p className="studio-camera">{p.highlight}</p>
+          <p className="studio-camera">{p.slug==="xiaomi-17t"?"Leica · ":""}{p.highlight}</p>
           <p className="studio-facts"><span>{p.camera}</span><i/>{p.battery}<small> (typical)</small></p>
           <div className="studio-links">
             <Link href={"/phones/"+p.slug}>Model देखिए <IconArrow size={17}/></Link>
@@ -88,6 +96,9 @@ export function Flagship({ models, store, location, belowGreeting }: Props) {
           </div>
         </div>
       </div>)}
+      {orbit&&<span className="orbit-hint">
+        <svg width="24" height="20" viewBox="0 0 28 22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 4C-4 5-1 16 14 16S32 5 18 4M9 1l4 3-4 4M14 12v8"/></svg>
+        3D चित्र · खींचकर घुमाइए</span>}
       {n>1&&<>
         <button type="button" className="studio-pair" onClick={showPair} aria-haspopup="dialog"><CompareIcon/> साथ देखें</button>
         <div className="studio-turn">
@@ -114,5 +125,6 @@ export function Flagship({ models, store, location, belowGreeting }: Props) {
       onClick={e=>{if(e.target===e.currentTarget)modal.current?.close();}}>
       {pair&&<StudioPair models={models} first={index} close={()=>modal.current?.close()}/>}
     </dialog>
+    </div>
   </div>;
 }

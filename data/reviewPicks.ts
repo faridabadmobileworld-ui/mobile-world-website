@@ -2,7 +2,7 @@ import { shop, readReviewsUrl } from "./shop";
 
 // Dated public Google Maps snapshot. Keep published excerpts verbatim.
 export const googleRating = {
-  average: 4.9, count: 3647, asOf: "29 दिसंबर 2026", url: readReviewsUrl,
+  average: 4.9, count: 3649, asOf: "30 दिसंबर 2026", url: readReviewsUrl,
 } as const;
 
 // IDs are public links. Keep them stable when changing display names or order.

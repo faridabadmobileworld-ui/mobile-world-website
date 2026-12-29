@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { shop, shopMapEmbedUrl, writeReviewUrl } from "@/data/shop";
 import { GoogleReviews } from "./GoogleReviews";
+import { GoogleStories } from "./GoogleStories";
 import { ReviewShare } from "./ReviewShare";
 import { useEffect, useRef, useState } from "react";
 import { googleRating, reviewPicks, type ReviewPick } from "@/data/reviewPicks";
@@ -274,6 +275,7 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
         <button type="button" aria-label="अगला Review" onClick={() => move(1)}><IconChevR /></button>
       </div>}
     </div>
+    <GoogleStories />
     {!page && map}
   </section>;
 }
