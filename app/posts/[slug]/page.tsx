@@ -197,7 +197,14 @@ export default async function PostPage({ params }: Params) {
             </div>}
             {slug === "ram-kya-hai-phone-memory" && <div id="ram-demo" style={{ scrollMarginTop: 112 }}><RamDemo /></div>}
             {slug === "rom-kya-hai-phone-storage" && <div id="video-calculator" style={{ scrollMarginTop: 112 }}><StorageCalculator /></div>}
-            <TableOfContents items={toc} />
+            {slug === "mobile-laptop-ssd-memory-card-price-rise-india" ? (
+              <div className="afaq">
+                <details>
+                  <summary>सीधे अपने सवाल पर जाएँ · {toc.length} हिस्से</summary>
+                  <TableOfContents items={toc} />
+                </details>
+              </div>
+            ) : <TableOfContents items={toc} />}
 
             <div className="rbody" dangerouslySetInnerHTML={{ __html: post.body }} />
 
