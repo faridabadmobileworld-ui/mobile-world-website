@@ -14,6 +14,8 @@ import { shop } from "@/data/shop";
 import { AutoVideo } from "@/components/AutoVideo";
 import { PageFoot, Byline } from "@/components/PageFoot";
 import { RamDemo } from "@/components/RamDemo";
+import { PriceCompare } from "@/components/PriceCompare";
+import priceGuide from "@/components/PriceStory.module.css";
 import { StorageCalculator } from "@/components/StorageCalculator";
 import { TableOfContents, type TocItem } from "@/components/TableOfContents";
 import { publishedPosts } from "@/data/editorial";
@@ -72,6 +74,7 @@ export default async function PostPage({ params }: Params) {
   const campaignId: CampaignId | undefined = slug.startsWith("redmi-17c-") ? "redmi" : slug === "vivo-v80-prebooking-offers-specifications-faridabad" ? "vivo" : slug.startsWith("oppo-f35-") ? "oppo" : undefined;
   const campaign = campaignId ? (await publicCampaigns()).items[campaignId] : undefined;
   const birthday = slug === birthdayPost.slug;
+  const isPriceGuide = slug === "mobile-laptop-ssd-memory-card-price-rise-india";
   const tribute = slug === vivoTributePost.slug;
   const preview = phonePreviews.find(item => item.articleSlug === slug);
   const archive = post.launchArchive;
@@ -85,6 +88,7 @@ export default async function PostPage({ params }: Params) {
 
   // Post ठीक किस वक़्त डाली गई — जहाँ `publishAt` लिखा है वहाँ से।
   const time = publishTimeLabel(post.publishAt);
+  const sameDayUpdate = isPriceGuide && post.updatedISO?.startsWith(post.dateISO) ? publishTimeLabel(post.updatedISO) : undefined;
 
   // Article ke apne <h2 id="..."> se TOC बन जाती है — दोबारा list लिखने की
   // ज़रूरत नहीं, इसलिए heading बदलने पर TOC अपने आप सही रहती है।
@@ -157,8 +161,8 @@ export default async function PostPage({ params }: Params) {
                 <span className="rmeta-p">
                   <IconCal /><time dateTime={post.publishAt ?? post.dateISO}>{post.date}</time>
                 </span>
-                {post.updatedISO && <span className="rmeta-p">Update · <time dateTime={post.updatedISO}>{new Date(post.updatedISO).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}</time></span>}
-                {time && <>
+                {post.updatedISO && <span className="rmeta-p">{sameDayUpdate ? "अपडेट" : "Update"} · <time dateTime={post.updatedISO}>{sameDayUpdate ?? new Date(post.updatedISO).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}</time></span>}
+                {time && !sameDayUpdate && <>
                   <i aria-hidden="true" />
                   <span className="rmeta-p"><IconClock />{time}</span>
                 </>}
@@ -197,7 +201,7 @@ export default async function PostPage({ params }: Params) {
             </div>}
             {slug === "ram-kya-hai-phone-memory" && <div id="ram-demo" style={{ scrollMarginTop: 112 }}><RamDemo /></div>}
             {slug === "rom-kya-hai-phone-storage" && <div id="video-calculator" style={{ scrollMarginTop: 112 }}><StorageCalculator /></div>}
-            {slug === "mobile-laptop-ssd-memory-card-price-rise-india" ? (
+            {isPriceGuide ? (
               <div className="afaq">
                 <details>
                   <summary>सीधे अपने सवाल पर जाएँ · {toc.length} हिस्से</summary>
@@ -206,7 +210,8 @@ export default async function PostPage({ params }: Params) {
               </div>
             ) : <TableOfContents items={toc} />}
 
-            <div className="rbody" dangerouslySetInnerHTML={{ __html: post.body }} />
+            <div className={isPriceGuide ? `rbody ${priceGuide.story}` : "rbody"} dangerouslySetInnerHTML={{ __html: post.body }} />
+            {isPriceGuide && <div id="price-compare" style={{ scrollMarginTop: 112 }}><PriceCompare /></div>}
 
             <div className="rcta">
               <b>{archive ? `${archive.model} की आज की उपलब्धता पूछें` : "इस post के बारे में कुछ पूछना है?"}</b>

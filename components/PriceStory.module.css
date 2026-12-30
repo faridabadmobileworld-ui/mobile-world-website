@@ -1,0 +1,58 @@
+.story {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.story h2, .story h3, .story details { scroll-margin-top: 112px; }
+.story h3 { line-height: 1.55; }
+.story p:first-child { text-wrap: balance; }
+.story > p:first-child strong {
+  display: block;
+  font-size: clamp(1.25rem, 2.55vw, 1.6rem);
+  line-height: 1.55;
+  padding-inline-start: 16px;
+  border-inline-start: 3px solid var(--story-blue,#1740be);
+}
+.story table caption {
+  padding: 18px 0 10px;
+  text-align: left;
+  color: var(--story-copy, #34465f);
+  line-height: 1.5;
+  font-weight: 650;
+}
+.story table tbody th {
+  font-weight: 650;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--story-rule, #e4e9f2);
+  text-align: left;
+  line-height: 1.45;
+}
+.story table tbody tr:last-child th { border-bottom: 0; }
+.story table small { font-size: .9em; font-weight: 500; color: #445873; }
+.story table[data-prices] :is(th, td):nth-child(2) { text-align: right; }
+.story table[data-chart] { table-layout: fixed; }
+.story table[data-chart] :is(th,td):nth-child(n+2) { text-align: left; font-weight: 700; }
+.story table[data-chart] i {
+  display: block;
+  height: 7px;
+  margin-block-start: 4px;
+  border-radius: 6px;
+  background: #255bc8;
+}
+.story table[data-chart] td:last-child i { background: #bd501e; }
+.story details summary { line-height: 1.55; }
+.story details a { text-decoration: underline; text-underline-offset: 3px; }
+.story details li { padding-block: 5px; }
+.story figure figcaption { line-height: 1.65; }
+@media (max-width: 560px) {
+  main .story table:is([data-chart],[data-prices]) :is(th,td) {
+    padding: 10px 7px;
+    font-size: clamp(12px, 3.6vw, 14px);
+    line-height: 1.65;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .story table small { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  main .story > * { animation: none !important; transform: none !important; opacity: 1 !important; }
+}
