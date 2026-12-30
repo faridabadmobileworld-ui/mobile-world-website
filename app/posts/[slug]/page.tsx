@@ -171,7 +171,15 @@ export default async function PostPage({ params }: Params) {
               </div>
             </div>
 
-            {preview ? <preview.Viewer id={preview.id} /> : <div className={post.heroVideo ? "rmedia rmedia-video" : "rmedia"}>
+            {isPriceGuide ? (
+              <figure className={priceGuide.tree}>
+                <a href="/images/price-guide/price-tree.webp" target="_blank" rel="noopener noreferrer" aria-label="रेत से बिल तक का पूरा चित्र बड़े आकार में खोलें">
+                  <img src="/images/price-guide/price-tree.webp" width="1440" height="2204" fetchPriority="high"
+                    alt="सिलिका से Silicon और Wafer बनते हैं। DRAM से RAM और HBM, NAND से UFS, SSD और SD Card। चिप का सौदा, दूसरे पुर्ज़े, डॉलर, असेंबली, वितरण, टैक्स और छूट मिलकर बिल तय करते हैं।" />
+                </a>
+                <figcaption><a href="/images/price-guide/price-tree.webp" target="_blank" rel="noopener noreferrer">चित्र बड़ा करें ↗</a><a href="#brand-history">अपने Brand के दाम देखें ↓</a></figcaption>
+              </figure>
+            ) : preview ? <preview.Viewer id={preview.id} /> : <div className={post.heroVideo ? "rmedia rmedia-video" : "rmedia"}>
               {slug === iphoneOffer.slug ? (
                 <GiftMotion alt={post.alt} active={offerPhase(new Date().getTime()) === "active"} />
               ) : post.image === rapCover ? (

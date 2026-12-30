@@ -1,4 +1,5 @@
 import type { Post } from "./content";
+import { priceHistoryHtml } from "./priceHistory";
 
 export const electronicsPricesPost: Post = {
   slug: "mobile-laptop-ssd-memory-card-price-rise-india",
@@ -6,11 +7,11 @@ export const electronicsPricesPost: Post = {
   date: "30 दिसंबर 2026",
   dateISO: "2026-12-30",
   publishAt: "2026-12-30T09:32:00+05:30",
-  updatedISO: "2026-12-30T09:59:19+05:30",
+  updatedISO: "2026-12-30T10:29:07+05:30",
   aiAssisted: true,
   title: "आख़िर Mobile, Laptop और SD Card इतने महँगे क्यों हो रहे हैं? दाम कब घटेंगे?",
-  excerpt: "जिस मोबाइल के सस्ता होने का इंतज़ार था, उसी का दाम बढ़ गया। जानिए Semiconductor की फ़ैक्टरी से दुकान तक RAM, SSD और Memory Card का भाव कैसे बदलता है और 2027 में कहाँ राहत मिल सकती है।",
-  topics: ["Mobile के दाम क्यों बढ़ रहे हैं","Laptop की कीमत","RAM और SSD","SD Card और microSD","Pen Drive","NAND Flash","AI Data Centres","Semiconductor","DRAM और HBM","UFS और eMMC","2027 में दाम कब घटेंगे"],
+  excerpt: "उसी मोबाइल के लिए रातोंरात 2,000 रुपये और क्यों चाहिए थे? 22 Brands के भारतीय दाम, चिप के कारखाने से दुकान तक का पूरा हिसाब और 2027 में राहत की उम्मीद।",
+  topics: ["Mobile के दाम क्यों बढ़ रहे हैं","Laptop की कीमत","RAM और SSD","SD Card और microSD","Pen Drive","NAND Flash","AI Data Centres","Semiconductor","DRAM और HBM","UFS और eMMC","2027 में दाम कब घटेंगे","Mobile Price History India 2026","Laptop RAM और SSD की कीमत","SD Card MRP"],
   image: "/images/price-guide/mobile-laptop-memory-card-prices.jpg",
   imageW: 1280,
   imageH: 720,
@@ -22,9 +23,14 @@ export const electronicsPricesPost: Post = {
 <p>उधर से जो भाव मिला, उसे सुनकर उसने पुराना मैसेज खोल लिया।</p>
 <p><strong>“एक मिनट… पिछली बार तो आपने इससे कम बताया था। आप भी वही 256 वाला बता रहे हो ना?”</strong></p>
 <p>और अगर जवाब आए, “हाँ जी, वही बता रहा हूँ”, तो हैरानी होना लाज़िमी है। इस साल ऐसे कई मोबाइल मिले जिनका मॉडल भी वही था, RAM और Storage भी उतनी ही थी। बस, जो पैसे आपने इतने दिनों में जोड़े थे, अब वो कम पड़ रहे थे।</p>
+<p>ये भी ज़रूरी नहीं कि आपने दो महीने इंतज़ार किया हो। कभी-कभी एक दिन की भी देर हो जाती है।</p>
+<p>नवंबर की एक मिसाल लीजिए। Ai+ ने कहा था कि उसके कुछ मोबाइल 15 नवंबर से महँगे होंगे। मान लीजिए, घर में तय हुआ कि 12 तारीख़ को ख़रीद लेंगे। तीन दिन तो फिर भी बचते।</p>
+<p>आप 12 को दुकान पहुँचते, तो पता चलता कि <strong>कल तक आते तो दो हज़ार रुपये बच जाते।</strong></p>
+<p><a href="https://www.newsvoir.com/release/ai-smartphone-brings-forward-november-15-price-hike-to-november-11-now-is-the-best-time-to-buy-37360.html" target="_blank" rel="noopener noreferrer">कंपनी ने दाम बदलने की तारीख़ 11 नवंबर कर दी थी</a>। Nova 2 5G के 4 GB RAM और 64 GB Storage वाले मॉडल का भाव 11,999 से बढ़कर 13,999 रुपये हो गया। उसी सूची में ज़रा नीचे देखिए। NovaFlip 5G के आगे दोनों तरफ़ 49,999 रुपये लिखे थे।</p>
+<p>ऐसी क्या जल्दी पड़ गई थी कि कंपनी चार दिन भी नहीं रुक सकी? इसका जवाब कंपनी के बयान में था। बात उस माल की थी जो <strong>कंपनी को अगली खेप के लिए ख़रीदना था।</strong></p>
 <p>मोबाइल की बात फिर भी समझ में आती, उसमें इतनी सारी चीज़ें लगती हैं। मगर पुराने Laptop में बड़ी SSD लगवाने जाइए, वहाँ भी बजट बढ़ाना पड़ रहा है। यहाँ तक कि जिस छोटे से SD Card में न स्क्रीन है, न कैमरा, उसकी कीमत भी चुभने लगी है। आख़िर इन सबमें ऐसा क्या है जो एक साथ महँगा पड़ने लगा?</p>
 <p>इन सबके भीतर एक चीज़ मिलती है, <strong>Memory</strong>। इसे बनाने वाली कंपनियों के पास अब ऐसे बड़े ख़रीदार भी पहुँच रहे हैं जो आने वाले साल का माल आज ही अपने लिए तय कर ले रहे हैं। वहाँ हुआ सौदा हमारे घर का बजट कैसे बिगाड़ता है, यह समझने के लिए एक बार मोबाइल के भीतर झाँकना पड़ेगा।</p>
-<p>अगर आप अभी ख़रीदने निकले हैं, तो <a href="#price-outlook">दाम घटने का सबसे नया अनुमान</a> भी देख लीजिए। आने वाले महीनों में एक ही मोबाइल की Storage सस्ती और RAM महँगी पड़ सकती है। यही वजह है कि पूरे मोबाइल के सस्ता होने की कोई एक तारीख़ बता पाना मुश्किल है।</p>
+<p>अगर आप अभी ख़रीदने निकले हैं, तो पहले <a href="#brand-history">अपने Brand का पुराना भाव</a> और <a href="#price-outlook">दाम घटने का सबसे नया अनुमान</a> भी देख लीजिए। आने वाले महीनों में एक ही मोबाइल की Storage सस्ती और RAM महँगी पड़ सकती है। यही वजह है कि पूरे मोबाइल के सस्ता होने की कोई एक तारीख़ बता पाना मुश्किल है।</p>
 
 <h2 id="india-prices">पहले अपने पुराने Screenshot से एक बात मिलाइए</h2>
 <p>पुरानी कीमत के आगे छोटे अक्षरों में कुछ लिखा था? मसलन, “इस क़ीमत से शुरू”, “चुनिंदा Bank Cards पर” या “पुराना मोबाइल देने के बाद”। इन शर्तों को पढ़े बग़ैर नए भाव से तुलना करेंगे तो हो सकता है कि आपकी छूट ख़त्म हुई हो और आप समझ रहे हों कि कंपनी ने दाम बढ़ा दिए।</p>
@@ -43,7 +49,26 @@ export const electronicsPricesPost: Post = {
 <p>अब हो सकता है कि पहले दस हज़ार वाला मोबाइल लेने वाले कई लोग इस बार दुकान से ख़ाली हाथ लौट गए हों। जिन लोगों ने ख़रीदा, उनमें महँगा मोबाइल लेने वालों का हिस्सा बढ़ गया। ऐसे में किसी एक मॉडल का दाम बढ़े बग़ैर भी दुकान का औसत बिल बढ़ जाता है।</p>
 <p>इस उलझन को दूर करने का एक सीधा तरीक़ा है। पुरानी और नई पर्ची में ठीक वही सामान ढूँढ़िए।</p>
 
-<h3>पाँच महीने बाद, उसी RAM और उतनी ही Storage का क्या भाव था?</h3>
+<h2 id="brand-history">जनवरी से दिसंबर 2026 तक किस Brand के दाम कितने बदले?</h2>
+<p>एक ही कंपनी के दो मोबाइल देखिए। <a href="https://vivonewsroom.in/press-release/vivo-unveils-v70-v70-elite-featuring-elevated-design-flagship-performance-50mp-zeiss-telephoto-camera-and-ai-imaging-starting-inr-45999/" target="_blank" rel="noopener noreferrer">19 फ़रवरी को vivo V70</a> का 8 GB और 256 GB वाला विकल्प 45,999 रुपये का था। दिसंबर में <a href="https://shop.vivo.com/in/product/10335" target="_blank" rel="noopener noreferrer">vivo के Store पर उसी विकल्प</a> के आगे 59,999 रुपये लिखे थे। पूरे 14,000 रुपये ज़्यादा। उधर X200T का 12 GB और 256 GB वाला मॉडल <a href="https://vivonewsroom.in/press-release/vivo-x200t-launches-in-india-zeiss-imaging-excellence-meets-everyday-flagship-performance/" target="_blank" rel="noopener noreferrer">जनवरी में भी 59,999 रुपये का था</a> और <a href="https://shop.vivo.com/in/product/10332" target="_blank" rel="noopener noreferrer">दिसंबर की सूची</a> में भी। जाँच के वक़्त दोनों विकल्प वहाँ ख़रीद के लिए उपलब्ध नहीं दिखे।</p>
+<p>यानी दिसंबर में दोनों पर एक ही रकम पढ़ने वाले को अंदाज़ा भी नहीं होता कि कुछ महीने पहले इनमें इतना फ़ासला था।</p>
+<p>Apple के यहाँ <a href="https://www.apple.com/in/newsroom/2026/03/apple-introduces-iphone-17e/" target="_blank" rel="noopener noreferrer">मार्च में 256 GB वाले iPhone 17e</a> की कीमत 64,900 रुपये थी। <a href="https://www.apple.com/in/shop/buy-iphone/iphone-17e" target="_blank" rel="noopener noreferrer">दिसंबर में वही क्षमता</a> 79,900 रुपये पर दिखी। 15,000 रुपये का फ़र्क। इस बीच दाम किस दिन बदला और उन 15,000 में से कितने रुपये किस पुर्ज़े के थे, ये दोनों पन्ने हमें नहीं बताते।</p>
+<h3>ज़रा उस छोटे से Card की पुरानी कीमत देखिए</h3>
+<p>फ़रवरी में Sony की पुस्तिका के पेज 11 पर, सबसे नीचे बाईं तरफ़, एक छोटा सा नीला खाना है। उसमें लिखा है <strong>SF-G64T</strong>। अब अप्रैल की पुस्तिका में ठीक वही जगह देखिए। मॉडल के नाम का एक अक्षर तक नहीं बदला। बग़ल में छपी रकम बदल गई।</p>
+<figure class="afig" data-diagram><img src="/images/price-guide/sd.webp" width="1440" height="1122" alt="Sony SF-G64T की MRP फ़रवरी में 14,340 रुपये, अप्रैल में 22,290 और दिसंबर में 25,990 रुपये।" loading="lazy" decoding="async"><figcaption><a href="https://www.sony.co.in/microsite/di-leaflet/feb2026.pdf#page=11" target="_blank" rel="noopener noreferrer">फ़रवरी की पुस्तिका</a> · <a href="https://www.sony.co.in/microsite/di-leaflet/apr2026.pdf#page=11" target="_blank" rel="noopener noreferrer">अप्रैल की पुस्तिका</a> · <a href="https://www.sony.co.in/electronics/sd-cards/sf-gt-series/specifications" target="_blank" rel="noopener noreferrer">Sony India की मौजूदा सूची</a></figcaption></figure>
+<p>यह कैमरे में तेज़ी से रिकॉर्डिंग करने वाला ख़ास V90 SD Card है। फ़रवरी से दिसंबर के बीच इसकी <strong>MRP</strong> में 11,650 रुपये का अंतर था। MRP यानी अधिकतम खुदरा कीमत। असली बिल उससे कम हो सकता है। और आपके मोबाइल में लगने वाले साधारण microSD के लिए यह हिसाब लगाना ठीक नहीं होगा।</p>
+<h3>अपने मोबाइल, Laptop, SSD या SD Card का भाव ढूँढ़िए</h3>
+<p><strong>भारत में 1 जनवरी से 30 दिसंबर 2026 के बीच की पड़ताल।</strong> नीचे Brand के नाम पर टैप कीजिए। रकम रुपये में है। तारीख़ पर टैप करेंगे तो उसका स्रोत खुल जाएगा। <a href="https://news.samsung.com/in/samsung-showcases-p9-and-p7-ssds-featuring-usb4-at-gamescom-2026" target="_blank" rel="noopener noreferrer">Samsung की P7 और P9</a> जैसी Portable SSD के लिए भी अलग विकल्प हैं।</p>
+<p>किसी मॉडल का पहला दाम उसके लॉन्च का है। कहीं सबसे पहले किसी ख़ास Sale का भाव मिला। 30 दिसंबर स्टोर पर भाव जाँचने का दिन है। हर कंपनी ने रोज़ के दाम नहीं छापे हैं। जहाँ बीच की तारीख़ें नहीं मिलीं, वहाँ हमने अगला मिला हुआ भाव ही लिखा है।</p>
+<p><a href="#oppo-prices">दामों की सूची छोड़कर कहानी आगे पढ़ें ↓</a></p>
+${priceHistoryHtml}
+<details><summary>इन दामों को पढ़ते समय किन बातों का ध्यान रखें?</summary>
+<p>दाम कंपनी की भारतीय वेबसाइट, उसकी प्रेस विज्ञप्ति, विज्ञापन या उसके अपने Store से लिए हैं। कुछ विज्ञप्तियाँ NewsVoir और Business Wire India जैसी सेवाओं पर जारी हुई थीं। कुछ के लिए उसी बयान की प्रकाशित प्रति मिली।</p>
+<p>“सहेजा भाव” के साथ नवंबर में कंपनी के Store से दर्ज की गई रकम है। लिंक आज की सूची खोलता है। पुरानी कीमत उसमें अब भी दिखे, ये ज़रूरी नहीं। किसी तारीख़ पर दाम दिखने से उस दिन हर रंग या हर शहर में स्टॉक मिलने की पुष्टि भी नहीं होती।</p>
+<p>किसी ऑफ़र में बैंक का कार्ड चाहिए था, किसी में पुराना मोबाइल देना था। शुरुआती दाम, सुझाई कीमत यानी SRP, MRP और इन शर्तों वाला भाव अलग-अलग पढ़िए। एक ही तारीख़ के दो भाव हों तो साथ लिखा कारण ज़रूर देखें।</p>
+</details>
+
+<h3 id="oppo-prices">पाँच महीने बाद, उसी RAM और उतनी ही Storage का क्या भाव था?</h3>
 <p>इस तुलना के लिए OPPO India के तीन सार्वजनिक रिकॉर्ड काम आए। कंपनी ने <a href="https://www.oppo.com/in/newsroom/press/oppo-india-elevates-photography-reno-16-series-aipotraitcamera/" target="_blank" rel="noopener noreferrer">2 जुलाई 2026 को शुरुआती दाम घोषित किए</a> और बिक्री 9 जुलाई से शुरू हुई। फिर <a href="https://www.oppo.com/in/articles/reno16-series/reno16-details/" target="_blank" rel="noopener noreferrer">Reno16 5G</a> और <a href="https://www.oppo.com/in/articles/reno16-series/reno16c-details/" target="_blank" rel="noopener noreferrer">Reno16c 5G</a> के लिए कंपनी ने 1 दिसंबर तक की कीमतें दर्ज कीं। पाँचों जगह RAM और Storage मिलाने पर ये फ़र्क निकला।</p>
 <table data-prices="history"><caption>कंपनी के घोषित दाम, रुपये में · 2026</caption>
 <thead><tr><th scope="col">मॉडल<br>RAM + Storage</th><th scope="col">2 जुलाई<br>1 दिसंबर</th><th scope="col">कितना<br>बढ़ा</th></tr></thead>
@@ -62,6 +87,7 @@ export const electronicsPricesPost: Post = {
 
 <h2 id="one-video">मोबाइल भर गया है। अब कौन सा Video हटाएँ?</h2>
 <p>ज़रा स्कूल के सालाना कार्यक्रम का एक दृश्य सोचिए। बेटी पहली बार मंच पर आई है। आपने मोबाइल उठाया, रिकॉर्डिंग शुरू की और कुछ ही देर में स्क्रीन पर लिखा आ गया, <strong>Storage Full.</strong></p>
+<figure class="afig"><img src="/images/price-guide/school.webp" width="1280" height="720" alt="स्कूल में मंच पर खड़ी बच्ची को दर्शकों के बीच से मोबाइल पर रिकॉर्ड करते माता-पिता।" loading="lazy" decoding="async"><figcaption>मंच पर अभी कविता की पहली पंक्ति ही बोली गई है। ऐसे में मोबाइल कह दे कि जगह ख़त्म हो गई, तो आप क्या मिटाएँगे?</figcaption></figure>
 <p>उस वक़्त सबसे आसान काम है कोई पुराना Video मिटा देना। मगर कौन सा? पिछली बार स्कूल में जो कविता सुनाई थी, वो? या वो जिसमें शुरू में मंच की जगह सामने वाले अंकल का सिर दिख रहा है, मगर भीड़ में से साफ़ आवाज़ आती है, “पापा, मैं इधर हूँ!”</p>
 <p>कई बार जिस हिस्से को काटकर छोटा करने बैठे थे, कुछ साल बाद वही सबसे ज़्यादा अच्छा लगता है।</p>
 <p>ख़ैर, मान लीजिए कुछ जगह बन गई और कार्यक्रम का बाक़ी हिस्सा रिकॉर्ड हो गया। घर आकर आप उसमें से आख़िरी तीस सेकंड नानी को भेजना चाहते हैं। उँगली से Video आगे-पीछे करके ठीक वहाँ रोकते हैं जहाँ बच्ची ने माइक सँभाला था। इसी छोटे से काम में मोबाइल के अंदर दो तरह की Memory साथ काम कर रही हैं।</p>
@@ -75,11 +101,14 @@ export const electronicsPricesPost: Post = {
 <p>मोबाइल के भीतर हमें एक और तरह की ख़ूबी चाहिए। किसी रास्ते से बिजली कब गुज़रे और कब रुके, यह हम तय कर सकें। यहाँ काम आता है <strong>Silicon</strong>। यह एक <strong>Semiconductor</strong> है, जिसे हिंदी में अर्धचालक कहते हैं।</p>
 <p>बेहद शुद्ध Silicon के चुने हुए हिस्सों में बोरॉन या फ़ॉस्फ़ोरस जैसे तत्वों की बहुत थोड़ी मात्रा मिलाकर उनमें बिजली बहने का ढंग बदला जा सकता है। इस प्रक्रिया को <strong>Doping</strong> कहते हैं। इसी बुनियाद पर बनता है Transistor, एक नन्हा-सा स्विच जिसे बिजली के संकेत से खोला और बंद किया जा सकता है।</p>
 <p>इसके लिए Silicon मिलता कहाँ से है? शुरुआत होती है सिलिका वाली रेत से। उससे Silicon निकालकर कई चरणों में इतना साफ़ किया जाता है कि उसमें बची ज़रा-सी मिलावट भी काबू में हो। फिर इसका एक बड़ा बेलनाकार क्रिस्टल तैयार होता है, जिसे <strong>Ingot</strong> कहते हैं। उसकी पतली गोल चकतियाँ काटकर उन्हें चमकाया जाता है। हर ऐसी चकती एक <strong>Silicon Wafer</strong> है।</p>
-<figure class="afig"><img src="/images/price-guide/memory-chip-wafer.webp" width="1280" height="720" alt="साफ़ कमरे में मशीन एक गोल Silicon Wafer संभाल रही है" loading="lazy" decoding="async"><figcaption>मशीन के सामने दिख रही गोल चकती एक Wafer है। इसके ऊपर एक साथ बहुत सारी चिपों के लिए जगह बनाई जाती है।</figcaption></figure>
+<figure class="afig"><img src="/images/price-guide/silicon.webp" width="1280" height="720" alt="बाएँ से दाएँ सिलिका वाली रेत, शुद्ध Silicon के टुकड़े और तैयार Wafer।" loading="lazy" decoding="async"><figcaption>बाएँ से दाएँ सिलिका वाली रेत, Silicon और चमकाया हुआ Wafer। इन तीनों के बीच शुद्ध करने, क्रिस्टल उगाने और बेहद पतली चकतियाँ काटने का काम होता है।</figcaption></figure>
+
 <p>अब बारी आती है उस कारखाने की जिसे <strong>Semiconductor Fab</strong> कहते हैं। वहाँ हवा तक इतनी बारीकी से साफ़ रखनी पड़ती है कि धूल का एक मामूली कण भी चिप पर बन रहे रास्तों को ख़राब न कर दे।</p>
+<figure class="afig"><img src="/images/price-guide/memory-chip-wafer.webp" width="1280" height="720" alt="साफ़ कमरे में मशीन एक गोल Silicon Wafer संभाल रही है" loading="lazy" decoding="async"><figcaption>मशीन के सामने दिख रही गोल चकती एक Wafer है। इसके ऊपर एक साथ बहुत सारी चिपों के लिए जगह बनाई जाती है।</figcaption></figure>
 <p>पहले सतह पर पतली परत चढ़ती है। फिर रोशनी के असर से बदलने वाली एक परत पर मशीन बहुत बारीक नक़्शा उतारती है। इसे <strong>Photolithography</strong> कहते हैं। जहाँ ज़रूरत हो वहाँ से पदार्थ हटाया जाता है, जिसे Etching कहते हैं। अलग-अलग चरणों में फिर परतें चढ़ती हैं और रास्ते जुड़ते हैं। इस तरह एक ही जगह पर कई तहों में बिजली के स्विच, Memory के खाने और उन्हें जोड़ने वाले तार बनते जाते हैं।</p>
 <p>इस पूरी गोल चकती में एक चिप जितने छोटे हिस्से को <strong>Die</strong> कहते हैं। मोटे तौर पर यहीं पहला हिसाब बैठता है। अगर हर Die पहले से बड़ा बना, तो उसी गोल चकती में कम समाएँगे। और जितने बने हैं, ज़रूरी नहीं कि सारे सही भी निकलें।</p>
 <p>मिसाल के लिए, ख़र्च बराबर है। एक बार 100 में से 90 हिस्से काम के निकले, दूसरी बार सिर्फ़ 75। पहले उसी ख़र्च को 90 में बाँटना था, अब 75 में बाँटना पड़ेगा। सही निकले हिस्सों का अनुपात <strong>Yield</strong> कहलाता है। इस मिसाल में हर सही हिस्से पर पड़ने वाला Wafer का ख़र्च 20% बढ़ गया।</p>
+<figure class="afig" data-diagram><img src="/images/price-guide/yield.webp" width="1440" height="1398" alt="बराबर ख़र्च में 90 की जगह 75 सही हिस्से मिलें तो हर सही हिस्से का ख़र्च 20 प्रतिशत बढ़ता है।" loading="lazy" decoding="async"><figcaption>हर खाना एक Die मानिए। नारंगी रंग के हिस्से जाँच में रह गए। दोनों बार ख़र्च बराबर रखने पर ही यह हिसाब बैठता है।</figcaption></figure>
 <p>जाँच के बाद चकती से ये हिस्से अलग किए जाते हैं। फिर एक या एक से ज़्यादा Die को बाहर की दुनिया से जोड़ने के लिए संपर्क और सुरक्षा की परत दी जाती है। इस काम को Packaging कहते हैं। तैयार चिप की फिर जाँच होती है। मोबाइल का बोर्ड खोलने पर आम तौर पर हमें यही पैकेज दिखता है। उसके भीतर हुई इतनी मेहनत कहीं दिखाई नहीं देती।</p>
 
 <h2 id="chip-to-device">बिजली चली गई। फिर भी तस्वीर कैसे बची रही?</h2>
@@ -108,6 +137,7 @@ export const electronicsPricesPost: Post = {
 <h3>लेकिन अभी तो हमने RAM की बात की। Card का क्या हुआ?</h3>
 <p>जिस सामग्री से AI को सिखाया जा रहा है, बीच-बीच में जो काम सहेजा जा रहा है और आख़िर में जो तैयार हो रहा है, उसे रखना भी तो है। इसके लिए Data Centres में बड़े पैमाने पर Enterprise SSD लगती हैं। यहाँ से माँग पहुँचती है NAND बनाने वालों के पास। अब उन्हें तय करना है कि कितना माल इन Drives के लिए भेजें और कितना आम इस्तेमाल की Storage के लिए।</p>
 <p>ये दोनों फ़ैसले अलग-अलग होते हैं। Server की तेज़ RAM वाला ऑर्डर DRAM के बाज़ार को प्रभावित करता है। बड़ी SSD वाला सौदा NAND के बाज़ार तक पहुँचता है। इसी वजह से कभी दोनों के दाम साथ बढ़ते हैं और कभी एक के घटने लगते हैं तो दूसरा अब भी महँगा हो रहा होता है।</p>
+<figure class="afig" data-diagram><img src="/images/price-guide/memory.webp" width="1440" height="1298" alt="Micron, Samsung Electronics और SK hynix के संदर्भ में HBM और Server SSD का अंतर।" loading="lazy" decoding="async"><figcaption>एक ही Data Centre में दो अलग ज़रूरतें हैं। GPU को तेज़ी से काम करने के लिए HBM चाहिए। काम का नतीजा बचाने के लिए SSD लग सकती है।</figcaption></figure>
 <p>कंपनियों ने ख़ुद इस बारे में क्या कहा है, वह भी देखिए।</p>
 <p>अक्तूबर के नतीजों में <a href="https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results" target="_blank" rel="noopener noreferrer">Samsung Electronics</a> ने HBM, Server DRAM और SSD की बिक्री बढ़ाने पर ज़ोर दिया। <a href="https://news.skhynix.com/en/q3-2026-business-results/" target="_blank" rel="noopener noreferrer">SK hynix</a> ने बताया कि उसने 2027 और 2028 की अपनी आधी से ज़्यादा उत्पादन क्षमता के लिए लंबे समझौते कर लिए थे। Micron के मुताबिक़ 2027 के उसके HBM उत्पादन के लिए भी मात्रा और भाव, दोनों तय हो चुके थे।</p>
 <p>SK hynix के सारे समझौते अकेले AI के लिए हैं, ऐसा उसने नहीं कहा। और Micron की HBM का सौदा हो जाने के बाद भी दुनिया की दूसरी कंपनियों और दूसरी तरह की Memory का अपना बाज़ार है।</p>
@@ -118,9 +148,14 @@ export const electronicsPricesPost: Post = {
 <p>भारत में जुलाई से सितंबर 2026 के दौरान SD Card, microSD और USB Pen Drive को एक साथ गिनें तो एक साल पहले के उन्हीं तीन महीनों के मुक़ाबले बाज़ार में <strong>73% कम यूनिट भेजी गईं।</strong> <a href="https://cmrindia.com/2026/12/15/indias-consumer-storage-market-declines-73-yoy-in-q3-2026-amid-inventory-correction-cmr/" target="_blank" rel="noopener noreferrer">CyberMedia Research की 15 दिसंबर की रिपोर्ट</a> में ज़िक्र है कि दुकानदार और Distributor नया माल बहुत सँभलकर मँगा रहे थे। ख़ासकर वही क्षमता, जिसकी माँग बनी हुई थी। उधर Flash की सप्लाई में Data Centres को प्राथमिकता मिल रही थी।</p>
 <p>यहाँ 73% की गिरावट <strong>Shipments</strong> में है, यानी भेजे गए सामान की गिनती में। इससे 64 GB या 128 GB Card का भाव कितने प्रतिशत बढ़ा या घटा, मालूम नहीं होता। <a href="https://cmrindia.com/2026/12/18/indias-internal-ssd-shipments-decline-65-yoy-recover-27-qoq-cmr/" target="_blank" rel="noopener noreferrer">भारत की Internal SSD पर CMR के अलग अध्ययन</a> में भी महँगी NAND और सीमित सप्लाई का ज़िक्र मिला।</p>
 <p>हाँ, अगर धीरे-धीरे पुराना माल इतना बचने लगे कि बड़ी कंपनियाँ भी अगला ऑर्डर छोटा कर दें, तो नए सौदे में ख़रीदार का पलड़ा भारी पड़ने लगता है। आगे 2027 के अनुमान में आपको इसकी एक झलक मिलेगी।</p>
+<h3>तो आख़िर वे चार दिन कहाँ गए?</h3>
+<p>शुरुआत में जो मोबाइल 12 नवंबर को लेने की बात हुई थी, उसकी पिछली खेप कंपनी के अंदाज़े से पहले ख़त्म हो रही थी। <a href="https://www.newsvoir.com/release/ai-smartphone-brings-forward-november-15-price-hike-to-november-11-now-is-the-best-time-to-buy-37360.html" target="_blank" rel="noopener noreferrer">6 नवंबर के बयान में Ai+ ने बताया</a> कि नई खेप के लिए Memory और दूसरे पुर्ज़े महँगे मिल रहे थे। लिहाज़ा जो दाम 15 नवंबर से लगाने थे, उन्हें चार दिन पहले लागू करने का फ़ैसला हुआ। पुराने भाव पर 10 नवंबर तक भी मोबाइल तभी मिलना था, जब माल बचा हो।</p>
+<p>इस कहानी में एक मोड़ और है। <a href="https://www.newsvoir.com/release/price-reset-hits-ai-smartphone-lineup-36543.html" target="_blank" rel="noopener noreferrer">22 अगस्त की सूची में</a> इसी Nova 2 के 4 GB और 64 GB वाले विकल्प का नया दाम 13,999 रुपये था। नवंबर में कंपनी ने पुराना दाम 11,999 लिखा और नया फिर 13,999। बीच में दो हज़ार रुपये कब कम हुए, किस शर्त पर हुए, ये दोनों सूचियाँ नहीं बतातीं।</p>
+<p>सोचिए, किसी ने अगस्त का भाव याद रखा था और किसी ने दस नवंबर का। दोनों ने ग्यारह नवंबर को भाव पूछा। एक ने कहा, “ये तो उतने का ही है।” दूसरे के लिए वही मोबाइल रातोंरात दो हज़ार रुपये महँगा हो गया। <strong>दोनों अपनी जगह सही थे।</strong></p>
 
 <h2 id="contracts">मोबाइल और Laptop बनाने वालों को पुर्ज़े कितने महँगे पड़े?</h2>
 <p>आप एक मोबाइल लेने जाते हैं। उसे बनाने वाली कंपनी को लाखों मोबाइल का सामान चाहिए। इसलिए वह अक्सर महीनों पहले तय कर लेती है कि कितनी चिप कब लेनी हैं और किस भाव पर लेनी हैं। समझौते में तय भाव को <strong>Contract Price</strong> कहते हैं।</p>
+<figure class="afig"><img src="/images/price-guide/mobile-laptop-memory-card-prices.jpg" width="1280" height="720" alt="एक मेज़ पर Laptop, Smartphone, SD Card, microSD, SSD और RAM" loading="lazy" decoding="async"><figcaption>जिसे हम एक मशीन के दाम की तरह पढ़ते हैं, कंपनी ने उसके अलग-अलग पुर्ज़ों का सौदा अलग वक़्त पर किया हो सकता है।</figcaption></figure>
 <p>Counterpoint ने मोबाइल में इस्तेमाल होने वाली <a href="https://dir.counterpointresearch.com/memory/dram/mobile/12gb-lpddr5x" target="_blank" rel="noopener noreferrer">12 GB LPDDR5X RAM</a> और <a href="https://dir.counterpointresearch.com/memory/nand/mobile/256gb-ufs-4-0" target="_blank" rel="noopener noreferrer">256 GB UFS 4.0 Storage</a> के औसत डॉलर भाव में ये बदलाव दर्ज किए। हर बार मुक़ाबला ठीक पिछली तिमाही से है।</p>
 <table data-chart="memory"><caption>मोबाइल के दो पुर्ज़ों की थोक क़ीमत में बढ़त · 2026</caption>
 <thead><tr><th scope="col">महीने</th><th scope="col">12 GB RAM</th><th scope="col">256 GB UFS</th></tr></thead>
@@ -129,15 +164,20 @@ export const electronicsPricesPost: Post = {
 <tr><th scope="row">जुलाई–सितंबर</th><td>9.2%<i aria-hidden="true" style="width:9.2%"></i></td><td>11.9%<i aria-hidden="true" style="width:11.9%"></i></td></tr></tbody></table>
 <p>पहली नज़र में आख़िरी पंक्ति देखकर राहत मिलती है। कहाँ 83.2% और कहाँ सिर्फ़ 9.2%। मगर जो ख़रीदार सितंबर में पैसे दे रहा था, उसके लिए बिल जून से भी बड़ा था।</p>
 <p>इसे एक बार काग़ज़ पर करके देखिए। 2025 के आख़िरी तीन महीनों में RAM के भाव को 100 मान लीजिए। पहली बढ़त के बाद आप क़रीब 154 पर पहुँचे। अगली 83.2% बढ़त अब 154 के आसपास वाली रकम पर लगी, तो हिसाब 282 तक पहुँच गया। फिर 9.2% और बढ़ा। अब आप क़रीब <strong>308</strong> पर हैं। इसी तरीक़े से UFS का हिसाब क़रीब 189, फिर 362 और आख़िर में 405 पर पहुँचता है।</p>
-<p>ये तुलना के लिए बनाए सूचकांक हैं। ऊपर जिन पाँच मोबाइल की कीमतें देखीं, उनके अंदर ठीक यही पुर्ज़े लगे थे या कंपनी ने इन्हीं दरों पर ख़रीदा था, ऐसा कोई दावा इन आँकड़ों से नहीं कर सकते।</p>
+<p>ये तुलना के लिए बनाए सूचकांक हैं। ऊपर Reno16 सीरीज़ के जिन पाँच विकल्पों की कीमतें देखीं, उनके अंदर ठीक यही पुर्ज़े लगे थे या कंपनी ने इन्हीं दरों पर ख़रीदा था, ऐसा कोई दावा इन आँकड़ों से नहीं कर सकते।</p>
 <h3>Laptop की SSD का भाव 31.3% बढ़ा। पूरा Laptop कितना बढ़ेगा?</h3>
 <p>अप्रैल–जून से जुलाई–सितंबर 2026 के बीच PC की <a href="https://dir.counterpointresearch.com/memory/dram/pc/8gb-lpddr5x" target="_blank" rel="noopener noreferrer">8 GB LPDDR5X RAM</a> की औसत दर <strong>22%</strong> बढ़ी। उसी दौरान <a href="https://dir.counterpointresearch.com/memory/nand/pc/512gb-nvme-dram-less-cssd" target="_blank" rel="noopener noreferrer">512 GB की NVMe SSD, जिसमें अलग DRAM नहीं थी</a> की दर <strong>31.3%</strong> बढ़ी।</p>
 <p>इसी जगह पहुँचकर एक पुर्ज़े का हिसाब और पूरी मशीन का हिसाब अलग हो जाते हैं।</p>
 <p>गिनती आसान रखने के लिए मान लीजिए कि किसी मशीन के सारे पुर्ज़े 100 रुपये में आ जाते हैं। उनमें RAM और Storage के 20 रुपये हैं। दोनों मिलाकर 50% महँगे हो गए। अब उन पर 30 रुपये लगेंगे। बाक़ी के 80 रुपये वैसे ही रहे, इसलिए कुल 110 रुपये हुए।</p>
 <p>अब यही Memory एक ऐसे मॉडल में लगाइए जिसमें बेहतर स्क्रीन और महँगा Processor मिलने से पहले ही 200 रुपये की लागत बैठ रही थी। वही दस रुपये और लगे। कुल 210 हुए। <strong>पहले की लागत 10% बढ़ी, दूसरे की सिर्फ़ 5%।</strong> ज़रा बड़े आँकड़े में देखें तो हज़ार रुपये का एक ही बोझ दस हज़ार पर 10% और पचास हज़ार पर 2% पड़ता है।</p>
+<figure class="afig" data-diagram><img src="/images/price-guide/amount.webp" width="1440" height="1136" alt="Memory पर 10 रुपये और खर्च होने से 100 की लागत 110 और 200 की लागत 210 हुई।" loading="lazy" decoding="async"><figcaption>दोनों में पुर्ज़ों का ख़र्च दस रुपये बढ़ा। सस्ती मशीन की लागत पर उसका असर दोगुना दिखा।</figcaption></figure>
 <p>यही एक वजह है कि कम बजट वाले Laptop और मोबाइल में चोट ज़्यादा महसूस होती है।</p>
 <p>मोबाइल बनाने वाले लोग Processor, Display, Camera, Battery, Circuit Board, Memory और बाक़ी पुर्ज़ों की पूरी सूची को <strong>Bill of Materials या BoM</strong> कहते हैं। मार्च में <a href="https://counterpointresearch.com/en/insights/Memory-Price-Surge-Triggers-Shifts-in-Smartphone-BOM-Structure" target="_blank" rel="noopener noreferrer">Counterpoint ने एक बजट मोबाइल का ऐसा ही हिसाब लगाया था</a>। थोक कीमत 200 डॉलर से कम, RAM 6 GB LPDDR4X और Storage 128 GB eMMC। बाक़ी पुर्ज़ों का ख़र्च स्थिर रखकर उनका अनुमान था कि 2026 की पहली तिमाही में कुल पुर्ज़ों की लागत लगभग 25% बढ़ सकती है और उसमें Memory का हिस्सा 43% तक हो सकता है।</p>
 <p>यहाँ दस हज़ार रुपये के मोबाइल में 4,300 रुपये की Memory मान लें, तो हिसाब ग़लत हो जाएगा। वह 43% उस ख़ास बनावट के पुर्ज़ों की अनुमानित लागत का हिस्सा था। अभी तो जोड़ने, जाँचने, ढुलाई, वारंटी और बेचने तक के कई ख़र्च आने बाक़ी हैं।</p>
+<h3>बिल में 8 GB ज़्यादा RAM के लिए 12,000 रुपये?</h3>
+<p><a href="https://news.samsung.com/in/samsung-makes-its-ai-enabled-laptop-series-more-accessible-with-the-latest-additions-to-its-galaxy-book6-lineup-in-india" target="_blank" rel="noopener noreferrer">Samsung के 14 इंच वाले Galaxy Book6 की सूची</a> में दो पड़ोसी कॉलम हैं। दोनों में Intel Core 5 315 लगा है, दोनों की SSD 512 GB की है। RAM वाली पंक्ति में एक जगह 8 GB है और उसके ठीक बग़ल में 16 GB। अब उसी कॉलम में नीचे तक उँगली ले जाइए।</p>
+<figure class="afig" data-diagram><img src="/images/price-guide/laptop.webp" width="1440" height="1164" alt="Samsung Galaxy Book6 में 8 GB RAM का शुरुआती ऑफ़र 88,990 और 16 GB का 1,00,990 रुपये था।" loading="lazy" decoding="async"><figcaption>Samsung ने ये दोनों शुरुआती ऑफ़र GST समेत बताए थे। इन्हें एक ही दिन के दो विकल्पों की तरह पढ़िए।</figcaption></figure>
+<p>अगर आप उस दिन ये दोनों Laptop देख रहे थे, तो आपके लिए सवाल था कि 16 GB वाला लेने पर 12,000 रुपये और ख़र्च करना ठीक रहेगा या नहीं। Samsung को 8 GB अतिरिक्त RAM कितने की पड़ी थी, उसका जवाब इस पर्ची पर नहीं है।</p>
 
 <h2 id="india-bill">डिब्बे पर Made in India लिखा है। फिर बीच में डॉलर कहाँ से आ गया?</h2>
 <p>भारत में मोबाइल बनाने का काम कितना बड़ा है, इसका अंदाज़ा एक आँकड़े से लगाइए। <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353332&amp;lang=1&amp;reg=3" target="_blank" rel="noopener noreferrer">इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय के मुताबिक़</a> वित्त वर्ष 2025–26 में देश में बने मोबाइलों का उत्पादन मूल्य <strong>6.27 लाख करोड़ रुपये</strong> तक पहुँच गया।</p>
@@ -147,6 +187,7 @@ export const electronicsPricesPost: Post = {
 <p>एक डॉलर के 92 रुपये देने हों तो बिल हुआ 9,200 रुपये।<br>वही डॉलर 97 रुपये में मिले तो देने पड़े 9,700 रुपये।</p>
 <p><strong>सामान वही, डॉलर में बिल वही। फिर भी 500 रुपये और चाहिए।</strong></p>
 <p><a href="https://rbi.org.in/Scripts/PublicationsView.aspx?id=24085" target="_blank" rel="noopener noreferrer">RBI की अक्तूबर की रिपोर्ट में Chart V.1c</a> देखें तो अप्रैल से सितंबर 2026 के दौरान एक डॉलर 92 से 97 रुपये के दायरे में रहा। गणित समझने के लिए हमने उस दायरे के दो सिरे लिए हैं। ये उन छह महीनों की पहली और आख़िरी तारीख़ के भाव नहीं हैं। किसी कंपनी ने डॉलर का भाव पहले से बाँध लिया हो, कुछ पुर्ज़े रुपये में ख़रीदे हों या भुगतान किसी और दिन हुआ हो, तो उसका हिसाब अलग बैठेगा।</p>
+<figure class="afig" data-diagram><img src="/images/price-guide/currency.webp" width="1440" height="1120" alt="100 डॉलर का बिल 92 रुपये प्रति डॉलर पर 9,200 और 97 पर 9,700 रुपये का हुआ।" loading="lazy" decoding="async"><figcaption>इस मिसाल में सप्लायर को दोनों बार पूरे सौ डॉलर ही मिलते हैं। फ़र्क उस खाते में दिखता है जिससे रुपये कटते हैं।</figcaption></figure>
 
 <h3>फिर बग़ल की दो दुकानों पर उसी मोबाइल के अलग दाम कैसे मिले?</h3>
 <p>फ़रीदाबाद में आज जो डिब्बा आपके सामने खुल रहा है, उसकी Memory का सौदा शायद कई हफ़्ते या महीने पहले हो चुका हो। तब से लेकर अब तक किसने कितना ख़र्च उठाया, यह भी देखना पड़ेगा।</p>
@@ -155,6 +196,7 @@ export const electronicsPricesPost: Post = {
 <p>कभी कंपनी ख़ुद भी बढ़े हुए ख़र्च का कुछ हिस्सा उठाती है। <a href="https://ir.mi.com/static-files/e0d8d0c0-ee3e-40b3-9c2c-b31833e2abc9" target="_blank" rel="noopener noreferrer">Xiaomi के तिमाही नतीजों</a> में इसकी एक झलक मिलती है। कंपनी ने बताया कि Memory समेत कई अहम पुर्ज़े महँगे हुए। उसने किन मॉडलों को कितना बेचना है, उनके दाम और बाज़ार में माल भेजने की रफ़्तार बदली। उसके दुनिया भर के Smartphone कारोबार का Gross Margin जुलाई–सितंबर 2025 में 11.1% था, एक साल बाद 9.2% रह गया।</p>
 <p>ये 1.9 प्रतिशत अंक का फ़र्क कंपनी के कारोबार का है। इससे आपकी गली के दुकानदार की कमाई या भारत में बिके किसी ख़ास मॉडल का मुनाफ़ा नहीं निकाला जा सकता।</p>
 <p>आगे Distributor का अपना हिसाब है। <a href="https://omdia.tech.informa.com/pr/2026/dec/indias-pc-market-declines-8point8percent-in-3q26-as-early-buying-unwinds-and-component-costs-rise" target="_blank" rel="noopener noreferrer">भारत के कंप्यूटर बाज़ार पर Omdia की रिपोर्ट</a> बताती है कि कई कंपनियों और व्यापारियों ने भाव बढ़ने की आशंका में पहले ही माल मँगा लिया था। अब एक दुकान के पास उसी खेप का आख़िरी डिब्बा बचा हो सकता है। बग़ल वाली के पास कल ही नया माल उतरा होगा।</p>
+<figure class="afig"><img src="/images/price-guide/wholesale.webp" width="1280" height="720" alt="थोक गोदाम में डिब्बों पर लगे कोड की जाँच करके नई खेप दर्ज करता कर्मचारी।" loading="lazy" decoding="async"><figcaption>दुकान पर एक जैसे दिखने वाले दो डिब्बे अलग-अलग दिनों में अलग भाव पर ख़रीदे गए हो सकते हैं।</figcaption></figure>
 <p>उसके बाद कंपनी की स्कीम, उपलब्ध रंग, बचा हुआ स्टॉक, दुकान का ख़र्च और आपके कार्ड पर मिलने वाली छूट भी भाव बदल देंगे। पुराना डिब्बा है तो सस्ता ही मिलेगा, इसकी भी कोई गारंटी नहीं। इसीलिए दोनों दुकानों से एक ही दिन, एक ही रंग और उसी RAM व Storage का भाव लिखवाना काम आता है।</p>
 <figure class="afig"><img src="/images/price-guide/phone-price-counter.webp" width="1280" height="720" alt="दुकान के काउंटर पर दो लोग Mobile और उसके डिब्बे की जानकारी मिलाते हुए" loading="lazy" decoding="async"><figcaption>कुल दाम पूछते वक़्त पुराने मोबाइल की कीमत अलग रखिए। तब साफ़ दिखेगा कि नए मोबाइल पर सचमुच कितनी छूट मिल रही है।</figcaption></figure>
 
@@ -174,6 +216,7 @@ export const electronicsPricesPost: Post = {
 <h3>जनवरी से मार्च 2027</h3>
 <p><a href="https://www.trendforce.com/presscenter/news/20261229-13376.html" target="_blank" rel="noopener noreferrer">29 दिसंबर की TrendForce रिपोर्ट</a> के मुताबिक़ मोबाइल की LPDDR4X और LPDDR5X RAM की ख़रीद दर और बढ़ सकती है। Server की माँग बनी हुई है और अगले कुछ सौदे पहले ही तय हो चुके हैं। PC की DRAM में भी थोड़ी बढ़त का अनुमान है।</p>
 <p>दूसरी तरफ़ Laptop और Desktop के लिए सामान्य SSD ख़रीदने वालों के पास पिछले ऑर्डर का माल बचा है। वे अगले ऑर्डर कम कर रहे हैं। इससे उन्हें मोलभाव की गुंजाइश मिली है। नतीजा ये कि इन SSD के साथ मोबाइल की eMMC और UFS की ख़रीद दर भी पिछली तिमाही से नीचे आ सकती है।</p>
+<figure class="afig" data-diagram><img src="/images/price-guide/outlook.webp" width="1440" height="1238" alt="जनवरी से मार्च 2027 में मोबाइल और PC की RAM के थोक भाव बढ़ने और UFS, eMMC तथा PC की SSD की ख़रीद दर घटने का अनुमान।" loading="lazy" decoding="async"><figcaption>TrendForce का अनुमान कारखानों के अगले सौदों के बारे में है। आपके शहर में किसी मॉडल के सस्ता होने की तारीख़ अभी तय नहीं है।</figcaption></figure>
 <p>SD Card और Pen Drive बनाने वालों को NAND सस्ती मिले तो अगली खेप में उसका फ़ायदा मिल सकता है। लेकिन इस रिपोर्ट में भारत के किसी 128 GB Card की दुकान वाली कीमत नहीं बताई गई। पूरी दुनिया की NAND का प्रतिशत उठाकर आपके Card पर लगाना ठीक नहीं होगा।</p>
 <h3>जनवरी से जून 2027</h3>
 <p><a href="https://omdia.tech.informa.com/pr/2026/dec/global-smartphone-shipments-to-fall-below-1-billion-units-as-average-price-to-hit-a-record-636-dollars-in-2027" target="_blank" rel="noopener noreferrer">Omdia का 10 दिसंबर का वैश्विक अनुमान</a> है कि Memory के भाव 2027 की शुरुआत में अपने ऊँचे स्तर तक पहुँचकर थोड़े नरम पड़ सकते हैं। फिर भी 4 GB + 64 GB, 8 GB + 256 GB और 12 GB + 512 GB जैसे विकल्पों में RAM और Storage का मिला-जुला ख़र्च पहली छमाही में 2026 के औसत से <strong>18 से 25% ऊपर</strong> रह सकता है। यह ख़र्च सिर्फ़ Memory का है। Processor, Capacitor और Circuit Board की अपनी लागत भी बदल रही है।</p>
@@ -195,9 +238,10 @@ export const electronicsPricesPost: Post = {
 <p>और अगर सचमुच मोबाइल बदलना है, तो पुराने वाले की मरम्मत का ख़र्च एक बार पूछ लीजिए। ठीक चल रहा है तो ज़रूरत वाला मॉडल चुनकर अपना बजट और आज का बिना शर्त वाला भाव लिख लीजिए। अगली Sale में यही पर्ची काम आएगी। अगर रोज़ काम रुक रहा है, तो एक पीढ़ी पुराना मॉडल भी देखिए। असली RAM, Storage, स्क्रीन, कैमरा, वारंटी और कितने साल के Software व Security Updates बाक़ी हैं, सब मिलाकर।</p>
 
 <h3>अब उस 11,000 रुपये के फ़र्क पर लौटते हैं</h3>
-<p>याद है, पहली पंक्ति में दिसंबर का दाम 72,999 रुपये था? उसी समय कंपनी ने उस 8 GB + 256 GB वाले विकल्प पर कुछ Credit Cards से भुगतान करने पर <strong>10,500 रुपये तक</strong> की तत्काल छूट भी लिखी थी। बैंक कौन सा है और रकम एक साथ देंगे या Card EMI से, इस पर छूट निर्भर थी।</p>
+<p>याद है, Reno16 की पहली पंक्ति में दिसंबर का दाम 72,999 रुपये था? उसी समय कंपनी ने उस 8 GB + 256 GB वाले विकल्प पर कुछ Credit Cards से भुगतान करने पर <strong>10,500 रुपये तक</strong> की तत्काल छूट भी लिखी थी। बैंक कौन सा है और रकम एक साथ देंगे या Card EMI से, इस पर छूट निर्भर थी।</p>
 <p>अगर पूरी छूट मिलती, तो हिसाब बनता <strong>72,999 − 10,500 = 62,499 रुपये।</strong></p>
 <p>जुलाई में घोषित कीमत से अब कितना फ़र्क बचा? सिर्फ़ 500 रुपये।</p>
+<figure class="afig" data-diagram><img src="/images/price-guide/cash.webp" width="1440" height="1234" alt="Reno16 5G की 72,999 रुपये कीमत में पूरी 10,500 रुपये छूट मिलने पर 62,499 रुपये बचते हैं।" loading="lazy" decoding="async"><figcaption>एक ही मॉडल पर दो संभावित बिल। दाईं तरफ़ वाला हिसाब उसी ग्राहक का है जिसे पूरी तत्काल छूट मिलती।</figcaption></figure>
 <p>मगर जिस घर में वो कार्ड ही नहीं था, वहाँ “साढ़े दस हज़ार की छूट” लिखी होने से बजट में एक रुपये की भी मदद नहीं हुई। और जुलाई में भी चुनिंदा भुगतानों पर 10% तक Cashback की पेशकश थी। इसलिए यह जुलाई और दिसंबर में मिली सबसे सस्ती दो Deals का मुक़ाबला भी नहीं है।</p>
 <p>यही वजह है कि फ़रीदाबाद में आप Mobile World के काउंटर पर आएँ या कहीं और दाम पूछें, शुरुआत बस इतनी सी बात से कीजिए।</p>
 <p><strong>“भाई, मुझे यही 8 GB और 256 GB वाला लेना है। अभी मेरा पुराना मोबाइल अलग रखो। कोई ख़ास कार्ड भी मत लगाओ। टैक्स समेत बिल कितने का बनाओगे?”</strong></p>
@@ -207,8 +251,8 @@ export const electronicsPricesPost: Post = {
 <p>हो सकता है कुछ साल बाद आप ख़ुद उसे ज़रा पीछे करके सुनें। वहाँ से, जहाँ मंच भी ठीक से नहीं दिख रहा था और भीड़ में से आवाज़ आई थी, <strong>“पापा, मैं इधर हूँ!”</strong></p>
 
 <div class="afaq" id="research-notes">
-<details><summary>इस पड़ताल के 36 मूल स्रोत और आँकड़े</summary>
-<p>कंपनियों की अपनी घोषणाएँ, भारतीय बाज़ार के अध्ययन और भविष्य के अनुमान अलग-अलग पढ़ सकते हैं। तारीख़ें 2026 की हैं। लेख की छहों तस्वीरें कृत्रिम बुद्धिमत्ता की सहायता से रचे गए सांकेतिक दृश्य हैं। इनमें किसी कंपनी का असली कारखाना या वास्तविक ग्राहक नहीं दिखाया गया है।</p>
+<details><summary>चिप, सप्लाई और बाज़ार की पड़ताल के 36 संदर्भ</summary>
+<p>कंपनियों की अपनी घोषणाएँ, भारतीय बाज़ार के अध्ययन और भविष्य के अनुमान अलग-अलग पढ़ सकते हैं। तारीख़ें 2026 की हैं। हर Brand के भाव का स्रोत ऊपर उसी तारीख़ के साथ है। लेख में कारखाने, लोगों और सामान के नौ दृश्य कृत्रिम बुद्धिमत्ता की सहायता से तैयार किए गए हैं। इनमें किसी कंपनी का असली कारखाना या वास्तविक ग्राहक नहीं दिखाया गया है। रेखाचित्रों में उदाहरण और बाज़ार के आँकड़े अलग बताए गए हैं।</p>
 <h3>भारत में पुराने और नए भाव</h3>
 <ul><li><a href="https://techarcinsights.com/announcements/memflation-splits-indias-device-market-smartphone-prices-up-16-6-in-a-year-while-earbuds-and-appliances-keep-getting-cheaper/" target="_blank" rel="noopener noreferrer">Techarc · भारत में 1,097 उत्पादों के ऑनलाइन भाव, 30 नवंबर</a></li>
 <li><a href="https://www.oppo.com/in/newsroom/press/oppo-india-elevates-photography-reno-16-series-aipotraitcamera/" target="_blank" rel="noopener noreferrer">OPPO India · 2 जुलाई को घोषित कीमतें और शुरुआती Offers</a></li>
