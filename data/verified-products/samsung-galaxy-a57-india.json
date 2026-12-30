@@ -4,18 +4,18 @@
   "brand": "Samsung",
   "series": "Galaxy A",
   "name": "Galaxy A57 5G",
-  "description": "Galaxy A57 5G की India specifications देखिए। अपना memory option और colour चुनकर दुकान से उपलब्धता पूछिए।",
+  "description": "Galaxy A57 5G के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/samsung-galaxy-a57-india.png",
   "imageAlt": "Samsung Galaxy A57 5G, Awesome Icyblue · original Samsung India product image",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-11-03",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "Samsung",
     "spec_002": "Galaxy A57 5G",
     "spec_003": "",
     "spec_004": "India",
-    "spec_005": "March 25th, 2026",
+    "spec_005": "",
     "spec_006": "Awesome Lilac · Awesome Navy · Awesome Icyblue",
     "spec_007": "",
     "spec_008": "161.5 mm",
@@ -118,30 +118,303 @@
   ],
   "sources": [
     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbfins/",
-    "https://www.samsung.com/in/smartphones/galaxy-a/",
     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbgins/"
   ],
   "extraValues": {
     "water_test_conditions": "Manufacturer laboratory conditions",
     "resistance_conditions": "Resistance can decrease with wear.",
     "rounded_diagonal": "16.64 cm rounded corners",
-    "main_aperture": "f/1.8",
-    "ultrawide_aperture": "f/2.2",
-    "front_aperture": "f/2.2",
-    "battery_backup_conditions": "Samsung test claim; actual use varies",
-    "ui_conditions": "Manufacturer-listed version. Installed software may differ.",
-    "update_conditions": "Timing varies by model and market.",
     "sim_slot_type": "SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM",
+    "glonass": "Supported",
+    "galileo": "Supported",
+    "beidou": "Supported",
+    "qzss": "Supported",
+    "digital_audio": "audio via USB Type-C",
+    "usb_version": "2.0",
     "wifi_standard": "802.11a/b/g/n/ac/ax",
     "wifi_frequency": "2.4 / 5 / 6 GHz",
     "wifi_mimo": "Yes",
     "wifi_channel": "HE80",
     "wifi_modulation": "1024-QAM",
-    "glonass": "Supported",
-    "beidou": "Supported",
-    "galileo": "Supported",
-    "qzss": "Supported",
-    "usb_version": "2.0",
-    "digital_audio": "audio via USB Type-C"
+    "front_aperture": "f/2.2",
+    "main_aperture": "f/1.8",
+    "ultrawide_aperture": "f/2.2",
+    "update_conditions": "Timing varies by model and market."
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "Galaxy A57 5G 8GB/256GB (Icyblue) - Specs & Features | Samsung India"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "Galaxy A57 5G 8GB/256GB (Icyblue) - Specs & Features | Samsung India"
+      },
+      "spec_004": {
+        "page": 0,
+        "text": "Country of Origin India"
+      },
+      "spec_006": {
+        "page": 0,
+        "text": "Awesome Navy, Awesome Icyblue or Awesome Lilac"
+      },
+      "spec_008": {
+        "page": 0,
+        "text": "Dimension (HxWxD, mm) 161.5 x 76.8 x 6.9"
+      },
+      "spec_009": {
+        "page": 0,
+        "text": "Dimension (HxWxD, mm) 161.5 x 76.8 x 6.9"
+      },
+      "spec_010": {
+        "page": 0,
+        "text": "Dimension (HxWxD, mm) 161.5 x 76.8 x 6.9"
+      },
+      "spec_011": {
+        "page": 0,
+        "text": "Weight (g) 179"
+      },
+      "spec_012": {
+        "page": 0,
+        "text": "Corning® Gorilla® Glass Victus®+ is applied to the front and rear"
+      },
+      "spec_013": {
+        "page": 0,
+        "text": "Corning® Gorilla® Glass Victus®+ is applied to the front and rear"
+      },
+      "spec_015": {
+        "page": 0,
+        "text": "IP68 protection"
+      },
+      "spec_016": {
+        "page": 0,
+        "text": "Size (Main Display) 17.11 cm full rectangle / 16.64 cm rounded corners"
+      },
+      "spec_017": {
+        "page": 0,
+        "text": "Technology (Main Display) Super AMOLED Plus"
+      },
+      "spec_018": {
+        "page": 0,
+        "text": "Resolution (Main Display) 1080 x 2340 (FHD+)"
+      },
+      "spec_019": {
+        "page": 0,
+        "text": "Max Refresh Rate (Main Display) 120 Hz"
+      },
+      "spec_021": {
+        "page": 0,
+        "text": "Corning® Gorilla® Glass Victus®+ is applied to the front and rear"
+      },
+      "spec_023": {
+        "page": 0,
+        "text": "CPU Type Octa-Core"
+      },
+      "spec_024": {
+        "page": 0,
+        "text": "CPU Speed 2.9 GHz, 2.6 GHz, 1.9 GHz"
+      },
+      "spec_026": {
+        "page": 0,
+        "text": "256 GB with 12 GB of memory and 256 GB or 128 GB with 8 GB of memory"
+      },
+      "spec_027": {
+        "page": 0,
+        "text": "upgraded LPDDR5X memory"
+      },
+      "spec_028": {
+        "page": 0,
+        "text": "Storage (GB) 256"
+      },
+      "spec_032": {
+        "page": 0,
+        "text": "Rear Camera - Resolution (Multiple) 50.0 MP + 12.0 MP + 5.0 MP"
+      },
+      "spec_033": {
+        "page": 0,
+        "text": "12 MP Ultra Wide Camera"
+      },
+      "spec_035": {
+        "page": 0,
+        "text": "Front Camera - Resolution 12.0 MP"
+      },
+      "spec_037": {
+        "page": 0,
+        "text": "Rear Camera - OIS Yes"
+      },
+      "spec_041": {
+        "page": 0,
+        "text": "Rear Camera Zoom Digital Zoom up to 10x"
+      },
+      "spec_042": {
+        "page": 0,
+        "text": "Video Recording Resolution UHD 4K (3840 x 2160)@30fps"
+      },
+      "spec_043": {
+        "page": 0,
+        "text": "Video Recording Resolution UHD 4K (3840 x 2160)@30fps"
+      },
+      "spec_046": {
+        "page": 0,
+        "text": "Battery Capacity (mAh, Typical) 5000"
+      },
+      "spec_048": {
+        "page": 0,
+        "text": "Video Playback Time (Hours) Up to 29"
+      },
+      "spec_054": {
+        "page": 0,
+        "text": "OS Android"
+      },
+      "spec_055": {
+        "page": 0,
+        "text": "One UI 8.5"
+      },
+      "spec_056": {
+        "page": 0,
+        "text": "support for up to 6x OS upgrades"
+      },
+      "spec_057": {
+        "page": 0,
+        "text": "Security Update Period (Valid until) 31 March 2032"
+      },
+      "spec_059": {
+        "page": 0,
+        "text": "Infra 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD"
+      },
+      "spec_060": {
+        "page": 0,
+        "text": "5G* FDD Sub6 N1(2100), N3(1800), N5(850), N7(2600), N8(900), N20(800), N28(700), N66(AWS-3) 5G* TDD Sub6 N38(2600), N40(2300), N41(2500), N77(3700), N78(3500)"
+      },
+      "spec_061": {
+        "page": 0,
+        "text": "Number of SIM Dual-SIM"
+      },
+      "spec_062": {
+        "page": 0,
+        "text": "SIM Slot Type SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM"
+      },
+      "spec_066": {
+        "page": 0,
+        "text": "Bluetooth Version Bluetooth v6.0"
+      },
+      "spec_067": {
+        "page": 0,
+        "text": "NFC Yes"
+      },
+      "spec_068": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "spec_070": {
+        "page": 0,
+        "text": "USB Interface USB Type-C"
+      },
+      "spec_072": {
+        "page": 0,
+        "text": "Earjack USB Type-C"
+      },
+      "spec_073": {
+        "page": 0,
+        "text": "Fingerprint Sensor"
+      },
+      "spec_075": {
+        "page": 0,
+        "text": "Stereo Support Yes"
+      },
+      "spec_077": {
+        "page": 0,
+        "text": "Gyro Sensor"
+      },
+      "water_test_conditions": {
+        "page": 0,
+        "text": "lab test conditions"
+      },
+      "resistance_conditions": {
+        "page": 0,
+        "text": "diminish over time due to normal wear and tear"
+      },
+      "rounded_diagonal": {
+        "page": 0,
+        "text": "Size (Main Display) 17.11 cm full rectangle / 16.64 cm rounded corners"
+      },
+      "sim_slot_type": {
+        "page": 0,
+        "text": "SIM Slot Type SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM"
+      },
+      "glonass": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "galileo": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "beidou": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "qzss": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "digital_audio": {
+        "page": 0,
+        "text": "Earjack USB Type-C"
+      },
+      "usb_version": {
+        "page": 0,
+        "text": "USB Version USB 2.0"
+      },
+      "wifi_standard": {
+        "page": 0,
+        "text": "Wi-Fi 802.11a/b/g/n/ac/ax 2.4GHz+5GHz+6GHz, HE80, MIMO, 1024-QAM"
+      },
+      "wifi_frequency": {
+        "page": 0,
+        "text": "Wi-Fi 802.11a/b/g/n/ac/ax 2.4GHz+5GHz+6GHz, HE80, MIMO, 1024-QAM"
+      },
+      "wifi_mimo": {
+        "page": 0,
+        "text": "Wi-Fi 802.11a/b/g/n/ac/ax 2.4GHz+5GHz+6GHz, HE80, MIMO, 1024-QAM"
+      },
+      "wifi_channel": {
+        "page": 0,
+        "text": "Wi-Fi 802.11a/b/g/n/ac/ax 2.4GHz+5GHz+6GHz, HE80, MIMO, 1024-QAM"
+      },
+      "wifi_modulation": {
+        "page": 0,
+        "text": "Wi-Fi 802.11a/b/g/n/ac/ax 2.4GHz+5GHz+6GHz, HE80, MIMO, 1024-QAM"
+      },
+      "front_aperture": {
+        "page": 0,
+        "text": "Front Camera - F Number F2.2"
+      },
+      "main_aperture": {
+        "page": 0,
+        "text": "Rear Camera - F Number (Multiple) F1.8 , F2.2 , F2.4"
+      },
+      "ultrawide_aperture": {
+        "page": 0,
+        "text": "Rear Camera - F Number (Multiple) F1.8 , F2.2 , F2.4"
+      },
+      "update_conditions": {
+        "page": 0,
+        "text": "timing of Android OS upgrades and security updates may vary by device model and market"
+      }
+    },
+    "options": {
+      "a57-8-256": {
+        "page": 0,
+        "text": "Galaxy A57 5G 8GB/256GB (Icyblue) - Specs & Features | Samsung India | Memory (GB) 8 Storage (GB) 256"
+      },
+      "a57-12-256": {
+        "page": 1,
+        "text": "Galaxy A57 5G 12GB/256GB (Navy) - Specs & Features | Samsung India | Memory (GB) 12 Storage (GB) 256"
+      }
+    },
+    "conflicts": []
   }
 }

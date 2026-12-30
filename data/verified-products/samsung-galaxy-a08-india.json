@@ -4,18 +4,18 @@
   "brand": "Samsung",
   "series": "Galaxy A",
   "name": "Galaxy A08 LTE",
-  "description": "Galaxy A08 LTE की India specifications देखिए। अपना memory option और colour चुनकर दुकान से उपलब्धता पूछिए।",
+  "description": "Galaxy A08 LTE के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/samsung-galaxy-a08-india.png",
   "imageAlt": "Samsung Galaxy A08 LTE, Dark Blue · original Samsung India product image",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-11-03",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "Samsung",
     "spec_002": "Galaxy A08 LTE",
     "spec_003": "",
     "spec_004": "India",
-    "spec_005": "October 1st, 2026",
+    "spec_005": "",
     "spec_006": "Silver · Green · Dark Blue",
     "spec_007": "",
     "spec_008": "167.4 mm",
@@ -32,7 +32,7 @@
     "spec_019": "",
     "spec_020": "",
     "spec_021": "",
-    "spec_022": "MediaTek Helio G99+",
+    "spec_022": "Helio G99+",
     "spec_023": "8",
     "spec_024": "2.2 GHz",
     "spec_025": "",
@@ -109,26 +109,252 @@
     }
   ],
   "sources": [
-    "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a08-dark-blue-64gb-sm-a085fdbdins/",
-    "https://www.samsung.com/in/smartphones/galaxy-a/"
+    "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a08-dark-blue-64gb-sm-a085fdbdins/"
   ],
   "extraValues": {
     "water_test_conditions": "Manufacturer laboratory conditions",
     "resistance_conditions": "Resistance can decrease with wear.",
     "rounded_diagonal": "16.73 cm rounded corners",
-    "main_aperture": "f/1.8",
-    "front_aperture": "f/2.0",
-    "ui_conditions": "Manufacturer-listed version. Installed software may differ.",
-    "updates_start": "from first global launch",
     "sim_slot_type": "SIM 1 + SIM 2 + MicroSD",
+    "glonass": "Supported",
+    "galileo": "Supported",
+    "beidou": "Supported",
+    "qzss": "Supported",
+    "usb_version": "2.0",
     "wifi_standard": "802.11a/b/g/n/ac",
     "wifi_frequency": "2.4 / 5 GHz",
     "wifi_channel": "VHT80",
-    "glonass": "Supported",
-    "beidou": "Supported",
-    "galileo": "Supported",
-    "qzss": "Supported",
-    "usb_version": "2.0",
+    "front_aperture": "f/2.0",
+    "main_aperture": "f/1.8",
+    "updates_start": "from first global launch",
     "power_adapter_note": "Sold separately"
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "Galaxy A08 LTE 4GB/64GB - (Dark Blue) - Features | Samsung India"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "Galaxy A08 LTE 4GB/64GB - (Dark Blue) - Features | Samsung India"
+      },
+      "spec_004": {
+        "page": 0,
+        "text": "Country of Origin India"
+      },
+      "spec_006": {
+        "page": 0,
+        "text": "Silver | Green | Dark Blue"
+      },
+      "spec_008": {
+        "page": 0,
+        "text": "Dimension (HxWxD, mm) 167.4 x 77.4 x 8.0"
+      },
+      "spec_009": {
+        "page": 0,
+        "text": "Dimension (HxWxD, mm) 167.4 x 77.4 x 8.0"
+      },
+      "spec_010": {
+        "page": 0,
+        "text": "Dimension (HxWxD, mm) 167.4 x 77.4 x 8.0"
+      },
+      "spec_011": {
+        "page": 0,
+        "text": "Weight (g) 197"
+      },
+      "spec_015": {
+        "page": 0,
+        "text": "rated as IP64"
+      },
+      "spec_016": {
+        "page": 0,
+        "text": "Size (Main Display) 17.13 cm full rectangle / 16.73 cm rounded corners"
+      },
+      "spec_017": {
+        "page": 0,
+        "text": "Technology (Main Display) PLS LCD"
+      },
+      "spec_018": {
+        "page": 0,
+        "text": "Resolution (Main Display) 720 x 1600 (HD+)"
+      },
+      "spec_022": {
+        "page": 0,
+        "text": "Helio G99+"
+      },
+      "spec_023": {
+        "page": 0,
+        "text": "CPU Type Octa-Core"
+      },
+      "spec_024": {
+        "page": 0,
+        "text": "CPU Speed 2.2 GHz, 2 GHz"
+      },
+      "spec_026": {
+        "page": 0,
+        "text": "Memory (GB) 4"
+      },
+      "spec_028": {
+        "page": 0,
+        "text": "Storage (GB) 64"
+      },
+      "spec_031": {
+        "page": 0,
+        "text": "External Storage Support MicroSD (Up to 2 TB)"
+      },
+      "spec_032": {
+        "page": 0,
+        "text": "Rear Camera - Resolution (Multiple) 50.0 MP + 2.0 MP"
+      },
+      "spec_035": {
+        "page": 0,
+        "text": "Front Camera - Resolution 8.0 MP"
+      },
+      "spec_037": {
+        "page": 0,
+        "text": "Rear Camera - OIS No"
+      },
+      "spec_041": {
+        "page": 0,
+        "text": "Rear Camera Zoom Digital Zoom up to 10x"
+      },
+      "spec_042": {
+        "page": 0,
+        "text": "Video Recording Resolution FHD (1920 x 1080)@30fps"
+      },
+      "spec_043": {
+        "page": 0,
+        "text": "Video Recording Resolution FHD (1920 x 1080)@30fps"
+      },
+      "spec_046": {
+        "page": 0,
+        "text": "Battery Capacity (mAh, Typical) 6000"
+      },
+      "spec_054": {
+        "page": 0,
+        "text": "OS Android"
+      },
+      "spec_055": {
+        "page": 0,
+        "text": "One UI 9"
+      },
+      "spec_056": {
+        "page": 0,
+        "text": "six generations of OS upgrades and up to six years of security updates from the first global launch date"
+      },
+      "spec_057": {
+        "page": 0,
+        "text": "Security Update Period (Valid until) 30 September 2032"
+      },
+      "spec_059": {
+        "page": 0,
+        "text": "Infra 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD"
+      },
+      "spec_061": {
+        "page": 0,
+        "text": "Number of SIM Dual-SIM"
+      },
+      "spec_066": {
+        "page": 0,
+        "text": "Bluetooth Version Bluetooth v5.3"
+      },
+      "spec_068": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "spec_070": {
+        "page": 0,
+        "text": "USB Interface USB Type-C"
+      },
+      "spec_072": {
+        "page": 0,
+        "text": "Earjack 3.5mm Stereo"
+      },
+      "spec_073": {
+        "page": 0,
+        "text": "Fingerprint Sensor"
+      },
+      "spec_075": {
+        "page": 0,
+        "text": "Stereo Support No"
+      },
+      "spec_083": {
+        "page": 0,
+        "text": "Charger sold separately"
+      },
+      "water_test_conditions": {
+        "page": 0,
+        "text": "lab test conditions"
+      },
+      "resistance_conditions": {
+        "page": 0,
+        "text": "diminish over time due to normal wear and tear"
+      },
+      "rounded_diagonal": {
+        "page": 0,
+        "text": "Size (Main Display) 17.13 cm full rectangle / 16.73 cm rounded corners"
+      },
+      "sim_slot_type": {
+        "page": 0,
+        "text": "SIM Slot Type SIM 1 + SIM 2 + MicroSD"
+      },
+      "glonass": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "galileo": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "beidou": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "qzss": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "usb_version": {
+        "page": 0,
+        "text": "USB Version USB 2.0"
+      },
+      "wifi_standard": {
+        "page": 0,
+        "text": "Wi-Fi 802.11a/b/g/n/ac 2.4GHz+5GHz, VHT80"
+      },
+      "wifi_frequency": {
+        "page": 0,
+        "text": "Wi-Fi 802.11a/b/g/n/ac 2.4GHz+5GHz, VHT80"
+      },
+      "wifi_channel": {
+        "page": 0,
+        "text": "Wi-Fi 802.11a/b/g/n/ac 2.4GHz+5GHz, VHT80"
+      },
+      "front_aperture": {
+        "page": 0,
+        "text": "Front Camera - F Number F2.0"
+      },
+      "main_aperture": {
+        "page": 0,
+        "text": "Rear Camera - F Number (Multiple) F1.8 , F2.4"
+      },
+      "updates_start": {
+        "page": 0,
+        "text": "six generations of OS upgrades and up to six years of security updates from the first global launch date"
+      },
+      "power_adapter_note": {
+        "page": 0,
+        "text": "Charger sold separately"
+      }
+    },
+    "options": {
+      "a08-4-64": {
+        "page": 0,
+        "text": "Galaxy A08 LTE 4GB/64GB - (Dark Blue) - Features | Samsung India | Memory (GB) 4 Storage (GB) 64"
+      }
+    },
+    "conflicts": []
   }
 }

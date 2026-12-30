@@ -13,7 +13,7 @@ import { comparisonHref } from "@/lib/commerce/comparison";
 
 type Phone = {
   id: string; slug: string; name: string; image: string; imageAlt: string;
-  highlight: string; camera: string; battery: string; enquiry: string;
+  highlight: string; charging: string; battery: string; enquiry: string;
 };
 type Props = { models: Phone[]; store: string; location: string; belowGreeting?: boolean };
 
@@ -45,7 +45,7 @@ function StudioPair({ models, first, close }: { models: Phone[]; first: number; 
         <dl>
           <div><dt>Camera</dt><dd>{p.highlight}</dd></div>
           <div><dt>Battery (typical)</dt><dd>{p.battery}</dd></div>
-          <div><dt>Charging</dt><dd>{p.camera}</dd></div>
+          <div><dt>Charging</dt><dd>{p.charging}</dd></div>
         </dl>
       </article>)}
     </div>
@@ -97,8 +97,8 @@ export function Flagship({ models, store, location, belowGreeting }: Props) {
         <div className="studio-copy">
           <div className="studio-kicker"><i/> {p.slug==="xiaomi-17t"?"MOBILE WORLD   /   3D STUDIO":"MOBILE WORLD   /   SPOTLIGHT"}</div>
           <h2 lang="en">{p.name}</h2>
-          <p className="studio-camera">{p.slug==="xiaomi-17t"?"Leica · ":""}{p.highlight}</p>
-          <p className="studio-facts"><span>{p.camera}</span><i/>{p.battery}<small> (typical)</small></p>
+          <p className="studio-camera">{p.highlight}</p>
+          <p className="studio-facts"><span>{p.charging}</span><i/>{p.battery}<small> (typical)</small></p>
           <div className="studio-links">
             <Link href={"/phones/"+p.slug}>Model देखिए <IconArrow size={17}/></Link>
             <a href={priceRequest(p,finish)} target="_blank" rel="noopener noreferrer"><IconWhatsApp size={19}/> दाम पूछिए</a>

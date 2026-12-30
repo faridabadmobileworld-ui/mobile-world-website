@@ -428,15 +428,18 @@ test('The India Note 17 5G links to the Aura comparison only once it is publishe
   const href = 'href="/posts/redmi-note-17-5g-aura-edition-india"';
   const render = async slug => renderToStaticMarkup(await route.default({ params: Promise.resolve({ slug }) }));
   const when = Date.parse('2026-12-26T19:00:00+05:30');
-  t.mock.timers.enable({ apis: ['Date'], now: when - 1 });
+  // Only the blog clock travels back, never the later product approval.
+  const editorial=load('data/editorial'), real=editorial.publishedPosts;
+  const posts=t.mock.method(editorial,'publishedPosts',()=>real(new Date(when-1)));
   assert.ok(!(await render('redmi-note-17-5g')).includes(href));
-  t.mock.timers.setTime(when);
+  posts.mock.mockImplementation(()=>real(new Date(when)));
   assert.equal((await render('redmi-note-17-5g')).split(href).length - 1, 1);
   assert.ok(!(await render('redmi-note-17-pro-5g')).includes(href));
 });
 
 test('Only the exact Xiaomi 17T model offers the registered 360° view and matching guide', async t => {
-  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-28T13:10:00+05:30') });
+  const editorial=load('data/editorial'), real=editorial.publishedPosts;
+  t.mock.method(editorial,'publishedPosts',()=>real(new Date('2026-12-28T13:10:00+05:30')));
   const route = load('app/phones/[slug]/page');
   const render = async slug => renderToStaticMarkup(await route.default({ params: Promise.resolve({ slug }) }));
   const phone = await render('xiaomi-17t');

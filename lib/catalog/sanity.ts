@@ -108,11 +108,12 @@ export async function publishProduct(id: string, draftRevision: string, publishe
   const draft = documents.find(doc => doc._id === draftId(id)), published = documents.find(doc => doc._id === docId(id));
   if (!draft || draft._rev !== expectedDraft || (published?._rev ?? '') !== expectedPublished)
     throw new Error('दूसरे tab में record बदला है। Refresh करके नया version खोलिए।');
-  const product = normalizeProduct(draft); validatePublication(product);
+  const product = normalizeProduct(draft);
   if (published && product.slug !== published.slug) throw new Error('Published URL सुरक्षित रखने के लिए उसका slug न बदलें।');
   const slugId = 'mw-product-slug.' + product.slug;
   const slugOwner = await query<{ productId: string } | null>(config, '*[_id == $id][0]{productId}', { id: slugId });
   if (slugOwner && slugOwner.productId !== product.id) throw new Error('यह URL किसी दूसरे model का है। अलग slug चुनिए।');
+  validatePublication(product);
   const now = new Date().toISOString(), dto = publicProduct(product, now, 'publish');
   const mutations: unknown[] = [{ patch: { id: draftId(id), ifRevisionID: expectedDraft, set: { lastPublishedAt: now } } }];
   if (!slugOwner) mutations.push({ create: { _id: slugId, _type: 'mwProductSlug', productId: product.id } });

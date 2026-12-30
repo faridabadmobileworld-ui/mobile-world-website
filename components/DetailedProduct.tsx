@@ -6,7 +6,7 @@ import type { PhoneGallery } from '@/data/phone-gallery';
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { shop } from '@/data/shop';
-import { visibleSections, productDisplayName, selectProductVariant, type PublicProduct } from '@/lib/catalog/core';
+import { visibleSections, productDisplayName, selectProductVariant, type PublicProduct } from '@/lib/catalog/shared';
 import { sectionNames, selectedPreference } from '@/lib/catalog/preferences';
 import { IconWhatsApp, IconPhone, IconArrow } from './Icons';
 
@@ -27,7 +27,8 @@ function Options({ label, values, active, onChoose }: {label:string; values:stri
       <span>{value || 'बाद में चुनें'}</span></label>)}</div></fieldset>;
 }
 
-export function DetailedProduct({ product, photos: modelPhotos, productPath = '/catalog/' + product.slug, stock, preview }: {
+export function DetailedProduct({ product, evidence, photos: modelPhotos, productPath = '/catalog/' + product.slug, stock, preview }: {
+  evidence?: {fields:Record<string,string>;options:Record<string,string>;date:string};
   product: PublicProduct; photos?: PhoneGallery; productPath?: string;
   preview?: { id: string; content: React.ReactNode };
   stock?: { checkedOn: string; dateLabel: string; specsUrl: string };
@@ -48,6 +49,16 @@ export function DetailedProduct({ product, photos: modelPhotos, productPath = '/
     return () => { cancelAnimationFrame(frame); window.removeEventListener('hashchange',openSelection); };
   }, [item]);
   const variant = product.variants.find(v => v._key === choice.variant);
+  const origin=(key:string) => {
+    if (!evidence) return;
+    if (variant) {
+      if (key==='spec_030' && product.extraValues?.['storage_version_'+variant.storage.split(' ')[0]])
+        return evidence.fields['storage_version_'+variant.storage.split(' ')[0]];
+      if ((key==='spec_026' && variant.ram) || (key==='spec_028' && variant.storage) || (key==='spec_006' && variant.colour))
+        return evidence.options[variant._key];
+    }
+    return evidence.fields[key];
+  };
   const variantColours = product.variants.filter(v => v.ram === variant?.ram && v.storage === variant?.storage).map(v => v.colour).filter(Boolean);
   const colours = variantColours.length ? [...new Set(variantColours)] : item.colours;
   const photo = choicePicture(item,choice);
@@ -156,14 +167,14 @@ export function DetailedProduct({ product, photos: modelPhotos, productPath = '/
     {highlights.length > 0 && <section className="mp-highlights" aria-labelledby="model-highlights"><MotionHeading as="h2" id="model-highlights">एक नज़र में</MotionHeading>
       <dl>{highlights.map(f => <div key={f.key}><dt>{featureLabels[f.key]}</dt><dd><a href={'#phone-' + f.key} onClick={() => setSpecSearch('')}>{f.value}</a></dd></div>)}</dl></section>}
     {sections.length > 0 && <section className="mp-specifications" aria-labelledby="product-specifications">
-      <div className="shopping-section-heading"><div><p className="shopping-overline">TECHNICAL DETAILS</p><MotionHeading as="h2" id="product-specifications">पूरी specifications</MotionHeading><p>{fields.length} specifications</p></div></div>
+      <div className="shopping-section-heading"><div><p className="shopping-overline">TECHNICAL DETAILS</p><MotionHeading as="h2" id="product-specifications">पूरी specifications</MotionHeading><p>{fields.length} specifications{evidence && <> · India · जाँच {evidence.date.split('-').reverse().join('/')}</>}</p></div></div>
       {stock && <p className="mp-spec-source"><a className="mw-text-link" href={stock.specsUrl} target="_blank" rel="noopener noreferrer">Xiaomi India की आधिकारिक specifications ↗</a></p>}
       <div className="mp-spec-search"><label>Specification ढूँढ़िए<input type="search" value={specSearch} placeholder="जैसे battery, charging या camera" onChange={e => setSpecSearch(e.target.value)}/></label>
         {term && <span role="status">{displayed.reduce((sum,s) => sum+s.fields.length,0)} नतीजे <button type="button" className="ec-text" onClick={() => setSpecSearch('')}>सभी दिखाएँ</button></span>}</div>
       <nav className="mp-section-links" aria-label="Specifications के sections">{displayed.map(section => <a key={section.id} href={'#phone-section-' + section.id}>{sectionNames[section.id]}</a>)}</nav>
       {displayed.map(section => <section className="mp-spec-section" key={section.id} aria-labelledby={'phone-section-' + section.id}>
         <h3 id={'phone-section-' + section.id}>{sectionNames[section.id]}</h3>
-        <dl>{section.fields.map(field => <div key={field.key} id={'phone-' + field.key} data-spec={field.key}><dt>{field.label}</dt><dd>{field.key === 'spec_006' && field.value.includes(' · ') ? <ul className="mp-value-list">{field.value.split(' · ').map(value => <li key={value}>{value}</li>)}</ul> : field.value}</dd></div>)}</dl>
+        <dl>{section.fields.map(field => <div key={field.key} id={'phone-' + field.key} data-spec={field.key}><dt>{field.label}</dt><dd>{field.key === 'spec_006' && field.value.includes(' · ') ? <ul className="mp-value-list">{field.value.split(' · ').map(value => <li key={value}>{value}</li>)}</ul> : field.value}{origin(field.key) && <a href={origin(field.key)} className="mw-proof" target="_blank" rel="noopener noreferrer" aria-label={field.label+' · कंपनी का India page'}>Source ↗</a>}</dd></div>)}</dl>
       </section>)}
     </section>}
     {!useModelPhotos && <dialog ref={dialog} className="mp-zoom" aria-label={name + ' product image'} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}><button type="button" className="mp-close" onClick={() => dialog.current?.close()} autoFocus aria-label="Image बंद कीजिए">×</button><Image src={shown.src} alt={shown.alt} width={1400} height={1600} sizes="90vw" /></dialog>}

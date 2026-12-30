@@ -6,13 +6,7 @@ import { campaignIsLive, defaultCampaigns, featuredModelIds, type CampaignSettin
 import "@/components/featured-redmi.css";
 import "./current-offers.css";
 
-// Only use published guides. Never pass the full catalogue record to a client.
-const facts = {
-  "vivo-vivo-v80-5g": { highlight: "3× Optical Zoom", camera: "90W FlashCharge", battery: "7,200 mAh" },
-  "vivo-v80-fe": { highlight: "50 MP ZEISS Ultra Wide", camera: "90W FlashCharge", battery: "7,000 mAh" },
-  "xiaomi-xiaomi-17t": { highlight: "5× Optical Zoom", camera: "67W HyperCharge", battery: "6,500 mAh" },
-  "oppo-f35-pro-5g": { highlight: "50 MP Selfie Camera", camera: "80W SUPERVOOC", battery: "8,000 mAh" },
-};
+import { offerFacts } from '@/lib/catalog/offers';
 
 export function CurrentOffers({ settings = defaultCampaigns(), belowGreeting }: {
   settings?: CampaignSettings; belowGreeting?: boolean;
@@ -23,7 +17,7 @@ export function CurrentOffers({ settings = defaultCampaigns(), belowGreeting }: 
     if (!guide || !campaignIsLive(settings.items[id])) return [];
     const { slug, name, image, imageAlt } = guide;
     return [{
-      id, slug, name, image, imageAlt, ...facts[id],
+      id, slug, name, image, imageAlt, ...offerFacts(guide),
       enquiry: shop.phone.whatsapp + '?text=' + encodeURIComponent(
         `नमस्ते Mobile World! मुझे ${name} के दाम और उपलब्ध colour व storage की जानकारी चाहिए।`
       ),

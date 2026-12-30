@@ -4,12 +4,12 @@
   "brand": "Apple",
   "series": "iPhone 18 Pro",
   "name": "iPhone 18 Pro Max",
-  "description": "iPhone 18 Pro Max की India specifications देखिए। Colour, storage और दुकान के stock की पुष्टि enquiry पर होगी।",
+  "description": "iPhone 18 Pro Max के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/iphone-18-pro-max-official-rear.jpg",
   "imageAlt": "iPhone 18 Pro Max — Burgundy, original Apple India product image · rear view",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-11-03",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "Apple",
     "spec_002": "iPhone 18 Pro Max",
@@ -133,22 +133,16 @@
     }
   ],
   "sources": [
-    "https://www.apple.com/in/iphone-18-pro/specs/",
-    "https://www.apple.com/in/iphone-18-pro/",
-    "https://www.apple.com/in/shop/buy-iphone/iphone-18-pro"
+    "https://www.apple.com/in/iphone-18-pro/specs/"
   ],
   "extraValues": {
-    "water_test_conditions": "Manufacturer laboratory conditions",
-    "water_test_depth": "6 m",
-    "water_test_duration": "30 min",
-    "resistance_conditions": "Resistance can decrease with wear.",
     "adaptive_refresh": "Apple ProMotion",
     "brightness_hdr": "1600 nits",
-    "main_aperture": "f/1.48 / f/1.8 / f/2.8 / f/4.0",
     "main_lens_type": "Fusion Main",
+    "main_aperture": "f/1.48 / f/1.8 / f/2.8 / f/4.0",
     "ultrawide_aperture": "f/2.2",
-    "telephoto_aperture": "f/2.8",
     "telephoto_type": "Fusion tetraprism",
+    "telephoto_aperture": "f/2.8",
     "front_aperture": "f/1.9",
     "front_features": "Center Stage",
     "main_ois_type": "second-generation sensor-shift",
@@ -161,15 +155,12 @@
     "rear_video_720p_fps": "30 fps",
     "front_video_4k_fps": "24 / 25 / 30 / 60 fps",
     "front_video_1080p_fps": "25 / 30 / 60 fps",
-    "battery_backup_conditions": "Apple video playback tests",
     "streamed_playback": "Up to 38 h",
+    "charging_time_conditions": "compatible 60W-capable AVS adapter or higher and USB-C cable; Apple test conditions apply",
     "adapter_recommendation": "60 W or higher, AVS-compatible",
     "power_adapter_note": "Sold separately",
     "wireless_protocol": "MagSafe / Qi2",
-    "charging_time_conditions": "compatible 60W-capable AVS adapter or higher and USB-C cable; Apple test conditions apply",
-    "ai_conditions": "language, region and rollout conditions apply",
     "sim_slot_type": "nano-SIM + eSIM; dual eSIM also supported",
-    "esim_conditions": "carrier availability applies",
     "wifi_standard": "802.11be",
     "wifi_mimo": "2 × 2",
     "nfc_mode": "reader mode",
@@ -181,6 +172,412 @@
     "usb_version": "3",
     "usb_speed": "Up to 10 Gbps",
     "box_cable_type": "USB-C charge cable",
-    "box_cable_length": "1 m"
+    "box_cable_length": "1 m",
+    "water_test_depth": "6 m",
+    "water_test_duration": "30 min"
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "iPhone 18 Pro and 18 Pro Max - Technical Specifications - Apple (IN)"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "iPhone 18 Pro and 18 Pro Max - Technical Specifications - Apple (IN)"
+      },
+      "spec_006": {
+        "page": 0,
+        "text": "iPhone 18 Pro Max Black, Silver, Glacier, Burgundy"
+      },
+      "spec_008": {
+        "page": 0,
+        "text": "Height: 163.4 mm"
+      },
+      "spec_009": {
+        "page": 0,
+        "text": "Width: 78.0 mm"
+      },
+      "spec_010": {
+        "page": 0,
+        "text": "Depth: 8.75 mm"
+      },
+      "spec_011": {
+        "page": 0,
+        "text": "iPhone 18 Pro Max Weight: 249 g (8.78 oz.)"
+      },
+      "spec_012": {
+        "page": 0,
+        "text": "Ceramic Shield 2 front"
+      },
+      "spec_013": {
+        "page": 0,
+        "text": "Ceramic Shield back"
+      },
+      "spec_014": {
+        "page": 0,
+        "text": "Aluminium unibody design"
+      },
+      "spec_015": {
+        "page": 0,
+        "text": "Rated IP68 (maximum depth of 6 metres up to 30 minutes)"
+      },
+      "spec_016": {
+        "page": 0,
+        "text": "iPhone 18 Pro Max Super Retina XDR display 17.53 cm / 6.9′′ (diagonal) all‐screen OLED display"
+      },
+      "spec_017": {
+        "page": 0,
+        "text": "iPhone 18 Pro Max Super Retina XDR display 17.53 cm / 6.9′′ (diagonal) all‐screen OLED display"
+      },
+      "spec_018": {
+        "page": 0,
+        "text": "2868x1320-pixel resolution at 460 ppi"
+      },
+      "spec_019": {
+        "page": 0,
+        "text": "ProMotion technology with adaptive refresh rates up to 120Hz"
+      },
+      "spec_020": {
+        "page": 0,
+        "text": "3,000 nits peak brightness (outdoor)"
+      },
+      "spec_021": {
+        "page": 0,
+        "text": "Ceramic Shield 2 front"
+      },
+      "spec_022": {
+        "page": 0,
+        "text": "A20 Pro chip"
+      },
+      "spec_023": {
+        "page": 0,
+        "text": "6‐core CPU with 2 super cores and 4 efficiency cores"
+      },
+      "spec_025": {
+        "page": 0,
+        "text": "7‐core GPU with Neural Accelerators"
+      },
+      "spec_028": {
+        "page": 0,
+        "text": "iPhone 18 Pro Max 256GB 512GB 1TB 2TB"
+      },
+      "spec_032": {
+        "page": 0,
+        "text": "48MP Fusion Main with variable aperture (ƒ/1.48, ƒ/1.8, ƒ/2.8, ƒ/4.0)"
+      },
+      "spec_033": {
+        "page": 0,
+        "text": "48MP Fusion Ultra Wide: 13 mm, ƒ/2.2 aperture"
+      },
+      "spec_034": {
+        "page": 0,
+        "text": "48MP Fusion Telephoto: 100 mm (4x), ƒ/2.8 aperture | tetraprism design"
+      },
+      "spec_035": {
+        "page": 0,
+        "text": "Front Camera 18MP Center Stage camera ƒ/1.9 aperture"
+      },
+      "spec_037": {
+        "page": 0,
+        "text": "48MP Fusion Main | second-generation sensor-shift optical image stabilisation"
+      },
+      "spec_038": {
+        "page": 0,
+        "text": "48MP Fusion Telephoto | 3D sensor‐shift optical image stabilisation and autofocus"
+      },
+      "spec_040": {
+        "page": 0,
+        "text": "48MP Fusion Telephoto: 100 mm (4x), ƒ/2.8 aperture | tetraprism design"
+      },
+      "spec_041": {
+        "page": 0,
+        "text": "Digital zoom up to 40x"
+      },
+      "spec_042": {
+        "page": 0,
+        "text": "4K Dolby Vision video recording | 1080p Dolby Vision video recording | 720p Dolby Vision video recording"
+      },
+      "spec_044": {
+        "page": 0,
+        "text": "Front Camera | 4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps 1080p Dolby Vision video recording at 25 fps, 30 fps or 60 fps"
+      },
+      "spec_047": {
+        "page": 0,
+        "text": "Built‐in rechargeable lithium‐ion battery"
+      },
+      "spec_048": {
+        "page": 0,
+        "text": "iPhone 18 Pro Max | Video playback Up to 43 hours"
+      },
+      "spec_049": {
+        "page": 0,
+        "text": "Fast-charge capable: | Up to 50% charge in around 15 minutes | when using 60W-capable adapter or higher with Adjustable Voltage Supply (available separately) paired with USB-C charging cable"
+      },
+      "spec_050": {
+        "page": 0,
+        "text": "MagSafe wireless charging up to 25W | Qi2 wireless charging up to 25W"
+      },
+      "spec_053": {
+        "page": 0,
+        "text": "Fast-charge capable: | Up to 50% charge in around 15 minutes | when using 60W-capable adapter or higher with Adjustable Voltage Supply (available separately) paired with USB-C charging cable"
+      },
+      "spec_054": {
+        "page": 0,
+        "text": "iPhone with iOS 27"
+      },
+      "spec_058": {
+        "page": 0,
+        "text": "Apple Intelligence and Siri AI"
+      },
+      "spec_059": {
+        "page": 0,
+        "text": "GSM/EDGE | UMTS/HSPA+ | FDD-LTE | 5G (sub-6 GHz)"
+      },
+      "spec_060": {
+        "page": 0,
+        "text": "FDD-5G NR (Bands n1, n2, n3, n5, n7, n8, n12, n20, n25, n26, n28, n30, n66, n70, n75) TDD-5G NR (Bands n38, n40, n41, n48, n53, n77, n78, n79)"
+      },
+      "spec_061": {
+        "page": 0,
+        "text": "Dual SIM (nano-SIM and eSIM) | Dual eSIM support"
+      },
+      "spec_062": {
+        "page": 0,
+        "text": "Dual SIM (nano-SIM and eSIM) | Dual eSIM support"
+      },
+      "spec_063": {
+        "page": 0,
+        "text": "Voice over LTE (VoLTE)"
+      },
+      "spec_064": {
+        "page": 0,
+        "text": "Wi‐Fi calling"
+      },
+      "spec_065": {
+        "page": 0,
+        "text": "Wi‐Fi 7 (802.11be) with 2x2 MIMO"
+      },
+      "spec_066": {
+        "page": 0,
+        "text": "Bluetooth 6"
+      },
+      "spec_067": {
+        "page": 0,
+        "text": "NFC with reader mode"
+      },
+      "spec_068": {
+        "page": 0,
+        "text": "Precision dual-frequency GPS (GPS, GLONASS, Galileo, QZSS, BeiDou and NavIC)"
+      },
+      "spec_070": {
+        "page": 0,
+        "text": "USB-C connector"
+      },
+      "spec_074": {
+        "page": 0,
+        "text": "Face ID Enabled by TrueDepth technology in the Center Stage front camera"
+      },
+      "spec_075": {
+        "page": 0,
+        "text": "Built‐in stereo speaker"
+      },
+      "spec_076": {
+        "page": 0,
+        "text": "Audio Playback | Dolby Digital Plus and Dolby Atmos"
+      },
+      "spec_077": {
+        "page": 0,
+        "text": "High-dynamic-range gyro"
+      },
+      "spec_079": {
+        "page": 0,
+        "text": "Action button features | Flashlight, Voice Memo"
+      },
+      "spec_083": {
+        "page": 0,
+        "text": "In the Box iPhone with iOS 27 USB‐C Charge Cable (1 m) | Adjustable Voltage Supply (available separately)"
+      },
+      "spec_084": {
+        "page": 0,
+        "text": "In the Box iPhone with iOS 27 USB‐C Charge Cable (1 m) | Adjustable Voltage Supply (available separately)"
+      },
+      "adaptive_refresh": {
+        "page": 0,
+        "text": "ProMotion technology with adaptive refresh rates up to 120Hz"
+      },
+      "brightness_hdr": {
+        "page": 0,
+        "text": "1,600 nits peak brightness (HDR)"
+      },
+      "main_lens_type": {
+        "page": 0,
+        "text": "48MP Fusion Main with variable aperture (ƒ/1.48, ƒ/1.8, ƒ/2.8, ƒ/4.0)"
+      },
+      "main_aperture": {
+        "page": 0,
+        "text": "48MP Fusion Main with variable aperture (ƒ/1.48, ƒ/1.8, ƒ/2.8, ƒ/4.0)"
+      },
+      "ultrawide_aperture": {
+        "page": 0,
+        "text": "48MP Fusion Ultra Wide: 13 mm, ƒ/2.2 aperture"
+      },
+      "telephoto_type": {
+        "page": 0,
+        "text": "48MP Fusion Telephoto: 100 mm (4x), ƒ/2.8 aperture | tetraprism design"
+      },
+      "telephoto_aperture": {
+        "page": 0,
+        "text": "48MP Fusion Telephoto: 100 mm (4x), ƒ/2.8 aperture | tetraprism design"
+      },
+      "front_aperture": {
+        "page": 0,
+        "text": "Front Camera 18MP Center Stage camera ƒ/1.9 aperture"
+      },
+      "front_features": {
+        "page": 0,
+        "text": "Front Camera 18MP Center Stage camera ƒ/1.9 aperture"
+      },
+      "main_ois_type": {
+        "page": 0,
+        "text": "48MP Fusion Main | second-generation sensor-shift optical image stabilisation"
+      },
+      "telephoto_ois_type": {
+        "page": 0,
+        "text": "48MP Fusion Telephoto | 3D sensor‐shift optical image stabilisation and autofocus"
+      },
+      "optical_quality_zoom": {
+        "page": 0,
+        "text": "12MP optical-quality 8x Telephoto"
+      },
+      "rear_video_4k_fps": {
+        "page": 0,
+        "text": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps, 60 fps, 100 fps (Fusion Main), or 120 fps (Fusion Main)"
+      },
+      "rear_4k_main_fps": {
+        "page": 0,
+        "text": "4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps, 60 fps, 100 fps (Fusion Main), or 120 fps (Fusion Main)"
+      },
+      "rear_video_1080p_fps": {
+        "page": 0,
+        "text": "1080p Dolby Vision video recording at 25 fps, 30 fps, 60 fps or 120 fps (Fusion Main)"
+      },
+      "rear_1080p_main_fps": {
+        "page": 0,
+        "text": "1080p Dolby Vision video recording at 25 fps, 30 fps, 60 fps or 120 fps (Fusion Main)"
+      },
+      "rear_video_720p_fps": {
+        "page": 0,
+        "text": "720p Dolby Vision video recording at 30 fps"
+      },
+      "front_video_4k_fps": {
+        "page": 0,
+        "text": "Front Camera | 4K Dolby Vision video recording at 24 fps, 25 fps, 30 fps or 60 fps"
+      },
+      "front_video_1080p_fps": {
+        "page": 0,
+        "text": "Front Camera | 1080p Dolby Vision video recording at 25 fps, 30 fps or 60 fps"
+      },
+      "streamed_playback": {
+        "page": 0,
+        "text": "iPhone 18 Pro Max | Video playback (streamed) Up to 38 hours"
+      },
+      "charging_time_conditions": {
+        "page": 0,
+        "text": "Fast-charge capable: | Up to 50% charge in around 15 minutes | when using 60W-capable adapter or higher with Adjustable Voltage Supply (available separately) paired with USB-C charging cable"
+      },
+      "adapter_recommendation": {
+        "page": 0,
+        "text": "when using 60W-capable adapter or higher with Adjustable Voltage Supply (available separately) paired with USB-C charging cable"
+      },
+      "power_adapter_note": {
+        "page": 0,
+        "text": "when using 60W-capable adapter or higher with Adjustable Voltage Supply (available separately) paired with USB-C charging cable"
+      },
+      "wireless_protocol": {
+        "page": 0,
+        "text": "MagSafe wireless charging up to 25W | Qi2 wireless charging up to 25W"
+      },
+      "sim_slot_type": {
+        "page": 0,
+        "text": "Dual SIM (nano-SIM and eSIM) | Dual eSIM support"
+      },
+      "wifi_standard": {
+        "page": 0,
+        "text": "Wi‐Fi 7 (802.11be) with 2x2 MIMO"
+      },
+      "wifi_mimo": {
+        "page": 0,
+        "text": "Wi‐Fi 7 (802.11be) with 2x2 MIMO"
+      },
+      "nfc_mode": {
+        "page": 0,
+        "text": "NFC with reader mode"
+      },
+      "glonass": {
+        "page": 0,
+        "text": "Precision dual-frequency GPS (GPS, GLONASS, Galileo, QZSS, BeiDou and NavIC)"
+      },
+      "beidou": {
+        "page": 0,
+        "text": "Precision dual-frequency GPS (GPS, GLONASS, Galileo, QZSS, BeiDou and NavIC)"
+      },
+      "galileo": {
+        "page": 0,
+        "text": "Precision dual-frequency GPS (GPS, GLONASS, Galileo, QZSS, BeiDou and NavIC)"
+      },
+      "qzss": {
+        "page": 0,
+        "text": "Precision dual-frequency GPS (GPS, GLONASS, Galileo, QZSS, BeiDou and NavIC)"
+      },
+      "navic": {
+        "page": 0,
+        "text": "Precision dual-frequency GPS (GPS, GLONASS, Galileo, QZSS, BeiDou and NavIC)"
+      },
+      "usb_version": {
+        "page": 0,
+        "text": "USB 3 (up to 10 Gbps)"
+      },
+      "usb_speed": {
+        "page": 0,
+        "text": "USB 3 (up to 10 Gbps)"
+      },
+      "box_cable_type": {
+        "page": 0,
+        "text": "In the Box iPhone with iOS 27 USB‐C Charge Cable (1 m) | Adjustable Voltage Supply (available separately)"
+      },
+      "box_cable_length": {
+        "page": 0,
+        "text": "In the Box iPhone with iOS 27 USB‐C Charge Cable (1 m) | Adjustable Voltage Supply (available separately)"
+      },
+      "water_test_depth": {
+        "page": 0,
+        "text": "Rated IP68 (maximum depth of 6 metres up to 30 minutes)"
+      },
+      "water_test_duration": {
+        "page": 0,
+        "text": "Rated IP68 (maximum depth of 6 metres up to 30 minutes)"
+      }
+    },
+    "options": {
+      "iphone-18-pro-max-256gb": {
+        "page": 0,
+        "text": "iPhone 18 Pro Max 256GB 512GB 1TB 2TB"
+      },
+      "iphone-18-pro-max-512gb": {
+        "page": 0,
+        "text": "iPhone 18 Pro Max 256GB 512GB 1TB 2TB"
+      },
+      "iphone-18-pro-max-1tb": {
+        "page": 0,
+        "text": "iPhone 18 Pro Max 256GB 512GB 1TB 2TB"
+      },
+      "iphone-18-pro-max-2tb": {
+        "page": 0,
+        "text": "iPhone 18 Pro Max 256GB 512GB 1TB 2TB"
+      }
+    },
+    "conflicts": []
   }
 }

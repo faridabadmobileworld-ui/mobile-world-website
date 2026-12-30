@@ -81,7 +81,7 @@ test('One phone can be compared with two distinct RAM and colour selections, usi
   assert.deepEqual(values(data, 'spec_026'), choices.map(c => item.variants.find(v => v.key === c.variant).ram));
   assert.deepEqual(values(data, 'spec_028'), choices.map(c => item.variants.find(v => v.key === c.variant).storage));
   assert.match(data.columns[1].picture.src, /-green-/);
-  assert.equal(data.groups.length, 11);
+  assert.equal(data.groups.length, 10, 'no unsupported warranty section');
   const changes = await loadComparison({ ...params, different: '1' });
   assert.equal(values(changes, 'spec_001'), undefined);
   assert.ok(changes.groups.length > 0);

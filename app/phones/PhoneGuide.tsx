@@ -4,7 +4,7 @@ import { IconArrow } from '@/components/Icons';
 import type { ReactNode } from 'react';
 import { breadcrumbSchema, jsonLdScript } from '@/data/schema';
 import { shop } from '@/data/shop';
-import { productDisplayName, type PublicProduct } from '@/lib/catalog/core';
+import { productDisplayName, type PublicProduct } from '@/lib/catalog/shared';
 import { withSocialMetadata } from '@/lib/page-metadata';
 
 const parents = [

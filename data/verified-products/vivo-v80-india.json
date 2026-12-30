@@ -4,18 +4,18 @@
   "brand": "vivo",
   "series": "V Series",
   "name": "vivo V80 5G",
-  "description": "vivo V80 5G की India specifications, memory options और colours देखिए। उपलब्धता दुकान से पूछिए।",
+  "description": "vivo V80 5G के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/vivo-v80-sunrise-official.png",
   "imageAlt": "vivo V80 5G · Sunrise Anthem · original vivo India product image",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-11-25",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "vivo",
     "spec_002": "vivo V80 5G",
     "spec_003": "",
     "spec_004": "India",
-    "spec_005": "",
+    "spec_005": "6 October 2026",
     "spec_006": "Sunrise Anthem · Horizon Blue · Stellar Black",
     "spec_007": "",
     "spec_008": "157.52 mm",
@@ -29,9 +29,9 @@
     "spec_016": "6.59 inches",
     "spec_017": "AMOLED",
     "spec_018": "2750 × 1260",
-    "spec_019": "Up to 144 Hz",
+    "spec_019": "Up to 144 Hz (selected apps)",
     "spec_020": "5000 nits local peak",
-    "spec_021": "VM9 glass",
+    "spec_021": "",
     "spec_022": "Snapdragon 7 Gen 4",
     "spec_023": "8",
     "spec_024": "Up to 2.8 GHz",
@@ -52,9 +52,9 @@
     "spec_039": "",
     "spec_040": "3×",
     "spec_041": "Up to 100×",
-    "spec_042": "4K / 1080p",
+    "spec_042": "4K",
     "spec_043": "",
-    "spec_044": "4K",
+    "spec_044": "",
     "spec_045": "",
     "spec_046": "7200 mAh typical",
     "spec_047": "Li-ion",
@@ -83,14 +83,14 @@
     "spec_070": "USB Type-C",
     "spec_071": "Yes",
     "spec_072": "",
-    "spec_073": "3D ultrasonic in-display",
+    "spec_073": "3D ultrasonic",
     "spec_074": "",
     "spec_075": "Dual stereo speakers",
     "spec_076": "",
     "spec_077": "Yes",
     "spec_078": "No",
     "spec_079": "",
-    "spec_080": "1 year",
+    "spec_080": "",
     "spec_081": "",
     "spec_082": "",
     "spec_083": "Yes",
@@ -125,55 +125,498 @@
     }
   ],
   "sources": [
-    "https://www.vivo.com/in/products/param/v80",
     "https://www.vivo.com/in/products/v80",
-    "https://www.vivo.com/in/index/warrantyTerms",
-    "https://shop.vivo.com/in/product/10373?skuId=19585"
+    "https://shop.vivo.com/in/product/10373",
+    "https://vivonewsroom.in/press-release/vivo-unveils-v80-making-everyday-content-creation-more-cinematic-with-4k-cinematic-video1-zeiss-co-engineered-imaging-system5-and-ai-styles/",
+    "https://www.vivo.com/in/products/param/v80"
   ],
   "extraValues": {
-    "processor_process": "4 nm",
     "cpu_layout": "1 × 2.8 GHz + 4 × 2.4 GHz + 3 × 1.8 GHz",
-    "colour_gamut": "P3",
+    "processor_process": "4 nm",
+    "charging_protocol": "vivo FlashCharge",
+    "battery_rated": "7015 mAh",
+    "beidou": "Yes",
+    "glonass": "Yes",
+    "galileo": "Yes",
+    "qzss": "Yes",
+    "usb_version": "2.0",
+    "box_warranty_card": "Yes",
+    "box_protective_film": "Pre-applied",
+    "box_guide": "Yes",
     "pixel_density": "459 ppi",
     "touch_technology": "Capacitive multi-touch",
+    "colour_gamut": "P3",
+    "wifi_frequency": "2.4 GHz / 5 GHz",
     "water_test_depth": "1.5 m",
     "water_test_duration": "30 min",
-    "water_test_conditions": "IP68 test in still fresh water",
-    "camera_lens_brand": "ZEISS",
-    "main_aperture": "f/1.88",
+    "water_test_conditions": "IP68 lab test · still fresh water",
     "main_fov": "84°",
     "main_lens_elements": "6P",
-    "ultrawide_aperture": "f/2.2",
-    "ultrawide_fov": "115°",
     "ultrawide_sensor": "OV08F10",
+    "ultrawide_fov": "115°",
     "ultrawide_focus": "Fixed focus",
     "ultrawide_lens_elements": "5P",
-    "telephoto_aperture": "f/2.65",
     "telephoto_sensor": "Sony IMX882",
     "telephoto_fov": "33°",
     "telephoto_lens_elements": "4P",
-    "front_aperture": "f/2.0",
     "front_autofocus": "Yes",
     "front_fov": "92°",
     "front_lens_elements": "5P",
-    "rear_video_4k_fps": "Up to 60 fps",
-    "front_video_4k_fps": "Up to 60 fps",
-    "battery_rated": "7015 mAh",
-    "charging_protocol": "vivo FlashCharge",
-    "charging_conditions": "अधिकतम power के लिए original compatible adapter और cable चाहिए।",
-    "wifi_frequency": "2.4 GHz / 5 GHz",
-    "wifi_mimo": "Yes",
-    "usb_version": "2.0",
-    "glonass": "Yes",
-    "beidou": "Yes",
-    "galileo": "Yes",
-    "qzss": "Yes",
-    "warranty_charger": "6 months",
-    "warranty_cable": "6 months",
-    "warranty_terms": "भारत की खरीद पर valid proof of purchase के साथ vivo की warranty शर्तें लागू हैं।",
+    "front_features": "90° after distortion correction",
+    "main_aperture": "f/1.88",
+    "front_aperture": "f/2.0",
+    "telephoto_aperture": "f/2.65",
+    "ultrawide_aperture": "f/2.2",
     "box_cable_type": "USB Type-C",
-    "box_protective_film": "Pre-applied",
-    "box_guide": "Yes",
-    "box_warranty_card": "Yes"
+    "camera_lens_brand": "ZEISS",
+    "charging_conditions": "अधिकतम power के लिए original compatible adapter और cable चाहिए।",
+    "wifi_mimo": "Yes"
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "vivo V80 | vivo India"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "vivo V80 | vivo India"
+      },
+      "spec_004": {
+        "page": 1,
+        "text": "Country of Origin India"
+      },
+      "spec_005": {
+        "page": 2,
+        "text": "October 6, 2026"
+      },
+      "spec_006": {
+        "page": 3,
+        "text": "Color Sunrise Anthem, Horizon Blue, Stellar Black"
+      },
+      "spec_008": {
+        "page": 3,
+        "text": "Dimensions Thickness in cm : 15.752 cm × 7.433 cm × 0.769 cm"
+      },
+      "spec_009": {
+        "page": 3,
+        "text": "Dimensions Thickness in cm : 15.752 cm × 7.433 cm × 0.769 cm"
+      },
+      "spec_010": {
+        "page": 3,
+        "text": "Dimensions Thickness in cm : 15.752 cm × 7.433 cm × 0.769 cm"
+      },
+      "spec_011": {
+        "page": 3,
+        "text": "203g excludes the weight of the main display protective films"
+      },
+      "spec_013": {
+        "page": 3,
+        "text": "Back Cover Material Glass"
+      },
+      "spec_014": {
+        "page": 0,
+        "text": "Compact Design with Metal Frame"
+      },
+      "spec_015": {
+        "page": 3,
+        "text": "Ingress Protection Rating IP68;IP69"
+      },
+      "spec_016": {
+        "page": 3,
+        "text": "Size Display: 16.74 cm(6.59″)"
+      },
+      "spec_017": {
+        "page": 3,
+        "text": "Type AMOLED"
+      },
+      "spec_018": {
+        "page": 3,
+        "text": "Resolution Display: 2750 × 1260"
+      },
+      "spec_019": {
+        "page": 0,
+        "text": "A 144 Hz refresh rate is supported only by selected applications"
+      },
+      "spec_020": {
+        "page": 3,
+        "text": "Local Peak Brightness 5000 nits"
+      },
+      "spec_022": {
+        "page": 3,
+        "text": "Processor Snapdragon® 7 Gen 4"
+      },
+      "spec_023": {
+        "page": 3,
+        "text": "CPU Core Count 8"
+      },
+      "spec_024": {
+        "page": 3,
+        "text": "CPU Clock Speed 1 × 2.8 GHz + 4 × 2.4 GHz + 3 × 1.8 GHz"
+      },
+      "spec_026": {
+        "page": 1,
+        "text": "8GB+128GB (5G) 8GB+256GB (5G) 8GB+512GB (5G)"
+      },
+      "spec_027": {
+        "page": 3,
+        "text": "RAM Type LPDDR4X"
+      },
+      "spec_028": {
+        "page": 1,
+        "text": "8GB+128GB (5G) 8GB+256GB (5G) 8GB+512GB (5G)"
+      },
+      "spec_029": {
+        "page": 3,
+        "text": "ROM Type UFS 3.1"
+      },
+      "spec_030": {
+        "page": 3,
+        "text": "ROM Type UFS 3.1"
+      },
+      "spec_031": {
+        "page": 3,
+        "text": "Expandable ROM Capacity Not Supported"
+      },
+      "spec_032": {
+        "page": 3,
+        "text": "50MP Main (OIS) - Sony LYTIA 700V Sensor, FOV 84°, 6P lens"
+      },
+      "spec_033": {
+        "page": 3,
+        "text": "8MP FF Wide Angle - OV08F10 Sensor, FOV 115°, 5P lens"
+      },
+      "spec_034": {
+        "page": 3,
+        "text": "50MP Telephoto (OIS) - Sony IMX882 Sensor, FOV 33°, 4P lens"
+      },
+      "spec_035": {
+        "page": 3,
+        "text": "Front : 50MP AF, FOV 92°, 5P lens"
+      },
+      "spec_036": {
+        "page": 3,
+        "text": "50MP Main (OIS) - Sony LYTIA 700V Sensor, FOV 84°, 6P lens"
+      },
+      "spec_037": {
+        "page": 3,
+        "text": "50MP Main (OIS) - Sony LYTIA 700V Sensor, FOV 84°, 6P lens"
+      },
+      "spec_038": {
+        "page": 3,
+        "text": "50MP Telephoto (OIS) - Sony IMX882 Sensor, FOV 33°, 4P lens"
+      },
+      "spec_040": {
+        "page": 0,
+        "text": "3x Optical Zoom"
+      },
+      "spec_041": {
+        "page": 2,
+        "text": "with 3X Optical Zoom and up to 100x digital zoom"
+      },
+      "spec_042": {
+        "page": 0,
+        "text": "the rear camera turns 4K vlogs into richly cinematic stories"
+      },
+      "spec_046": {
+        "page": 3,
+        "text": "Battery 7200mAh (TYP)"
+      },
+      "spec_047": {
+        "page": 3,
+        "text": "Battery Type Li-ion battery"
+      },
+      "spec_049": {
+        "page": 3,
+        "text": "the maximum supported charging power is 90W"
+      },
+      "spec_054": {
+        "page": 3,
+        "text": "Android Version Android 17"
+      },
+      "spec_055": {
+        "page": 3,
+        "text": "Operating System OriginOS 7"
+      },
+      "spec_057": {
+        "page": 0,
+        "text": "Enjoy up to 6 years of extended security updates"
+      },
+      "spec_059": {
+        "page": 3,
+        "text": "2G GSM 850/900/1800 MHz 3G WCDMA B1/B4/B5/B6/B8/B19 4G FDD-LTE B1/B3/B4/B5/B8/B18/B19/B26/B28/B66 4G TD-LTE B34/B38/B39/B40/B41/B42/B43/B48 5G"
+      },
+      "spec_060": {
+        "page": 3,
+        "text": "5G n1/n3/n5/n8/n18/n26/n28/n38/n40/n41/n48/n66/n77/n78"
+      },
+      "spec_061": {
+        "page": 3,
+        "text": "Card Slot SIM1 + SIM2"
+      },
+      "spec_066": {
+        "page": 3,
+        "text": "Bluetooth 5.4"
+      },
+      "spec_067": {
+        "page": 3,
+        "text": "NFC Supported"
+      },
+      "spec_068": {
+        "page": 3,
+        "text": "GPS Supported"
+      },
+      "spec_069": {
+        "page": 3,
+        "text": "Infrared blaster"
+      },
+      "spec_070": {
+        "page": 3,
+        "text": "USB Type-C, USB 2.0"
+      },
+      "spec_071": {
+        "page": 3,
+        "text": "OTG Supported"
+      },
+      "spec_073": {
+        "page": 3,
+        "text": "3D ultrasonic single-point fingerprint sensor"
+      },
+      "spec_075": {
+        "page": 0,
+        "text": "Upgraded dual stereo speakers"
+      },
+      "spec_077": {
+        "page": 3,
+        "text": "Gyroscope Supported"
+      },
+      "spec_078": {
+        "page": 3,
+        "text": "FM Not supported"
+      },
+      "spec_083": {
+        "page": 3,
+        "text": "USB Power Adapter Supported"
+      },
+      "spec_084": {
+        "page": 1,
+        "text": "Type C cable | USB Power Adapter"
+      },
+      "spec_085": {
+        "page": 3,
+        "text": "Phone Case Supported"
+      },
+      "spec_086": {
+        "page": 3,
+        "text": "Eject Tool Supported"
+      },
+      "cpu_layout": {
+        "page": 3,
+        "text": "CPU Clock Speed 1 × 2.8 GHz + 4 × 2.4 GHz + 3 × 1.8 GHz"
+      },
+      "processor_process": {
+        "page": 3,
+        "text": "Process Node 4 nm"
+      },
+      "charging_protocol": {
+        "page": 0,
+        "text": "7200 mAh & 90W FlashCharge"
+      },
+      "battery_rated": {
+        "page": 3,
+        "text": "7015mAh (MIN) Rated"
+      },
+      "beidou": {
+        "page": 3,
+        "text": "Location GPS, BeiDou, GLONASS, Galileo, QZSS"
+      },
+      "glonass": {
+        "page": 3,
+        "text": "Location GPS, BeiDou, GLONASS, Galileo, QZSS"
+      },
+      "galileo": {
+        "page": 3,
+        "text": "Location GPS, BeiDou, GLONASS, Galileo, QZSS"
+      },
+      "qzss": {
+        "page": 3,
+        "text": "Location GPS, BeiDou, GLONASS, Galileo, QZSS"
+      },
+      "usb_version": {
+        "page": 3,
+        "text": "USB Type-C, USB 2.0"
+      },
+      "box_warranty_card": {
+        "page": 3,
+        "text": "Warranty Card Supported"
+      },
+      "box_protective_film": {
+        "page": 3,
+        "text": "Protective Film (applied) Supported"
+      },
+      "box_guide": {
+        "page": 3,
+        "text": "Quick Start Guide Supported"
+      },
+      "pixel_density": {
+        "page": 3,
+        "text": "Pixel Density 459 PPI"
+      },
+      "touch_technology": {
+        "page": 3,
+        "text": "Touch Screen Capacitive multi-touch"
+      },
+      "colour_gamut": {
+        "page": 3,
+        "text": "P3 wide color gamut supported"
+      },
+      "wifi_frequency": {
+        "page": 3,
+        "text": "Wi-Fi 2.4G (MIMO); 5G (MIMO)"
+      },
+      "water_test_depth": {
+        "page": 0,
+        "text": "static fresh water up to 1.5 meters deep for up to 30 minutes"
+      },
+      "water_test_duration": {
+        "page": 0,
+        "text": "static fresh water up to 1.5 meters deep for up to 30 minutes"
+      },
+      "water_test_conditions": {
+        "page": 0,
+        "text": "IP68 water resistance test conditions: Submerged in static fresh water up to 1.5 meters deep for up to 30 minutes"
+      },
+      "main_fov": {
+        "page": 3,
+        "text": "50MP Main (OIS) - Sony LYTIA 700V Sensor, FOV 84°, 6P lens"
+      },
+      "main_lens_elements": {
+        "page": 3,
+        "text": "50MP Main (OIS) - Sony LYTIA 700V Sensor, FOV 84°, 6P lens"
+      },
+      "ultrawide_sensor": {
+        "page": 3,
+        "text": "8MP FF Wide Angle - OV08F10 Sensor, FOV 115°, 5P lens"
+      },
+      "ultrawide_fov": {
+        "page": 3,
+        "text": "8MP FF Wide Angle - OV08F10 Sensor, FOV 115°, 5P lens"
+      },
+      "ultrawide_focus": {
+        "page": 3,
+        "text": "8MP FF Wide Angle - OV08F10 Sensor, FOV 115°, 5P lens"
+      },
+      "ultrawide_lens_elements": {
+        "page": 3,
+        "text": "8MP FF Wide Angle - OV08F10 Sensor, FOV 115°, 5P lens"
+      },
+      "telephoto_sensor": {
+        "page": 3,
+        "text": "50MP Telephoto (OIS) - Sony IMX882 Sensor, FOV 33°, 4P lens"
+      },
+      "telephoto_fov": {
+        "page": 3,
+        "text": "50MP Telephoto (OIS) - Sony IMX882 Sensor, FOV 33°, 4P lens"
+      },
+      "telephoto_lens_elements": {
+        "page": 3,
+        "text": "50MP Telephoto (OIS) - Sony IMX882 Sensor, FOV 33°, 4P lens"
+      },
+      "front_autofocus": {
+        "page": 3,
+        "text": "Front : 50MP AF, FOV 92°, 5P lens"
+      },
+      "front_fov": {
+        "page": 3,
+        "text": "Front : 50MP AF, FOV 92°, 5P lens"
+      },
+      "front_lens_elements": {
+        "page": 3,
+        "text": "Front : 50MP AF, FOV 92°, 5P lens"
+      },
+      "front_features": {
+        "page": 2,
+        "text": "92° field of view; after accounting for image distortion correction, the effective captured field of view is 90°"
+      },
+      "main_aperture": {
+        "page": 3,
+        "text": "Rear Camera: Main f/1.88"
+      },
+      "front_aperture": {
+        "page": 3,
+        "text": "Front Camera - f/2.0"
+      },
+      "telephoto_aperture": {
+        "page": 3,
+        "text": "Telephoto f/2.65"
+      },
+      "ultrawide_aperture": {
+        "page": 3,
+        "text": "Wide-Angle f/2.2"
+      },
+      "box_cable_type": {
+        "page": 1,
+        "text": "Type C cable | USB Power Adapter"
+      },
+      "camera_lens_brand": {
+        "page": 0,
+        "text": "50 MP ZEISS OIS Main Camera Sony LYTIA 700V"
+      },
+      "charging_conditions": {
+        "page": 3,
+        "text": "When paired with the original charger and data cable, the maximum supported charging power is 90W"
+      },
+      "wifi_mimo": {
+        "page": 3,
+        "text": "Wi-Fi 2.4G (MIMO); 5G (MIMO)"
+      }
+    },
+    "options": {
+      "v80-8-128": {
+        "page": 1,
+        "text": "8GB+128GB"
+      },
+      "v80-8-256": {
+        "page": 1,
+        "text": "8GB+256GB"
+      },
+      "v80-8-512": {
+        "page": 1,
+        "text": "8GB+512GB"
+      }
+    },
+    "conflicts": [
+      {
+        "field": "updates_start",
+        "claims": [
+          {
+            "page": 0,
+            "text": "The 6-year period is calculated from the product’s initial global launch date",
+            "value": "Global launch"
+          },
+          {
+            "page": 2,
+            "text": "calculated starting from the product launch event date in the country or region where the user purchased the product",
+            "value": "Local launch"
+          }
+        ]
+      },
+      {
+        "field": "sim_standby",
+        "claims": [
+          {
+            "page": 3,
+            "text": "5G+5G Dual SIM Dual Active",
+            "value": "Dual SIM Dual Active"
+          },
+          {
+            "page": 1,
+            "text": "5G + 5G Dual SIM Dual Standby",
+            "value": "Dual SIM Dual Standby"
+          }
+        ]
+      }
+    ]
   }
 }

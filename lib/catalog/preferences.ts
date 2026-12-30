@@ -1,7 +1,7 @@
-import type { PublicProduct, Variant } from './core';
+import type { PublicProduct, Variant } from './shared';
 
 export function productColours(product: PublicProduct): string[] {
-  return [...new Set((product.values.spec_006 ?? '').split(/\s*[·\n]\s*/).map(value => value.trim()).filter(Boolean))];
+  return [...new Set([...(product.values.spec_006 ?? '').split(/\s*[·\n]\s*/),...product.variants.map(v=>v.colour)].map(value => value.trim()).filter(Boolean))];
 }
 
 export function selectedPreference(variant: Variant | undefined, colour: string): string {

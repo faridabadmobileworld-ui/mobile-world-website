@@ -4,12 +4,12 @@
   "brand": "Nothing",
   "series": "Nothing Phone",
   "name": "Nothing Phone (3a)",
-  "description": "Nothing Phone (3a) की India specifications देखिए। Colour, variant और दुकान के stock की पुष्टि enquiry पर होगी।",
+  "description": "Nothing Phone (3a) के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/nothing-phone-3a-official-black.png",
   "imageAlt": "Nothing Phone (3a) — Black rear view, original Nothing India image",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-11-03",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "Nothing",
     "spec_002": "Nothing Phone (3a)",
@@ -32,7 +32,7 @@
     "spec_019": "Up to 120 Hz",
     "spec_020": "3000 nits peak",
     "spec_021": "Panda glass",
-    "spec_022": "Qualcomm Snapdragon 7s Gen 3",
+    "spec_022": "Snapdragon 7s Gen 3",
     "spec_023": "8",
     "spec_024": "Up to 2.5 GHz",
     "spec_025": "",
@@ -63,9 +63,9 @@
     "spec_050": "",
     "spec_051": "7.5 W",
     "spec_052": "",
-    "spec_053": "0–100%: 56 min",
+    "spec_053": "100% charge time · 56 min",
     "spec_054": "Android 15",
-    "spec_055": "Nothing OS 3.1",
+    "spec_055": "",
     "spec_056": "3 years of Android updates",
     "spec_057": "6 years of security patches",
     "spec_058": "",
@@ -80,7 +80,7 @@
     "spec_067": "Yes",
     "spec_068": "GPS L1",
     "spec_069": "",
-    "spec_070": "USB-C",
+    "spec_070": "",
     "spec_071": "",
     "spec_072": "",
     "spec_073": "In-screen optical fingerprint sensor",
@@ -117,24 +117,19 @@
     }
   ],
   "sources": [
-    "https://in.nothing.tech/products/phone-3a",
-    "https://support.nothing.tech/hc/en-us/articles/32978945259281-What-are-the-dimensions-and-weight-of-the-Phone-3a",
-    "https://support.nothing.tech/hc/en-us/sections/32977167969041-Product-Feature?page=2"
+    "https://in.nothing.tech/products/phone-3a"
   ],
   "extraValues": {
-    "water_test_conditions": "Manufacturer laboratory conditions",
     "brightness_outdoor": "1300 nits",
     "brightness_typical": "800 nits",
     "processor_process": "4 nm TSMC N4",
     "main_aperture": "f/1.88",
     "ultrawide_aperture": "f/2.2",
-    "telephoto_aperture": "f/2.0",
     "telephoto_type": "Telescope",
+    "telephoto_aperture": "f/2.0",
     "front_aperture": "f/2.2",
     "eis_modes": "main and telescope",
     "sensor_zoom": "4×",
-    "charging_time_conditions": "manufacturer claim; actual charging conditions vary",
-    "ui_conditions": "Manufacturer-listed version. Installed software may differ.",
     "esim_conditions": "India; manufacturer lists eSIM as Japan only",
     "wifi_standard": "802.11 a/b/g/n/ac/ax",
     "wifi_frequency": "2.4 / 5 GHz",
@@ -143,5 +138,293 @@
     "galileo": "E1",
     "qzss": "L1",
     "box_cable_type": "Nothing Cable c-c"
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "Nothing Phone (3a)"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "Nothing Phone (3a)"
+      },
+      "spec_006": {
+        "page": 0,
+        "text": "White Black Blue"
+      },
+      "spec_008": {
+        "page": 0,
+        "text": "Height 163.5 mm"
+      },
+      "spec_009": {
+        "page": 0,
+        "text": "Width 77.5 mm"
+      },
+      "spec_010": {
+        "page": 0,
+        "text": "Depth 8.35 mm"
+      },
+      "spec_012": {
+        "page": 0,
+        "text": "Screen material Panda glass"
+      },
+      "spec_015": {
+        "page": 0,
+        "text": "IP64 Certified"
+      },
+      "spec_016": {
+        "page": 0,
+        "text": "Size 6.77”"
+      },
+      "spec_017": {
+        "page": 0,
+        "text": "Display technology Flexible AMOLED"
+      },
+      "spec_019": {
+        "page": 0,
+        "text": "Adaptive refresh rate 120 Hz"
+      },
+      "spec_020": {
+        "page": 0,
+        "text": "Peak brightness 3000 nits"
+      },
+      "spec_021": {
+        "page": 0,
+        "text": "Screen material Panda glass"
+      },
+      "spec_022": {
+        "page": 0,
+        "text": "Snapdragon 7s Gen 3 5G"
+      },
+      "spec_023": {
+        "page": 0,
+        "text": "Core count 8-core"
+      },
+      "spec_024": {
+        "page": 0,
+        "text": "Clock speed Up to 2.5 GHz"
+      },
+      "spec_026": {
+        "page": 0,
+        "text": "8+128GB 8+256GB"
+      },
+      "spec_028": {
+        "page": 0,
+        "text": "8+128GB 8+256GB"
+      },
+      "spec_032": {
+        "page": 0,
+        "text": "Main camera Resolution 50 MP"
+      },
+      "spec_033": {
+        "page": 0,
+        "text": "Ultra-wide camera Resolution 8 MP"
+      },
+      "spec_034": {
+        "page": 0,
+        "text": "Telescope camera Resolution 50 MP"
+      },
+      "spec_035": {
+        "page": 0,
+        "text": "Front camera Resolution 32 MP"
+      },
+      "spec_037": {
+        "page": 0,
+        "text": "Main camera | OIS & EIS"
+      },
+      "spec_039": {
+        "page": 0,
+        "text": "Main camera | OIS & EIS | Telescope camera | EIS"
+      },
+      "spec_040": {
+        "page": 0,
+        "text": "Telescope camera | 2x optical zoom"
+      },
+      "spec_041": {
+        "page": 0,
+        "text": "30x ultra zoom"
+      },
+      "spec_046": {
+        "page": 0,
+        "text": "Battery Capacity 5,000 mAh"
+      },
+      "spec_049": {
+        "page": 0,
+        "text": "Charging speed 50 W"
+      },
+      "spec_051": {
+        "page": 0,
+        "text": "Reverse wired charging 7.5 W"
+      },
+      "spec_053": {
+        "page": 0,
+        "text": "100% charge time 56 minutes"
+      },
+      "spec_054": {
+        "page": 0,
+        "text": "Nothing OS 3.1 Powered by Android 15"
+      },
+      "spec_056": {
+        "page": 0,
+        "text": "3 years of Android updates"
+      },
+      "spec_057": {
+        "page": 0,
+        "text": "6 years of security patches"
+      },
+      "spec_059": {
+        "page": 0,
+        "text": "5G NR band | 4G LTE bands | 3G UMTS (WCDMA) bands | 2G GSM"
+      },
+      "spec_060": {
+        "page": 0,
+        "text": "Dual Mode (NSA & SA) with 4x4 MIMO 5G NR band n1 / n2 / n3 / n5 / n7 / n8 / n12 / n20 / n28 / n38 / n40 / n41 / n48 / n66 / n77 / n78"
+      },
+      "spec_061": {
+        "page": 0,
+        "text": "Dual SIM Yes SIM size Nano-SIM (4FF)"
+      },
+      "spec_062": {
+        "page": 0,
+        "text": "e-SIM Japan only"
+      },
+      "spec_065": {
+        "page": 0,
+        "text": "Wi-Fi type Wi-Fi 6"
+      },
+      "spec_066": {
+        "page": 0,
+        "text": "Bluetooth 5.4"
+      },
+      "spec_067": {
+        "page": 0,
+        "text": "NFC Yes"
+      },
+      "spec_068": {
+        "page": 0,
+        "text": "GPS GPS (L1) GLONASS (G1) BDS (B1I) GALILEO (E1) QZSS (L1)"
+      },
+      "spec_073": {
+        "page": 0,
+        "text": "Fingerprint Sensor In-screen optical scanner"
+      },
+      "spec_075": {
+        "page": 0,
+        "text": "Dual stereo speakers"
+      },
+      "spec_077": {
+        "page": 0,
+        "text": "Gyroscope"
+      },
+      "spec_084": {
+        "page": 0,
+        "text": "In the box Nothing Phone (3a) Nothing Cable (c-c)"
+      },
+      "spec_086": {
+        "page": 0,
+        "text": "Phone (3a) Screen Protector (pre-applied) SIM tray ejector"
+      },
+      "brightness_outdoor": {
+        "page": 0,
+        "text": "Outdoor brightness 1300 nits"
+      },
+      "brightness_typical": {
+        "page": 0,
+        "text": "Typical brightness 800 nits"
+      },
+      "processor_process": {
+        "page": 0,
+        "text": "Technology 4 nm TSMC process (N4)"
+      },
+      "main_aperture": {
+        "page": 0,
+        "text": "Main camera | Aperture F/1.88"
+      },
+      "ultrawide_aperture": {
+        "page": 0,
+        "text": "Ultra-wide camera | Aperture F/2.2"
+      },
+      "telephoto_type": {
+        "page": 0,
+        "text": "Telescope camera"
+      },
+      "telephoto_aperture": {
+        "page": 0,
+        "text": "Telescope camera | Aperture F/2.0"
+      },
+      "front_aperture": {
+        "page": 0,
+        "text": "Front camera | Aperture F/2.2"
+      },
+      "eis_modes": {
+        "page": 0,
+        "text": "Main camera | OIS & EIS | Telescope camera | EIS"
+      },
+      "sensor_zoom": {
+        "page": 0,
+        "text": "4x in-sensor zoom"
+      },
+      "esim_conditions": {
+        "page": 0,
+        "text": "e-SIM Japan only"
+      },
+      "wifi_standard": {
+        "page": 0,
+        "text": "802.11 a/b/g/n/ac/ax, 2.4G/5G"
+      },
+      "wifi_frequency": {
+        "page": 0,
+        "text": "802.11 a/b/g/n/ac/ax, 2.4G/5G"
+      },
+      "glonass": {
+        "page": 0,
+        "text": "GPS GPS (L1) GLONASS (G1) BDS (B1I) GALILEO (E1) QZSS (L1)"
+      },
+      "beidou": {
+        "page": 0,
+        "text": "GPS GPS (L1) GLONASS (G1) BDS (B1I) GALILEO (E1) QZSS (L1)"
+      },
+      "galileo": {
+        "page": 0,
+        "text": "GPS GPS (L1) GLONASS (G1) BDS (B1I) GALILEO (E1) QZSS (L1)"
+      },
+      "qzss": {
+        "page": 0,
+        "text": "GPS GPS (L1) GLONASS (G1) BDS (B1I) GALILEO (E1) QZSS (L1)"
+      },
+      "box_cable_type": {
+        "page": 0,
+        "text": "In the box Nothing Phone (3a) Nothing Cable (c-c)"
+      }
+    },
+    "options": {
+      "phone-3a-8-128": {
+        "page": 0,
+        "text": "Nothing Phone (3a) | 8+128GB"
+      },
+      "phone-3a-8-256": {
+        "page": 0,
+        "text": "Nothing Phone (3a) | 8+256GB"
+      }
+    },
+    "conflicts": [
+      {
+        "field": "spec_055",
+        "claims": [
+          {
+            "page": 0,
+            "text": "Nothing OS 3.1 Powered by Android 15",
+            "value": "Nothing OS 3.1"
+          },
+          {
+            "page": 0,
+            "text": "Nothing OS 3.0",
+            "value": "Nothing OS 3.0"
+          }
+        ]
+      }
+    ]
   }
 }

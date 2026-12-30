@@ -27,13 +27,35 @@ import oppoReno16 from '@/data/verified-products/oppo-reno16-india.json';
 import oppoReno16c from '@/data/verified-products/oppo-reno16c-india.json';
 import vivoV80 from '@/data/verified-products/vivo-v80-india.json';
 import vivoV80Fe from '@/data/verified-products/vivo-v80-fe-india.json';
-import { normalizeProduct } from './core';
+import { normalizeProduct, type ProductDraft } from './shared';
+import { checkRecord, compareCopy, type ReviewedPhone } from './verification';
 
-const references = [xiaomi17t, xiaomi17, xiaomi17Ultra, redmiNote17, redmiNote17ProMax, redmiNote17Pro, redmi17, redmi17c, iphone18Pro, iphone18ProMax, pixel10Pro, pixel10ProXL, nothingPhone3, nothingPhone3a, samsungA57, samsungA37, samsungA27, samsungA17, samsungA08, samsungA07, oppoF35Pro, oppoReno16, oppoReno16c, vivoV80, vivoV80Fe, redmiNote14ProPlus, redmiNote14, redmiNote14Se];
+const references: ReviewedPhone[] = [xiaomi17t, xiaomi17, xiaomi17Ultra, redmiNote17, redmiNote17ProMax, redmiNote17Pro, redmi17, redmi17c, iphone18Pro, iphone18ProMax, pixel10Pro, pixel10ProXL, nothingPhone3, nothingPhone3a, samsungA57, samsungA37, samsungA27, samsungA17, samsungA08, samsungA07, oppoF35Pro, oppoReno16, oppoReno16c, vivoV80, vivoV80Fe, redmiNote14ProPlus, redmiNote14, redmiNote14Se];
 
-// Checked source data can start a draft, but never writes or publishes content.
-// Normalization returns a fresh copy, so editing cannot mutate the reference.
+const checked = new Map<string,{ raw:ReviewedPhone; draft:ProductDraft }>();
+for (const raw of references) {
+  if (checked.has(raw.id) || [...checked.values()].some(x => x.raw.slug===raw.slug)) throw new Error('Duplicate phone: '+raw.id);
+  checked.set(raw.id,{raw,draft:checkRecord(raw)});
+}
 export function referenceDraft(id: string) {
-  const reference = references.find(product => product.id === id);
-  return reference ? normalizeProduct(reference) : null;
+  const item=checked.get(id);
+  return item ? normalizeProduct(item.draft) : null;
+}
+export function assertApprovedCopy(candidate:ProductDraft, publishing:boolean) {
+  const item=checked.get(candidate.id);
+  if (!item) throw new Error('इस model का जाँचा हुआ India record अभी नहीं है। Draft सुरक्षित रख सकते हैं।');
+  compareCopy(candidate,item.draft,publishing);
+}
+
+// Only expose links for approved facts, never raw verification notes or held claims.
+export function publicEvidence(id:string) {
+  const raw=checked.get(id)?.raw;
+  if(!raw) return;
+  const links=(items:Record<string,{page:number}>)=>Object.fromEntries(
+    Object.entries(items).flatMap(([key,q]) => {
+      const url=raw.sources[q.page];
+      // Internal store inventory endpoints are review evidence, not customer links.
+      return new URL(url).hostname==='in-go.buy.mi.com'?[]:[[key,url]];
+    }));
+  return {fields:links(raw.evidence.fields),options:links(raw.evidence.options),date:raw.verifiedAt};
 }

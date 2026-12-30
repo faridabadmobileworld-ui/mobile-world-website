@@ -4,12 +4,12 @@
   "brand": "Xiaomi Redmi",
   "series": "Redmi Note 14 Series",
   "name": "Redmi Note 14 Pro+ 5G",
-  "description": "Portrait के लिए अलग 50 MP telephoto camera मिलता है। 2.5× optical zoom से दूर खड़े व्यक्ति को भी frame में क़रीब ला सकते हैं।",
+  "description": "Redmi Note 14 Pro+ 5G के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/redmi-note-14/redmi-note-14-pro-plus-5g-champagne-gold.webp",
   "imageAlt": "Redmi Note 14 Pro+ 5G · Champagne Gold, Xiaomi India की product तस्वीर",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-12-23",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "Xiaomi Redmi",
     "spec_002": "Redmi Note 14 Pro+ 5G",
@@ -44,9 +44,9 @@
     "spec_031": "",
     "spec_032": "50 MP",
     "spec_033": "8 MP",
-    "spec_034": "50 MP",
+    "spec_034": "",
     "spec_035": "20 MP",
-    "spec_036": "Light Hunter 800",
+    "spec_036": "",
     "spec_037": "Yes",
     "spec_038": "",
     "spec_039": "",
@@ -66,8 +66,8 @@
     "spec_053": "",
     "spec_054": "Android 14 (launch)",
     "spec_055": "Xiaomi HyperOS (launch)",
-    "spec_056": "3 years",
-    "spec_057": "4 years",
+    "spec_056": "",
+    "spec_057": "",
     "spec_058": "",
     "spec_059": "2G / 3G / 4G / 5G",
     "spec_060": "",
@@ -80,7 +80,7 @@
     "spec_067": "",
     "spec_068": "Yes",
     "spec_069": "Yes",
-    "spec_070": "USB Type-C",
+    "spec_070": "",
     "spec_071": "Yes",
     "spec_072": "",
     "spec_073": "In-display fingerprint sensor",
@@ -197,9 +197,9 @@
     }
   ],
   "sources": [
-    "https://www.mi.com/in/product/redmi-note-14-pro-plus-5g/",
     "https://www.mi.com/in/product/redmi-note-14-pro-plus-5g/specs/",
-    "https://www.mi.com/in/product-list/redmi/",
+    "https://www.mi.com/in/product/redmi-note-14-pro-plus-5g/",
+    "https://www.mi.com/in/product/redmi-note-14-pro-plus-5g/faq/",
     "https://in-go.buy.mi.com/in/search/product-list?version=v4&cacheable=1&page_size=15&type=2&page_index=1&category_tag=redmi&from=widescreen"
   ],
   "extraValues": {
@@ -209,20 +209,359 @@
     "box_warranty_card": "Yes",
     "glonass": "Yes",
     "beidou": "Yes",
-    "processor_process": "4 nm",
     "cpu_layout": "4 × Cortex-A720 / 4 × Cortex-A520",
+    "charging_protocol": "Xiaomi HyperCharge",
+    "box_charger_power": "90 W",
+    "processor_process": "4 nm",
     "display_shape": "3D curved",
     "pixel_density": "446 ppi",
     "touch_sampling": "240 Hz (normal) / 480 Hz (game)",
     "instant_touch_sampling": "2560 Hz",
     "main_sensor_size": "1/1.55″",
     "main_aperture": "f/1.6",
-    "telephoto_type": "Dedicated telephoto",
-    "charging_protocol": "Xiaomi HyperCharge",
-    "box_charger_power": "90 W",
     "wifi_mimo": "2×2 MIMO",
+    "telephoto_type": "Dedicated telephoto",
     "bands_5g_sa": "n1/3/5/8/28A/38/40/41/77/78",
-    "bands_5g_nsa": "n1/3/5/8/28A/40/41/77/78",
-    "sim_slot_type": "Dual nano-SIM"
+    "bands_5g_nsa": "n1/3/5/8/28A/40/41/77/78"
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "Redmi Note 14 Pro+ 5G | Price & Specifications | Xiaomi India"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "Redmi Note 14 Pro+ 5G | Price & Specifications | Xiaomi India"
+      },
+      "spec_006": {
+        "page": 0,
+        "text": "Titan Black Spectre Blue Phantom Purple Champagne Gold"
+      },
+      "spec_008": {
+        "page": 0,
+        "text": "Glass- 162.53* 74.67*8.75mm PU- 162.53* 74.67*8.85mm"
+      },
+      "spec_009": {
+        "page": 0,
+        "text": "Glass- 162.53* 74.67*8.75mm PU- 162.53* 74.67*8.85mm"
+      },
+      "spec_010": {
+        "page": 0,
+        "text": "Glass- 162.53* 74.67*8.75mm PU- 162.53* 74.67*8.85mm"
+      },
+      "spec_011": {
+        "page": 0,
+        "text": "Weight Glass-210g / PU-205g"
+      },
+      "spec_015": {
+        "page": 1,
+        "text": "IP68 rating"
+      },
+      "spec_016": {
+        "page": 1,
+        "text": "16.94cm (6.67) 1.5K AMOLED display"
+      },
+      "spec_017": {
+        "page": 0,
+        "text": "Display type 3D Curved AMOLED"
+      },
+      "spec_018": {
+        "page": 0,
+        "text": "Resolution 2712 x 1220"
+      },
+      "spec_019": {
+        "page": 0,
+        "text": "Refresh rate up to 120Hz"
+      },
+      "spec_020": {
+        "page": 0,
+        "text": "Brightness Peak- 3000nits"
+      },
+      "spec_021": {
+        "page": 2,
+        "text": "Corning® Gorilla® Glass with Victus® 2 on the front"
+      },
+      "spec_022": {
+        "page": 0,
+        "text": "Processor Snapdragon 7s Gen 3 Mobile Platform"
+      },
+      "spec_023": {
+        "page": 0,
+        "text": "1 x Cortex-A720@2.5GHz 3 x Cortex-A720@2.4GHz 4 x Cortex-A520@1.8GHz"
+      },
+      "spec_024": {
+        "page": 0,
+        "text": "1 x Cortex-A720@2.5GHz 3 x Cortex-A720@2.4GHz 4 x Cortex-A520@1.8GHz"
+      },
+      "spec_025": {
+        "page": 0,
+        "text": "GPU Adreno GPU"
+      },
+      "spec_026": {
+        "page": 0,
+        "text": "Variants 8+128 | 8+256 | 12+512"
+      },
+      "spec_028": {
+        "page": 0,
+        "text": "Variants 8+128 | 8+256 | 12+512"
+      },
+      "spec_032": {
+        "page": 1,
+        "text": "50MP Flagship Sensor"
+      },
+      "spec_033": {
+        "page": 0,
+        "text": "8MP Ultrawide"
+      },
+      "spec_035": {
+        "page": 0,
+        "text": "Front camera 20MP"
+      },
+      "spec_037": {
+        "page": 1,
+        "text": "F/1.6- Large aperture OIS"
+      },
+      "spec_040": {
+        "page": 2,
+        "text": "dedicated 50MP telephoto lens with 2.5x optical zoom"
+      },
+      "spec_042": {
+        "page": 0,
+        "text": "Rear Video Max Resolution 4K@30fps | 4K@24fps"
+      },
+      "spec_043": {
+        "page": 0,
+        "text": "Rear Video Max Resolution 4K@30fps | 4K@24fps"
+      },
+      "spec_046": {
+        "page": 0,
+        "text": "6200mAh (typ)"
+      },
+      "spec_047": {
+        "page": 0,
+        "text": "Silicon carbon technology"
+      },
+      "spec_049": {
+        "page": 0,
+        "text": "Charging support 90W HyperCharge"
+      },
+      "spec_054": {
+        "page": 0,
+        "text": "OS Android 14, HyperOS"
+      },
+      "spec_055": {
+        "page": 0,
+        "text": "OS Android 14, HyperOS"
+      },
+      "spec_059": {
+        "page": 0,
+        "text": "2/3/4/5G"
+      },
+      "spec_061": {
+        "page": 0,
+        "text": "SIM Slot Dual Nano"
+      },
+      "spec_065": {
+        "page": 0,
+        "text": "Wi-Fi WiFi 6"
+      },
+      "spec_066": {
+        "page": 0,
+        "text": "Bluetooth 5.4"
+      },
+      "spec_068": {
+        "page": 0,
+        "text": "Navigation GPS (L1)"
+      },
+      "spec_069": {
+        "page": 0,
+        "text": "IR blaster Yes"
+      },
+      "spec_071": {
+        "page": 0,
+        "text": "USB OTG Supports"
+      },
+      "spec_073": {
+        "page": 0,
+        "text": "Fingerprint Scanner In-display fingerprint sensor"
+      },
+      "spec_075": {
+        "page": 0,
+        "text": "Dual Stereo Speaker"
+      },
+      "spec_076": {
+        "page": 0,
+        "text": "Certified Dolby ATMOS"
+      },
+      "spec_077": {
+        "page": 0,
+        "text": "Gyroscope Yes"
+      },
+      "spec_083": {
+        "page": 0,
+        "text": "In-box charger 90W"
+      },
+      "spec_084": {
+        "page": 0,
+        "text": "USB Type-C cable"
+      },
+      "spec_085": {
+        "page": 0,
+        "text": "Protective Case"
+      },
+      "spec_086": {
+        "page": 0,
+        "text": "SIM Eject Tool"
+      },
+      "colour_gamut": {
+        "page": 0,
+        "text": "100% DCI-P3"
+      },
+      "box_cable_type": {
+        "page": 0,
+        "text": "USB Type-C cable"
+      },
+      "box_guide": {
+        "page": 0,
+        "text": "Quick Start Guide"
+      },
+      "box_warranty_card": {
+        "page": 0,
+        "text": "Warranty Card"
+      },
+      "glonass": {
+        "page": 0,
+        "text": "Glonass"
+      },
+      "beidou": {
+        "page": 0,
+        "text": "Beidou"
+      },
+      "cpu_layout": {
+        "page": 0,
+        "text": "1 x Cortex-A720@2.5GHz 3 x Cortex-A720@2.4GHz 4 x Cortex-A520@1.8GHz"
+      },
+      "charging_protocol": {
+        "page": 0,
+        "text": "Charging support 90W HyperCharge"
+      },
+      "box_charger_power": {
+        "page": 0,
+        "text": "In-box charger 90W"
+      },
+      "processor_process": {
+        "page": 0,
+        "text": "Architecture 4nm Process"
+      },
+      "display_shape": {
+        "page": 0,
+        "text": "Display type 3D Curved AMOLED"
+      },
+      "pixel_density": {
+        "page": 0,
+        "text": "Pixel Density 446 PPI"
+      },
+      "touch_sampling": {
+        "page": 0,
+        "text": "Touch Sampling Rate Normal 240Hz | Game 480Hz"
+      },
+      "instant_touch_sampling": {
+        "page": 0,
+        "text": "Instantaneous TSR 2560Hz"
+      },
+      "main_sensor_size": {
+        "page": 0,
+        "text": "Sensor Size: 1/1.55 f/1.6 large aperture"
+      },
+      "main_aperture": {
+        "page": 0,
+        "text": "Sensor Size: 1/1.55 f/1.6 large aperture"
+      },
+      "wifi_mimo": {
+        "page": 0,
+        "text": "WiFi 6 2*2 MIMO"
+      },
+      "telephoto_type": {
+        "page": 2,
+        "text": "dedicated 50MP telephoto lens with 2.5x optical zoom"
+      },
+      "bands_5g_sa": {
+        "page": 0,
+        "text": "SA: n1/3/5/8/28A/38/40/41/77/78"
+      },
+      "bands_5g_nsa": {
+        "page": 0,
+        "text": "NSA: n1/3/5/8/28A/40/41/77/78"
+      }
+    },
+    "options": {
+      "redmi-note-14-pro-plus-5g-champagne-gold-8-128": {
+        "page": 3,
+        "text": "Redmi Note 14 Pro+ 5G Champagne Gold 8 GB + 128 GB"
+      },
+      "redmi-note-14-pro-plus-5g-phantom-purple-8-128": {
+        "page": 3,
+        "text": "Redmi Note 14 Pro+ 5G Phantom Purple 8 GB + 128 GB"
+      },
+      "redmi-note-14-pro-plus-5g-spectre-blue-8-128": {
+        "page": 3,
+        "text": "Redmi Note 14 Pro+ 5G Spectre Blue 8 GB + 128 GB"
+      },
+      "redmi-note-14-pro-plus-5g-titan-black-8-128": {
+        "page": 3,
+        "text": "Redmi Note 14 Pro+ 5G Titan Black 8 GB + 128 GB"
+      },
+      "redmi-note-14-pro-plus-5g-champagne-gold-8-256": {
+        "page": 3,
+        "text": "Redmi Note 14 Pro+ 5G Champagne Gold 8 GB + 256 GB"
+      },
+      "redmi-note-14-pro-plus-5g-phantom-purple-8-256": {
+        "page": 3,
+        "text": "Redmi Note 14 Pro+ 5G Phantom Purple 8 GB + 256 GB"
+      },
+      "redmi-note-14-pro-plus-5g-spectre-blue-8-256": {
+        "page": 3,
+        "text": "Redmi Note 14 Pro+ 5G Spectre Blue 8 GB + 256 GB"
+      },
+      "redmi-note-14-pro-plus-5g-titan-black-8-256": {
+        "page": 3,
+        "text": "Redmi Note 14 Pro+ 5G Titan Black 8 GB + 256 GB"
+      },
+      "redmi-note-14-pro-plus-5g-champagne-gold-12-512": {
+        "page": 3,
+        "text": "Redmi Note 14 Pro+ 5G Champagne Gold 12 GB + 512 GB"
+      },
+      "redmi-note-14-pro-plus-5g-phantom-purple-12-512": {
+        "page": 3,
+        "text": "Redmi Note 14 Pro+ 5G Phantom Purple 12 GB + 512 GB"
+      },
+      "redmi-note-14-pro-plus-5g-spectre-blue-12-512": {
+        "page": 3,
+        "text": "Redmi Note 14 Pro+ 5G Spectre Blue 12 GB + 512 GB"
+      },
+      "redmi-note-14-pro-plus-5g-titan-black-12-512": {
+        "page": 3,
+        "text": "Redmi Note 14 Pro+ 5G Titan Black 12 GB + 512 GB"
+      }
+    },
+    "conflicts": [
+      {
+        "field": "spec_036",
+        "claims": [
+          {
+            "page": 0,
+            "text": "Rear Camera Light Hunter 800",
+            "value": "Light Hunter 800"
+          },
+          {
+            "page": 2,
+            "text": "50MP Light Fusion 800 sensor",
+            "value": "Light Fusion 800"
+          }
+        ]
+      }
+    ]
   }
 }

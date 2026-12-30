@@ -4,12 +4,12 @@
   "brand": "Nothing",
   "series": "Nothing Phone",
   "name": "Nothing Phone (3)",
-  "description": "Nothing Phone (3) की India specifications देखिए। Colour, variant और दुकान के stock की पुष्टि enquiry पर होगी।",
+  "description": "Nothing Phone (3) के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/nothing-phone-3-official-white.png",
   "imageAlt": "Nothing Phone (3) — White rear view, original Nothing India image",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-11-03",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "Nothing",
     "spec_002": "Nothing Phone (3)",
@@ -34,7 +34,7 @@
     "spec_021": "Corning Gorilla Glass 7i",
     "spec_022": "Qualcomm Snapdragon 8s Gen 4",
     "spec_023": "8",
-    "spec_024": "Up to 3.21 GHz · manufacturer specification",
+    "spec_024": "",
     "spec_025": "Adreno 825",
     "spec_026": "12 GB / 16 GB",
     "spec_027": "",
@@ -80,7 +80,7 @@
     "spec_067": "Yes",
     "spec_068": "L1+L5 dual-band A-GPS",
     "spec_069": "",
-    "spec_070": "USB-C",
+    "spec_070": "",
     "spec_071": "",
     "spec_072": "",
     "spec_073": "In-display fingerprint sensor",
@@ -120,7 +120,6 @@
     "https://in.nothing.tech/products/phone-3"
   ],
   "extraValues": {
-    "water_test_conditions": "Manufacturer laboratory conditions",
     "brightness_outdoor": "1600 nits",
     "brightness_typical": "800 nits",
     "processor_process": "4 nm",
@@ -132,13 +131,11 @@
     "eis_modes": "main and telephoto",
     "sensor_zoom": "6×",
     "rear_video_1080p_fps": "30 / 60 fps",
-    "ui_conditions": "Manufacturer-listed version. Installed software may differ.",
     "updates_start": "from first availability on nothing.tech",
-    "sim_standby": "DSDS / DRDSDS",
     "esim_conditions": "listed in India specifications",
+    "sim_standby": "DSDS / DRDSDS",
     "wifi_standard": "802.11 a/b/g/n/ac/ax/be",
     "wifi_frequency": "2.4 / 5 / 6 GHz",
-    "wifi_conditions": "Regional availability applies.",
     "glonass": "Supported",
     "beidou": "Supported",
     "galileo": "Supported",
@@ -147,5 +144,357 @@
     "sbas": "Supported",
     "box_cable_type": "Nothing Cable c-c",
     "box_cable_length": "1 m"
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "Nothing Phone (3)"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "Nothing Phone (3)"
+      },
+      "spec_006": {
+        "page": 0,
+        "text": "Colours White Black"
+      },
+      "spec_008": {
+        "page": 0,
+        "text": "Height 160.60 mm"
+      },
+      "spec_009": {
+        "page": 0,
+        "text": "Width 75.59 mm"
+      },
+      "spec_010": {
+        "page": 0,
+        "text": "Depth 8.99 mm"
+      },
+      "spec_011": {
+        "page": 0,
+        "text": "Weight 218 g"
+      },
+      "spec_012": {
+        "page": 0,
+        "text": "Screen material Corning® Gorilla® Glass 7i"
+      },
+      "spec_015": {
+        "page": 0,
+        "text": "IP rated IP68, fully resistant to water and dust"
+      },
+      "spec_016": {
+        "page": 0,
+        "text": "Size 6.67” flexible AMOLED"
+      },
+      "spec_017": {
+        "page": 0,
+        "text": "Size 6.67” flexible AMOLED"
+      },
+      "spec_018": {
+        "page": 0,
+        "text": "Resolution 1260 x 2800 (460 PPI)"
+      },
+      "spec_019": {
+        "page": 0,
+        "text": "Adaptive refresh rate 120 Hz"
+      },
+      "spec_020": {
+        "page": 0,
+        "text": "Peak brightness 4500 nits"
+      },
+      "spec_021": {
+        "page": 0,
+        "text": "Screen material Corning® Gorilla® Glass 7i"
+      },
+      "spec_022": {
+        "page": 0,
+        "text": "Qualcomm Snapdragon 8S Gen 4"
+      },
+      "spec_023": {
+        "page": 0,
+        "text": "8-core"
+      },
+      "spec_025": {
+        "page": 0,
+        "text": "GPU Qualcomm® AdrenoTM 825"
+      },
+      "spec_026": {
+        "page": 0,
+        "text": "Capacity 12GB+256GB 16GB+512GB"
+      },
+      "spec_028": {
+        "page": 0,
+        "text": "Capacity 12GB+256GB 16GB+512GB"
+      },
+      "spec_032": {
+        "page": 0,
+        "text": "Main camera Resolution 50 MP Aperture f/1.68"
+      },
+      "spec_033": {
+        "page": 0,
+        "text": "Ultra-wide camera Resolution 50 MP Aperture F/2.2"
+      },
+      "spec_034": {
+        "page": 0,
+        "text": "Periscope camera Resolution 50 MP Aperture f/2.68"
+      },
+      "spec_035": {
+        "page": 0,
+        "text": "Front camera Resolution 50 MP Aperture F/2.2"
+      },
+      "spec_037": {
+        "page": 0,
+        "text": "Main camera Resolution 50 MP Aperture f/1.68 Sensor 1/1.3\" Features OIS & EIS"
+      },
+      "spec_038": {
+        "page": 0,
+        "text": "Periscope camera Resolution 50 MP Aperture f/2.68 Sensor 1/2.75” Features OIS & EIS"
+      },
+      "spec_039": {
+        "page": 0,
+        "text": "Main camera Resolution 50 MP | OIS & EIS | Periscope camera Resolution 50 MP | OIS & EIS"
+      },
+      "spec_040": {
+        "page": 0,
+        "text": "3x optical zoom"
+      },
+      "spec_041": {
+        "page": 0,
+        "text": "60x ultra zoom"
+      },
+      "spec_042": {
+        "page": 0,
+        "text": "1080p Ultra XDR video recording at 60 / 30 FPS"
+      },
+      "spec_046": {
+        "page": 0,
+        "text": "*5500mAh (in India only)"
+      },
+      "spec_047": {
+        "page": 0,
+        "text": "Si/C Li-Ion 5,150 mAh* *5500mAh (in India only)"
+      },
+      "spec_049": {
+        "page": 0,
+        "text": "65 W fast charging"
+      },
+      "spec_050": {
+        "page": 0,
+        "text": "15 W wireless charging"
+      },
+      "spec_051": {
+        "page": 0,
+        "text": "7.5 W reverse wired charging"
+      },
+      "spec_052": {
+        "page": 0,
+        "text": "5 W reverse wireless charging"
+      },
+      "spec_054": {
+        "page": 0,
+        "text": "Nothing OS 4 powered by Android 16"
+      },
+      "spec_055": {
+        "page": 0,
+        "text": "Nothing OS 4 powered by Android 16"
+      },
+      "spec_056": {
+        "page": 0,
+        "text": "5 years of Android updates"
+      },
+      "spec_057": {
+        "page": 0,
+        "text": "7 years of security patches"
+      },
+      "spec_058": {
+        "page": 0,
+        "text": "Qualcomm® HexagonTM NPU Qualcomm® AI Engine"
+      },
+      "spec_059": {
+        "page": 0,
+        "text": "2G GSM | 3G UMTS (WCDMA) bands | 4G LTE bands | 5G NR bands"
+      },
+      "spec_060": {
+        "page": 0,
+        "text": "5G NR bands n1, n2, n3, n5, n7, n8, n12, n20, n25, n28, n30, n38, n40, n41, n48, n66, n71, n77, n78 - SA/NSA"
+      },
+      "spec_061": {
+        "page": 0,
+        "text": "Nano-SIM (4FF), Dual SIM"
+      },
+      "spec_062": {
+        "page": 0,
+        "text": "e-SIM Support"
+      },
+      "spec_063": {
+        "page": 0,
+        "text": "Dual SIM, 4G/5G DSDS/DRDSDS, CSFB/VOLTE/VONR"
+      },
+      "spec_065": {
+        "page": 0,
+        "text": "Wi-Fi 7, 802.11 a/b/g/n/ac/ax/be, 2.4G/5G/6G Tri-band"
+      },
+      "spec_066": {
+        "page": 0,
+        "text": "Bluetooth 6.0"
+      },
+      "spec_067": {
+        "page": 0,
+        "text": "NFC Support"
+      },
+      "spec_068": {
+        "page": 0,
+        "text": "L1+L5 dual-band A-GPS, GLONASS, BDS, GALILEO, QZSS, NavIC and SBAS"
+      },
+      "spec_073": {
+        "page": 0,
+        "text": "In-display fingerprint sensor"
+      },
+      "spec_075": {
+        "page": 0,
+        "text": "Symmetric stereo speakers"
+      },
+      "spec_077": {
+        "page": 0,
+        "text": "Gyroscope"
+      },
+      "spec_084": {
+        "page": 0,
+        "text": "In the box Nothing Phone (3) Nothing Cable (c-c) 100 cm"
+      },
+      "spec_085": {
+        "page": 0,
+        "text": "Phone (3) case Phone (3) screen protector (pre-applied) SIM tray ejector tool"
+      },
+      "spec_086": {
+        "page": 0,
+        "text": "Phone (3) case Phone (3) screen protector (pre-applied) SIM tray ejector tool"
+      },
+      "brightness_outdoor": {
+        "page": 0,
+        "text": "Outdoor brightness 1600 nits"
+      },
+      "brightness_typical": {
+        "page": 0,
+        "text": "Typical brightness 800 nits"
+      },
+      "processor_process": {
+        "page": 0,
+        "text": "4 nm TSMC process"
+      },
+      "main_aperture": {
+        "page": 0,
+        "text": "Main camera Resolution 50 MP Aperture f/1.68"
+      },
+      "ultrawide_aperture": {
+        "page": 0,
+        "text": "Ultra-wide camera Resolution 50 MP Aperture F/2.2"
+      },
+      "telephoto_aperture": {
+        "page": 0,
+        "text": "Periscope camera Resolution 50 MP Aperture f/2.68"
+      },
+      "telephoto_type": {
+        "page": 0,
+        "text": "Periscope camera Resolution 50 MP Aperture f/2.68"
+      },
+      "front_aperture": {
+        "page": 0,
+        "text": "Front camera Resolution 50 MP Aperture F/2.2"
+      },
+      "eis_modes": {
+        "page": 0,
+        "text": "Main camera Resolution 50 MP | OIS & EIS | Periscope camera Resolution 50 MP | OIS & EIS"
+      },
+      "sensor_zoom": {
+        "page": 0,
+        "text": "6x in-sensor zoom"
+      },
+      "rear_video_1080p_fps": {
+        "page": 0,
+        "text": "1080p Ultra XDR video recording at 60 / 30 FPS"
+      },
+      "updates_start": {
+        "page": 0,
+        "text": "first became available on nothing.tech"
+      },
+      "esim_conditions": {
+        "page": 0,
+        "text": "e-SIM Support"
+      },
+      "sim_standby": {
+        "page": 0,
+        "text": "Dual SIM, 4G/5G DSDS/DRDSDS, CSFB/VOLTE/VONR"
+      },
+      "wifi_standard": {
+        "page": 0,
+        "text": "Wi-Fi 7, 802.11 a/b/g/n/ac/ax/be, 2.4G/5G/6G Tri-band"
+      },
+      "wifi_frequency": {
+        "page": 0,
+        "text": "Wi-Fi 7, 802.11 a/b/g/n/ac/ax/be, 2.4G/5G/6G Tri-band"
+      },
+      "glonass": {
+        "page": 0,
+        "text": "L1+L5 dual-band A-GPS, GLONASS, BDS, GALILEO, QZSS, NavIC and SBAS"
+      },
+      "beidou": {
+        "page": 0,
+        "text": "L1+L5 dual-band A-GPS, GLONASS, BDS, GALILEO, QZSS, NavIC and SBAS"
+      },
+      "galileo": {
+        "page": 0,
+        "text": "L1+L5 dual-band A-GPS, GLONASS, BDS, GALILEO, QZSS, NavIC and SBAS"
+      },
+      "qzss": {
+        "page": 0,
+        "text": "L1+L5 dual-band A-GPS, GLONASS, BDS, GALILEO, QZSS, NavIC and SBAS"
+      },
+      "navic": {
+        "page": 0,
+        "text": "L1+L5 dual-band A-GPS, GLONASS, BDS, GALILEO, QZSS, NavIC and SBAS"
+      },
+      "sbas": {
+        "page": 0,
+        "text": "L1+L5 dual-band A-GPS, GLONASS, BDS, GALILEO, QZSS, NavIC and SBAS"
+      },
+      "box_cable_type": {
+        "page": 0,
+        "text": "In the box Nothing Phone (3) Nothing Cable (c-c) 100 cm"
+      },
+      "box_cable_length": {
+        "page": 0,
+        "text": "In the box Nothing Phone (3) Nothing Cable (c-c) 100 cm"
+      }
+    },
+    "options": {
+      "phone-3-12-256": {
+        "page": 0,
+        "text": "Nothing Phone (3) | 12GB+256GB"
+      },
+      "phone-3-16-512": {
+        "page": 0,
+        "text": "Nothing Phone (3) | 16GB+512GB"
+      }
+    },
+    "conflicts": [
+      {
+        "field": "spec_024",
+        "claims": [
+          {
+            "page": 0,
+            "text": "8-core, up to 3.21 GHz",
+            "value": "Up to 3.21 GHz"
+          },
+          {
+            "page": 0,
+            "text": "1 Prime core, up to 3.2 GHz (Cortex-X4)",
+            "value": "Up to 3.2 GHz"
+          }
+        ]
+      }
+    ]
   }
 }

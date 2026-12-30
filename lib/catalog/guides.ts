@@ -14,7 +14,8 @@ export function publicPhoneGuides(): PublicProduct[] {
     if (!product) throw new Error(`Published phone guide has no reference: ${id}`);
     validatePublication(product);
     // Keep model verification separate from publication of the photo galleries.
-    const verified = modelUpdates[id] ?? publication.updatedAt;
+    const previous = modelUpdates[id] ?? publication.updatedAt;
+    const verified = Date.parse(product.verifiedAt) > Date.parse(previous) ? product.verifiedAt+'T00:00:00+05:30' : previous;
     const revised = phoneGalleries[id]?.views.length && Date.parse(publication.galleryUpdatedAt) > Date.parse(verified)
       ? publication.galleryUpdatedAt : verified;
     return publicProduct(product, revised);

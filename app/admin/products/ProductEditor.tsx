@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { phoneModels } from '@/data/catalog';
-import { blankProduct, imageUrl, specificationSections, extraSpecificationFields, type EditorRecord, type ProductDraft } from '@/lib/catalog/core';
+import { blankProduct, imageUrl, specificationSections, extraSpecificationFields, type EditorRecord, type ProductDraft } from '@/lib/catalog/shared';
 import { configureSanity, productEditorState, productReferenceDraft, publishSavedProduct, saveProductDraft, unpublishSavedProduct, uploadEditorImage } from './actions';
 
 type State = Awaited<ReturnType<typeof productEditorState>>;
@@ -104,6 +104,7 @@ export function ProductEditor({ initial }: { initial: State }) {
           <button className="btn btn-o" type="button" onClick={() => update({ variants: draft.variants.filter((_, i) => i !== index) })}>यह variant हटाइए</button></div>)}
           <button className="btn btn-o" type="button" onClick={() => update({ variants: [...draft.variants, { _key: 'v-' + crypto.randomUUID(), ram: '', storage: '', colour: '', image: '', imageVerified: false }] })}>+ Variant जोड़िए</button></section>
         <section className="ma-card"><h2>Verification और Publish</h2>
+          <p>Draft में बदलाव रख सकते हैं। Publish के लिए हर भरी हुई जानकारी और चुने हुए variant का उसी model के जाँचे हुए India record से मिलना ज़रूरी है।</p>
           <label>Official sources · हर line पर एक HTTPS URL<textarea value={draft.sources.join('\n')} onChange={event => update({ sources: event.target.value.split('\n') })} /></label>
           <label>India details verify करने की date<input type="date" value={draft.verifiedAt} onChange={event => update({ verifiedAt: event.target.value })} /></label>
           <label className="me-check"><input type="checkbox" checked={draft.verified} onChange={event => update({ verified: event.target.checked })} /> भरी हुई specifications और actual India variants इन sources से verify किए हैं। Unknown fields खाली हैं।</label>

@@ -162,3 +162,6 @@
 @media(max-width:760px){.pg-open .pg-frame{max-width:min(78vw,350px)}.pg-strip{gap:5px}.pg-expand{right:7px;bottom:7px}}
 .pg-poster { isolation:auto; }
 .pg-enlarged { overflow:hidden; border-radius:14px; }
+
+.mp-spec-section dd .mw-proof{display:inline-block;margin-inline-start:.65em;padding:.23em .1em;font-size:.77em;line-height:1.55;font-weight:600;color:var(--blue,#194d89);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.mp-spec-section dd .mw-proof:focus-visible{outline:2px solid currentColor;outline-offset:3px}

@@ -230,7 +230,7 @@
         {
           "id": 34,
           "key": "spec_034",
-          "label": "Periscope Telephoto Camera",
+          "label": "Telephoto Camera",
           "sectionId": 5
         },
         {
@@ -272,7 +272,7 @@
         {
           "id": 41,
           "key": "spec_041",
-          "label": "Digital Zoom",
+          "label": "Digital / hybrid zoom",
           "sectionId": 5
         },
         {

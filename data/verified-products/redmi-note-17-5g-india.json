@@ -4,12 +4,12 @@
   "brand": "Xiaomi Redmi",
   "series": "REDMI Note 17 Series",
   "name": "REDMI Note 17 5G",
-  "description": "8000mAh silicon-carbon battery और AMOLED display वाला REDMI Note 17 5G। India specifications देखिए; colour और दुकान के stock की पुष्टि enquiry पर होगी।",
+  "description": "REDMI Note 17 5G के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/redmi-note-17-official-colours.png",
   "imageAlt": "REDMI Note 17 5G — Starlight Purple, Dark Night और Arctic Blue, official Xiaomi India image",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-11-02",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "Xiaomi Redmi",
     "spec_002": "REDMI Note 17 5G",
@@ -58,7 +58,7 @@
     "spec_045": "",
     "spec_046": "8000 mAh (typical)",
     "spec_047": "Silicon-carbon",
-    "spec_048": "Up to 3+ days",
+    "spec_048": "",
     "spec_049": "45 W",
     "spec_050": "",
     "spec_051": "Up to 22.5 W",
@@ -75,7 +75,7 @@
     "spec_062": "",
     "spec_063": "",
     "spec_064": "",
-    "spec_065": "Wi-Fi 5",
+    "spec_065": "",
     "spec_066": "Bluetooth 5.1",
     "spec_067": "",
     "spec_068": "",
@@ -90,9 +90,9 @@
     "spec_077": "",
     "spec_078": "",
     "spec_079": "",
-    "spec_080": "1 year",
-    "spec_081": "6 months",
-    "spec_082": "6 months",
+    "spec_080": "",
+    "spec_081": "",
+    "spec_082": "",
     "spec_083": "Yes",
     "spec_084": "Yes",
     "spec_085": "Yes",
@@ -118,29 +118,269 @@
   ],
   "sources": [
     "https://www.mi.com/in/product/redmi-note-17-5g/specs/",
-    "https://www.mi.com/in/product/redmi-note-17-5g/faq/",
-    "https://www.mi.com/in/support/policy/warranty/"
+    "https://www.mi.com/in/product/redmi-note-17-5g/faq/"
   ],
   "extraValues": {
-    "processor_process": "4 nm",
-    "display_shape": "flat OLED",
-    "resistance_conditions": "Laboratory rating; resistance can decline with wear. Do not charge a wet phone.",
-    "brightness_conditions": "multi-scenario peak",
-    "main_aperture": "f/1.8",
-    "front_aperture": "f/2.0",
     "rear_video_1080p_fps": "30 fps",
     "rear_video_720p_fps": "30 fps",
     "front_video_1080p_fps": "30 fps",
     "front_video_720p_fps": "30 fps",
-    "battery_backup_conditions": "manufacturer light-use claim; actual use varies",
-    "charging_conditions": "Maximum supported power; actual charging power depends on conditions.",
-    "reverse_charging_conditions": "compatible receiving device required",
-    "bands_5g_sa": "n1/3/5/28/40/78",
-    "bands_5g_nsa": "n1/3/5/28/40/78",
-    "wifi_standard": "802.11 a/b/g/n/ac",
+    "processor_process": "4 nm",
+    "main_aperture": "f/1.8",
+    "front_aperture": "f/2.0",
     "wifi_frequency": "2.4 GHz / 5 GHz",
-    "warranty_terms": "Xiaomi India limited warranty; accessories coverage applies to original in-box accessories.",
+    "wifi_standard": "802.11 a/b/g/n/ac",
     "box_charger_power": "45 W",
-    "box_conditions": "Package contents may vary by market or sales region."
+    "box_conditions": "Package contents may vary by market or sales region.",
+    "display_shape": "flat OLED",
+    "brightness_conditions": "multi-scenario peak"
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "REDMI Note 17 5G | Price & Specifications | Xiaomi India"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "REDMI Note 17 5G | Price & Specifications | Xiaomi India"
+      },
+      "spec_006": {
+        "page": 0,
+        "text": "Starlight Purple Dark Night Arctic Blue"
+      },
+      "spec_008": {
+        "page": 0,
+        "text": "Height: 169.70 mm"
+      },
+      "spec_009": {
+        "page": 0,
+        "text": "Width: 79.14 mm"
+      },
+      "spec_010": {
+        "page": 0,
+        "text": "Thickness: 8.4 mm"
+      },
+      "spec_011": {
+        "page": 0,
+        "text": "Weight: 225 g"
+      },
+      "spec_015": {
+        "page": 1,
+        "text": "Corning Gorilla Glass 7i protection, an IP65"
+      },
+      "spec_016": {
+        "page": 0,
+        "text": "17.75cm TrueColour AMOLED"
+      },
+      "spec_017": {
+        "page": 0,
+        "text": "TrueColour AMOLED"
+      },
+      "spec_018": {
+        "page": 0,
+        "text": "Resolution: 2396 × 1080"
+      },
+      "spec_019": {
+        "page": 0,
+        "text": "Refresh Rate: Up to 120Hz"
+      },
+      "spec_020": {
+        "page": 0,
+        "text": "Peak Brightness (Multi-Scenario): 1800 nits"
+      },
+      "spec_021": {
+        "page": 1,
+        "text": "Corning Gorilla Glass 7i protection, an IP65"
+      },
+      "spec_022": {
+        "page": 0,
+        "text": "Snapdragon® 4 Gen 4"
+      },
+      "spec_023": {
+        "page": 0,
+        "text": "Octa-core"
+      },
+      "spec_024": {
+        "page": 0,
+        "text": "up to 2.3GHz"
+      },
+      "spec_025": {
+        "page": 0,
+        "text": "GPU: Adreno™ GPU"
+      },
+      "spec_026": {
+        "page": 0,
+        "text": "RAM: 6GB / 8GB Storage: 128GB"
+      },
+      "spec_027": {
+        "page": 0,
+        "text": "LPDDR4X"
+      },
+      "spec_028": {
+        "page": 0,
+        "text": "RAM: 6GB / 8GB Storage: 128GB"
+      },
+      "spec_029": {
+        "page": 0,
+        "text": "UFS 2.2"
+      },
+      "spec_030": {
+        "page": 0,
+        "text": "UFS 2.2"
+      },
+      "spec_031": {
+        "page": 0,
+        "text": "SIM + MicroSD"
+      },
+      "spec_032": {
+        "page": 0,
+        "text": "50MP Main Camera f/1.8"
+      },
+      "spec_035": {
+        "page": 0,
+        "text": "8MP Front Camera f/2.0"
+      },
+      "spec_042": {
+        "page": 0,
+        "text": "Rear Video Recording 1080p @ 30fps 720p @ 30fps"
+      },
+      "spec_044": {
+        "page": 0,
+        "text": "1080p @ 30fps 720p @ 30fps"
+      },
+      "spec_046": {
+        "page": 0,
+        "text": "Battery & Charging 8000mAh (typ)"
+      },
+      "spec_047": {
+        "page": 0,
+        "text": "High Density Si/C"
+      },
+      "spec_049": {
+        "page": 0,
+        "text": "45W Wired Fast Charging"
+      },
+      "spec_051": {
+        "page": 0,
+        "text": "22.5W Wired Reverse Charging"
+      },
+      "spec_054": {
+        "page": 1,
+        "text": "Android 16 with HyperOS 3"
+      },
+      "spec_055": {
+        "page": 0,
+        "text": "Xiaomi HyperOS 3"
+      },
+      "spec_056": {
+        "page": 1,
+        "text": "4 years of Android OS updates and 6 years of security updates"
+      },
+      "spec_057": {
+        "page": 1,
+        "text": "4 years of Android OS updates and 6 years of security updates"
+      },
+      "spec_059": {
+        "page": 0,
+        "text": "GSM:3/5/8 WCDMA:1/5/8 LTE FDD: 1/3/5/8/28 LTE TDD: 40/41 SA/NSA: n1/3/5/8*/28/40/78"
+      },
+      "spec_066": {
+        "page": 0,
+        "text": "Bluetooth 5.1"
+      },
+      "spec_069": {
+        "page": 0,
+        "text": "IR Blaster"
+      },
+      "spec_070": {
+        "page": 0,
+        "text": "USB Type-C Port"
+      },
+      "spec_073": {
+        "page": 0,
+        "text": "Optical In-display Fingerprint Sensor"
+      },
+      "spec_083": {
+        "page": 0,
+        "text": "Includes 45W Charger"
+      },
+      "spec_084": {
+        "page": 0,
+        "text": "USB Type-C Data Cable ×1"
+      },
+      "spec_085": {
+        "page": 0,
+        "text": "Protective Phone Case"
+      },
+      "spec_086": {
+        "page": 0,
+        "text": "SIM Eject Tool"
+      },
+      "rear_video_1080p_fps": {
+        "page": 0,
+        "text": "1080p @ 30fps"
+      },
+      "rear_video_720p_fps": {
+        "page": 0,
+        "text": "720p @ 30fps"
+      },
+      "front_video_1080p_fps": {
+        "page": 0,
+        "text": "1080p @ 30fps"
+      },
+      "front_video_720p_fps": {
+        "page": 0,
+        "text": "720p @ 30fps"
+      },
+      "processor_process": {
+        "page": 0,
+        "text": "4nm Process"
+      },
+      "main_aperture": {
+        "page": 0,
+        "text": "50MP Main Camera f/1.8"
+      },
+      "front_aperture": {
+        "page": 0,
+        "text": "8MP Front Camera f/2.0"
+      },
+      "wifi_frequency": {
+        "page": 0,
+        "text": "2.4GHz / 5GHz"
+      },
+      "wifi_standard": {
+        "page": 0,
+        "text": "WLAN: 802.11 a/b/g/n/ac"
+      },
+      "box_charger_power": {
+        "page": 0,
+        "text": "Includes 45W Charger"
+      },
+      "box_conditions": {
+        "page": 0,
+        "text": "Actual included accessories may vary depending on sales region and packaging version"
+      },
+      "display_shape": {
+        "page": 0,
+        "text": "Display Type: Flat OLED"
+      },
+      "brightness_conditions": {
+        "page": 0,
+        "text": "Peak Brightness (Multi-Scenario)"
+      }
+    },
+    "options": {
+      "redmi-note-17-5g-6-128": {
+        "page": 0,
+        "text": "RAM: 6GB / 8GB Storage: 128GB"
+      },
+      "redmi-note-17-5g-8-128": {
+        "page": 0,
+        "text": "RAM: 6GB / 8GB Storage: 128GB"
+      }
+    },
+    "conflicts": []
   }
 }

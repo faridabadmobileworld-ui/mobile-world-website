@@ -1,3 +1,4 @@
+import { publicEvidence } from '@/lib/catalog/references';
 import Link from "next/link";
 import { phonePreviews } from '@/components/phonePreviews';
 import { RelatedPhones } from '@/components/RelatedPhones';
@@ -34,7 +35,7 @@ export default async function PhonePage({ params }: Props) {
   const guide = preview && publishedPosts().find(post => post.slug === preview.articleSlug);
   const featured = redmiStock.models.find(model => model.slug === slug);
   return <PhoneGuide product={product} path={productPath}>
-    <DetailedProduct product={product} photos={phoneGalleries[product.id]} productPath={productPath}
+    <DetailedProduct product={product} evidence={publicEvidence(product.id)} photos={phoneGalleries[product.id]} productPath={productPath}
       preview={preview && { id: preview.id, content: <>
         <preview.Viewer id={preview.id} />
         {guide && <p className="mp-spec-source">

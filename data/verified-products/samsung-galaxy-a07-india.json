@@ -4,18 +4,18 @@
   "brand": "Samsung",
   "series": "Galaxy A",
   "name": "Galaxy A07 5G",
-  "description": "Galaxy A07 5G की India specifications देखिए। अपना memory option और colour चुनकर दुकान से उपलब्धता पूछिए।",
+  "description": "Galaxy A07 5G के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/samsung-galaxy-a07-india.png",
   "imageAlt": "Samsung Galaxy A07 5G, Light Violet · original Samsung India product image",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-11-03",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "Samsung",
     "spec_002": "Galaxy A07 5G",
     "spec_003": "",
     "spec_004": "India",
-    "spec_005": "February 5th, 2026",
+    "spec_005": "",
     "spec_006": "Light Green · Black · Light Violet",
     "spec_007": "",
     "spec_008": "167.4 mm",
@@ -109,25 +109,251 @@
     }
   ],
   "sources": [
-    "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-light-violet-128gb-sm-a076blvcins/",
-    "https://www.samsung.com/in/smartphones/galaxy-a/"
+    "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-light-violet-128gb-sm-a076blvcins/"
   ],
   "extraValues": {
     "water_test_conditions": "Manufacturer laboratory conditions",
     "resistance_conditions": "Resistance can decrease with wear.",
     "rounded_diagonal": "16.73 cm rounded corners",
-    "main_aperture": "f/1.8",
-    "front_aperture": "f/2.0",
-    "ui_conditions": "Manufacturer-listed version. Installed software may differ.",
-    "updates_start": "from first global launch",
     "sim_slot_type": "SIM 1 + Hybrid (SIM or MicroSD)",
+    "glonass": "Supported",
+    "galileo": "Supported",
+    "beidou": "Supported",
+    "qzss": "Supported",
+    "usb_version": "2.0",
     "wifi_standard": "802.11a/b/g/n/ac",
     "wifi_frequency": "2.4 / 5 GHz",
     "wifi_channel": "VHT80",
-    "glonass": "Supported",
-    "beidou": "Supported",
-    "galileo": "Supported",
-    "qzss": "Supported",
-    "usb_version": "2.0"
+    "front_aperture": "f/2.0",
+    "main_aperture": "f/1.8",
+    "updates_start": "from first global launch"
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "Galaxy A07 5G 6GB/128GB - (Light Violet) - Specs & Features | Samsung India"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "Galaxy A07 5G 6GB/128GB - (Light Violet) - Specs & Features | Samsung India"
+      },
+      "spec_004": {
+        "page": 0,
+        "text": "Country of Origin India"
+      },
+      "spec_006": {
+        "page": 0,
+        "text": "Black, Light Violet and Light Green"
+      },
+      "spec_008": {
+        "page": 0,
+        "text": "Dimension (HxWxD, mm) 167.4 x 77.4 x 8.2"
+      },
+      "spec_009": {
+        "page": 0,
+        "text": "Dimension (HxWxD, mm) 167.4 x 77.4 x 8.2"
+      },
+      "spec_010": {
+        "page": 0,
+        "text": "Dimension (HxWxD, mm) 167.4 x 77.4 x 8.2"
+      },
+      "spec_011": {
+        "page": 0,
+        "text": "Weight (g) 199"
+      },
+      "spec_015": {
+        "page": 0,
+        "text": "rated as IP54"
+      },
+      "spec_016": {
+        "page": 0,
+        "text": "Size (Main Display) 17.13 cm full rectangle / 16.73 cm rounded corners"
+      },
+      "spec_017": {
+        "page": 0,
+        "text": "Technology (Main Display) PLS LCD"
+      },
+      "spec_018": {
+        "page": 0,
+        "text": "Resolution (Main Display) 720 x 1600 (HD+)"
+      },
+      "spec_019": {
+        "page": 0,
+        "text": "Max Refresh Rate (Main Display) 120 Hz"
+      },
+      "spec_023": {
+        "page": 0,
+        "text": "CPU Type Octa-Core"
+      },
+      "spec_024": {
+        "page": 0,
+        "text": "CPU Speed 2.4 GHz, 2 GHz"
+      },
+      "spec_026": {
+        "page": 0,
+        "text": "Memory (GB) 6"
+      },
+      "spec_028": {
+        "page": 0,
+        "text": "Storage (GB) 128"
+      },
+      "spec_031": {
+        "page": 0,
+        "text": "External Storage Support MicroSD (Up to 2 TB)"
+      },
+      "spec_032": {
+        "page": 0,
+        "text": "Rear Camera - Resolution (Multiple) 50.0 MP + 2.0 MP"
+      },
+      "spec_035": {
+        "page": 0,
+        "text": "Front Camera - Resolution 8.0 MP"
+      },
+      "spec_037": {
+        "page": 0,
+        "text": "Rear Camera - OIS No"
+      },
+      "spec_041": {
+        "page": 0,
+        "text": "Rear Camera Zoom Digital Zoom up to 10x"
+      },
+      "spec_042": {
+        "page": 0,
+        "text": "Video Recording Resolution FHD (1920 x 1080)@30fps"
+      },
+      "spec_043": {
+        "page": 0,
+        "text": "Video Recording Resolution FHD (1920 x 1080)@30fps"
+      },
+      "spec_046": {
+        "page": 0,
+        "text": "Battery Capacity (mAh, Typical) 6000"
+      },
+      "spec_054": {
+        "page": 0,
+        "text": "OS Android"
+      },
+      "spec_055": {
+        "page": 0,
+        "text": "One UI 8"
+      },
+      "spec_056": {
+        "page": 0,
+        "text": "six generations of OS upgrades and six years of security updates from the first global launch date"
+      },
+      "spec_057": {
+        "page": 0,
+        "text": "Security Update Period (Valid until) 31 January 2032"
+      },
+      "spec_059": {
+        "page": 0,
+        "text": "Infra 2G GSM, 3G WCDMA, 4G LTE FDD, 4G LTE TDD, 5G Sub6 FDD, 5G Sub6 TDD"
+      },
+      "spec_060": {
+        "page": 0,
+        "text": "5G* FDD Sub6 N1(2100), N3(1800), N5(850), N7(2600), N8(900), N26(850), N28(700), N66(AWS-3) 5G* TDD Sub6 N40(2300), N41(2500), N77(3700), N78(3500)"
+      },
+      "spec_061": {
+        "page": 0,
+        "text": "Number of SIM Dual-SIM"
+      },
+      "spec_066": {
+        "page": 0,
+        "text": "Bluetooth Version Bluetooth v5.3"
+      },
+      "spec_068": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "spec_070": {
+        "page": 0,
+        "text": "USB Interface USB Type-C"
+      },
+      "spec_072": {
+        "page": 0,
+        "text": "Earjack 3.5mm Stereo"
+      },
+      "spec_073": {
+        "page": 0,
+        "text": "Fingerprint Sensor"
+      },
+      "spec_075": {
+        "page": 0,
+        "text": "Stereo Support No"
+      },
+      "spec_077": {
+        "page": 0,
+        "text": "Gyro Sensor"
+      },
+      "water_test_conditions": {
+        "page": 0,
+        "text": "lab test conditions"
+      },
+      "resistance_conditions": {
+        "page": 0,
+        "text": "diminish over time due to normal wear and tear"
+      },
+      "rounded_diagonal": {
+        "page": 0,
+        "text": "Size (Main Display) 17.13 cm full rectangle / 16.73 cm rounded corners"
+      },
+      "sim_slot_type": {
+        "page": 0,
+        "text": "SIM Slot Type SIM 1 + Hybrid (SIM or MicroSD)"
+      },
+      "glonass": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "galileo": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "beidou": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "qzss": {
+        "page": 0,
+        "text": "Location Technology GPS, Glonass, Beidou, Galileo, QZSS"
+      },
+      "usb_version": {
+        "page": 0,
+        "text": "USB Version USB 2.0"
+      },
+      "wifi_standard": {
+        "page": 0,
+        "text": "Wi-Fi 802.11a/b/g/n/ac 2.4GHz+5GHz, VHT80"
+      },
+      "wifi_frequency": {
+        "page": 0,
+        "text": "Wi-Fi 802.11a/b/g/n/ac 2.4GHz+5GHz, VHT80"
+      },
+      "wifi_channel": {
+        "page": 0,
+        "text": "Wi-Fi 802.11a/b/g/n/ac 2.4GHz+5GHz, VHT80"
+      },
+      "front_aperture": {
+        "page": 0,
+        "text": "Front Camera - F Number F2.0"
+      },
+      "main_aperture": {
+        "page": 0,
+        "text": "Rear Camera - F Number (Multiple) F1.8 , F2.4"
+      },
+      "updates_start": {
+        "page": 0,
+        "text": "six generations of OS upgrades and six years of security updates from the first global launch date"
+      }
+    },
+    "options": {
+      "a07-6-128": {
+        "page": 0,
+        "text": "Galaxy A07 5G 6GB/128GB - (Light Violet) - Specs & Features | Samsung India | Memory (GB) 6 Storage (GB) 128"
+      }
+    },
+    "conflicts": []
   }
 }

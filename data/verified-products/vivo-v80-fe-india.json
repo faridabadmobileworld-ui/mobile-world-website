@@ -4,12 +4,12 @@
   "brand": "vivo",
   "series": "V Series",
   "name": "vivo V80 FE",
-  "description": "vivo V80 FE के ZEISS कैमरे, 7000 mAh की बैटरी और 128 GB व 256 GB मॉडल के रंग देखिए। उपलब्धता की पुष्टि दुकान से करें।",
+  "description": "vivo V80 FE के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/vivo-v80-fe-canyon-red.webp",
   "imageAlt": "vivo V80 FE का Canyon Red रंग, आगे और पीछे का दृश्य",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-12-26",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "vivo",
     "spec_002": "vivo V80 FE",
@@ -44,7 +44,7 @@
     "spec_031": "No",
     "spec_032": "50 MP",
     "spec_033": "50 MP",
-    "spec_034": "No",
+    "spec_034": "",
     "spec_035": "50 MP",
     "spec_036": "Sony IMX766",
     "spec_037": "Yes",
@@ -90,7 +90,7 @@
     "spec_077": "Yes",
     "spec_078": "No",
     "spec_079": "",
-    "spec_080": "1 year",
+    "spec_080": "",
     "spec_081": "",
     "spec_082": "",
     "spec_083": "Yes",
@@ -149,54 +149,462 @@
     }
   ],
   "sources": [
-    "https://www.vivo.com/in/products/param/v80-fe",
     "https://www.vivo.com/in/products/v80-fe",
     "https://shop.vivo.com/in/product/10395",
     "https://vivonewsroom.in/press-release/vivo-launches-v80-fe-bringing-zeiss-cinematic-portraits2-wider-perspectives-and-powerful-performance-to-a-premium-compact-smartphone/",
-    "https://www.vivo.com/in/index/warrantyTerms"
+    "https://www.vivo.com/in/products/param/v80-fe",
+    "https://shop.vivo.com/in/product/10395?skuId=19676",
+    "https://shop.vivo.com/in/product/10395?skuId=19675",
+    "https://shop.vivo.com/in/product/10395?skuId=19674",
+    "https://shop.vivo.com/in/product/10395?skuId=19679",
+    "https://shop.vivo.com/in/product/10395?skuId=19678",
+    "https://shop.vivo.com/in/product/10395?skuId=19677"
   ],
   "extraValues": {
-    "water_test_depth": "Up to 1.5 m",
-    "water_test_duration": "Up to 30 minutes",
-    "water_test_conditions": "IP68 lab test in still fresh water, temperature difference below 5 °C",
-    "resistance_conditions": "पानी से बचाव समय के साथ घट सकता है। फ़ोन को पानी में न डुबोएँ और गीला होने पर चार्ज न करें।",
-    "brightness_hbm": "1800 nits",
-    "colour_gamut": "P3",
-    "pixel_density": "459 ppi",
-    "touch_technology": "Capacitive multi-touch",
-    "processor_process": "4 nm",
     "cpu_layout": "4 × 2.6 GHz + 4 × 2.0 GHz",
-    "camera_lens_brand": "ZEISS",
-    "main_aperture": "f/1.88",
-    "main_focus": "Autofocus",
-    "main_sensor_size": "1/1.56″",
-    "main_fov": "84°",
-    "main_lens_elements": "6P",
-    "ultrawide_aperture": "f/2.05",
-    "ultrawide_fov": "120° (109° after distortion correction)",
-    "ultrawide_focus": "Autofocus",
-    "ultrawide_lens_elements": "6P",
-    "front_aperture": "f/2.0",
-    "front_autofocus": "Yes",
-    "front_fov": "92°",
-    "front_lens_elements": "5P",
-    "battery_rated": "6800 mAh",
+    "processor_process": "4 nm",
     "charging_protocol": "vivo FlashCharge",
-    "charging_conditions": "90 W अधिकतम क्षमता है। वास्तविक पावर चार्जर, तापमान और इस्तेमाल पर निर्भर करती है।",
-    "updates_start": "India launch date",
-    "sim_standby": "5G + 5G Dual SIM Dual Active on supported band combinations and carrier networks with SA and VoNR",
-    "wifi_frequency": "2.4 GHz / 5 GHz",
-    "glonass": "Yes",
+    "battery_rated": "6800 mAh",
     "beidou": "Yes",
+    "glonass": "Yes",
     "galileo": "Yes",
     "qzss": "Yes",
     "usb_version": "2.0",
-    "digital_audio": "Digital Type-C earphones or 3.5 mm earphones with a separate Type-C DAC adapter",
-    "warranty_charger": "6 months",
-    "warranty_cable": "6 months",
-    "warranty_terms": "भारत में खरीद का वैध प्रमाण ज़रूरी है। पानी या नमी से हुआ नुकसान वारंटी में शामिल नहीं है।",
+    "box_warranty_card": "Yes",
     "box_protective_film": "Pre-applied",
     "box_guide": "Digital version only",
-    "box_warranty_card": "Yes"
+    "pixel_density": "459 ppi",
+    "touch_technology": "Capacitive multi-touch",
+    "colour_gamut": "P3",
+    "wifi_frequency": "2.4 GHz / 5 GHz",
+    "water_test_depth": "Up to 1.5 m",
+    "water_test_duration": "Up to 30 minutes",
+    "water_test_conditions": "IP68 lab test · still fresh water",
+    "main_focus": "Autofocus",
+    "main_aperture": "f/1.88",
+    "main_fov": "84°",
+    "main_lens_elements": "6P",
+    "ultrawide_focus": "Autofocus",
+    "ultrawide_aperture": "f/2.05",
+    "ultrawide_lens_elements": "6P",
+    "camera_lens_brand": "ZEISS",
+    "ultrawide_fov": "109° after distortion correction",
+    "front_autofocus": "Yes",
+    "front_aperture": "f/2.0",
+    "front_fov": "92°",
+    "front_lens_elements": "5P",
+    "main_sensor_size": "1/1.56″",
+    "brightness_hbm": "1800 nits",
+    "sim_standby": "5G + 5G Dual SIM Dual Active on supported band combinations and carrier networks with SA and VoNR",
+    "charging_conditions": "Charging speed इस्तेमाल और आसपास के माहौल पर निर्भर है।",
+    "updates_start": "India launch date"
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "vivo V80 FE - ZEISS Cameras"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "vivo V80 FE - ZEISS Cameras"
+      },
+      "spec_004": {
+        "page": 1,
+        "text": "Country of Origin India"
+      },
+      "spec_005": {
+        "page": 2,
+        "text": "December 17, 2026"
+      },
+      "spec_006": {
+        "page": 3,
+        "text": "Color Space Black, Mist Green, Canyon Red"
+      },
+      "spec_008": {
+        "page": 3,
+        "text": "Dimensions 15.778 cm × 7.453 cm × 0.776 cm"
+      },
+      "spec_009": {
+        "page": 3,
+        "text": "Dimensions 15.778 cm × 7.453 cm × 0.776 cm"
+      },
+      "spec_010": {
+        "page": 3,
+        "text": "Dimensions 15.778 cm × 7.453 cm × 0.776 cm"
+      },
+      "spec_011": {
+        "page": 3,
+        "text": "Weight 201g"
+      },
+      "spec_013": {
+        "page": 3,
+        "text": "Back Cover Material Glass"
+      },
+      "spec_015": {
+        "page": 3,
+        "text": "Ingress Protection Rating IP68; IP69"
+      },
+      "spec_016": {
+        "page": 3,
+        "text": "Size 16.74 cm (6.59″)"
+      },
+      "spec_017": {
+        "page": 3,
+        "text": "Type AMOLED"
+      },
+      "spec_018": {
+        "page": 3,
+        "text": "Resolution 2750 × 1260"
+      },
+      "spec_019": {
+        "page": 3,
+        "text": "120 Hz refresh rate is supported only by selected applications"
+      },
+      "spec_020": {
+        "page": 3,
+        "text": "Local Peak Brightness 3000 nits"
+      },
+      "spec_022": {
+        "page": 3,
+        "text": "Processor MediaTek Dimensity 7400-Turbo"
+      },
+      "spec_023": {
+        "page": 3,
+        "text": "CPU Core Count Octa-core"
+      },
+      "spec_024": {
+        "page": 3,
+        "text": "CPU Clock Speed 4 × 2.6 GHz + 4 × 2.0 GHz"
+      },
+      "spec_026": {
+        "page": 3,
+        "text": "RAM & ROM 8 GB + 128 GB & 8 GB + 256 GB"
+      },
+      "spec_027": {
+        "page": 3,
+        "text": "RAM Type LPDDR4X"
+      },
+      "spec_028": {
+        "page": 3,
+        "text": "RAM & ROM 8 GB + 128 GB & 8 GB + 256 GB"
+      },
+      "spec_029": {
+        "page": 3,
+        "text": "ROM Type UFS 3.1"
+      },
+      "spec_030": {
+        "page": 3,
+        "text": "ROM Type UFS 3.1"
+      },
+      "spec_031": {
+        "page": 3,
+        "text": "Expandable ROM Capacity Not supported"
+      },
+      "spec_032": {
+        "page": 3,
+        "text": "50 MP ZEISS OIS main camera: supports AF and OIS, f/1.88; a FOV of 84°; 6P lens"
+      },
+      "spec_033": {
+        "page": 3,
+        "text": "50 MP ZEISS ultra wide-angle camera: supports AF, f/2.05; a FOV of 120°; 6P lens"
+      },
+      "spec_035": {
+        "page": 3,
+        "text": "50 MP ZEISS group selfie camera: supports AF, f/2.0; a FOV of 92°; 5P lens"
+      },
+      "spec_036": {
+        "page": 2,
+        "text": "Powered by the Sony IMX766 sensor, the 50 MP ZEISS OIS Main Camera"
+      },
+      "spec_037": {
+        "page": 3,
+        "text": "50 MP ZEISS OIS main camera: supports AF and OIS, f/1.88; a FOV of 84°; 6P lens"
+      },
+      "spec_042": {
+        "page": 0,
+        "text": "4K Video: Both Front and Rear Camera"
+      },
+      "spec_044": {
+        "page": 0,
+        "text": "4K Video: Both Front and Rear Camera"
+      },
+      "spec_046": {
+        "page": 3,
+        "text": "Battery 7000 mAh (TYP)"
+      },
+      "spec_047": {
+        "page": 3,
+        "text": "Battery Type Li-ion battery"
+      },
+      "spec_049": {
+        "page": 3,
+        "text": "90W Fast Charging refers to the maximum output power of 90W"
+      },
+      "spec_054": {
+        "page": 3,
+        "text": "Android Version Android 17"
+      },
+      "spec_055": {
+        "page": 3,
+        "text": "Operating System OriginOS 7.0"
+      },
+      "spec_056": {
+        "page": 2,
+        "text": "four generations of OS upgrades and six years of security updates"
+      },
+      "spec_057": {
+        "page": 2,
+        "text": "four generations of OS upgrades and six years of security updates"
+      },
+      "spec_059": {
+        "page": 3,
+        "text": "2G GSM 850/900/1800 MHz 3G WCDMA B1/B5/B6/B8/B19 4G FDD-LTE B1/B3/B5/B8/B19/B28B 4G TD-LTE B38/B40/B41/B42/B43/B48 5G"
+      },
+      "spec_060": {
+        "page": 3,
+        "text": "5G n1/n3/n5/n8/n28B/n38/n40/n41/n48/n77/n78"
+      },
+      "spec_061": {
+        "page": 3,
+        "text": "Card Slot SIM1 + SIM2"
+      },
+      "spec_066": {
+        "page": 3,
+        "text": "Bluetooth 5.4"
+      },
+      "spec_067": {
+        "page": 3,
+        "text": "NFC Supported"
+      },
+      "spec_068": {
+        "page": 3,
+        "text": "GPS Supported"
+      },
+      "spec_069": {
+        "page": 3,
+        "text": "Infrared blaster"
+      },
+      "spec_070": {
+        "page": 3,
+        "text": "digital wired earphones with a Type-C port"
+      },
+      "spec_071": {
+        "page": 3,
+        "text": "OTG Supported"
+      },
+      "spec_072": {
+        "page": 3,
+        "text": "To use a 3.5 mm analog earphone, a Type-C adapter with a built-in DAC is required"
+      },
+      "spec_073": {
+        "page": 3,
+        "text": "In-display optical fingerprint sensor"
+      },
+      "spec_075": {
+        "page": 2,
+        "text": "Symmetrical Dual Stereo Speakers"
+      },
+      "spec_077": {
+        "page": 3,
+        "text": "Gyroscope Supported"
+      },
+      "spec_078": {
+        "page": 3,
+        "text": "FM Not supported"
+      },
+      "spec_083": {
+        "page": 3,
+        "text": "Charger Supported"
+      },
+      "spec_084": {
+        "page": 3,
+        "text": "USB Cable Supported"
+      },
+      "spec_085": {
+        "page": 3,
+        "text": "Phone Case Supported"
+      },
+      "spec_086": {
+        "page": 3,
+        "text": "Eject Tool Supported"
+      },
+      "cpu_layout": {
+        "page": 3,
+        "text": "CPU Clock Speed 4 × 2.6 GHz + 4 × 2.0 GHz"
+      },
+      "processor_process": {
+        "page": 3,
+        "text": "Process Node 4 nm"
+      },
+      "charging_protocol": {
+        "page": 0,
+        "text": "7000mAh Battery with 90W FlashCharge"
+      },
+      "battery_rated": {
+        "page": 3,
+        "text": "rated capacity of 6800 mAh"
+      },
+      "beidou": {
+        "page": 3,
+        "text": "Location GPS, BeiDou, GLONASS, Galileo, QZSS"
+      },
+      "glonass": {
+        "page": 3,
+        "text": "Location GPS, BeiDou, GLONASS, Galileo, QZSS"
+      },
+      "galileo": {
+        "page": 3,
+        "text": "Location GPS, BeiDou, GLONASS, Galileo, QZSS"
+      },
+      "qzss": {
+        "page": 3,
+        "text": "Location GPS, BeiDou, GLONASS, Galileo, QZSS"
+      },
+      "usb_version": {
+        "page": 3,
+        "text": "USB USB 2.0"
+      },
+      "box_warranty_card": {
+        "page": 3,
+        "text": "Warranty Card Supported"
+      },
+      "box_protective_film": {
+        "page": 3,
+        "text": "Protective Film (applied) Supported"
+      },
+      "box_guide": {
+        "page": 3,
+        "text": "Quick Start Guide Digital version only"
+      },
+      "pixel_density": {
+        "page": 3,
+        "text": "Pixel Density 459 PPI"
+      },
+      "touch_technology": {
+        "page": 3,
+        "text": "Touch Screen Capacitive multi-touch"
+      },
+      "colour_gamut": {
+        "page": 3,
+        "text": "P3 wide color gamut supported"
+      },
+      "wifi_frequency": {
+        "page": 3,
+        "text": "Wi-Fi 2.4 GHz / 5 GHz"
+      },
+      "water_test_depth": {
+        "page": 3,
+        "text": "static fresh water up to 1.5 meters for up to 30 minutes"
+      },
+      "water_test_duration": {
+        "page": 3,
+        "text": "static fresh water up to 1.5 meters for up to 30 minutes"
+      },
+      "water_test_conditions": {
+        "page": 3,
+        "text": "IP68 water resistance test conditions: Submerged in static fresh water up to 1.5 meters for up to 30 minutes"
+      },
+      "main_focus": {
+        "page": 3,
+        "text": "50 MP ZEISS OIS main camera: supports AF and OIS, f/1.88; a FOV of 84°; 6P lens"
+      },
+      "main_aperture": {
+        "page": 3,
+        "text": "50 MP ZEISS OIS main camera: supports AF and OIS, f/1.88; a FOV of 84°; 6P lens"
+      },
+      "main_fov": {
+        "page": 3,
+        "text": "50 MP ZEISS OIS main camera: supports AF and OIS, f/1.88; a FOV of 84°; 6P lens"
+      },
+      "main_lens_elements": {
+        "page": 3,
+        "text": "50 MP ZEISS OIS main camera: supports AF and OIS, f/1.88; a FOV of 84°; 6P lens"
+      },
+      "ultrawide_focus": {
+        "page": 3,
+        "text": "50 MP ZEISS ultra wide-angle camera: supports AF, f/2.05; a FOV of 120°; 6P lens"
+      },
+      "ultrawide_aperture": {
+        "page": 3,
+        "text": "50 MP ZEISS ultra wide-angle camera: supports AF, f/2.05; a FOV of 120°; 6P lens"
+      },
+      "ultrawide_lens_elements": {
+        "page": 3,
+        "text": "50 MP ZEISS ultra wide-angle camera: supports AF, f/2.05; a FOV of 120°; 6P lens"
+      },
+      "camera_lens_brand": {
+        "page": 3,
+        "text": "50 MP ZEISS ultra wide-angle camera: supports AF, f/2.05; a FOV of 120°; 6P lens"
+      },
+      "ultrawide_fov": {
+        "page": 3,
+        "text": "After distortion correction, the wide-angle lens degrees are 92° (front camera), 84° (rear main camera), and 109° (rear wide-angle camera)"
+      },
+      "front_autofocus": {
+        "page": 3,
+        "text": "50 MP ZEISS group selfie camera: supports AF, f/2.0; a FOV of 92°; 5P lens"
+      },
+      "front_aperture": {
+        "page": 3,
+        "text": "50 MP ZEISS group selfie camera: supports AF, f/2.0; a FOV of 92°; 5P lens"
+      },
+      "front_fov": {
+        "page": 3,
+        "text": "50 MP ZEISS group selfie camera: supports AF, f/2.0; a FOV of 92°; 5P lens"
+      },
+      "front_lens_elements": {
+        "page": 3,
+        "text": "50 MP ZEISS group selfie camera: supports AF, f/2.0; a FOV of 92°; 5P lens"
+      },
+      "main_sensor_size": {
+        "page": 0,
+        "text": "50MP ZEISS OIS Main Camera 6 1/1.56″ Flagship Sensor"
+      },
+      "brightness_hbm": {
+        "page": 3,
+        "text": "Display Brightness (HBM Value) 1800 nits"
+      },
+      "sim_standby": {
+        "page": 3,
+        "text": "Dual SIM Dual Active is only available with specific frequency band combinations and is dependent on carrier deployment of SA and VoNR"
+      },
+      "charging_conditions": {
+        "page": 0,
+        "text": "Actual charging power is dynamically adjusted depending on usage scenarios, and charging speed may vary due to environmental and other factors"
+      },
+      "updates_start": {
+        "page": 0,
+        "text": "the product launch event date in the country or region where the user purchased the product"
+      }
+    },
+    "options": {
+      "v80-fe-8-128-canyon-red": {
+        "page": 4,
+        "text": "V80 FE 8GB+128GB Canyon Red"
+      },
+      "v80-fe-8-128-mist-green": {
+        "page": 5,
+        "text": "V80 FE 8GB+128GB Mist Green"
+      },
+      "v80-fe-8-128-space-black": {
+        "page": 6,
+        "text": "V80 FE 8GB+128GB Space Black"
+      },
+      "v80-fe-8-256-canyon-red": {
+        "page": 7,
+        "text": "V80 FE 8GB+256GB Canyon Red"
+      },
+      "v80-fe-8-256-mist-green": {
+        "page": 8,
+        "text": "V80 FE 8GB+256GB Mist Green"
+      },
+      "v80-fe-8-256-space-black": {
+        "page": 9,
+        "text": "V80 FE 8GB+256GB Space Black"
+      }
+    },
+    "conflicts": []
   }
 }

@@ -411,3 +411,9 @@ Owner ने [27 दिसंबर का Prabhat Khabar roundup](https://www.p
 - Owner requested a backup before edits. Verified main and production at 7199422f0be260202d8d05e86b47c672711f1424, tree 56cde8fc0d4d3530f74ce7d1e07b63ec20ff87fc. Retained branch backup/pre-redesign-20261230-7199422f and rollback deployment dpl_D6YLU8tRV9jskUWpL62v7YBGQikn. This covers deployed code and assets. No database migration or customer export.
 - Public shell, navigation, search, department shelf and phone showcase on /, plus visual updates for /products, /products/*, /phones/*, /compare, /offers, /posts, /posts/*, /reviews, /visit, /gallery, /team, /finance, /repairing and supporting pages. Reuses published model photos against new original background art. Time limits, campaign visibility, analytics, private routes, catalogue records, review data, CMS and commerce backend are unchanged.
 - Initial production build, lint and 164 tests passed. Browser checks on the home page and 18 inside routes included 320, 390, 768 and 1440 CSS pixels. Review the deployment receipt and confirm the live aliases before treating a build as released.
+
+## 30 दिसंबर 2026 · Phone catalogue · release candidate
+
+- Base commit 642911891153a7269e415dec7c657ebb1dfa924c, tree 0da87675fcfe3ebdf69b19742699383939b79f23. पिछला production deployment dpl_HujKVj7SeQyHdiBAaxKfJpyYCwHs है। वापस लौटने पर पुराने दावे भी लौट सकते हैं।
+- 28 guides, 2,142 fields, 88 variants और 10 रोके गए दावे। चार Homepage cards में अलग से specifications नहीं लिखे जाते। /phones, /catalog, /api/compare, Sanity की Publish कार्रवाई और fallback snapshot इसी जाँच के दायरे में हैं। किसी Sanity document को इस migration ने नहीं बदला है।
+- docs/OFFICIAL-INDIA.md में verification और नए review का तरीका है। npm run check:phones गलती मिलने पर release रोकता है। Production की पुष्टि के लिए इसी commit का Vercel deployment और दोनों domains अलग से जाँचें।

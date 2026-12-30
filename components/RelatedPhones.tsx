@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { productDisplayName, type PublicProduct } from '@/lib/catalog/core';
+import { productDisplayName, type PublicProduct } from '@/lib/catalog/shared';
 import { MotionHeading } from './MotionHeading';
 
 type Entry = {product: PublicProduct; href: string};

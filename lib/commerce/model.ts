@@ -1,4 +1,4 @@
-import { productDisplayName, type PublicProduct } from '@/lib/catalog/core';
+import { productDisplayName, type PublicProduct } from '@/lib/catalog/shared';
 import { productColours } from '@/lib/catalog/preferences';
 import type { Listing } from './core';
 

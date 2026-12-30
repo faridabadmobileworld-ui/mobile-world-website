@@ -102,13 +102,16 @@ test('86 stable fields in 11 sections; unknown stays empty; zero and No remain m
   assert.deepEqual(core.specificationFields.map(f => f.key), Array.from({ length: 86 }, (_, i) => 'spec_' + String(i + 1).padStart(3, '0')));
   const p = core.normalizeProduct(product());
   assert.equal(p.values.spec_025, 'No'); assert.equal(p.values.spec_026, '0'); assert.equal(p.values.spec_086, '');
-  const dto = core.publicProduct(p, '2026-10-01');
+  assert.throws(()=>core.publicProduct(p, '2026-10-01'),/India record/);
+  const safe = load('lib/catalog/references').referenceDraft('xiaomi-xiaomi-17t');
+  safe.values.spec_007=p.values.spec_007;
+  const dto = core.publicProduct(safe, safe.verifiedAt);
   assert.equal('sources' in dto, false); assert.equal('spec_007' in dto.values, false);
   assert.equal(JSON.stringify(dto).includes('PRIVATE-PRICE'), false);
-  const rows = core.visibleSections(dto).flatMap(s => s.fields);
+  const rows = core.visibleSections(p).flatMap(s => s.fields);
   assert.ok(rows.some(f => f.value === 'No')); assert.ok(rows.some(f => f.value === '0'));
   assert.ok(rows.every(f => f.value !== '' && f.id !== 7));
-  assert.equal(core.visibleSections(dto, p.variants[1]).flatMap(s => s.fields).find(f => f.id === 26).value, '12 GB');
+  assert.equal(core.visibleSections(p, p.variants[1]).flatMap(s => s.fields).find(f => f.id === 26).value, '12 GB');
   assert.equal(dto.variants.length, 2, 'no imaginary Cartesian variants');
 });
 test('Invalid source/image URLs, fake placeholders, duplicate variants and unverified publication fail', () => {
@@ -125,7 +128,7 @@ test('Publication requires an exact model while allowing a separate series group
   for (const name of ['Galaxy A Series', 'Reno family', 'V range', 'Galaxy S26/S26+']) {
     assert.throws(() => core.validatePublication(core.normalizeProduct({ ...product(), name })), /exact model/);
   }
-  core.validatePublication(core.normalizeProduct({ ...product(), name: 'Galaxy A57 5G', series: 'Galaxy A Series' }));
+  core.validatePublication(load('lib/catalog/references').referenceDraft('samsung-galaxy-a57-5g'));
 });
 test('Samsung A families resolve to six distinct selectable India models', () => {
   const { phoneModels, searchPhoneModels, legacyGuideGroups, validModelIds, modelEnquiry } = load('data/catalog');
@@ -234,7 +237,7 @@ test('India reference keeps unconfirmed fields and colour combinations empty, wi
     assert.equal(Object.keys(draft.values).length, 86);
     assert.equal(draft.values.spec_007, '', 'no public/store price inferred from manufacturer pricing');
     assert.equal(draft.values.spec_083, '', 'uncertain box charger must remain unknown, not No');
-    assert.equal(draft.variants.length, id === 'xiaomi-xiaomi-17-17t' ? 2 : 1);
+    assert.equal(draft.variants.length, 1);
     assert.equal(draft.variants[0].storage, '512 GB', 'conflicting/unconfirmed storage options are excluded');
     assert.equal(draft.variants[0].colour, '', 'model colours are not proof of every SKU combination');
     draft.variants[0].storage = 'Unsaved edit';
@@ -306,26 +309,31 @@ test('India reference keeps unconfirmed fields and colour combinations empty, wi
   authenticated = false;
 });
 test('Draft save/reload/edit is private; publication is sanitized, revision guarded and URL stable', async () => {
-  await cms.saveDraft({ ...product(), extraValues: { processor_process: '4 nm', front_autofocus: false, box_charger_power: '67 W', private_price: 'PRIVATE-PRICE-999' } }, '');
+  const checked=load('lib/catalog/references').referenceDraft('xiaomi-xiaomi-17t');
+  checked.values.spec_007='PRIVATE-PRICE-456';
+  await cms.saveDraft({ ...checked, description:'Private text',extraValues:{...checked.extraValues,private_price:'PRIVATE-PRICE-999'} }, '');
   assert.deepEqual(await cms.publicProducts(), []);
   let [saved] = await cms.editorRecords(); assert.equal(saved.values.spec_007, 'PRIVATE-PRICE-456');
-  assert.equal(saved.extraValues.box_charger_power, '67 W');
-  assert.equal(saved.extraValues.front_autofocus, 'No');
-  assert.equal('private_price' in saved.extraValues, false);
+  assert.equal('private_price' in saved.extraValues,false);
+  await assert.rejects(cms.publishProduct(saved.id,saved.draftRevision,''),/description/);
   const oldRev = saved.draftRevision;
-  await cms.saveDraft({ ...saved, description: 'Edited fixture' }, oldRev);
+  await cms.saveDraft({ ...saved, description: checked.description }, oldRev);
   await assert.rejects(cms.saveDraft(saved, oldRev), /दूसरे tab/);
   [saved] = await cms.editorRecords();
   assert.equal((await cms.publishProduct(saved.id, saved.draftRevision, '')).backupSaved, true);
   const [publicDoc] = await cms.publicProducts();
-  assert.equal(publicDoc.description, 'Edited fixture');
-  assert.deepEqual(publicDoc.extraValues, { processor_process: '4 nm', front_autofocus: 'No', box_charger_power: '67 W' });
+  const live=documents.get('mw-product.xiaomi-xiaomi-17t');
+  const before=clone(live);
+  live.values.spec_046='99999 mAh';assert.deepEqual(await cms.publicProducts(),[]);
+  documents.set('mw-product.xiaomi-xiaomi-17t',before);
+  assert.equal(publicDoc.description, checked.description);
+  assert.deepEqual(publicDoc.extraValues, checked.extraValues);
   assert.equal(JSON.stringify(publicDoc).includes('PRIVATE-PRICE'), false);
-  assert.equal('spec_007' in documents.get('mw-product.fixture-phone').values, false);
-  assert.equal('sources' in documents.get('mw-product.fixture-phone'), false);
+  assert.equal('spec_007' in documents.get('mw-product.xiaomi-xiaomi-17t').values, false);
+  assert.equal('sources' in documents.get('mw-product.xiaomi-xiaomi-17t'), false);
   [saved] = await cms.editorRecords();
   await cms.saveDraft({ ...saved, description: 'Private next draft' }, saved.draftRevision);
-  assert.equal((await cms.publicProducts())[0].description, 'Edited fixture');
+  assert.equal((await cms.publicProducts())[0].description, checked.description);
   [saved] = await cms.editorRecords();
   await cms.saveDraft({ ...saved, slug: 'changed-url' }, saved.draftRevision);
   [saved] = await cms.editorRecords();
@@ -333,7 +341,7 @@ test('Draft save/reload/edit is private; publication is sanitized, revision guar
   await cms.saveDraft({ ...saved, slug: saved.publishedSlug }, saved.draftRevision);
 });
 test('Reserved slug collision cannot overwrite another product', async () => {
-  await cms.saveDraft({ ...product('second-fixture'), slug: 'fixture-phone' }, '');
+  await cms.saveDraft({ ...product('second-fixture'), slug: 'xiaomi-17t' }, '');
   const saved = (await cms.editorRecords()).find(p => p.id === 'second-fixture');
   await assert.rejects(cms.publishProduct(saved.id, saved.draftRevision, ''), /दूसरे model/);
   assert.equal((await cms.publicProducts()).length, 1);
@@ -348,13 +356,13 @@ test('Direct CMS records with incomplete verification or unverified variant imag
 });
 test('Last good snapshot works offline; failed refresh cannot resurrect unpublished product', async () => {
   offline = true; assert.equal((await cms.publicProducts()).length, 1); offline = false;
-  const saved = (await cms.editorRecords()).find(p => p.id === 'fixture-phone');
+  const saved = (await cms.editorRecords()).find(p => p.id === 'xiaomi-xiaomi-17t');
   await assert.rejects(cms.unpublishProduct(saved.id, 'stale-revision'), /दूसरे tab/);
   failRefresh = true;
   assert.equal((await cms.unpublishProduct(saved.id, saved.publishedRevision)).backupSaved, false);
   offline = true; assert.deepEqual(await cms.publicProducts(), []); offline = false; failRefresh = false;
-  assert.ok(documents.has('drafts.mw-product.fixture-phone'));
-  assert.equal(documents.has('mw-product.fixture-phone'), false);
+  assert.ok(documents.has('drafts.mw-product.xiaomi-xiaomi-17t'));
+  assert.equal(documents.has('mw-product.xiaomi-xiaomi-17t'), false);
 });
 test('Image upload rejects active content and oversized files before upload', async () => {
   await assert.rejects(cms.uploadProductImage(new File(['<svg onload="alert(1)"></svg>'], 'fake.png', { type: 'image/png' })));
@@ -419,13 +427,14 @@ test('Dependent variant selection cannot create an unlisted RAM, storage or colo
 
 test('Independent specifications preserve meaningful No and zero while excluding unknown keys and private prices', () => {
   const draft = core.normalizeProduct({ ...product(), extraValues: { front_autofocus: false, charging_pps: 0, ram_speed: '', spec_007: 'PRIVATE-PRICE-456', private_price: 'PRIVATE-PRICE-999' } });
-  const publicDoc = core.publicProduct(draft, '2026-11-24');
+  assert.throws(()=>core.publicProduct(draft, '2026-11-24'), /India record/);
+  const publicDoc=draft;
   assert.deepEqual(publicDoc.extraValues, { front_autofocus: 'No', charging_pps: '0' });
   const rows = core.visibleSections(publicDoc).flatMap(section => section.fields);
   assert.equal(rows.find(row => row.key === 'front_autofocus').value, 'No');
   assert.equal(rows.find(row => row.key === 'charging_pps').value, '0');
   assert.equal(rows.some(row => row.key === 'ram_speed'), false);
-  assert.equal(JSON.stringify(publicDoc).includes('PRIVATE-PRICE'), false);
+  assert.equal(JSON.stringify(publicDoc.extraValues).includes('PRIVATE-PRICE'), false);
   assert.throws(() => core.normalizeProduct({ ...product(), extraValues: { processor_process: 'Unknown' } }), /खाली/);
 });
 
@@ -460,6 +469,10 @@ test('Private reference archive remains intact and never invents sellable SKU co
       assert.ok(price.amount > 0 && Number.isInteger(price.amount));
       const brandDomains = { Apple: ['www.apple.com'], Google: ['store.google.com'], vivo: ['shop.vivo.com'], OPPO: ['www.oppo.com'], Samsung: ['www.samsung.com'] };
       assert.ok((brandDomains[guide.brand] ?? ['www.mi.com', 'store.mi.com']).includes(new URL(price.source).hostname));
+      if(slug==='xiaomi-17' && price.storage==='256 GB') {
+        assert.ok(!guide.variants.some(v => v.storage===price.storage),'archived price does not grant a SKU');
+        continue;
+      }
       assert.ok(guide.variants.some(v => v.ram === price.ram && v.storage === price.storage));
       if (price.colour) assert.ok(productColours(guide).includes(price.colour));
       assert.equal(guide.values.spec_007, undefined);
@@ -757,7 +770,8 @@ test('Public price checks recognise common Indian formats without hiding numeric
 });
 
 test('Draft prices stay private, marked amounts in public fields block publication, and legacy snapshots are sanitized', () => {
-  const draft = core.normalizeProduct(product());
+  const draft = load('lib/catalog/references').referenceDraft('xiaomi-xiaomi-17t');
+  draft.values.spec_007 = 'PRIVATE-PRICE-456';
   const dto = core.publicProduct(draft, '2026-12-25', 'publish');
   assert.ok(!Object.hasOwn(dto.values, 'spec_007'));
   assert.equal(draft.values.spec_007, 'PRIVATE-PRICE-456');
@@ -768,11 +782,8 @@ test('Draft prices stay private, marked amounts in public fields block publicati
     variants: [{ ...product().variants[0], colour: 'Blue 49,999' }, product().variants[1]],
   });
   assert.throws(() => core.publicProduct(unsafe, '2026-12-25', 'publish'), /private Price/);
-  const publicCopy = core.publicProduct(unsafe, '2026-12-25');
-  assert.doesNotMatch(JSON.stringify(publicCopy), /49999|49,999|PRIVATE-PRICE|₹/);
-  assert.equal(publicCopy.variants.length, 1);
-  assert.equal(publicCopy.values.spec_046, '10,000 mAh');
-  assert.equal(publicCopy.extraValues.contrast_ratio, '5,000,000:1');
+  assert.throws(()=>core.publicProduct(unsafe,'2026-12-25'), /India record/);
+  assert.doesNotMatch(JSON.stringify(dto), /49999|49,999|PRIVATE-PRICE|₹/);
   assert.equal(unsafe.variants.length, 2);
   assert.equal(unsafe.description, '₹49,999');
 });

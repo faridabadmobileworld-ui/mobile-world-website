@@ -14,9 +14,9 @@ test('V80 FE is a separate India guide without V80 telephoto, battery or pricing
   assert.ok(phone.sources.includes('https://www.vivo.com/in/products/param/v80-fe'));
   assert.equal(Object.keys(phone.values).length, 86);
   assert.equal(phone.values.spec_007, '');
-  assert.equal(phone.values.spec_034, 'No');
+  assert.equal(phone.values.spec_034, '', 'omitted telephoto is not proof of No');
   assert.equal(phone.values.spec_033, '50 MP');
-  assert.match(phone.extraValues.ultrawide_fov, /120°.*109°/);
+  assert.match(phone.extraValues.ultrawide_fov, /109° after distortion correction/);
   assert.equal(phone.values.spec_046, '7000 mAh typical');
   assert.equal(phone.extraValues.battery_rated, '6800 mAh');
   assert.equal(phone.values.spec_049, 'Up to 90 W');

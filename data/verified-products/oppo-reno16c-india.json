@@ -4,18 +4,18 @@
   "brand": "OPPO",
   "series": "Reno16",
   "name": "OPPO Reno16c 5G",
-  "description": "OPPO Reno16c 5G की India specifications देखिए। Memory और colour चुनकर दुकान से उपलब्धता पूछिए।",
+  "description": "OPPO Reno16c 5G के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/oppo-reno16c-india.png",
   "imageAlt": "OPPO Reno16c 5G · Stellar Purple, Twilight Violet और Starry White · original OPPO India product image",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-11-20",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "OPPO",
     "spec_002": "OPPO Reno16c 5G",
     "spec_003": "",
     "spec_004": "India",
-    "spec_005": "2 July 2026",
+    "spec_005": "",
     "spec_006": "Starry White · Twilight Violet · Stellar Purple",
     "spec_007": "",
     "spec_008": "158.2 mm",
@@ -79,10 +79,10 @@
     "spec_066": "Bluetooth 5.4",
     "spec_067": "No",
     "spec_068": "Supported",
-    "spec_069": "No · official India model comparison",
+    "spec_069": "",
     "spec_070": "USB Type-C",
     "spec_071": "Yes",
-    "spec_072": "No",
+    "spec_072": "",
     "spec_073": "In-display optical fingerprint",
     "spec_074": "Yes",
     "spec_075": "",
@@ -90,7 +90,7 @@
     "spec_077": "Yes",
     "spec_078": "",
     "spec_079": "",
-    "spec_080": "12 months",
+    "spec_080": "",
     "spec_081": "",
     "spec_082": "",
     "spec_083": "Yes",
@@ -127,50 +127,483 @@
   "sources": [
     "https://www.oppo.com/in/smartphones/series-reno/reno16-c/specs/",
     "https://www.oppo.com/in/smartphones/series-reno/reno16-c/",
-    "https://www.oppo.com/in/articles/reno16-series/reno16c-details/",
-    "https://www.oppo.com/in/smartphones/",
-    "https://www.oppo.com/in/articles/reno16-series/reno16-details/"
+    "https://www.oppo.com/in/articles/reno16-series/reno16c-details/"
   ],
   "extraValues": {
     "finish_thickness": "8.6 mm (Starry White)",
     "finish_weight": "197 g (Starry White)",
-    "water_test_conditions": "Manufacturer laboratory conditions",
-    "resistance_conditions": "Resistance can decrease with wear.",
-    "brightness_hbm": "1400 nits (typical)",
-    "brightness_typical": "600 nits",
+    "telephoto_ois_type": "2-axis",
+    "telephoto_aperture": "f/2.8",
+    "telephoto_fov": "26°",
+    "telephoto_lens_elements": "4P",
+    "video_zoom": "up to 10x",
+    "charging_qc": "13.5 W",
     "gpu_clock": "1.047 GHz",
     "main_aperture": "f/1.8",
     "main_focus": "Autofocus",
-    "ultrawide_aperture": "f/2.2",
+    "main_ois_type": "2-axis",
     "ultrawide_focus": "Autofocus",
+    "ultrawide_aperture": "f/2.2",
     "front_aperture": "f/2.0",
     "front_autofocus": "Yes",
-    "main_ois_type": "2-axis",
-    "telephoto_ois_type": "2-axis",
-    "eis_modes": "supported video modes",
-    "telephoto_aperture": "f/2.8",
-    "video_zoom": "up to 10x",
+    "main_fov": "79°",
+    "main_lens_elements": "5P",
+    "front_fov": "100°",
+    "front_lens_elements": "5P",
+    "ultrawide_fov": "116°",
+    "ultrawide_lens_elements": "5P",
     "rear_video_4k_fps": "30 fps",
-    "rear_video_1080p_fps": "60 / 30 fps",
     "rear_video_720p_fps": "30 fps",
     "front_video_4k_fps": "30 fps",
-    "front_video_1080p_fps": "30 fps",
     "front_video_720p_fps": "30 fps",
+    "rear_video_1080p_fps": "60 fps / 30 fps (with Retouch on)",
+    "front_video_1080p_fps": "30 fps (with Retouch on)",
     "battery_rated": "6850 mAh",
     "charging_protocol": "SUPERVOOC",
     "charging_pps": "55 W",
     "charging_pd": "13.5 W",
-    "charging_qc": "13.5 W",
-    "ui_conditions": "Manufacturer-listed version. Installed software may differ.",
-    "sim_slot_type": "Nano-SIM / Nano-USIM",
-    "wifi_standard": "802.11a/b/g/n",
     "bluetooth_le": "Supported",
+    "wifi_standard": "802.11a/b/g/n",
+    "sim_slot_type": "Nano-SIM / Nano-USIM",
     "glonass": "Supported",
+    "qzss": "Supported",
     "beidou": "Supported",
     "galileo": "Supported",
-    "qzss": "Supported",
-    "digital_audio": "digital Type-C headphones supported",
-    "warranty_terms": "OPPO India standard warranty",
-    "box_conditions": "India package. Contents can vary by market."
+    "box_guide": "Yes",
+    "box_conditions": "Box contents may vary by market.",
+    "digital_audio": "Digital Type-C headphones supported",
+    "ui_conditions": "Manufacturer-listed version. Installed software may differ.",
+    "water_test_conditions": "Manufacturer laboratory conditions",
+    "brightness_typical": "600 nits",
+    "brightness_hbm": "1400 nits (typical)",
+    "pixel_density": "397 ppi"
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "OPPO Reno16c 5G ( CPH2859 )"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "OPPO Reno16c 5G ( CPH2859 )"
+      },
+      "spec_004": {
+        "page": 0,
+        "text": "Country of Origin India"
+      },
+      "spec_006": {
+        "page": 0,
+        "text": "Stellar Purple | Twilight Violet | Starry White"
+      },
+      "spec_008": {
+        "page": 0,
+        "text": "Height about 15.82cm Width about 7.49cm"
+      },
+      "spec_009": {
+        "page": 0,
+        "text": "Height about 15.82cm Width about 7.49cm"
+      },
+      "spec_010": {
+        "page": 0,
+        "text": "about 0.84cm(Twilight Violet, Stellar Purple)"
+      },
+      "spec_011": {
+        "page": 0,
+        "text": "about 195g(Twilight Violet, Stellar Purple)"
+      },
+      "spec_012": {
+        "page": 0,
+        "text": "Cover Glasses Crystal Guard"
+      },
+      "spec_015": {
+        "page": 1,
+        "text": "Under controlled laboratory conditions, it has been tested to meet the IP69K, IP69, IP68, IP66 levels"
+      },
+      "spec_016": {
+        "page": 0,
+        "text": "Display Size 16.69cm"
+      },
+      "spec_017": {
+        "page": 0,
+        "text": "Panel Crystal Guard+AMOLED"
+      },
+      "spec_018": {
+        "page": 0,
+        "text": "Resolution FHD+ 2372×1080 Pixels"
+      },
+      "spec_019": {
+        "page": 0,
+        "text": "Refresh Rate Maximum: 120Hz"
+      },
+      "spec_021": {
+        "page": 0,
+        "text": "Cover Glasses Crystal Guard"
+      },
+      "spec_022": {
+        "page": 0,
+        "text": "SoC MediaTek Dimensity 7300-Energy"
+      },
+      "spec_023": {
+        "page": 0,
+        "text": "CPU 8-core"
+      },
+      "spec_025": {
+        "page": 0,
+        "text": "GPU Arm Mali-G615@1.047GHz"
+      },
+      "spec_026": {
+        "page": 0,
+        "text": "RAM and ROM Capacities 8GB+128GB 8GB+256GB 12GB+256GB"
+      },
+      "spec_027": {
+        "page": 0,
+        "text": "RAM Type LPDDR4X"
+      },
+      "spec_028": {
+        "page": 0,
+        "text": "RAM and ROM Capacities 8GB+128GB 8GB+256GB 12GB+256GB"
+      },
+      "spec_029": {
+        "page": 0,
+        "text": "ROM Specifications UFS 3.1"
+      },
+      "spec_030": {
+        "page": 0,
+        "text": "ROM Specifications UFS 3.1"
+      },
+      "spec_031": {
+        "page": 0,
+        "text": "Phone Storage Card Supported"
+      },
+      "spec_032": {
+        "page": 0,
+        "text": "Wide angle: 50MP; f/1.8; FOV 79°; 5P lens; AF supported; Supports 2-axis OIS"
+      },
+      "spec_033": {
+        "page": 0,
+        "text": "Ultra-wide angle: 8MP; f/2.2; FOV 116°; 5P lens; AF supported"
+      },
+      "spec_034": {
+        "page": 0,
+        "text": "Telephoto: 50MP; f/2.8; FOV 26°; 4P lens; AF supported; Supports 2-axis OIS"
+      },
+      "spec_035": {
+        "page": 0,
+        "text": "Front 50MP; f/2.0; FOV 100°; 5P lens; AF supported"
+      },
+      "spec_037": {
+        "page": 0,
+        "text": "Wide angle: 50MP; f/1.8; FOV 79°; 5P lens; AF supported; Supports 2-axis OIS"
+      },
+      "spec_038": {
+        "page": 0,
+        "text": "Telephoto: 50MP; f/2.8; FOV 26°; 4P lens; AF supported; Supports 2-axis OIS"
+      },
+      "spec_039": {
+        "page": 0,
+        "text": "4K EIS/OIS video: 30 fps"
+      },
+      "spec_040": {
+        "page": 0,
+        "text": "Supports video zoom shooting: up to 3.5× optical zoom and 10× digital zoom"
+      },
+      "spec_041": {
+        "page": 2,
+        "text": "Photos zoom seamlessly up to 60x"
+      },
+      "spec_042": {
+        "page": 0,
+        "text": "Video Rear 4K video: 30 fps 1080P video: 60 fps, 30 fps(with Retouch on) 720P video: 30 fps"
+      },
+      "spec_044": {
+        "page": 0,
+        "text": "Front 4K video: 30 fps 1080P video: 30 fps(with Retouch on) 720P video: 30 fps"
+      },
+      "spec_046": {
+        "page": 0,
+        "text": "Battery 7000 mAh/27.44 Wh(Typical) 6850 mAh/26.86 Wh(Rated)"
+      },
+      "spec_049": {
+        "page": 0,
+        "text": "Fast Charge Supports(Max): 80 W SUPERVOOC"
+      },
+      "spec_055": {
+        "page": 0,
+        "text": "Operating System ColorOS 16.0"
+      },
+      "spec_059": {
+        "page": 0,
+        "text": "Frequency Band GSM: 850/900/1800MHz WCDMA: Band 1/4/5/6/8/19 LTE FDD: Band 1/3/4/5/8/18/19/26/28/66 LTE TDD: Band 38/40/41/42/48 5G NR:"
+      },
+      "spec_060": {
+        "page": 0,
+        "text": "5G NR: n1/n3/n5/n8/n26/n28/n38/n40/n41/n48/n66/n77/n78"
+      },
+      "spec_061": {
+        "page": 0,
+        "text": "SIM 2 Supported"
+      },
+      "spec_062": {
+        "page": 0,
+        "text": "eSIM Unsupported"
+      },
+      "spec_065": {
+        "page": 0,
+        "text": "Wi-Fi 6 (802.11ax) supported Wi-Fi 5 (802.11ac) supported"
+      },
+      "spec_066": {
+        "page": 0,
+        "text": "Bluetooth® 5.4, Low Energy"
+      },
+      "spec_067": {
+        "page": 0,
+        "text": "NFC Unsupported"
+      },
+      "spec_068": {
+        "page": 0,
+        "text": "GNSS Beidou, GPS, GLONASS, Galileo, QZSS"
+      },
+      "spec_070": {
+        "page": 0,
+        "text": "USB Interface USB Type-C"
+      },
+      "spec_071": {
+        "page": 0,
+        "text": "USB OTG Supported"
+      },
+      "spec_073": {
+        "page": 0,
+        "text": "In-display optical fingerprint sensor"
+      },
+      "spec_074": {
+        "page": 0,
+        "text": "Facial Recognition Supported"
+      },
+      "spec_077": {
+        "page": 0,
+        "text": "Accelerometer Gyroscope In-display optical fingerprint sensor"
+      },
+      "spec_083": {
+        "page": 0,
+        "text": "In the Box Phone×1 Charger×1 USB Data Cable×1 SIM Ejector Tool×1 Protective Case×1 Quick Guide×1"
+      },
+      "spec_084": {
+        "page": 0,
+        "text": "In the Box Phone×1 Charger×1 USB Data Cable×1 SIM Ejector Tool×1 Protective Case×1 Quick Guide×1"
+      },
+      "spec_085": {
+        "page": 0,
+        "text": "In the Box Phone×1 Charger×1 USB Data Cable×1 SIM Ejector Tool×1 Protective Case×1 Quick Guide×1"
+      },
+      "spec_086": {
+        "page": 0,
+        "text": "In the Box Phone×1 Charger×1 USB Data Cable×1 SIM Ejector Tool×1 Protective Case×1 Quick Guide×1"
+      },
+      "finish_thickness": {
+        "page": 0,
+        "text": "about 0.86cm(Starry White)"
+      },
+      "finish_weight": {
+        "page": 0,
+        "text": "about 197g(Starry White)"
+      },
+      "telephoto_ois_type": {
+        "page": 0,
+        "text": "Telephoto: 50MP; f/2.8; FOV 26°; 4P lens; AF supported; Supports 2-axis OIS"
+      },
+      "telephoto_aperture": {
+        "page": 0,
+        "text": "Telephoto: 50MP; f/2.8; FOV 26°; 4P lens; AF supported; Supports 2-axis OIS"
+      },
+      "telephoto_fov": {
+        "page": 0,
+        "text": "Telephoto: 50MP; f/2.8; FOV 26°"
+      },
+      "telephoto_lens_elements": {
+        "page": 0,
+        "text": "Telephoto: 50MP; f/2.8; FOV 26°; 4P lens"
+      },
+      "video_zoom": {
+        "page": 0,
+        "text": "Supports video zoom shooting: up to 3.5× optical zoom and 10× digital zoom"
+      },
+      "charging_qc": {
+        "page": 0,
+        "text": "55 W PPS, 13.5 W PD, 13.5 W QC"
+      },
+      "gpu_clock": {
+        "page": 0,
+        "text": "GPU Arm Mali-G615@1.047GHz"
+      },
+      "main_aperture": {
+        "page": 0,
+        "text": "Wide angle: 50MP; f/1.8; FOV 79°; 5P lens; AF supported; Supports 2-axis OIS"
+      },
+      "main_focus": {
+        "page": 0,
+        "text": "Wide angle: 50MP; f/1.8; FOV 79°; 5P lens; AF supported; Supports 2-axis OIS"
+      },
+      "main_ois_type": {
+        "page": 0,
+        "text": "Wide angle: 50MP; f/1.8; FOV 79°; 5P lens; AF supported; Supports 2-axis OIS"
+      },
+      "ultrawide_focus": {
+        "page": 0,
+        "text": "Ultra-wide angle: 8MP; f/2.2; FOV 116°; 5P lens; AF supported"
+      },
+      "ultrawide_aperture": {
+        "page": 0,
+        "text": "Ultra-wide angle: 8MP; f/2.2; FOV 116°; 5P lens; AF supported"
+      },
+      "front_aperture": {
+        "page": 0,
+        "text": "Front 50MP; f/2.0; FOV 100°; 5P lens; AF supported"
+      },
+      "front_autofocus": {
+        "page": 0,
+        "text": "Front 50MP; f/2.0; FOV 100°; 5P lens; AF supported"
+      },
+      "main_fov": {
+        "page": 0,
+        "text": "Wide angle: 50MP; f/1.8; FOV 79°; 5P lens; AF supported; Supports 2-axis OIS"
+      },
+      "main_lens_elements": {
+        "page": 0,
+        "text": "Wide angle: 50MP; f/1.8; FOV 79°; 5P lens; AF supported; Supports 2-axis OIS"
+      },
+      "front_fov": {
+        "page": 0,
+        "text": "Front 50MP; f/2.0; FOV 100°; 5P lens; AF supported"
+      },
+      "front_lens_elements": {
+        "page": 0,
+        "text": "Front 50MP; f/2.0; FOV 100°; 5P lens; AF supported"
+      },
+      "ultrawide_fov": {
+        "page": 0,
+        "text": "Ultra-wide angle: 8MP; f/2.2; FOV 116°; 5P lens; AF supported"
+      },
+      "ultrawide_lens_elements": {
+        "page": 0,
+        "text": "Ultra-wide angle: 8MP; f/2.2; FOV 116°; 5P lens; AF supported"
+      },
+      "rear_video_4k_fps": {
+        "page": 0,
+        "text": "Video Rear 4K video: 30 fps 1080P video: 60 fps, 30 fps(with Retouch on) 720P video: 30 fps"
+      },
+      "rear_video_720p_fps": {
+        "page": 0,
+        "text": "Video Rear 4K video: 30 fps 1080P video: 60 fps, 30 fps(with Retouch on) 720P video: 30 fps"
+      },
+      "front_video_4k_fps": {
+        "page": 0,
+        "text": "Front 4K video: 30 fps 1080P video: 30 fps(with Retouch on) 720P video: 30 fps"
+      },
+      "front_video_720p_fps": {
+        "page": 0,
+        "text": "Front 4K video: 30 fps 1080P video: 30 fps(with Retouch on) 720P video: 30 fps"
+      },
+      "rear_video_1080p_fps": {
+        "page": 0,
+        "text": "Video Rear 4K video: 30 fps 1080P video: 60 fps, 30 fps(with Retouch on) 720P video: 30 fps"
+      },
+      "front_video_1080p_fps": {
+        "page": 0,
+        "text": "Front 4K video: 30 fps 1080P video: 30 fps(with Retouch on) 720P video: 30 fps"
+      },
+      "battery_rated": {
+        "page": 0,
+        "text": "Battery 7000 mAh/27.44 Wh(Typical) 6850 mAh/26.86 Wh(Rated)"
+      },
+      "charging_protocol": {
+        "page": 0,
+        "text": "Fast Charge Supports(Max): 80 W SUPERVOOC"
+      },
+      "charging_pps": {
+        "page": 0,
+        "text": "55 W PPS, 13.5 W PD"
+      },
+      "charging_pd": {
+        "page": 0,
+        "text": "55 W PPS, 13.5 W PD"
+      },
+      "bluetooth_le": {
+        "page": 0,
+        "text": "Bluetooth® 5.4, Low Energy"
+      },
+      "wifi_standard": {
+        "page": 0,
+        "text": "802.11a/b/g/n supported"
+      },
+      "sim_slot_type": {
+        "page": 0,
+        "text": "Nano-SIM card, Nano-USIM card"
+      },
+      "glonass": {
+        "page": 0,
+        "text": "GNSS Beidou, GPS, GLONASS, Galileo, QZSS"
+      },
+      "qzss": {
+        "page": 0,
+        "text": "GNSS Beidou, GPS, GLONASS, Galileo, QZSS"
+      },
+      "beidou": {
+        "page": 0,
+        "text": "GNSS Beidou, GPS, GLONASS, Galileo, QZSS"
+      },
+      "galileo": {
+        "page": 0,
+        "text": "GNSS Beidou, GPS, GLONASS, Galileo, QZSS"
+      },
+      "box_guide": {
+        "page": 0,
+        "text": "In the Box Phone×1 Charger×1 USB Data Cable×1 SIM Ejector Tool×1 Protective Case×1 Quick Guide×1"
+      },
+      "box_conditions": {
+        "page": 0,
+        "text": "May vary in different markets. Subject to the actual product."
+      },
+      "digital_audio": {
+        "page": 0,
+        "text": "Earphone Jack Type-C headphones, supported Type-C digital headphones, not supported Type-C analog headphones"
+      },
+      "ui_conditions": {
+        "page": 0,
+        "text": "The operating system information is for reference only, subject to the actual product."
+      },
+      "water_test_conditions": {
+        "page": 1,
+        "text": "Under controlled laboratory conditions, it has been tested to meet the IP69K, IP69, IP68, IP66 levels"
+      },
+      "brightness_typical": {
+        "page": 0,
+        "text": "Normal brightness: 600 nits(Typical)"
+      },
+      "brightness_hbm": {
+        "page": 0,
+        "text": "HBM: 1400 nits(Typical)"
+      },
+      "pixel_density": {
+        "page": 0,
+        "text": "Pixel Density 397 PPI"
+      }
+    },
+    "options": {
+      "reno16c-8-128": {
+        "page": 0,
+        "text": "8GB+128GB"
+      },
+      "reno16c-8-256": {
+        "page": 0,
+        "text": "8GB+256GB"
+      },
+      "reno16c-12-256": {
+        "page": 0,
+        "text": "12GB+256GB"
+      }
+    },
+    "conflicts": []
   }
 }

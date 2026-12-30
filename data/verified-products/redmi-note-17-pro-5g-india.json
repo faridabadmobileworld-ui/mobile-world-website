@@ -4,12 +4,12 @@
   "brand": "Xiaomi Redmi",
   "series": "REDMI Note 17 Series",
   "name": "REDMI Note 17 Pro 5G",
-  "description": "9000mAh battery और 50MP OIS camera वाला REDMI Note 17 Pro 5G। 128GB और 256GB variants की storage technology अलग है; colour और दुकान का stock enquiry पर confirm कीजिए।",
+  "description": "REDMI Note 17 Pro 5G के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/redmi-note-17-pro-official-colours.png",
   "imageAlt": "REDMI Note 17 Pro 5G — Stealth Black, Purple Vibe और Cloud Blue, official Xiaomi India image",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-11-02",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "Xiaomi Redmi",
     "spec_002": "REDMI Note 17 Pro 5G",
@@ -58,7 +58,7 @@
     "spec_045": "",
     "spec_046": "9000 mAh (typical)",
     "spec_047": "Silicon-carbon",
-    "spec_048": "Up to 3.5+ days",
+    "spec_048": "",
     "spec_049": "67 W",
     "spec_050": "",
     "spec_051": "Up to 22.5 W",
@@ -66,7 +66,7 @@
     "spec_053": "",
     "spec_054": "Android 16",
     "spec_055": "Xiaomi HyperOS 3",
-    "spec_056": "4 years of OS updates",
+    "spec_056": "4 years of software updates",
     "spec_057": "6 years of security updates",
     "spec_058": "",
     "spec_059": "2G / 3G / 4G / 5G",
@@ -75,7 +75,7 @@
     "spec_062": "",
     "spec_063": "",
     "spec_064": "",
-    "spec_065": "Wi-Fi 5",
+    "spec_065": "",
     "spec_066": "Bluetooth 5.1",
     "spec_067": "",
     "spec_068": "",
@@ -90,9 +90,9 @@
     "spec_077": "",
     "spec_078": "",
     "spec_079": "",
-    "spec_080": "1 year",
-    "spec_081": "6 months",
-    "spec_082": "6 months",
+    "spec_080": "",
+    "spec_081": "",
+    "spec_082": "",
     "spec_083": "Yes",
     "spec_084": "Yes",
     "spec_085": "Yes",
@@ -118,31 +118,287 @@
   ],
   "sources": [
     "https://www.mi.com/in/product/redmi-note-17-pro-5g/specs/",
-    "https://www.mi.com/in/product/redmi-note-17-pro-5g/faq/",
-    "https://www.mi.com/in/product/redmi-note-17-pro-5g/",
-    "https://www.mi.com/in/support/policy/warranty/"
+    "https://www.mi.com/in/product/redmi-note-17-pro-5g/faq/"
   ],
   "extraValues": {
-    "processor_process": "4 nm",
-    "resistance_conditions": "Laboratory rating; resistance can decline with wear. Do not charge a wet phone.",
-    "brightness_conditions": "manufacturer lists 1% / 25% OPR",
-    "storage_version_128": "2.2",
-    "storage_version_256": "3.1",
-    "main_aperture": "f/1.8",
-    "front_aperture": "f/2.4",
+    "bands_5g_sa": "n1/3/5/8/28/40/78",
+    "bands_5g_nsa": "n1/3/5/8/28/40/78",
     "rear_video_1080p_fps": "30 fps",
     "rear_video_720p_fps": "30 fps",
     "front_video_1080p_fps": "30 fps",
     "front_video_720p_fps": "30 fps",
-    "battery_backup_conditions": "Xiaomi lab light-use scenario; actual use varies",
-    "charging_conditions": "Maximum supported power; actual charging power depends on conditions.",
-    "reverse_charging_conditions": "compatible receiving device required",
-    "bands_5g_sa": "n1/3/5/8/28/40/78",
-    "bands_5g_nsa": "n1/3/5/8/28/40/78",
-    "wifi_standard": "802.11 a/b/g/n/ac",
+    "processor_process": "4 nm",
+    "main_aperture": "f/1.8",
+    "front_aperture": "f/2.4",
     "wifi_frequency": "2.4 GHz / 5 GHz",
-    "warranty_terms": "Xiaomi India limited warranty; accessories coverage applies to original in-box accessories.",
+    "wifi_standard": "802.11 a/b/g/n/ac",
     "box_charger_power": "67 W",
-    "box_conditions": "Package contents may vary by market or sales region."
+    "box_conditions": "Package contents may vary by market or sales region.",
+    "storage_version_128": "2.2",
+    "storage_version_256": "3.1"
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "REDMI Note 17 Pro 5G Specs, Features | Xiaomi India"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "REDMI Note 17 Pro 5G Specs, Features | Xiaomi India"
+      },
+      "spec_006": {
+        "page": 0,
+        "text": "Purple Vibe Cloud Blue Stealth Black"
+      },
+      "spec_008": {
+        "page": 0,
+        "text": "Height : 163.45 mm"
+      },
+      "spec_009": {
+        "page": 0,
+        "text": "Width : 78.27 mm"
+      },
+      "spec_010": {
+        "page": 0,
+        "text": "Thickness : 8.6 mm"
+      },
+      "spec_011": {
+        "page": 0,
+        "text": "Weight : 226 g"
+      },
+      "spec_015": {
+        "page": 1,
+        "text": "IP66, IP68, IP69 and IP69K"
+      },
+      "spec_016": {
+        "page": 1,
+        "text": "6.83-inch 1.5K AMOLED"
+      },
+      "spec_017": {
+        "page": 0,
+        "text": "Flat AMOLED"
+      },
+      "spec_018": {
+        "page": 0,
+        "text": "Resolution: 2772 × 1280"
+      },
+      "spec_019": {
+        "page": 0,
+        "text": "Refresh Rate: Up to 120Hz"
+      },
+      "spec_020": {
+        "page": 0,
+        "text": "Peak Brightness : 3500 nits"
+      },
+      "spec_021": {
+        "page": 1,
+        "text": "Corning Gorilla Victus 2 protection"
+      },
+      "spec_022": {
+        "page": 0,
+        "text": "Snapdragon® 6s Gen 4"
+      },
+      "spec_023": {
+        "page": 0,
+        "text": "Octa-core"
+      },
+      "spec_024": {
+        "page": 0,
+        "text": "up to 2.4GHz"
+      },
+      "spec_025": {
+        "page": 0,
+        "text": "GPU: Adreno™ GPU"
+      },
+      "spec_026": {
+        "page": 0,
+        "text": "RAM: 8GB Storage: 128GB/256GB"
+      },
+      "spec_027": {
+        "page": 0,
+        "text": "LPDDR4X"
+      },
+      "spec_028": {
+        "page": 0,
+        "text": "RAM: 8GB Storage: 128GB/256GB"
+      },
+      "spec_029": {
+        "page": 0,
+        "text": "UFS 3.1 (256GB) UFS 2.2 (128GB)"
+      },
+      "spec_032": {
+        "page": 0,
+        "text": "50MP Main Camera OIS f/1.8"
+      },
+      "spec_033": {
+        "page": 0,
+        "text": "8MP Ultrawide Camera"
+      },
+      "spec_035": {
+        "page": 0,
+        "text": "16MP Front Camera f/2.4"
+      },
+      "spec_037": {
+        "page": 0,
+        "text": "50MP Main Camera OIS"
+      },
+      "spec_042": {
+        "page": 0,
+        "text": "1080p @ 30fps 720p @ 30fps"
+      },
+      "spec_044": {
+        "page": 0,
+        "text": "1080p @ 30fps 720p @ 30fps"
+      },
+      "spec_046": {
+        "page": 0,
+        "text": "Battery & Charging 9000mAh (typ)"
+      },
+      "spec_047": {
+        "page": 0,
+        "text": "Silicon-Carbon Battery"
+      },
+      "spec_049": {
+        "page": 0,
+        "text": "67W Fast Charging"
+      },
+      "spec_051": {
+        "page": 0,
+        "text": "22.5W Wired Reverse Charging"
+      },
+      "spec_054": {
+        "page": 0,
+        "text": "Android 16"
+      },
+      "spec_055": {
+        "page": 0,
+        "text": "Xiaomi HyperOS 3"
+      },
+      "spec_056": {
+        "page": 1,
+        "text": "4 years of software updates"
+      },
+      "spec_057": {
+        "page": 1,
+        "text": "6 years of security patches"
+      },
+      "spec_059": {
+        "page": 0,
+        "text": "GSM:3/5/8 WCDMA:1/5/8 LTE FDD: 1/3/5/8/28 LTE TDD: 40/41 SA: n1/3/5/8/28/40/78"
+      },
+      "spec_066": {
+        "page": 0,
+        "text": "Bluetooth 5.1"
+      },
+      "spec_069": {
+        "page": 0,
+        "text": "IR Blaster"
+      },
+      "spec_070": {
+        "page": 0,
+        "text": "USB-C Charging Port"
+      },
+      "spec_073": {
+        "page": 0,
+        "text": "Optical In-display Fingerprint Sensor"
+      },
+      "spec_075": {
+        "page": 1,
+        "text": "stereo dual speakers"
+      },
+      "spec_076": {
+        "page": 0,
+        "text": "Dolby Atmos"
+      },
+      "spec_083": {
+        "page": 0,
+        "text": "Includes 67W Charger"
+      },
+      "spec_084": {
+        "page": 0,
+        "text": "USB Type-C Cable"
+      },
+      "spec_085": {
+        "page": 0,
+        "text": "Protective Case"
+      },
+      "spec_086": {
+        "page": 0,
+        "text": "SIM Eject Tool"
+      },
+      "bands_5g_sa": {
+        "page": 0,
+        "text": "SA: n1/3/5/8/28/40/78"
+      },
+      "bands_5g_nsa": {
+        "page": 0,
+        "text": "NSA: n1/3/5/8/28/40/78"
+      },
+      "rear_video_1080p_fps": {
+        "page": 0,
+        "text": "1080p @ 30fps"
+      },
+      "rear_video_720p_fps": {
+        "page": 0,
+        "text": "720p @ 30fps"
+      },
+      "front_video_1080p_fps": {
+        "page": 0,
+        "text": "1080p @ 30fps"
+      },
+      "front_video_720p_fps": {
+        "page": 0,
+        "text": "720p @ 30fps"
+      },
+      "processor_process": {
+        "page": 0,
+        "text": "4nm Process"
+      },
+      "main_aperture": {
+        "page": 0,
+        "text": "50MP Main Camera OIS f/1.8"
+      },
+      "front_aperture": {
+        "page": 0,
+        "text": "16MP Front Camera f/2.4"
+      },
+      "wifi_frequency": {
+        "page": 0,
+        "text": "2.4GHz / 5GHz"
+      },
+      "wifi_standard": {
+        "page": 0,
+        "text": "WLAN: 802.11 a/b/g/n/ac"
+      },
+      "box_charger_power": {
+        "page": 0,
+        "text": "Includes 67W Charger"
+      },
+      "box_conditions": {
+        "page": 0,
+        "text": "Package contents may vary depending on the market or sales region"
+      },
+      "storage_version_128": {
+        "page": 0,
+        "text": "UFS 2.2 (128GB)"
+      },
+      "storage_version_256": {
+        "page": 0,
+        "text": "UFS 3.1 (256GB)"
+      }
+    },
+    "options": {
+      "redmi-note-17-pro-5g-8-128": {
+        "page": 1,
+        "text": "8GB + 128GB"
+      },
+      "redmi-note-17-pro-5g-8-256": {
+        "page": 1,
+        "text": "8GB + 256GB"
+      }
+    },
+    "conflicts": []
   }
 }

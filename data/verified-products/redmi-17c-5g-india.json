@@ -4,12 +4,12 @@
   "brand": "Xiaomi Redmi",
   "series": "REDMI 17 Series",
   "name": "REDMI 17C 5G",
-  "description": "6000mAh battery और Dimensity 6300 वाला REDMI 17C 5G। India specifications देखिए; दुकान का stock और existing offer की eligibility enquiry पर confirm कीजिए।",
+  "description": "REDMI 17C 5G के India specifications देखें। सही variant, रंग और उपलब्धता के लिए दुकान से पूछें।",
   "image": "/images/redmi-17c-official-colours.png",
   "imageAlt": "REDMI 17C 5G — Dark Night, Coffee Brew और Purple Dawn, official Xiaomi India image",
   "imageVerified": true,
   "verified": true,
-  "verifiedAt": "2026-11-02",
+  "verifiedAt": "2026-12-30",
   "values": {
     "spec_001": "Xiaomi Redmi",
     "spec_002": "REDMI 17C 5G",
@@ -28,7 +28,7 @@
     "spec_015": "IP64",
     "spec_016": "6.9 inches (17.53 cm)",
     "spec_017": "",
-    "spec_018": "1600 × 720",
+    "spec_018": "",
     "spec_019": "Up to 120 Hz",
     "spec_020": "",
     "spec_021": "",
@@ -58,10 +58,10 @@
     "spec_045": "",
     "spec_046": "6000 mAh (typical)",
     "spec_047": "",
-    "spec_048": "2.26 days",
+    "spec_048": "",
     "spec_049": "33 W",
     "spec_050": "",
-    "spec_051": "10 W wired reverse charging",
+    "spec_051": "10 W reverse charging",
     "spec_052": "",
     "spec_053": "",
     "spec_054": "Android 16",
@@ -80,7 +80,7 @@
     "spec_067": "",
     "spec_068": "Yes",
     "spec_069": "",
-    "spec_070": "USB-C",
+    "spec_070": "",
     "spec_071": "",
     "spec_072": "3.5 mm",
     "spec_073": "Side-mounted fingerprint sensor",
@@ -90,9 +90,9 @@
     "spec_077": "",
     "spec_078": "Yes",
     "spec_079": "",
-    "spec_080": "1 year",
-    "spec_081": "6 months",
-    "spec_082": "6 months",
+    "spec_080": "",
+    "spec_081": "",
+    "spec_082": "",
     "spec_083": "Yes",
     "spec_084": "Yes",
     "spec_085": "Yes",
@@ -118,36 +118,298 @@
   ],
   "sources": [
     "https://www.mi.com/in/product/redmi-17c-5g/specs/",
-    "https://www.mi.com/in/product/redmi-17c-5g/faq/",
     "https://www.mi.com/in/product/redmi-17c-5g/",
-    "https://www.mi.com/in/support/policy/warranty/"
+    "https://www.mi.com/in/product/redmi-17c-5g/faq/"
   ],
   "extraValues": {
-    "processor_process": "6 nm",
-    "resistance_conditions": "Laboratory rating; resistance can decline with wear. Do not charge a wet phone.",
-    "brightness_hbm": "810 nits",
-    "brightness_typical": "660 nits",
-    "memory_card_capacity": "up to 1 TB",
-    "main_aperture": "f/1.8",
-    "front_aperture": "f/2.0",
+    "bands_5g_sa": "n1/3/5/8/28/40/78",
+    "bands_5g_nsa": "n1/3/8/40/78",
     "rear_video_1080p_fps": "30 fps",
     "rear_video_720p_fps": "30 fps",
     "front_video_1080p_fps": "30 fps",
     "front_video_720p_fps": "30 fps",
-    "battery_backup_conditions": "Xiaomi lab light-use model; actual use varies",
-    "charging_conditions": "Maximum supported power; actual charging power depends on conditions.",
-    "ai_google": "Google Gemini",
-    "ai_conditions": "Available features depend on region, language and supported services.",
-    "bands_5g_sa": "n1/3/5/8/28/40/78",
-    "bands_5g_nsa": "n1/3/8/40/78",
+    "processor_process": "6 nm",
+    "main_aperture": "f/1.8",
+    "front_aperture": "f/2.0",
     "wifi_frequency": "2.4 GHz / 5 GHz",
     "glonass": "Yes",
-    "beidou": "Yes",
     "galileo": "Yes",
-    "fm_conditions": "wired headphones required",
-    "warranty_terms": "Xiaomi India limited warranty; accessories coverage applies to original in-box accessories.",
+    "beidou": "Yes",
+    "memory_card_capacity": "up to 1 TB",
     "box_charger_power": "33 W",
-    "sim_slot_type": "2 nano-SIM slots",
-    "memory_card_slot": "Dedicated microSD slot"
+    "brightness_typical": "660 nits",
+    "brightness_hbm": "810 nits"
+  },
+  "evidence": {
+    "market": "IN",
+    "fields": {
+      "spec_001": {
+        "page": 0,
+        "text": "REDMI 17C 5G Specs, Features | Xiaomi India"
+      },
+      "spec_002": {
+        "page": 0,
+        "text": "REDMI 17C 5G Specs, Features | Xiaomi India"
+      },
+      "spec_006": {
+        "page": 0,
+        "text": "Dark Night Coffee Brew Purple Dawn"
+      },
+      "spec_008": {
+        "page": 0,
+        "text": "Length:171.56mm"
+      },
+      "spec_009": {
+        "page": 0,
+        "text": "Width:79.47mm"
+      },
+      "spec_010": {
+        "page": 0,
+        "text": "Thickness:7.99mm"
+      },
+      "spec_011": {
+        "page": 0,
+        "text": "Weight:211g"
+      },
+      "spec_015": {
+        "page": 0,
+        "text": "Dust Resistant IP64"
+      },
+      "spec_016": {
+        "page": 0,
+        "text": "17.53 cm (6.9)"
+      },
+      "spec_019": {
+        "page": 0,
+        "text": "Refresh rate: Up to 120Hz"
+      },
+      "spec_022": {
+        "page": 0,
+        "text": "MediaTek Dimensity 6300"
+      },
+      "spec_023": {
+        "page": 0,
+        "text": "octa-core CPU"
+      },
+      "spec_024": {
+        "page": 0,
+        "text": "Max CPU frequency: 2.4GHz"
+      },
+      "spec_025": {
+        "page": 0,
+        "text": "GPU Mali-G57 MC2"
+      },
+      "spec_026": {
+        "page": 0,
+        "text": "4GB + 128GB | 6GB + 128GB"
+      },
+      "spec_027": {
+        "page": 0,
+        "text": "LPDDR4X"
+      },
+      "spec_028": {
+        "page": 0,
+        "text": "4GB + 128GB | 6GB + 128GB"
+      },
+      "spec_029": {
+        "page": 0,
+        "text": "UFS2.2"
+      },
+      "spec_030": {
+        "page": 0,
+        "text": "UFS2.2"
+      },
+      "spec_031": {
+        "page": 0,
+        "text": "microSD card for expandable storage"
+      },
+      "spec_032": {
+        "page": 0,
+        "text": "50MP main camera 5P lens f/1.8"
+      },
+      "spec_035": {
+        "page": 0,
+        "text": "8MP front camera f/2.0"
+      },
+      "spec_042": {
+        "page": 0,
+        "text": "1080p (1920x1080) HD video recording at 30 fps 720p (1280x720) HD video recording at 30 fps"
+      },
+      "spec_044": {
+        "page": 0,
+        "text": "1080p (1920x1080) HD video recording at 30 fps 720p (1280x720) HD video recording at 30 fps"
+      },
+      "spec_046": {
+        "page": 0,
+        "text": "Battery & Charging 6000mAh (typ)"
+      },
+      "spec_049": {
+        "page": 0,
+        "text": "33W Charging Support"
+      },
+      "spec_051": {
+        "page": 0,
+        "text": "10W Reverse Charging"
+      },
+      "spec_054": {
+        "page": 1,
+        "text": "HyperOS 3 (Android 16) with 2 years of OS + 4 years of security updates"
+      },
+      "spec_055": {
+        "page": 2,
+        "text": "Xiaomi HyperOS 3"
+      },
+      "spec_056": {
+        "page": 1,
+        "text": "HyperOS 3 (Android 16) with 2 years of OS + 4 years of security updates"
+      },
+      "spec_057": {
+        "page": 1,
+        "text": "HyperOS 3 (Android 16) with 2 years of OS + 4 years of security updates"
+      },
+      "spec_059": {
+        "page": 0,
+        "text": "GSM:3/5/8 WCDMA:1/5/8 LTE FDD:1/3/5/8/28 LTE TDD: 40/41(120MHz) SA: n1/n3/n5/n8/n28/n40/n78"
+      },
+      "spec_061": {
+        "page": 0,
+        "text": "Dual SIM + microSD"
+      },
+      "spec_066": {
+        "page": 0,
+        "text": "Bluetooth 5.4"
+      },
+      "spec_068": {
+        "page": 0,
+        "text": "GPS | Glonass"
+      },
+      "spec_072": {
+        "page": 0,
+        "text": "3.5mm headphone jack"
+      },
+      "spec_073": {
+        "page": 0,
+        "text": "Side fingerprint sensor"
+      },
+      "spec_074": {
+        "page": 0,
+        "text": "AI face unlock"
+      },
+      "spec_078": {
+        "page": 0,
+        "text": "Supports FM radio (with headphone jack)"
+      },
+      "spec_083": {
+        "page": 0,
+        "text": "33W In-box Charger"
+      },
+      "spec_084": {
+        "page": 0,
+        "text": "USB Type-C Cable"
+      },
+      "spec_085": {
+        "page": 0,
+        "text": "Protective Case"
+      },
+      "spec_086": {
+        "page": 0,
+        "text": "SIM Eject Tool"
+      },
+      "bands_5g_sa": {
+        "page": 0,
+        "text": "SA: n1/n3/n5/n8/n28/n40/n78"
+      },
+      "bands_5g_nsa": {
+        "page": 0,
+        "text": "NSA: n1/n3/n40/n78/n8"
+      },
+      "rear_video_1080p_fps": {
+        "page": 0,
+        "text": "1080p (1920x1080) HD video recording at 30 fps"
+      },
+      "rear_video_720p_fps": {
+        "page": 0,
+        "text": "720p (1280x720) HD video recording at 30 fps"
+      },
+      "front_video_1080p_fps": {
+        "page": 0,
+        "text": "1080p (1920x1080) HD video recording at 30 fps"
+      },
+      "front_video_720p_fps": {
+        "page": 0,
+        "text": "720p (1280x720) HD video recording at 30 fps"
+      },
+      "processor_process": {
+        "page": 0,
+        "text": "6nm process"
+      },
+      "main_aperture": {
+        "page": 0,
+        "text": "50MP main camera 5P lens f/1.8"
+      },
+      "front_aperture": {
+        "page": 0,
+        "text": "8MP front camera f/2.0"
+      },
+      "wifi_frequency": {
+        "page": 0,
+        "text": "2.4GHz | 5GHz"
+      },
+      "glonass": {
+        "page": 0,
+        "text": "Glonass | Galileo | Beidou"
+      },
+      "galileo": {
+        "page": 0,
+        "text": "Glonass | Galileo | Beidou"
+      },
+      "beidou": {
+        "page": 0,
+        "text": "Glonass | Galileo | Beidou"
+      },
+      "memory_card_capacity": {
+        "page": 0,
+        "text": "Supports expandable storage: up to 1TB"
+      },
+      "box_charger_power": {
+        "page": 0,
+        "text": "33W In-box Charger"
+      },
+      "brightness_typical": {
+        "page": 0,
+        "text": "660 nits (typ), 810 nits HBM"
+      },
+      "brightness_hbm": {
+        "page": 0,
+        "text": "660 nits (typ), 810 nits HBM"
+      }
+    },
+    "options": {
+      "redmi-17c-5g-4-128": {
+        "page": 0,
+        "text": "4GB + 128GB"
+      },
+      "redmi-17c-5g-6-128": {
+        "page": 0,
+        "text": "6GB + 128GB"
+      }
+    },
+    "conflicts": [
+      {
+        "field": "spec_018",
+        "claims": [
+          {
+            "page": 0,
+            "text": "Dot Drop display Resolution: 1600*720",
+            "value": "1600 × 720"
+          },
+          {
+            "page": 1,
+            "text": "FHD+ display with up to 120Hz AdaptiveSync refresh rate, the Redmi 17C 5G",
+            "value": "FHD+"
+          }
+        ]
+      }
+    ]
   }
 }
