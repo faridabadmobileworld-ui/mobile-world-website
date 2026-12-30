@@ -39,6 +39,11 @@ function shape(w:number,h:number,r:number) {
 
 export function orbitRenderer(canvas:HTMLCanvasElement) {
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
+  try{return createScene(renderer,canvas);}
+  catch(error){renderer.dispose();throw error;}
+}
+
+function createScene(renderer:T.WebGLRenderer,canvas:HTMLCanvasElement) {
   const scene=new T.Scene(), rig=new T.Group(), camera=new T.PerspectiveCamera(28,1,5,800);
   camera.position.z=404;
   scene.add(rig);
@@ -127,13 +132,32 @@ export function orbitRenderer(canvas:HTMLCanvasElement) {
   block(9.9,2.9,.3,1.44,.08,dark,0,-78.76,0).rotation.x=Math.PI/2;
   for(let i=0;i<6;i++)add(new T.CircleGeometry(.65,12),dark,12+i*2,-78.83,0).rotation.x=Math.PI/2;
   let colour:Finish|undefined;
+  // Hold the original optics, geometry, antialiasing and textures at every tier.
+  // Only the drawing buffer changes. Ignore paused tabs and deliberate idle gaps.
+  const nav=navigator as Navigator & {deviceMemory?:number;connection?:{saveData?:boolean}};
+  const modest=!!nav.connection?.saveData||(nav.deviceMemory??8)<=4||(nav.hardwareConcurrency||8)<=4;
+  const scales=[1,1.35,1.8];
+  let tier=modest?1:2,slow=0,fast=0,w=0,h=0;
+  function buffer(){
+    const ratio=Math.min(window.devicePixelRatio||1,scales[tier],1100/Math.max(w,h),
+      Math.sqrt((modest?680000:1100000)/(w*h)));
+    const x=Math.max(1,Math.round(w*ratio)),y=Math.max(1,Math.round(h*ratio));
+    if(canvas.width!==x||canvas.height!==y)renderer.setSize(x,y,false);
+  }
+  function tune(ms:number){
+    if(ms<=0||ms>160){slow=fast=0;return;}
+    slow=ms>30?slow+1:Math.max(0,slow-1);
+    fast=ms<20?fast+1:0;
+    if(slow>=6&&tier>0){tier--;slow=fast=0;buffer();}
+    else if(fast>=60&&tier<(modest?1:2)){tier++;slow=fast=0;buffer();}
+  }
   return {
-    resize(w:number,h:number) {
-      const ratio=Math.min(window.devicePixelRatio||1,1.8,1100/Math.max(w,h));
-      renderer.setSize(Math.round(w*ratio),Math.round(h*ratio),false);
+    resize(width:number,height:number) {
+      w=width;h=height;buffer();
       camera.aspect=w/h;camera.position.z=404*Math.max(1,.71/camera.aspect); camera.updateProjectionMatrix();
     },
-    draw(yaw:number,tilt:number,roll:number,focus:number,name:Finish){
+    draw(yaw:number,tilt:number,roll:number,focus:number,name:Finish,frameMs=0){
+      tune(frameMs);
       if(name!==colour) {
         const [b,f,d]=paints(name);rear.material.map=b;screen.material.map=f;island.material.map=d;
         frame.color.set(finishes[name].mid);edge.color.set(finishes[name].high);colour=name;

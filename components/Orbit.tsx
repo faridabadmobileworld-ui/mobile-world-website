@@ -23,78 +23,147 @@ export function Orbit({poster,alt,onExplore,finish,setFinish}:Props) {
     const track=target.closest<HTMLElement>('.orbit-track')!;
     const stage=target.closest<HTMLElement>('.studio')!;
     const mq=matchMedia('(prefers-reduced-motion: reduce)');
-    let engine:Engine|undefined,flat:CanvasRenderingContext2D|null=null;
-    let visible=false,dead=false,still=true,frame=0,prev=0,progress=0;
+    let engine:Engine|undefined, flat:CanvasRenderingContext2D|null=null;
+    let factory:typeof orbitRenderer|undefined;
+    let loading=false,failed=false,dead=false,visible=false,suspended=false;
+    let still=true,manual=false,dragging=false,focus=false;
+    let frame=0,timer=0,prev=0,progress=0,drift=0,driftUntil=0,activeUntil=0;
     let name=initial.current,yaw=.47,tilt=-.14,roll=-.205,zoom=0;
-    let base=yaw,focus=false,manual=false,dragging=false,px=0,py=0,down=0,start=0,pointer=0;
-    let lastMove=0;
-    const resize=()=>{
-      const w=target.clientWidth,h=target.clientHeight;
-      if(!w||!h)return;
-      if(engine)engine.resize(w,h);
-      if(flat){spare.width=Math.round(w*1.5);spare.height=Math.round(h*1.5);}
-      scroll();
-    };
-    const draw=(time:number)=>{
-      frame=0;
-      if(dead||!visible||document.hidden||(!engine&&!flat))return;
-      // Keep idle reflections lightweight. A direct gesture always renders immediately.
-      if(!manual&&!still&&!dragging&&time-prev<32&&time-lastMove>200&&Math.abs(yaw-(.47+progress*(Math.PI-.18)))<.16) {
-        request();return;
+    let base=yaw,px=0,py=0,down=0,start=0,pointer=0,lastMove=-Infinity;
+    let width=0,height=0,measure=true,layout=true,hover:PointerEvent|undefined;
+    const allowed=()=>visible&&!dead&&!suspended&&!document.hidden;
+    const canDrift=()=>!manual&&!still&&!dragging;
+    const saveData=(navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData;
+    function stop(){
+      cancelAnimationFrame(frame);clearTimeout(timer);
+      frame=timer=prev=0;hover=undefined;
+    }
+    // Idle motion is a brief flourish. No permanent RAF or timer after settling.
+    function request(interaction=false){
+      if(!allowed()||failed)return;
+      if(interaction){
+        const now=performance.now();
+        activeUntil=now+240;
+        driftUntil=saveData?0:now+(engine?4200:2200);
+        clearTimeout(timer);timer=0;
       }
-      const smoothing=still||dragging?1:1-Math.exp(-Math.min((time-prev)||16,55)/100);
-      const t=still?0:time/1000,interactive=manual||still||dragging;
-      prev=time;
+      if(!frame&&!timer)frame=requestAnimationFrame(draw);
+    }
+    function scroll(){
+      if(!allowed())return;
+      layout=true;request(true);
+    }
+    function resize(){
+      measure=layout=true;request(true);
+    }
+    function media(){
+      still=mq.matches||document.documentElement.dataset.festivalMotion==='paused';
+      if(still){hover=undefined;px=py=0;if(!manual)base=.47;}
+      resize();
+    }
+    function release(){
+      const previous=engine;engine=undefined;
+      previous?.dispose();
+    }
+    function fallback(){
+      if(dead||failed||flat)return;
+      delete target.dataset.render;
+      release();
+      try{flat=spare.getContext('2d');}catch{flat=null;}
+      if(!flat){failed=true;stop();return;}
+      resize();
+    }
+    function lost(e:Event){e.preventDefault();fallback();}
+    function prepare(){
+      if(engine||flat||loading||failed||!allowed())return;
+      if(!window.WebGL2RenderingContext){fallback();return;}
+      if(factory){
+        try{engine=factory(canvas);measure=true;}
+        catch{fallback();}
+        return;
+      }
+      loading=true;
+      // A completed chunk must not allocate a context after a tab/slide change.
+      import('./OrbitRenderer').then(module=>{
+        if(dead)return;
+        factory=module.orbitRenderer;loading=false;resize();
+      },()=>{loading=false;fallback();});
+    }
+    function draw(time:number){
+      frame=0;
+      if(!allowed()||failed)return;
+      // Read geometry once per frame, before any DOM writes.
+      if(measure){width=target.clientWidth;height=target.clientHeight;}
+      if(!width||!height)return;
+      if(hover){
+        const r=target.getBoundingClientRect();
+        px=(hover.clientX-r.left)/r.width-.5;py=(hover.clientY-r.top)/r.height-.5;
+        hover=undefined;
+      }
+      if(layout){
+        layout=false;
+        const r=track.getBoundingClientRect(),travel=Math.max(1,r.height-stage.offsetHeight);
+        // IO notifications can lag a fast jump (Home/End or tab restore).
+        if(r.bottom<=0||r.top>=window.innerHeight){stop();return;}
+        const next=still?0:clamp(-r.top/travel);
+        if(!still&&Math.abs(next-progress)>.001&&!dragging&&time-lastMove>500){
+          if(manual)yaw-=Math.round((yaw-(.47+next*(Math.PI-.18)))/tau)*tau;
+          manual=false;
+          if(focus){focus=false;setDetail(false);}
+        }
+        if(progress!==next){progress=next;stage.style.setProperty('--fly',String(progress));}
+      }
+      prepare();
+      if(!engine&&!flat)return;
+      const delta=prev?time-prev:0;
+      const elapsed=Math.min(delta||16,55);
+      const smoothing=still||dragging?1:1-Math.exp(-elapsed/100);
+      const animate=canDrift()&&time<driftUntil;
+      const responsive=dragging||time<activeUntil;
+      if(animate)drift+=elapsed/1000;
+      const t=still?0:drift,interactive=manual||still||dragging;
       const angle=interactive?base:.47+progress*(Math.PI-.18)+.13*Math.sin(t*.94)+px*.38;
       const x=focus?-.045:-.14+(still?0:.06*Math.sin(t*1.04)+py*.19);
       const z=focus?-.075:-.205+(interactive?0:progress*.31+.035*Math.cos(t*.79));
       yaw+=(angle-yaw)*smoothing;tilt+=(x-tilt)*smoothing;roll+=(z-roll)*smoothing;
       zoom+=((focus?1:0)-zoom)*smoothing;
-      if(engine)engine.draw(yaw,tilt,roll,zoom,name);
-      if(flat){
-        drawXiaomi17T(flat,yaw*360/tau,name);
-        spare.style.transform='translate('+zoom*9+'%,'+-zoom*62+'%) rotate('+roll+'rad) scale('+(1+zoom*2.1)+')';
+      try{
+        if(engine){
+          if(measure)engine.resize(width,height);
+          engine.draw(yaw,tilt,roll,zoom,name,responsive?delta:0);
+        }else if(flat){
+          if(measure){
+            const scale=Math.min(window.devicePixelRatio||1,1.5,1100/Math.max(width,height));
+            const w=Math.max(1,Math.round(width*scale)),h=Math.max(1,Math.round(height*scale));
+            if(spare.width!==w)spare.width=w;
+            if(spare.height!==h)spare.height=h;
+          }
+          drawXiaomi17T(flat,yaw*360/tau,name);
+          spare.style.transform='translate('+zoom*9+'%,'+-zoom*62+'%) rotate('+roll+'rad) scale('+(1+zoom*2.1)+')';
+        }
+      }catch{
+        if(engine)fallback();
+        else{failed=true;delete target.dataset.render;stop();}
+        return;
       }
-      target.dataset.render=engine?'webgl':'canvas';
-      if(!still&&(!manual||Math.abs(yaw-angle)+Math.abs(zoom-Number(focus))+Math.abs(roll-z)+Math.abs(tilt-x)>.002))request();
-    };
-    function request(){
-      if(!frame&&!dead&&visible&&!document.hidden)frame=requestAnimationFrame(draw);
+      measure=false;prev=time;
+      const kind=engine?'webgl':'canvas';
+      if(target.dataset.render!==kind)target.dataset.render=kind;
+      const moving=Math.abs(yaw-angle)+Math.abs(zoom-Number(focus))+Math.abs(roll-z)+Math.abs(tilt-x)>.002;
+      if(!still&&(animate||moving)){
+        if(responsive||!animate)request();
+        else timer=window.setTimeout(()=>{timer=0;request();},engine?32:56);
+      }else prev=0;
     }
-    function scroll(){
-      const r=track.getBoundingClientRect(),travel=Math.max(1,r.height-stage.offsetHeight);
-      const next=still?0:clamp(-r.top/travel);
-      if(!still&&Math.abs(next-progress)>.001&&!dragging&&performance.now()-lastMove>500) {
-        if(manual)yaw-=Math.round((yaw-(.47+next*(Math.PI-.18)))/tau)*tau;
-        manual=false;
-        if(focus){focus=false;setDetail(false);}
-      }
-      progress=next;
-      stage.style.setProperty('--fly',String(progress));
-      request();
-    }
-    function media(){
-      still=mq.matches||document.documentElement.dataset.festivalMotion==='paused';
-      if(still){px=py=0;if(!manual)base=.47;}
-      scroll();
-    }
-    function fallback(){
-      if(dead||flat)return;
-      flat=spare.getContext('2d');
-      engine?.dispose();engine=undefined;
-      resize();
-    }
-    function lost(e:Event){e.preventDefault();fallback();}
     function begin(e:PointerEvent){
       if(!e.isPrimary||e.button!==0)return;
-      down=e.clientX;start=yaw;pointer=e.pointerId;
+      hover=undefined;down=e.clientX;start=yaw;pointer=e.pointerId;
       target.setPointerCapture(pointer);dragging=true;
     }
     function move(e:PointerEvent){
       if(!dragging){
         if(e.pointerType==='mouse'&&!still) {
-          const r=target.getBoundingClientRect();
-          px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;request();
+          hover=e;request(true);
         }
         return;
       }
@@ -102,9 +171,9 @@ export function Orbit({poster,alt,onExplore,finish,setFinish}:Props) {
       lastMove=performance.now();
       if(!manual)onExplore();
       manual=true;focus=false;setDetail(false);
-      base=start+(e.clientX-down)*tau/Math.max(target.clientWidth*.78,200);request();
+      base=start+(e.clientX-down)*tau/Math.max(width*.78,200);request(true);
     }
-    function end(){dragging=false;px=py=0;request();}
+    function end(){dragging=false;hover=undefined;px=py=0;request(true);}
     change.current=action=>{
       if(typeof action==='string'&&action in finishes){name=action as Finish;lastMove=performance.now();}
       else {
@@ -117,35 +186,45 @@ export function Orbit({poster,alt,onExplore,finish,setFinish}:Props) {
         }
         if(still)yaw=base;
       }
-      request();
+      request(true);
     };
-    const visibleObserver=new IntersectionObserver(([entry])=>{
-      visible=entry.isIntersecting;
-      if(visible)scroll();
-    });
-    visibleObserver.observe(target);
-    const size=new ResizeObserver(resize);size.observe(target);
+    function sync(){
+      if(allowed())resize();
+      else{stop();dragging=false;px=py=0;}
+    }
+    function hide(){suspended=true;sync();}
+    function show(){suspended=false;sync();}
+    const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+      const entry=entries[entries.length-1];
+      visible=entry.isIntersecting;sync();
+    }):null;
+    // Very old browsers keep a functional 2D viewer without importing Three.
+    if(observer)observer.observe(target);
+    else{visible=true;fallback();}
+    const size=typeof ResizeObserver==='function'?new ResizeObserver(resize):null;
+    size?.observe(target);size?.observe(stage);
+    window.addEventListener('resize',resize);
     window.addEventListener('scroll',scroll,{passive:true});
     window.addEventListener('mw-festival-motion',media);
-    document.addEventListener('visibilitychange',scroll);
-    mq.addEventListener('change',media);
+    window.addEventListener('pagehide',hide);window.addEventListener('pageshow',show);
+    document.addEventListener('visibilitychange',sync);
+    mq.addEventListener?.('change',media);
     target.addEventListener('pointerdown',begin);target.addEventListener('pointermove',move);
     target.addEventListener('lostpointercapture',end);target.addEventListener('pointerleave',end);
+    target.addEventListener('pointercancel',end);target.addEventListener('pointerup',end);
     canvas.addEventListener('webglcontextlost',lost);
     media();
-    // Keep the official image visible while the optional rendering code loads.
-    if(!window.WebGL2RenderingContext)fallback();
-    else import('./OrbitRenderer').then(({orbitRenderer})=>{
-      if(dead||flat)return;
-      engine=orbitRenderer(canvas);resize();
-    }).catch(fallback);
     return ()=>{
-      dead=true;cancelAnimationFrame(frame);visibleObserver.disconnect();size.disconnect();
-      window.removeEventListener('scroll',scroll);window.removeEventListener('mw-festival-motion',media);
-      document.removeEventListener('visibilitychange',scroll);mq.removeEventListener('change',media);
+      dead=true;stop();observer?.disconnect();size?.disconnect();
+      window.removeEventListener('resize',resize);window.removeEventListener('scroll',scroll);
+      window.removeEventListener('mw-festival-motion',media);
+      window.removeEventListener('pagehide',hide);window.removeEventListener('pageshow',show);
+      document.removeEventListener('visibilitychange',sync);mq.removeEventListener?.('change',media);
       target.removeEventListener('pointerdown',begin);target.removeEventListener('pointermove',move);
       target.removeEventListener('lostpointercapture',end);target.removeEventListener('pointerleave',end);
-      canvas.removeEventListener('webglcontextlost',lost);engine?.dispose();stage.style.removeProperty('--fly');
+      target.removeEventListener('pointercancel',end);target.removeEventListener('pointerup',end);
+      canvas.removeEventListener('webglcontextlost',lost);release();
+      delete target.dataset.render;stage.style.removeProperty('--fly');
     };
   },[onExplore]);
   const act=(action:Parameters<typeof change.current>[0])=>{onExplore();change.current(action);};
