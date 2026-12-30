@@ -11,12 +11,12 @@ export const primaryCategories = primaryCategorySlugs
 
 export const shoppingSlides = [
   {
-    id: "vivo-v80-fe", label: "vivo V80 FE", eyebrow: "CAMERA GUIDE  ·  ZEISS",
+    id: "vivo-v80-fe", label: "vivo V80 FE", eyebrow: "CAMERA GUIDE",
     heading: "vivo V80 FE",
     body: "पूरे परिवार को एक photo में लेना है और पीछे हटने की जगह नहीं है? Camera बदलकर देखिए कि frame में कौन-कौन आ पाता है।",
     image: "/images/vivo-v80-fe-canyon-red.webp",
     alt: "Canyon Red रंग में vivo V80 FE का display और दोनों rear cameras",
-    theme: "vivo", detail: "50 MP Ultra Wide  ·  7000 mAh  ·  90W तक FlashCharge",
+    theme: "vivo", detail: "",
     cta: "Camera guide पढ़िए", href: "/posts/vivo-v80-fe-camera-guide", topic: "vivo V80 FE के रंग, storage और उपलब्धता",
   },
   {

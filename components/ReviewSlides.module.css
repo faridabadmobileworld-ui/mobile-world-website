@@ -1,11 +1,11 @@
 /* Use a bounded horizontal track on the front page and native page scrolling in the directory. */
 :global(body.mw-premium) .shell:global(#google-reviews) {
-  --ink:#211f1c;
-  --muted:#615c55;
-  --line:#ddd6c9;
-  --paper:#fffaf1;
-  --signal:#ff7238;
-  --rust:#a3350d;
+  --ink:#101925;
+  --muted:#46556c;
+  --line:#dbe3ef;
+  --paper:#f2f6ff;
+  --signal:#9ebdff;
+  --rust:#184bca;
   --inset:clamp(15px,3.4cqw,50px);
   container-type:inline-size;
   position:relative;
@@ -39,13 +39,13 @@
   line-height:1.5;
   font-weight:650;
   text-transform:uppercase;
-  color:#fbdcc5;
+  color:#d6e2ff;
   letter-spacing:.13em;
 }
 .eyebrow::before {content:"";width:28px;height:3px;background:var(--signal)}
 :global(body.mw-premium) .summary :global(#reviews-heading) {
   margin:0;
-  color:#fffaf0;
+  color:#ffffff;
   font-size:clamp(32px,4.7cqw,67px);
   font-weight:760;
   letter-spacing:-.04em;
@@ -53,18 +53,18 @@
   text-wrap:balance;
 }
 :global(body.mw-premium) .summary :global(#reviews-heading) em {
-  color:#ff995b;
+  color:#aec9ff;
   font-weight:600;
   letter-spacing:-.025em;
   font-style:normal;
   display:block;
 }
 .rating {display:flex;align-items:center;gap:clamp(12px,1.8cqw,30px);line-height:1.5;font-size:clamp(14px,1.36cqw,19px)}
-.rating strong {font-size:clamp(55px,8cqw,110px);line-height:1;font-weight:600;letter-spacing:-.07em;font-variant-numeric:tabular-nums;color:#fffaf0;white-space:nowrap}
-.rating strong span {font-size:.31em;letter-spacing:0;color:#ff995b;vertical-align:.22em;padding-left:.2em}
+.rating strong {font-size:clamp(55px,8cqw,110px);line-height:1;font-weight:600;letter-spacing:-.07em;font-variant-numeric:tabular-nums;color:#ffffff;white-space:nowrap}
+.rating strong span {font-size:.31em;letter-spacing:0;color:#aec9ff;vertical-align:.22em;padding-left:.2em}
 .rating div {border-left:1px solid #ffffff52;padding-left:clamp(12px,1.8cqw,30px)}
 .rating b {font-size:1.12em}
-.rating small {font-size:.91em;display:block;margin-top:4px;color:#dbd6cd}
+.rating small {font-size:.91em;display:block;margin-top:4px;color:#dce7fc}
 .actions,.toolbar,.views,.share,.controls,.open,.back,.share :is(a,button),.filters,.filters button,.bottom,.all,.stars,.reviewer,.cardTop {
   display:flex;
   align-items:center;

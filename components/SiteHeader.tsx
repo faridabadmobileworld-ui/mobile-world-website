@@ -16,6 +16,7 @@ import "./store-navigation.css";
 import { IconMenu, IconSearch, IconPhone, IconWhatsApp, IconGrid, IconPin, IconArrow, IconHome } from "./Icons";
 import { searchIn, type SearchEntry } from "@/data/search";
 
+import { CompareIcon } from "./commerce/CompareLink";
 import { AskWhatsApp } from "./AskWhatsApp";
 import { HeaderShopping, CartLink } from "./commerce/ShoppingControls";
 import { onlineOrderingEnabled } from "@/lib/commerce/availability";
@@ -111,6 +112,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
           </Link>
           <nav className="studio-nav" aria-label="मुख्य Menu">
             <Link href="/products" aria-current={inCatalog(path)?"page":undefined}>Products</Link>
+            <Link href="/phones" aria-current={path==="/phones"?"page":undefined}>Phones</Link>
             <Link href="/offers" aria-current={path==="/offers"?"page":undefined}>Offers</Link>
             <Link href="/compare" prefetch={false} aria-current={path==="/compare"?"page":undefined}>Compare</Link>
             <Link href="/posts" aria-current={path.startsWith("/posts")?"page":undefined}>Tech Guides</Link>
@@ -165,6 +167,8 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
           </nav>
           <a className="d" data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Google पर Review लिखें <IconArrow /></a>
           <nav className="studio-directory" aria-label="दुकान और जानकारी">
+            <Link href="/phones" onClick={() => setOpen(false)}>Phone Explorer</Link>
+            <Link href="/gallery" onClick={() => setOpen(false)}>Store Gallery</Link>
             {[["/products","सभी Products"],["/products/smartphones","Mobiles"],["/posts","Tech Guides"],["/reviews","Reviews"],["/finance","EMI"],["/visit","दुकान पर आइए"]].map(([href,label])=>
               <Link href={href} key={href} onClick={()=>setOpen(false)}>{label}</Link>)}
           </nav>
@@ -313,6 +317,7 @@ function SearchBox({ id, index, onDone }:
       {!q.trim() && !shut && (
         <nav className="sres mw-suggestions" aria-label="Category से खोजिए">
           <strong>सीधे Category में जाइए</strong>
+          <Link href="/phones" className="browse-phones" onClick={() => { setShut(true); onDone?.(); }}>Features से Phone चुनें <IconArrow /></Link>
           <div>{primaryCategories.map(category => (
             <Link href={categoryHref(category.slug)} key={category.slug} onClick={() => { setShut(true); onDone?.(); }}>
               {category.shortName ?? category.name}<IconArrow />
@@ -361,24 +366,15 @@ export function MobileBar() {
     <nav className="mbar mw-dock" aria-label="जल्दी पहुँचिए">
       <Link href="/" aria-current={path === "/" ? "page" : undefined}><IconHome />Home</Link>
       <Link href="/products" aria-current={inCatalog(path) ? "page" : undefined}><IconGrid />Products</Link>
-      {onlineOrderingEnabled ? <CartLink compact /> : (
-        <Link href="/gallery" aria-current={path.startsWith("/gallery") ? "page" : undefined}>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" aria-hidden="true">
-            <rect x="3" y="3.5" width="18" height="17" rx="4" />
-            <circle cx="8.25" cy="9" r="1.5" />
-            <path d="m3 17 4-3.8 3.1 2.9 5.4-5.4L21 16" />
-          </svg>
-          Gallery
-        </Link>
-      )}
+      {onlineOrderingEnabled ? <CartLink compact /> :
+        <Link href="/phones" aria-current={path==="/phones" ? "page" : undefined}>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/>
+          </svg>Phones
+        </Link>}
+      <Link href="/compare" prefetch={false} aria-current={path==="/compare" ? "page" : undefined}><CompareIcon/>Compare</Link>
       <AskWhatsApp />
       <a href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer"><IconPin />रास्ता</a>
-      <a data-google-review="write" href={writeReviewUrl} target="_blank" rel="noopener noreferrer" aria-label="Google पर Review लिखें">
-        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="#fff0c3" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round">
-          <path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z" />
-        </svg>
-        Review दें
-      </a>
     </nav>
   );
 }

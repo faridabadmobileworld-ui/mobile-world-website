@@ -27,7 +27,7 @@ function describe(review: ReviewPick) {
 }
 const ordered = reviewPicks.map(describe)
   .sort((a, b) => b.review.stars - a.review.stars || b.detail - a.detail);
-const featured = ordered.slice(0, 100);
+const featured = ordered.slice(0, 6);
 
 const cardTime = 9600;
 // Leave a little space inside the edge fade when reading a stationary review.
@@ -175,7 +175,7 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
       }
     }}>
     <header className={s.summary}>
-      <div className={s.intro}>
+      <div className={s.intro} id={page?undefined:"community-title"}>
         <p className={s.eyebrow}>Mobile World · Faridabad</p>
         {page ? <h1 id="reviews-heading">Google Reviews <em>और Ratings</em></h1>
           : <h2 id="reviews-heading">आपके शब्दों में <em>Mobile World</em></h2>}
@@ -196,12 +196,13 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
       {map}
     </div>}
     <GoogleReviews />
-    <div className={s.toolbar}>
+    <div className={s.toolbar} id={page ? undefined : "review-topics"}>
       <div className={s.views}>
         {!page && (
           <Link className={s.back} href="/reviews">Reviews और Ratings <IconArrow size={16} /></Link>
         )}
-        <a className={s.back} href="#review-topics">Model से खोजें <IconArrow size={16} /></a>
+        {page ? <a className={s.back} href="#review-topics">Model से खोजें <IconArrow size={16} /></a>
+          : <Link className={s.back} href="/reviews#review-topics">Model से खोजें <IconArrow size={16} /></Link>}
         <button type="button" className={s.open} data-view-toggle="" onClick={() => {
           setHovering(false);
           setReading(false);
@@ -259,7 +260,7 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
       </div>
     )}
     <div className={s.bottom}>
-      <a data-google-review="read" href={url} className={s.all} target="_blank" rel="noopener noreferrer">Google पर सभी Reviews देखें <span aria-hidden="true"><IconArrow size={16} /></span></a>
+      {page && <a data-google-review="read" href={url} className={s.all} target="_blank" rel="noopener noreferrer">Google पर सभी Reviews देखें <span aria-hidden="true"><IconArrow size={16} /></span></a>}
       {list && <a href="#google-reviews" className={s.back}>ऊपर जाएँ <span aria-hidden="true" className={s.up}><IconArrow size={16} /></span></a>}
       {!list && total > 1 && <div className={s.controls}>
         <button type="button" aria-label="पिछला Review" onClick={() => move(-1)}><IconChevL /></button>
@@ -276,7 +277,7 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
         <button type="button" aria-label="अगला Review" onClick={() => move(1)}><IconChevR /></button>
       </div>}
     </div>
-    <GoogleStories />
-    {!page && map}
+    {page && <GoogleStories />}
+
   </section>;
 }

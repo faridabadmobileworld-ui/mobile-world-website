@@ -8,17 +8,10 @@ import { coloursFor, modelHref } from '@/lib/commerce/discovery';
 import { comparisonHref } from '@/lib/commerce/comparison';
 import { ShareChoice } from './ShareChoice';
 import { ComparePicker } from './ComparePicker';
+import { ComparisonEnquiry } from './ComparisonEnquiry';
+import { PhoneSize } from './PhoneSize';
 
-const savedKey = 'mw.compare.1';
-let temporary:Choice[] = [];
-
-function readChoices(): Choice[] {
-  try {
-    const value = JSON.parse(sessionStorage.getItem(savedKey) || '[]');
-    if (Array.isArray(value)) return value.filter(c => c && [c.productId,c.variant,c.colour].every(v => typeof v === 'string' && v.length < 200)).slice(0,3);
-  } catch { /* The same page can still compare products without storage access. */ }
-  return temporary;
-}
+import { readChoices,saveChoices } from './comparisonSession';
 
 // The catalogue is loaded once per session of the picker. Subsequent requests
 // only return the columns, with the server checking each variant again.
@@ -36,8 +29,7 @@ export function ComparisonPanel({initial,add,inline=false}:{initial?:ComparisonD
   const apply = useCallback((next:ComparisonData, updateUrl:boolean) => {
     if (next.items.length) inventory.current=next.items;
     setData({...next,items:inventory.current || []});
-    temporary=next.choices;
-    try { sessionStorage.setItem(savedKey,JSON.stringify(next.choices)); } catch { /* session storage is optional */ }
+    saveChoices(next.choices);
     if (!inline && updateUrl) window.history.replaceState(null,'',comparisonHref(next.choices,next.different));
   },[inline]);
 
@@ -116,6 +108,10 @@ export function ComparisonPanel({initial,add,inline=false}:{initial?:ComparisonD
           {inline && <a className="cm-action" href={url}>पूरे page पर देखें</a>}
           <ShareChoice key={url} name="Mobile World पर Products की तुलना" href={url}/>
         </header>
+        {!busy && !failed && !waiting && !picker && <>
+          <PhoneSize data={data} />
+          <ComparisonEnquiry data={data} />
+        </>}
         {data.groups.length ? <>
           <p className="cm-explain">“—” का मतलब है कि इस ख़ूबी की जानकारी उपलब्ध नहीं है।</p>
           <div className="cm-scroll" tabIndex={0} role="region" aria-label="Products की जानकारी साथ में">

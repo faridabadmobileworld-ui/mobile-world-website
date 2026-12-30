@@ -1,4 +1,4 @@
-import { CompareLink } from '@/components/commerce/CompareLink';
+import { StoreTools } from '@/components/StoreTools';
 import { withSocialMetadata } from "@/lib/page-metadata";
 import { BirthdayFeature } from "@/components/Birthday";
 import { DecemberClosure } from "@/components/DecemberClosure";
@@ -11,7 +11,6 @@ import { officialRapUrl, rapCover } from "@/data/content";
 import { localBusinessSchema, jsonLdScript } from "@/data/schema";
 import { NewYear, showNewYear } from "@/components/NewYear";
 import { FeaturedRedmi } from "@/components/FeaturedRedmi";
-import { ShoppingHero } from "@/components/ShoppingHero";
 import { HomeProductVideo } from "@/components/HomeProductVideo";
 import { Journey } from "@/components/Journey";
 import { ReviewSlides } from "@/components/ReviewSlides";
@@ -21,8 +20,7 @@ import { LatestPost } from "@/components/LatestPost";
 import { IphoneOffer } from "@/components/IphoneOffer";
 import { CurrentOffers } from "./CurrentOffers";
 
-/* Home page ka saara content ab `components/HomeBody.tsx` mein hai, taaki
-   `/showcase` bhi bilkul wahi content dikha sake — do jagah likhe bina. */
+// The alternate /showcase route shares the main catalogue and service sections.
 
 const homeTitle = 'MOBILE WORLD Faridabad | मोबाइल और इलेक्ट्रॉनिक्स, जवाहर कॉलोनी';
 export const metadata = {
@@ -49,18 +47,15 @@ export default async function Home() {
       <CurrentOffers settings={campaigns} />
       <div className="wrap shopping-home mw-departments">
         <ShoppingCategories />
+        <StoreTools camera={live("vivo-v80-fe")} festive={festive} />
       </div>
       <IphoneOffer placement="home" />
       {festive && <NewYear />}
-      <ShoppingHero hiddenCampaigns={[...(!live("vivo-v80-fe") ? ["vivo-v80-fe"] : []), ...(festive ? ["wedding"] : [])]} />
       <div className="wrap shopping-home">
-        <section className="mw-home-compare" aria-labelledby="home-compare">
-          <div><h2 id="home-compare">कौन सा model आपके लिए सही है?</h2>
-            <p>दो या तीन Phones या appliances चुनिए और उनके features साथ देखिए।</p></div>
-          <CompareLink label="Compare करें" />
-        </section>
-        <ReviewSlides />
         <HomeBody current="/" section="discovery" />
+        <ReviewSlides />
+        <LatestPost />
+        <HomeBody current="/" section="details" />
       </div>
       <FeaturedRedmi belowGreeting />
       <HomeProductVideo />
@@ -85,8 +80,6 @@ export default async function Home() {
             </span>
           </a>
         </section>
-        <LatestPost />
-        <HomeBody current="/" section="details" />
       </div>
     </>
   );

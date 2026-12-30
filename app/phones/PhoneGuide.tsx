@@ -65,6 +65,7 @@ export function PhoneGuide({ product, path, children }: {
       <Link className="shopping-secondary" href="/finance">EMI की शर्तें</Link>
       <Link className="shopping-secondary" href="/posts/phone-exchange-guide">पुराने phone का exchange</Link>
     </nav>
+    <Link className="mw-text-link" href="/phones">Phone Explorer में दूसरे Models देखिए <IconArrow /></Link><br />
     <Link className="mw-text-link" href="/products">सभी products देखिए</Link>
   </div>;
 }

@@ -1,10 +1,10 @@
 /* Shared shop palette. Keep route-specific grids, dialog positioning and product crops. */
 body.mw-premium :is(.catalogue-shop,.phone-category,.phone-guide,.cm-page) {
-  --shop-ink: #201d1a;
-  --shop-accent: #c94117;
-  --shop-soft: #fff1e6;
-  --shop-edge: #e5ded2;
-  --shop-muted: #655c54;
+  --shop-ink: #101925;
+  --shop-accent: #184bca;
+  --shop-soft: #ebf2ff;
+  --shop-edge: #dce3ee;
+  --shop-muted: #53627a;
   --shop-shadow: 0 8px 26px #10294c08;
   --catalogue-ink: var(--shop-ink);
   --catalogue-accent: var(--shop-accent);
@@ -20,7 +20,7 @@ body.mw-premium :is(.catalogue-shop,.phone-category,.phone-guide,.cm-page) {
 body.mw-premium :is(.mw-catalog,.phone-guide,.cm-page) :is(a,button,summary,input,select,[tabindex]):focus-visible,
 body.mw-premium .phone-guide .mp-option input:focus-visible + span,
 body.mw-premium :is(.cm-search,.range-search):focus-within {
-  outline: 3px solid #c94117;
+  outline: 3px solid #184bca;
   outline-offset: 3px;
 }
 body.mw-premium :is(.cm-search,.range-search) input:focus-visible { outline: 0; }
@@ -29,7 +29,7 @@ body.mw-premium :is(.cm-search,.range-search) input:focus-visible { outline: 0; 
 body.mw-premium .mw-catalog :is(.catalogue-lead,.mw-page-heading) {
   border: 1px solid var(--shop-edge);
   border-radius: 24px;
-  background: radial-gradient(ellipse at 78% 105%, #e9daca, transparent 52%), linear-gradient(115deg,#fff,#fbf6ed);
+  background: radial-gradient(ellipse at 78% 105%, #d4e1ff, transparent 52%), linear-gradient(115deg,#fff,#f0f5ff);
   padding: clamp(22px,3.5vw,52px);
 }
 body.mw-premium .mw-catalog :is(.catalogue-lead,.mw-page-heading) h1,
@@ -54,7 +54,7 @@ body.mw-premium :is(.catalogue-lead,.mw-page-heading,.mp-heading) .shopping-over
   height: 3px;
   margin: 0 8px .24em 0;
   border-radius: 2px;
-  background: #ff662f;
+  background: #2755cc;
 }
 body.mw-premium .catalogue-quick { gap: 5px 18px; }
 body.mw-premium .catalogue-quick svg { width: 16px; height: 16px; }
@@ -63,9 +63,9 @@ body.mw-premium :is(.mw-catalog,.phone-guide) .shopping-primary {
   border-color: var(--shop-accent);
   color: white;
   border-radius: 14px;
-  box-shadow: 0 5px 13px #c9411721;
+  box-shadow: 0 5px 13px #184bca21;
 }
-body.mw-premium :is(.mw-catalog,.phone-guide) .shopping-primary:hover { background: #9a3110; }
+body.mw-premium :is(.mw-catalog,.phone-guide) .shopping-primary:hover { background: #102f87; }
 body.mw-premium :is(.mw-catalog,.phone-guide) :is(.shopping-secondary,.btn-o) {
   background: white;
   border: 1px solid #ded7ce;
@@ -90,10 +90,10 @@ body.mw-premium .cm-page :is(select,.cm-search) {
   min-height: 44px;
   font-size: 16px;
 }
-body.mw-premium .catalogue-shop .mw-catalog-search input { background-color: #fbfaf6; }
+body.mw-premium .catalogue-shop .mw-catalog-search input { background-color: #f7f9fc; }
 body.mw-premium .mw-catalog :is(.mw-filter,.ranges-nav a),
 body.mw-premium .phone-guide .mp-section-links a {
-  color: #514942;
+  color: #3d516e;
   background: #fff;
   border: 1px solid var(--shop-edge);
   border-radius: 24px;
@@ -134,7 +134,7 @@ body.mw-premium .mw-catalog .range-entry:target,
 body.mw-premium .mw-catalog .mw-service-card:target,
 body.mw-premium .mw-catalog .mw-model-card:has(.mw-compare-check input:checked) {
   border-color: var(--shop-accent);
-  box-shadow: 0 0 0 2px #c941172b;
+  box-shadow: 0 0 0 2px #184bca2b;
 }
 body.mw-premium .mw-catalog .phone-brand-enquiry,
 body.mw-premium .phone-category #local-store {
@@ -174,14 +174,14 @@ body.mw-premium .phone-guide .mp-buy-panel {
 }
 body.mw-premium .phone-guide .mp-buy-panel p { color: var(--shop-ink); font-weight: 650; }
 body.mw-premium .phone-guide .mp-spec-section h3 { background: #f7f2ec; color: var(--shop-ink); }
-body.mw-premium .phone-guide .mp-spec-section [data-spec]:target { background: var(--shop-soft); box-shadow: inset 4px 0 #ff662f; }
+body.mw-premium .phone-guide .mp-spec-section [data-spec]:target { background: var(--shop-soft); box-shadow: inset 4px 0 #2755cc; }
 body.mw-premium .phone-guide .mp-highlights dl { overflow: visible; }
 body.mw-premium .phone-guide .mp-highlights a { text-decoration-color: #dda98e; }
 body.mw-premium .phone-guide .mp-section-links { gap: 8px; }
 body.mw-premium .phone-guide .mp-section-links a { padding-inline: 14px; }
 
 /* Standalone comparison and lazy picker use the same states and table. */
-body.mw-premium .cm-dialog { box-shadow: 0 25px 90px #201d1a40; }
+body.mw-premium .cm-dialog { box-shadow: 0 25px 90px #10192540; }
 body.mw-premium .cm-dialog::backdrop { background: #071935ad; }
 body.mw-premium .cm-page :is(.cm-x,.cm-letter) { color: var(--shop-accent); background: var(--shop-soft); }
 body.mw-premium .cm-page :is(.cm-choice,.cm-scroll,.cm-results > button:not(.cm-action)) {
@@ -194,10 +194,10 @@ body.mw-premium .cm-page .cm-choice {
   border-color: #e2bca6;
   box-shadow: inset 0 3px var(--shop-accent);
 }
-body.mw-premium .cm-page .cm-add { background: #fff6ee; border-color: #daa388; border-radius: 18px; }
+body.mw-premium .cm-page .cm-add { background: #f2f6ff; border-color: #98b4ee; border-radius: 18px; }
 body.mw-premium .cm-page .cm-scroll thead th { color: white; background: var(--shop-ink); }
-body.mw-premium .cm-page .cm-scroll thead small { color: #ede1d6; }
-body.mw-premium .cm-page .cm-scroll th[scope=row] { background: #fbfaf6; color: #3a332d; }
+body.mw-premium .cm-page .cm-scroll thead small { color: #dce6ff; }
+body.mw-premium .cm-page .cm-scroll th[scope=row] { background: #f7f9fc; color: #3a332d; }
 body.mw-premium .cm-page .cm-scroll .cm-group th { color: #a32e0a; background: var(--shop-soft); }
 body.mw-premium .cm-page .cm-scroll tr:last-child > * { border-bottom: 0; }
 body.mw-premium .cm-page .cm-scroll tr > :last-child { border-inline-end: 0; }
@@ -238,14 +238,14 @@ body.mw-premium .cm-page .ec-crumb a { color:var(--shop-accent); }
 .sr-title a,.sr-actions a { display:inline-flex; align-items:center; gap:8px; line-height:1.5; font-weight:660; min-height:44px; font-size:14px; }
 .sr-title a { color:var(--shop-accent); }
 .sr-room { margin-bottom:26px; }
-.sr-stage { display:grid; grid-template-columns:1.1fr 1fr; background:#201d1a; border-radius:24px; overflow:hidden; }
+.sr-stage { display:grid; grid-template-columns:1.1fr 1fr; background:#101925; border-radius:24px; overflow:hidden; }
 .sr-stage-copy { padding:clamp(23px,3.3vw,50px); display:flex; justify-content:space-between; gap:20px; flex-direction:column; color:white; min-width:0; }
 .sr-category-count { display:flex; align-items:center; gap:16px; font-size:14px; font-weight:600; line-height:1.5; color:#ffbe93; }
 .sr-category-count span { color:#f2e9de; font-size:12px; font-variant-numeric:tabular-nums; letter-spacing:.08em; padding-right:14px; border-right:1px solid #ffffff52; }
 .sr-stage-copy h2 { margin:0 0 14px; font-size:clamp(27px,3.3vw,48px); font-weight:680; letter-spacing:-.025em; color:#fff; text-wrap:balance; line-height:1.29; }
 .sr-stage-copy p { margin:0; font-size:clamp(14px,1.1vw,16px); line-height:1.67; color:#ede6dc; max-width:52ch; }
 .sr-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; justify-content:space-between; }
-.sr-actions a { padding:12px 18px; border-radius:30px; background:#fbfaf6; color:#201d1a; }
+.sr-actions a { padding:12px 18px; border-radius:30px; background:#f7f9fc; color:#101925; }
 .sr-actions a:hover { background:#ffe3cd; }
 .sr-actions div { display:flex; gap:7px; }
 .sr-actions button { display:grid; place-items:center; width:44px; height:44px; background:none; color:white; border-radius:50%; border:1px solid #ffffff73; cursor:pointer; }
@@ -285,7 +285,7 @@ body.mw-premium .cm-page .ec-crumb a { color:var(--shop-accent); }
 @media (max-width:1110px) { .sr-models { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 
 /* Quick feature selector updates with the current phone and variant. */
-body.mw-premium .phone-guide .mp-hero { background:#fbfaf6; border:1px solid var(--shop-edge); padding:clamp(18px,2.5vw,36px); border-radius:26px; column-gap:clamp(22px,3.25vw,46px); }
+body.mw-premium .phone-guide .mp-hero { background:#f7f9fc; border:1px solid var(--shop-edge); padding:clamp(18px,2.5vw,36px); border-radius:26px; column-gap:clamp(22px,3.25vw,46px); }
 body.mw-premium .phone-guide .mp-heading h1 { margin:6px 0 12px; font-size:clamp(30px,3.5vw,52px); }
 body.mw-premium .phone-guide .mp-shortcuts { gap:7px; border:0; padding:0; }
 body.mw-premium .phone-guide .mp-shortcuts a { flex:auto; border-radius:12px; justify-content:center; color:var(--shop-ink); font-size:13px; padding-inline:9px; border:1px solid var(--shop-edge); background:white; min-height:44px; }

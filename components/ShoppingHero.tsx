@@ -11,7 +11,7 @@ import { IconArrow, IconChevL, IconChevR, IconPause, IconPlay, IconWhatsApp } fr
 
 export function ShoppingHero({ hiddenCampaigns = [] }: { hiddenCampaigns?: string[] }) {
   const slides = shoppingSlides.filter(slide => !hiddenCampaigns.includes(slide.id));
-  const { index, previous, stage, playing, running, choose, toggle } = useSlideRotation(slides.length, 5000);
+  const { index, previous, stage, playing, running, choose, toggle } = useSlideRotation(slides.length, 7000, false, 0, true);
   const tabs = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
 

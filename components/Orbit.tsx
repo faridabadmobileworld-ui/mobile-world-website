@@ -76,7 +76,7 @@ export function Orbit({poster,alt,onExplore,finish,setFinish}:Props) {
     function lost(e:Event){e.preventDefault();fallback();}
     function prepare(){
       if(engine||flat||loading||failed||!allowed())return;
-      if(!window.WebGL2RenderingContext){fallback();return;}
+      if(saveData||!window.WebGL2RenderingContext){fallback();return;}
       if(factory){
         try{engine=factory(canvas);measure=true;}
         catch{fallback();}
@@ -102,7 +102,7 @@ export function Orbit({poster,alt,onExplore,finish,setFinish}:Props) {
       }
       if(layout){
         layout=false;
-        const r=track.getBoundingClientRect(),travel=Math.max(1,r.height-stage.offsetHeight);
+        const r=track.getBoundingClientRect(),travel=Math.max(stage.offsetHeight * .78,r.height-stage.offsetHeight);
         // IO notifications can lag a fast jump (Home/End or tab restore).
         if(r.bottom<=0||r.top>=window.innerHeight){stop();return;}
         const next=still?0:clamp(-r.top/travel);

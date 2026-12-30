@@ -2,7 +2,7 @@
   margin-bottom: clamp(16px, 1.7vw, 26px);
   display: grid;
   gap: 9px;
-  color: #242321;
+  color: #101925;
 }
 .heading > span {
   display: flex;
@@ -18,7 +18,7 @@
   display: block;
   width: 26px;
   height: 3px;
-  background: #e74c25;
+  background: #184bca;
 }
 .heading h2 {
   color: inherit;
@@ -148,4 +148,15 @@
   .copy h3 { font-size: clamp(21px, 5.6vw, 26px); }
   .copy p { max-width: 46ch; }
   .copy > span { margin-top: 4px; padding-top: 10px; }
+}
+@media (max-width:760px) {
+  .spread .feature {display:grid;grid-template-columns:30% 1fr;align-items:center;border-radius:16px}
+  .feature .photo {position:relative;align-self:stretch;display:grid;place-items:center;aspect-ratio:auto;}
+  .feature .photo img {object-fit:contain;animation:none}
+  .feature .photo:after {background:linear-gradient(90deg,transparent 85%,#08142a)}
+  .feature .copy {padding:17px 15px 12px 8px;gap:5px}
+  .feature .copy h3 {font-size:18px}
+  .feature .copy p {font-size:13px}
+  .feature .copy>span {font-size:13px;gap:5px;margin-top:5px;padding-top:6px}
+  .feature .copy>span svg {width:26px;height:26px;padding:5px}
 }

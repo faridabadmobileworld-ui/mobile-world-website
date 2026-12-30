@@ -1,0 +1,208 @@
+/* Store navigation and local availability. Keep the header in the natural scroll. */
+body.mw-world .store-ribbon a.store-ribbon__place { display:inline-flex; color:#f3f7ff; }
+body.mw-world .store-ribbon__place svg { color:#b5ceff; }
+body.mw-world .store-ribbon__hours a { color:#dae7ff; }
+body.mw-world header.hdr.mw-head { background:white; border-bottom-color:#121d3514; }
+body.mw-world header.mw-head .hdr-a .btn-w { background:#076540; border-radius:24px; }
+body.mw-world header.mw-head .hdr-a .callbtn { background:#f1f5fc; }
+body.mw-world header.mw-head .studio-search .searchbox input { border-radius:24px; }
+body.mw-world .studio-logo { letter-spacing:-.04em; }
+.mw-world .studio-logo strong { color:#184bca; }
+.mw-world .studio-nav a[aria-current] { color:#184bca; }
+body.mw-world .mw-head .browse-phones,body.mw-world .mw-menu .browse-phones { background:#e6efff; color:#0a3da9; margin-bottom:6px; }
+body.mw-world .mw-dock a { letter-spacing:0; line-height:1.4; padding-inline:0; min-width:0; }
+body.mw-world .mw-dock a[aria-current=page] { border-radius:13px; }
+body.mw-world .mw-dock .w svg { color:#08734c; }
+body.mw-world .mw-head a:focus-visible,body.mw-world .mw-dock a:focus-visible { outline:2px solid #1445b2; outline-offset:-2px; }
+@media(max-width:1110px) {
+ .mw-world .studio-nav { gap:clamp(10px,1.25vw,16px); }
+ .mw-world .studio-nav a {font-size:13px}
+}
+@media(min-width:791px) and (max-width:920px) { .mw-world .studio-nav a:last-child {display:none} }
+@media(max-width:760px) {
+ body.mw-world .store-ribbon .store-ribbon__inside {font-size:11px;gap:8px;min-height:32px}
+ body.mw-world .store-ribbon a.store-ribbon__place { min-height:32px;gap:4px }
+ body.mw-world .store-ribbon .live { text-wrap:balance; }
+ body.mw-world .store-ribbon .festival-motion { width:33px;height:32px;padding:0 0 0 8px; }
+ body.mw-world .mw-dock a { font-size:clamp(10px,2.8vw,12px); }
+}
+@media(max-width:380px) {body.mw-world .mw-dock a {font-size:10px}}
+@media(max-width:340px) {body.mw-world .mw-dock a {font-size:9px}}
+
+/* Phone Studio. Light uses a responsive vector set, Night keeps the store's original landscape. */
+#current-offers .orbit-track {--blue:#164ace; --surface:#fff; --ink:#0c1935; --spot:#18398a; --detail:#32466b; --glass:#ffffffb8; --edge:#fff; --shadow:0 4px 16px #24487912;}
+#current-offers .orbit-track[data-light=night] {--surface:#101429; --ink:#fff; --spot:#f9ddcd; --detail:#e5edff; --glass:#0c1029ab; --edge:#ffffff55; --shadow:none}
+#current-offers .orbit-track[data-orbit=true]::after {display:none}
+#current-offers .orbit-track .studio { position:relative; top:auto; background:var(--surface); color:var(--ink); }
+#current-offers .studio-stage {height:clamp(440px,min(39vw,61svh),670px); background:#e6efff}
+#current-offers [data-light=day] .studio-scene {background:#dfedff url(/images/studio-light.svg) center / 100% 100% no-repeat;filter:none;transform:none}
+#current-offers [data-light=day] .studio-stage::before { display:none }
+#current-offers [data-light=day][data-finish=Violet] .studio-scene {filter:hue-rotate(18deg)}
+#current-offers [data-light=day][data-finish=Black] .studio-scene {filter:saturate(.24)}
+#current-offers [data-light=day] [data-scene="vivo-v80-fe"] .studio-scene {filter:hue-rotate(123deg) saturate(.82)}
+#current-offers [data-light=day] [data-scene="vivo-v80-5g"] .studio-scene {filter:hue-rotate(165deg) saturate(.98)}
+#current-offers [data-light=day] [data-scene="oppo-f35-pro-5g"] .studio-scene {filter:hue-rotate(-37deg) saturate(.76)}
+#current-offers .studio-copy { top:48%;left:max(6vw,(100vw - 1380px)/2);width:43%;text-shadow:none }
+#current-offers .studio-copy h2 {color:inherit;font-size:clamp(42px,5.95vw,106px);font-weight:730;letter-spacing:-.058em;line-height:1.1;word-spacing:.035em;margin-top:18px}
+#current-offers .studio-copy h2 a {color:inherit}
+#current-offers [data-scene="oppo-f35-pro-5g"] h2 {font-size:clamp(32px,4.55vw,78px)}
+#current-offers .studio-kicker { color:var(--spot); font-weight:720; font-size:12px; letter-spacing:.17em }
+#current-offers .studio-kicker i { width:24px;height:3px;border-radius:0;box-shadow:none;background:currentColor }
+#current-offers .studio-camera {color:var(--spot); margin-top:16px;font-weight:590;letter-spacing:-.03em; font-size:clamp(20px,2vw,34px)}
+#current-offers .studio-facts {color:var(--detail); font-size:clamp(14px,1.23vw,21px); letter-spacing:0; }
+#current-offers .studio-links {margin-top:clamp(20px,2vw,32px)}
+#current-offers .studio-links a {color:white;background:var(--blue);min-height:49px;letter-spacing:0;line-height:1.48}
+#current-offers .studio .studio-links a+a,#current-offers .studio .studio-pair,#current-offers .studio .studio-turn button,
+#current-offers .studio :is(.light-switch,.photo-switch,.orbit-paint,.orbit-controls) {
+ color:var(--ink); background:var(--glass); border:1px solid var(--edge); box-shadow:var(--shadow); backdrop-filter:blur(15px);
+}
+#current-offers [data-light=day] .studio-links a+a svg {color:#076743}
+#current-offers .studio .studio-pair {left:max(6vw,(100vw - 1380px)/2); bottom:5%;min-height:42px;font-size:14px;padding:6px 18px}
+#current-offers .studio :is(.light-switch,.photo-switch) {position:absolute;display:inline-flex;align-items:center;justify-content:center;min-height:42px;gap:7px;padding-inline:16px;font-size:14px;font-weight:660;border-radius:24px;z-index:2;right:4.5%;top:6%}
+#current-offers .studio .photo-switch {right:auto;left:47.5%;top:6%}
+#current-offers .studio-turn {bottom:5%;right:4.5%;gap:7px}
+#current-offers .studio-turn button {width:44px;height:44px}
+#current-offers .studio-object {left:53%; width:36%;height:84%;top:9%}
+#current-offers .studio-object img {filter:drop-shadow(6px 14px 11px #15255433)}
+#current-offers .orbit-model {left:49%;width:42%;height:86%;top:-1.5%}
+#current-offers .orbit-model img {padding:6% 1% 0}
+#current-offers .orbit-controls {left:70%;bottom:4%;padding:3px}
+#current-offers .orbit-controls button {font-size:14px;height:38px;padding-inline:15px}
+#current-offers .orbit-controls button[aria-pressed=true] {color:#fff;background:var(--blue)}
+#current-offers .orbit-hint {left:70%;bottom:calc(4% + 50px);color:var(--ink);font-size:12px;text-shadow:none;gap:6px;font-weight:610}
+#current-offers .orbit-paint {top:48%;right:5%;padding:5px}
+#current-offers .orbit-paint span {color:inherit}
+#current-offers .orbit-paint button[aria-pressed=true] i {outline-color:currentColor}
+#current-offers .orbit-paint i {border:1px solid #16245230}
+#current-offers .studio-base {background:var(--surface);border-block:1px solid #8395b836;gap:16px;padding-inline:max(4vw,(100vw - 1400px)/2)}
+#current-offers .studio-picks button { color:var(--detail);padding:10px 4px;line-height:1.3;gap:12px;font-size:clamp(14px,1.15vw,17px);letter-spacing:-.015em; }
+#current-offers .studio-picks img {width:44px;height:46px}
+#current-offers .studio-picks button[aria-selected=true] {color:var(--ink);background:#668ffa14}
+#current-offers .studio-picks i { background:#356dff; }
+#current-offers .studio button.studio-motion {color:var(--ink);border-color:#8395b858;width:42px;height:42px}
+#current-offers .all-phones {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:var(--spot);font-weight:700;font-size:15px}
+#current-offers .studio :is(button,a,.orbit-model):focus-visible {outline:3px solid #1957ec;outline-offset:2px}
+#current-offers [data-light=night] .studio :is(button,a,.orbit-model):focus-visible {outline-color:#ffcc8f}
+#current-offers .studio .studio-picks button:focus-visible {outline-offset:-4px}
+@media (hover:hover){
+ #current-offers .studio .studio-links a:hover,#current-offers .studio :is(button.light-switch,button.photo-switch,button.studio-pair,button.studio-motion,.studio-turn button,.orbit-controls button):hover {background:#152d72;color:white}
+ #current-offers .studio .studio-links a+a:hover {background:#096647}
+ #current-offers .studio .studio-links a+a:hover svg {color:white}
+ #current-offers .studio-picks button:hover {background:#668ffa18;color:var(--ink)}
+}
+@media(min-width:760px) and (max-width:1050px) {
+ #current-offers .studio-copy,#current-offers .studio .studio-pair {left:4%}
+ #current-offers .studio-links {gap:7px}
+ #current-offers .studio-links a {padding:8px 14px;font-size:14px}
+ #current-offers .studio :is(.orbit-paint,.light-switch,.studio-turn) {right:2%}
+ #current-offers .studio .photo-switch {left:45%}
+ #current-offers .studio .light-switch {width:44px;padding:0}
+ #current-offers .light-switch span {display:none}
+ #current-offers .orbit-controls button {font-size:13px;padding-inline:10px}
+ #current-offers .studio-base {gap:8px;padding-inline:2%}
+ #current-offers .studio-picks button {gap:6px;font-size:13px}
+ #current-offers .studio-picks img {width:35px}
+ #current-offers .all-phones {font-size:13px}
+}
+@media(max-width:759px) {
+ #current-offers .orbit-track .studio-stage {--photo:clamp(265px,min(88vw,41svh),410px);height:calc(var(--photo) + 192px);background:#f5f8ff}
+ #current-offers [data-light=night] .studio-stage {background:#0a0b17}
+ #current-offers [data-light=day] .studio-scene {height:var(--photo);background-position:73% center;background-size:auto 100%;mask-image:linear-gradient(#000 77%,transparent)}
+ #current-offers .studio-copy {width:100%;top:var(--photo);padding:11px 10px 10px;left:0}
+ #current-offers .studio-copy h2 { font-size:clamp(34px,10.45vw,46px);margin:0;line-height:1.15;letter-spacing:-.045em }
+ #current-offers [data-scene="oppo-f35-pro-5g"] h2 {font-size:clamp(29px,8.4vw,39px)}
+ #current-offers .studio-camera {font-size:clamp(16px,4.7vw,21px);margin-top:4px;letter-spacing:-.01em}
+ #current-offers .studio-facts {font-size:clamp(12px,3.4vw,15px);margin-top:6px;gap:6px}
+ #current-offers .studio-links {margin-top:14px;gap:9px}
+ #current-offers .studio-links a {min-height:45px; padding:9px clamp(12px,5vw,28px);font-size:14px}
+ #current-offers .studio-links a+a {border-color:#b5c4d95e}
+ #current-offers .studio-turn {top:calc(var(--photo)*.43 - 18px);bottom:auto;inset-inline:9px;}
+ #current-offers .studio-turn button {width:40px;height:40px}
+ #current-offers .studio .light-switch {width:40px;min-height:40px;top:10px;left:10px;right:auto;padding:0;}
+ #current-offers .studio .light-switch span,#current-offers .all-phones {display:none}
+ #current-offers .studio .photo-switch {left:10px;top:calc(var(--photo) - 94px);min-height:38px;font-size:12px;padding-inline:10px;gap:4px}
+ #current-offers .studio .studio-pair {left:auto;right:10px;top:10px;bottom:auto;min-height:40px;padding-inline:11px;gap:6px;font-size:12px}
+ #current-offers .studio-object {top:52px;width:69%;height:calc(var(--photo) - 71px);left:15.5%}
+ #current-offers .orbit-model {width:72%;left:14%;height:calc(var(--photo) - 51px);top:-3px}
+ #current-offers .orbit-model img {padding:15% 6% 0}
+ #current-offers .orbit-paint {top:calc(var(--photo) - 94px);right:10px;left:auto;flex-direction:row;padding:1px 2px;gap:0}
+ #current-offers .orbit-paint button {width:34px;height:36px}
+ #current-offers .orbit-controls {left:50%;top:calc(var(--photo) - 46px);bottom:auto}
+ #current-offers .orbit-controls button {height:38px;font-size:13px;padding-inline:17px}
+ #current-offers .orbit-hint {display:none}
+ #current-offers [data-orbit=false] .studio .photo-switch {top:calc(var(--photo) - 46px)}
+ #current-offers [data-orbit=true] .studio .light-switch {width:auto;padding:0 10px;gap:6px}
+ #current-offers [data-orbit=true] .studio .light-switch span {display:inline;font-size:12px}
+ #current-offers .studio-base {padding:0 6px 0 0;gap:4px}
+ #current-offers .studio-picks button {font-size:clamp(11px,2.95vw,14px);gap:3px;padding:7px 2px 9px;line-height:1.26 }
+ #current-offers .studio-picks img {width:37px;height:33px}
+ #current-offers .studio button.studio-motion {width:36px;height:36px}
+}
+@media(max-width:360px){
+ #current-offers .studio-links a {padding-inline:13px;font-size:13px}
+ #current-offers .studio .studio-pair {padding-inline:8px;gap:4px}
+ #current-offers .studio-picks button {font-size:10.5px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ html:not([data-festival-motion=paused]) #current-offers .studio :is(.studio-links a,button) {transition:color .2s,background-color .2s,box-shadow .2s}
+}
+
+/* Quick access to the two in-store decisions. */
+.store-tools {margin-top:clamp(20px,2.8vw,36px);scroll-margin-top:18px}
+.tool-pair {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tool-pair>div {display:flex;flex-direction:column;align-items:flex-start;position:relative;isolation:isolate;overflow:hidden;min-width:0;color:white;background:#101925;border-radius:22px;padding:clamp(20px,3vw,42px)}
+.tool-pair .tool-compare {background:linear-gradient(126deg,#102863,#164bcf 69%,#7299fe)}
+.tool-pair .size-lines {position:absolute;right:4%;top:13%;width:30%;height:70%;transform:rotate(12deg) skewY(-8deg);z-index:-1}
+.size-lines i {position:absolute;inset:0 auto auto 0;width:62%;height:100%;border:1.5px solid #ffffffa1;border-radius:18%/10%;box-shadow:0 8px 31px #001d831c,inset 0 0 12px #a9dfff45;background:linear-gradient(140deg,#fff4,transparent 55%,#fff2)}
+.size-lines i:nth-child(2) {left:19%;height:94%;top:6%}
+.size-lines i:nth-child(3) {left:38%;height:87%;top:13%}
+.tool-pair .tool-visit img {object-fit:cover;z-index:-2}
+.tool-pair .tool-visit:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07132cfa 0%,#07132cbe 49%,#07132c12);z-index:-1}
+.tool-pair>div>span {font-size:11px;font-weight:700;color:#d9eaff;line-height:1.5;letter-spacing:.16em}
+.tool-pair>div>h2 {font-size:clamp(24px,2.4vw,39px);letter-spacing:-.03em;font-weight:680;line-height:1.28;color:#fff;margin:16px 0 10px}
+.tool-pair>div>p {font-size:clamp(14px,1.2vw,17px);font-weight:480;color:#f0f5ff;line-height:1.55;max-width:68%;margin:0 0 22px}
+.tool-pair .tool-open {display:inline-flex;align-items:center;gap:10px;min-height:45px;padding:9px 18px;background:#fff;color:#0a2763;border-radius:100px;font-weight:690;margin-top:auto;font-size:15px;line-height:1.4}
+.tool-open:after {content:"";position:absolute;inset:0}
+.tool-open:is(:hover,:focus-visible) {background:#d3e9ff}
+.tool-open:focus-visible {outline:3px solid #fff;outline-offset:3px}
+.tool-links {display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+body .store-tools .tool-links>a {display:flex;align-items:center;justify-content:center;gap:9px;color:#173361;min-height:52px;flex:auto;background:#fff;border:1px solid #d9e2f1;border-radius:14px;padding:10px 12px;font-size:15px;font-weight:660;line-height:1.4}
+body .store-tools .tool-links svg {width:20px;height:20px;color:#184bca;flex:none}
+body .store-tools .tool-links>a:hover {background:#eaf1ff}
+body.mw-world #selected-models .mw-brand-logo-grid {display:grid; grid-template-columns:repeat(8,minmax(0,1fr));gap:1px}
+body.mw-world #selected-models .mw-brand-logo {height:80px;padding:14px}
+body.mw-world #selected-models .mw-brand-logo img {width:100%;max-width:115px;height:100%;object-fit:contain}
+body.mw-world #selected-models .mw-brand-logo:is(.mw-brand-logo-poco,.mw-brand-logo-apple,.mw-brand-logo-xiaomi) img {max-width:84px}
+body.mw-world .shopping-home .mw-section {margin-block:clamp(26px,3.8vw,58px)}
+body.mw-world #selected-models .shopping-section-heading {margin:0 0 16px}
+body.mw-world #selected-models h2,body.mw-world .mw-reading h2 {line-height:1.3;letter-spacing:-.025em;text-wrap:balance}
+#current-offers .orbit-model[data-render] {filter:drop-shadow(3px 15px 12px #0a245432)}
+#current-offers .studio-copy h2 {word-spacing:.075em;letter-spacing:-.048em}
+#current-offers .studio-stage[data-scene="xiaomi-17t"] .studio-object:after {display:none}
+@media(max-width:1000px){
+ body.mw-world #selected-models .mw-brand-logo-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.mw-world #selected-models .mw-brand-logo {height:72px}
+}
+@media(max-width:760px){
+ .tool-pair {grid-template-columns:1fr;gap:12px}
+ .tool-pair>div {border-radius:17px}
+ .tool-pair>div>h2 {margin:10px 0 8px;font-size:clamp(22px,6.2vw,27px)}
+ .tool-pair>div>span {font-size:10px}
+ .tool-pair>div>p {margin-bottom:16px;max-width:75%}
+ .tool-pair .size-lines {top:18%;height:58%;width:25%}
+ .tool-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ body .store-tools .tool-links>a {font-size:13px;min-height:48px;gap:6px;padding:7px 6px;border-radius:11px; text-align:center}
+ .tool-links>a:last-child:nth-child(odd) {grid-column:1/-1}
+ body.mw-world #selected-models .mw-brand-logo {height:59px;padding:9px}
+ body.mw-world #selected-models .mw-brand-logo img {max-height:34px}
+ body.mw-world .mw-reading .mw-guide-grid {display:grid;grid-template-columns:1fr;gap:10px;overflow:visible;padding:0}
+ body.mw-world .mw-reading a.mw-guide {display:grid;grid-template-columns:28% 1fr;min-width:0;width:100%;align-items:center}
+ body.mw-world .mw-reading .mw-guide-image {height:100%;min-height:100px;aspect-ratio:auto}
+ body.mw-world .mw-reading a.mw-guide>div+div {padding:13px}
+ body.mw-world .mw-reading .mw-guide h3 {font-size:15px;margin:0 0 7px;line-height:1.45}
+ body.mw-world .mw-reading .mw-guide span {display:none}
+}
+@media(max-width:355px) {
+ .tool-pair .size-lines {opacity:.45}
+ body .store-tools .tool-links>a {font-size:12px}
+}

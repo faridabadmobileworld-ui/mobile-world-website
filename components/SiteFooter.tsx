@@ -25,6 +25,7 @@ export function SiteFooter() {
           <nav aria-label="Mobile World">
             <MotionHeading as="h2">Mobile World को जानिए</MotionHeading>
             <Link href="/products">सभी Products</Link>
+            <Link href="/phones">Phone Explorer</Link>
             <Link href="/offers">दुकान के Offers</Link>
             <Link href="/compare">Products Compare करें</Link>
             {onlineOrderingEnabled && <><Link href="/cart">मेरा Cart</Link><Link href="/favourites">मेरी Favourites</Link><Link href="/orders">मेरे orders</Link></>}

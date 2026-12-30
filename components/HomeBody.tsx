@@ -16,12 +16,11 @@ export function HomeBody({ journey = true, section = "all" }: { current?: string
   return <>
     {section !== "details" && <>
     <section className="mw-section" id="selected-models">
-      <div className="shopping-section-heading wedding-selection-heading">
-        <Image src="/wedding-season/rings-4k.webp" fill sizes="(min-width:1440px) 1440px, 100vw" alt="" />
-        <div><p className="shopping-overline">SMARTPHONES</p><MotionHeading as="h2">अपना पसंदीदा Phone brand चुनिए</MotionHeading></div><Link href="/compare">Models compare कीजिए <IconArrow /></Link></div>
+      <div className="shopping-section-heading">
+        <div><p className="shopping-overline">SMARTPHONES</p><MotionHeading as="h2">अपना Brand चुनिए</MotionHeading></div><Link href="/compare">Compare <IconArrow /></Link></div>
       <nav className="mw-brand-logo-grid" aria-label="Phone brands और models की जानकारी">
         {homepageBrands.map((brand) => <Link href={`/products?brand=${brand.slug}#smartphones`} className={`mw-brand-logo mw-brand-logo-${brand.slug}`} key={brand.slug} aria-label={`${brand.name} के Phones की जानकारी`}>
-          {brand.logo ? <Image unoptimized src={brand.logo} alt={`${brand.name} logo`} width={180} height={70} sizes="(max-width:760px) 130px, 180px" /> : <span className="mw-brand-name">{brand.name}</span>}
+          {brand.logo ? <Image unoptimized src={brand.logo} alt={`${brand.name} logo`} width={180} height={70} sizes="(max-width:760px) 85px, 130px" /> : <span className="mw-brand-name">{brand.name}</span>}
         </Link>)}
       </nav>
     </section>
@@ -66,20 +65,20 @@ export function HomeBody({ journey = true, section = "all" }: { current?: string
     </>}
 
     {section !== "discovery" && <>
-    <section className="mw-community" aria-labelledby="community-title">
+    {section==="all" && <section className="mw-community" aria-labelledby="community-title">
       <div className="mw-community-copy"><p className="shopping-overline">MOBILE WORLD · अपने लोगों के साथ</p><MotionHeading as="h2" id="community-title">हमारी दुकान,<br />आपके अनुभव</MotionHeading><p>Mobile World से ख़रीदारी करने वाले ग्राहकों ने Google पर अपने अनुभव लिखे हैं। आप भी पढ़िए कि उन्हें दुकान पर क्या अच्छा लगा और कहाँ सुधार की गुंजाइश है।</p><a className="mw-text-link" href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer">Google reviews पढ़िए <IconArrow /></a>{journey && <div className="mw-story-mini"><span>1973 में एक किराना दुकान से हमारे परिवार का business शुरू हुआ।</span><Link href="/about">हमारा सफ़र जानिए <IconArrow /></Link></div>}</div>
       <div className="mw-community-photos">{[storePhotos[3],storePhotos[2]].map((p) => <figure key={p.src}><Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(max-width:700px) 45vw, 280px" /><figcaption>{p.title} · Mobile World</figcaption></figure>)}</div>
-    </section>
+    </section>}
 
-    <section className="mw-section">
+    <section className="mw-section mw-reading">
       <div className="shopping-section-heading"><div><p className="shopping-overline">ख़रीदने से पहले · उपयोगी GUIDES</p><MotionHeading as="h2">Phone या Laptop लेने से पहले</MotionHeading></div><Link href="/posts">सभी guides <IconArrow /></Link></div>
       <div className="mw-guide-grid">{guides.map((p, i) => <Link className="mw-guide" href={`/posts/${p.slug}`} key={p.slug}><div className="mw-guide-image"><Image src={guideImages[i]} alt={p.title} width={800} height={530} sizes="(max-width:700px) 90vw, 380px" /></div><div><span>GUIDE · ख़रीदारी से पहले</span><h3>{p.title}</h3><b>Guide पढ़िए <IconArrow /></b></div></Link>)}</div>
     </section>
 
-    <section className="mw-visit" id="visit" aria-labelledby="visit-title">
+    {section==="all" && <section className="mw-visit" id="visit" aria-labelledby="visit-title">
       <div className="mw-visit-image"><Image src={storePhotos[1].src} alt="Gurudwara Rd पर Mobile World की दुकान का सामने से नज़ारा" width={720} height={340} sizes="(max-width:700px) 94vw, 550px" /><span><IconPin /> Jawahar Colony · Faridabad</span></div>
       <div className="mw-visit-copy"><p className="shopping-overline">ONLINE देखिए · STORE पर मिलिए</p><MotionHeading as="h2" id="visit-title">आपकी अपनी Mobile World</MotionHeading><p>दो Phones में फ़ैसला नहीं कर पा रहे? दुकान पर दोनों का Demo मिले तो हाथ में लेकर देखिए कि किसकी पकड़ आरामदायक है।</p><address>{fullAddress}</address><div className="mw-hours"><LiveBadge /><span>10:00 AM–10:00 PM · महीने की आख़िरी तारीख़ को बंद</span></div><div className="btns"><a className="shopping-primary" href={shop.social.googleMaps} target="_blank" rel="noopener noreferrer"><IconPin /> रास्ता देखिए</a><a className="shopping-secondary" href={shop.phone.tel}><IconPhone /> Call कीजिए</a></div><a className="mw-text-link mw-visit-chat" href={shop.phone.whatsapp} target="_blank" rel="noopener noreferrer"><IconWhatsApp /> आने से पहले stock पूछ लीजिए</a></div>
-    </section>
+    </section>}
     </>}
   </>;
 }

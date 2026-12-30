@@ -55,6 +55,9 @@ function StudioPair({ models, first, close }: { models: Phone[]; first: number; 
 
 export function Flagship({ models, store, location, belowGreeting }: Props) {
   const [pair,setPair] = useState(false);
+  const [night,setNight] = useState(false);
+  const [photo,setPhoto] = useState(false);
+  const [hover,setHover] = useState(false);
   const [finish,setFinish] = useState<Finish>();
   const [focus,setFocus] = useState(false);
   const modal=useRef<HTMLDialogElement>(null);
@@ -62,18 +65,20 @@ export function Flagship({ models, store, location, belowGreeting }: Props) {
   const rail=useRef<HTMLDivElement>(null);
   const n=models.length;
   const first3d=models.findIndex(p=>p.slug==="xiaomi-17t");
-  const { index,stage,choose,playing,running,toggle,setPreference }=useSlideRotation(n,7500,pair||focus,Math.max(0,first3d),first3d>=0);
+  const { index,stage,choose,playing,running,toggle,setPreference }=useSlideRotation(n,7500,pair||focus||hover,Math.max(0,first3d),true);
   const explore=useCallback(()=>setPreference(false),[setPreference]);
-  const orbit=index===first3d;
+  const orbit=index===first3d && !photo;
   const showPair=()=>{ setPair(true); modal.current?.showModal(); };
   const move=(next:number,focusTab=false)=>{
     const i=(next+n)%n;
+    explore();
     choose(i);
     if(focusTab) rail.current?.querySelectorAll("button")[i]?.focus({preventScroll:true});
   };
   const active=models[index];
-  return <div className="orbit-track" data-orbit={orbit}>
+  return <div className="orbit-track" data-orbit={orbit} data-light={night?"night":"day"} data-finish={orbit ? finish ?? "Violet" : undefined}>
     <div ref={stage} className="studio" data-motion="off" data-playing={running}
+    onPointerEnter={e=>setHover(e.pointerType==="mouse")} onPointerLeave={()=>setHover(false)}
     onFocus={e=>setFocus(e.target.matches(":focus-visible"))} onBlur={()=>setFocus(false)}>
     <h1 className="sr">{store} · {location} में मोबाइल और इलेक्ट्रॉनिक्स की दुकान</h1>
     <div className="studio-stage" data-scene={active.slug}
@@ -85,31 +90,41 @@ export function Flagship({ models, store, location, belowGreeting }: Props) {
         if(Math.abs(dx)>55&&Math.abs(dx)>1.6*Math.abs(t.clientY-start.y))move(index+(dx<0?1:-1));
       }}>
       <div className="studio-scene" aria-hidden="true" />
-      <div className="studio-counter"><span>{digits(index+1)}</span><i/> {digits(n)}</div>
+      <span className="sr" aria-live={running?"off":"polite"}>{active.name} · {digits(index+1)} / {digits(n)}</span>
+      <button type="button" className="light-switch" aria-label="Studio की रोशनी बदलें" aria-pressed={night} title={night?"Day Studio":"Night Studio"} onClick={()=>setNight(!night)}>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {night ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></> : <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>}
+        </svg><span>{night?"Day":"Night"}</span>
+      </button>
       {models.map((p,i)=><div key={p.id} id={"series-"+p.slug} className="studio-panel" role="tabpanel"
         aria-labelledby={"studio-pick-"+i} aria-hidden={index!==i} inert={index!==i}>
-        {p.slug==="xiaomi-17t" && index===i ?
+        {p.slug==="xiaomi-17t" && index===i && orbit ?
           <Orbit poster={p.image} alt={p.imageAlt} onExplore={explore} finish={finish ?? "Violet"} setFinish={setFinish}/> :
         <Link className="studio-object" href={"/phones/"+p.slug} tabIndex={-1} aria-label={p.name+" की पूरी जानकारी"}>
           <Image width={800} height={800} src={p.image} alt={p.imageAlt} sizes="(max-width:759px) 68vw,(max-width:1450px) 36vw,600px"
             loading={i===index&&!belowGreeting?"eager":"lazy"} fetchPriority={i===index&&!belowGreeting?"high":"auto"}/>
         </Link>}
         <div className="studio-copy">
-          <div className="studio-kicker"><i/> {p.slug==="xiaomi-17t"?"MOBILE WORLD   /   3D STUDIO":"MOBILE WORLD   /   SPOTLIGHT"}</div>
-          <h2 lang="en">{p.name}</h2>
+          <div className="studio-kicker"><i/> {orbit?"INTERACTIVE   /   3D STUDIO":"MOBILE WORLD   /   SPOTLIGHT"}</div>
+          <h2 lang="en"><Link href={"/phones/"+p.slug}>{p.name}</Link></h2>
           <p className="studio-camera">{p.highlight}</p>
           <p className="studio-facts"><span>{p.charging}</span><i/>{p.battery}<small> (typical)</small></p>
           <div className="studio-links">
-            <Link href={"/phones/"+p.slug}>Model देखिए <IconArrow size={17}/></Link>
-            <a href={priceRequest(p,finish)} target="_blank" rel="noopener noreferrer"><IconWhatsApp size={19}/> दाम पूछिए</a>
+            <Link href={"/phones/"+p.slug}>पूरी जानकारी <IconArrow size={17}/></Link>
+            <a href={priceRequest(p,orbit?finish:undefined)} target="_blank" rel="noopener noreferrer"><IconWhatsApp size={19}/> दाम पूछिए</a>
           </div>
         </div>
       </div>)}
+      {index===first3d && <button type="button" className="photo-switch" onClick={()=>{explore();setPhoto(!photo);}} aria-label={photo?"3D देखें":"Photo"}>
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+          {photo ? <path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12L3 7m9 5 9-5"/> : <><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.6"/><path d="m3 18 5-4 3 2 5-6 5 5"/></>}
+        </svg>{photo?"3D देखें":"Photo"}
+      </button>}
       {orbit&&<span className="orbit-hint">
         <svg width="24" height="20" viewBox="0 0 28 22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 4C-4 5-1 16 14 16S32 5 18 4M9 1l4 3-4 4M14 12v8"/></svg>
-        3D चित्र · खींचकर घुमाइए</span>}
+        3D · घुमाकर देखें</span>}
       {n>1&&<>
-        <button type="button" className="studio-pair" onClick={showPair} aria-haspopup="dialog"><CompareIcon/> साथ देखें</button>
+        <button type="button" className="studio-pair" onClick={showPair} aria-haspopup="dialog"><CompareIcon/> Compare</button>
         <div className="studio-turn">
           <button type="button" aria-label="पिछला Phone" onClick={()=>move(index-1)}><IconChevL/></button>
           <button type="button" aria-label="अगला Phone" onClick={()=>move(index+1)}><IconChevR/></button>
@@ -117,6 +132,7 @@ export function Flagship({ models, store, location, belowGreeting }: Props) {
       </>}
     </div>
     <div className="studio-base">
+      <Link href="/phones" className="all-phones">सभी Phones <IconArrow size={17}/></Link>
       <div className="studio-picks" role="tablist" aria-label="Phone चुनिए" ref={rail}
         onKeyDown={e=>{const next=({ArrowRight:index+1,ArrowLeft:index-1,Home:0,End:n-1} as Record<string,number>)[e.key];
           if(next!==undefined){e.preventDefault();move(next,true);}}}>

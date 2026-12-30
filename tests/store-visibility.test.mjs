@@ -125,16 +125,19 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
   const entries = await sitemap();
   const rows = new Map(entries.map(r => [r.url.slice(shop.siteUrl.length), r]));
   assert.equal(rows.size, entries.length);
-  for (const path of ['/', '/reviews', '/privacy', '/terms']) {
+  for (const path of ['/', '/visit']) {
+    assert.equal(rows.get(path).lastModified, '2026-12-31');
+  }
+  for (const path of ['/reviews', '/privacy', '/terms']) {
     assert.equal(rows.get(path).lastModified, '2026-12-29');
   }
-  for (const path of ['/visit', '/repairing', '/contact', '/about', '/team']) {
+  for (const path of ['/repairing', '/contact', '/about', '/team']) {
     assert.equal(rows.get(path).lastModified, '2026-12-28');
   }
   assert.deepEqual(rows.get('/team').images, load('data/team').teamMembers.map(member => shop.siteUrl + member.portrait));
   assert.deepEqual(rows.get('/phones/a').images, ['/images/front.webp','/images/back.webp'].map(src => shop.siteUrl + src));
   assert.equal(rows.get('/phones/a').lastModified.toISOString(), '2026-12-28T02:35:41.000Z');
-  for (const path of ['/products/smartphones', '/gallery', '/gallery/notice']) {
+  for (const path of ['/phones', '/products/smartphones', '/gallery', '/gallery/notice']) {
     assert.ok(rows.has(path) && !rows.get(path).lastModified);
   }
   assert.equal([...rows.keys()].filter(path => path.startsWith('/products/')).length, 9);
@@ -187,7 +190,7 @@ test('Google review and map actions point to the public store, separate from Get
 test('Each public section uses its own real social image and shares preserve the canonical path', () => {
   const { withSocialMetadata } = load('lib/page-metadata', { '@/data/shop': shopModule });
   const paths = ['/', '/about', '/team', '/gallery', '/products', '/finance', '/visit', '/contact',
-    '/returns', '/repairing', '/after-sales-support', '/compare', '/reviews', '/posts', '/offers', '/privacy', '/terms'];
+    '/returns', '/repairing', '/after-sales-support', '/phones', '/compare', '/reviews', '/posts', '/offers', '/privacy', '/terms'];
   for (const path of paths) {
     const meta = withSocialMetadata({ title: 'Mobile World', alternates: { canonical: path } });
     const [cover] = meta.openGraph.images;

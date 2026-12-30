@@ -1,19 +1,25 @@
-import { MotionHeading } from "@/components/MotionHeading";
 import { withSocialMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { shop, fullAddress } from "@/data/shop";
+import { shop, fullAddress, googlePlaceId } from "@/data/shop";
 import { whatsappGeneral } from "@/data/content";
-import { IconWhatsApp, IconPin, IconPhone } from "@/components/Icons";
+import { IconWhatsApp, IconPin, IconPhone, IconArrow } from "@/components/Icons";
 import { FollowUs } from "@/components/FollowUs";
 import { MoreLinks } from "@/components/MoreLinks";
 import { Faq, type QA } from "@/components/Faq";
-import { TableOfContents, type TocItem } from "@/components/TableOfContents";
 import { PageFoot, Byline } from "@/components/PageFoot";
-import { Banner } from "@/components/Banner";
 import { GoogleQR } from "@/components/GoogleQR";
 import { LiveBadge, NextClosure } from "@/components/StoreStatus";
+import { VisitPlanner } from "./VisitPlanner";
+import styles from "./visit.module.css";
+
+const directions = "https://www.google.com/maps/dir/?" + new URLSearchParams({
+  api: "1",
+  destination: `${shop.name}, ${fullAddress}`,
+  destination_place_id: googlePlaceId,
+});
+const parkingMessage = `नमस्ते ${shop.name}! गाड़ी से आना है। दुकान के पास Parking के लिए कहाँ पता करूँ?`;
 
 const demoMessage = "मुझे ___ model में ___ GB RAM और ___ GB storage चाहिए। क्या ___ रंग और इस Phone का Demo मिल जाएगा?";
 
@@ -24,10 +30,11 @@ export const metadata: Metadata = withSocialMetadata({
   alternates: { canonical: "/visit" },
 });
 
-const toc: TocItem[] = [
-  { id: "pata", label: "दुकान का पता और Google Maps" },
-  { id: "kab-khuli", label: "कब खुली रहती है" },
-  { id: "kab-band", label: "कब बंद रहती है" },
+const toc = [
+  { id: "visit-planner", label: "समय देखें" },
+  { id: "parking", label: "Parking" },
+  { id: "demo", label: "Phone का Demo" },
+  { id: "kab-band", label: "छुट्टी" },
   { id: "pehchan", label: "पहचान" },
 ];
 
@@ -62,88 +69,74 @@ const faq: QA[] = [
 
 export default function Visit() {
   return (
-    <div className="wrap">
-      <section className="sec">
-        <MotionHeading as="h1" style={{ fontSize: "clamp(1.4rem,4vw,2rem)", fontWeight: 800,
-                     letterSpacing: "-.03em", margin: "0 0 6px" }}>
-          {shop.name} तक कैसे पहुँचें
-        </MotionHeading>
-        <p style={{ color: "var(--ink-2)", maxWidth: "60ch", margin: "0 0 16px" }}>
-          दुकान पर आने से पहले WhatsApp पर model और storage लिखकर भेज दीजिए। हम बता देंगे कि आपकी पसंद का Phone अभी stock में है या नहीं।
-        </p>
-
-        <TableOfContents items={toc} />
-
-        <Banner src="/shop-exterior.webp" w={720} h={340}
-          alt={`${shop.name} — ${shop.address.road}, ${shop.address.locality}, ${shop.address.city}`} />
-
-        <div className="cband rv in">
-          <span className="cico" aria-hidden="true">
-            <Image src="/images/icon-shop-2b14210e.webp" alt="" width={200} height={200} sizes="96px" />
-          </span>
-          <MotionHeading as="h2" id="pata">{shop.name}</MotionHeading>
-          <p>{fullAddress}</p>
-          <p style={{ marginTop: 12, fontSize: "clamp(14px,2.1vw,15.5px)",
-                      lineHeight: 1.85, color: "var(--ink)", maxWidth: "48ch",
-                      marginInline: "auto" }}>
-            Google Maps पर {shop.name} का pin खोलिए।
-            रास्ते में मदद चाहिए तो नीचे दिए नंबर पर Call कीजिए।
-          </p>
-          <p style={{ marginTop: 12 }}><LiveBadge /></p>
-          <p style={{ marginTop: 6 }}>
-            <b>Store की Timing सुबह 10 से रात 10 बजे तक है।</b> हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है।<NextClosure />
-          </p>
-
-          <GoogleQR />
-
-          <div className="btns" style={{ justifyContent: "center" }}>
-            <a className="btn btn-d" href={shop.social.googleMaps} target="_blank" rel="noopener">
+    <div className={`wrap ${styles.visit}`}>
+      <section className={styles.hero} id="pata" aria-labelledby="visit-title" data-motion="off">
+        <div className={styles.intro}>
+          <LiveBadge />
+          <h1 id="visit-title">{shop.name} तक कैसे पहुँचें?</h1>
+          <address>{fullAddress}</address>
+          <div className={styles.actions}>
+            <a href={directions} target="_blank" rel="noopener noreferrer">
               <IconPin /> रास्ता देखिए
             </a>
-            <a className="btn btn-o" href={shop.phone.tel}><IconPhone /> {shop.phone.display}</a>
-            <a className="btn btn-w" href={whatsappGeneral} target="_blank" rel="noopener">
-              <IconWhatsApp /> WhatsApp पर पूछिए
+            <a href={shop.phone.tel} aria-label={`दुकान पर Call करें ${shop.phone.display}`}>
+              <IconPhone /> {shop.phone.display}
             </a>
           </div>
         </div>
+        <Link href="/gallery" className={styles.photo}>
+          <Image src="/shop-exterior.webp" width={720} height={340} fetchPriority="high" loading="eager"
+            sizes="(max-width:760px) 100vw, (max-width:1300px) 50vw, 650px"
+            alt={`${shop.name} — ${shop.address.road}, ${shop.address.locality}, ${shop.address.city}`} />
+          <span>Store Gallery <IconArrow /></span>
+        </Link>
       </section>
 
-      <section className="sec">
-        <div className="cols3">
-          <div className="panel rv in">
-            <MotionHeading as="h2" id="kab-khuli" style={{ fontSize: "1.05rem", margin: "0 0 8px" }}>कब खुली रहती है</MotionHeading>
-            <p style={{ fontSize: 14.5, color: "var(--ink-2)", margin: 0 }}>
-              सुबह 10 से रात 10 बजे तक। कोई weekly off नहीं है।
-            </p>
-          </div>
-          <div className="panel rv in">
-            <MotionHeading as="h2" id="kab-band" style={{ fontSize: "1.05rem", margin: "0 0 8px" }}>कब बंद रहती है</MotionHeading>
-            <p style={{ fontSize: 14.5, color: "var(--ink-2)", margin: 0 }}>
-              हर महीने की आख़िरी तारीख़ को Mobile World बंद रहती है।<NextClosure />
-            </p>
-          </div>
-          <div className="panel rv in">
-            <MotionHeading as="h2" id="pehchan" style={{ fontSize: "1.05rem", margin: "0 0 8px" }}>पहचान</MotionHeading>
-            <p style={{ fontSize: 14.5, color: "var(--ink-2)", margin: 0 }}>
-              {shop.address.road} पर {shop.name} का board देखिए।
-            </p>
-          </div>
-        </div>
-      </section>
+      <nav className={styles.nav} aria-label="इस page पर">
+        {toc.map(item => <a key={item.id} href={`#${item.id}`}>{item.label}</a>)}
+      </nav>
+      <div className={styles.grid}>
+        <VisitPlanner hours={shop.openingHours} closure={shop.monthlyClosure}
+          store={shop.name} address={fullAddress} maps={shop.social.googleMaps} />
+        <section id="parking" className={styles.parking}>
+          <span className={styles.marker} aria-hidden="true">P</span>
+          <h2>गाड़ी से आ रहे हैं?</h2>
+          <p>आने से पहले पास की Parking के बारे में पूछ लीजिए। जगह मिलना उस समय की भीड़ पर निर्भर करेगा।</p>
+          <p>जहाँ अनुमति हो वहीं गाड़ी लगाएँ और दुकान के सामने का रास्ता खुला रखें।</p>
+          <a className={styles.wa} href={`${shop.phone.whatsapp}?text=${encodeURIComponent(parkingMessage)}`} target="_blank" rel="noopener noreferrer">
+            <IconWhatsApp /> Parking के बारे में पूछें
+          </a>
+        </section>
+      </div>
 
-      <section className="sec">
-        <div className="panel rv in">
-          <MotionHeading as="h2">आने से पहले Phone का Demo कैसे पूछें?</MotionHeading>
+      <div className={styles.details}>
+        <section id="pehchan">
+          <h2>दुकान की पहचान</h2>
+          <p>{shop.address.road} पर {shop.name} का board देखिए। Google Maps पर दुकान का pin खोलने के लिए QR code पर टैप करें या उसे scan करें।</p>
+          <GoogleQR />
+        </section>
+        <section id="demo">
+          <h2>आने से पहले Phone का Demo कैसे पूछें?</h2>
           <p>एक ही model में कई variants हो सकते हैं। WhatsApp पर नीचे दिया message खोलिए और खाली जगह अपनी पसंद भरकर भेजिए।</p>
-          <p>“{demoMessage}”</p>
-          <p><a className="btn btn-w" href={`${shop.phone.whatsapp}?text=${encodeURIComponent(demoMessage)}`} target="_blank" rel="noopener">
+          <blockquote>“{demoMessage}”</blockquote>
+          <a className={styles.wa} href={`${shop.phone.whatsapp}?text=${encodeURIComponent(demoMessage)}`} target="_blank" rel="noopener noreferrer">
             <IconWhatsApp /> Demo के लिए message खोलिए
-          </a></p>
+          </a>
           <p>नया Phone देखना है तो <Link href="/products/smartphones">अलग-अलग models के features</Link> मिलाकर देखिए।
             पुराना Phone साथ ला रहे हैं तो <Link href="/posts/phone-exchange-guide">exchange की तैयारी</Link> या{" "}
             <Link href="/repairing">repair से पहले की सावधानियाँ</Link> पढ़ लें।</p>
-          <Link href="/gallery">दुकान की Photos और Videos देखिए</Link>
+        </section>
+      </div>
+
+      <section className={styles.timing} aria-labelledby="kab-khuli">
+        <div>
+          <h2 id="kab-khuli">दुकान कब खुलती है?</h2>
+          <p>Store की Timing सुबह 10 से रात 10 बजे तक है। कोई weekly off नहीं है।</p>
+          <p id="kab-band">हर महीने की आख़िरी तारीख़ को दुकान बंद रहती है।<NextClosure /></p>
         </div>
+        <a href={whatsappGeneral} target="_blank" rel="noopener noreferrer">
+          <IconWhatsApp /> WhatsApp पर पूछिए
+        </a>
       </section>
 
       <Faq items={faq} />

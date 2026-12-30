@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 580" preserveAspectRatio="none" fill="none">
+ <defs>
+  <linearGradient id="sky" x2=".88" y2=".5">
+   <stop stop-color="#f9fbff"/><stop offset=".49" stop-color="#e3edff"/><stop offset="1" stop-color="#c2d3ff"/>
+  </linearGradient>
+  <linearGradient id="prism" x1=".3" x2=".86" y1=".96" y2=".09">
+   <stop stop-color="#99c7fc"/><stop offset=".23" stop-color="#eafaff"/><stop offset=".36" stop-color="#bedaff"/>
+   <stop offset=".46" stop-color="#9fa8ff"/><stop offset=".65" stop-color="#819ff6"/><stop offset=".76" stop-color="#82caff"/>
+   <stop offset=".88" stop-color="#daf8ff"/><stop offset=".98" stop-color="#fbf3ff"/>
+  </linearGradient>
+  <linearGradient id="edge" x1=".44" y1=".22" x2=".65" y2=".82">
+   <stop stop-color="#c4d5ff"/><stop offset=".36" stop-color="#608ded"/><stop offset=".51" stop-color="#fff"/>
+   <stop offset=".66" stop-color="#a1b6fb"/><stop offset=".83" stop-color="#b9eeff"/><stop offset="1" stop-color="#f6faff"/>
+  </linearGradient>
+  <linearGradient id="lit" x1=".56" x2=".68" y1=".07" y2=".68">
+   <stop stop-color="#fff"/><stop offset=".3" stop-color="#d8dfff"/><stop offset=".62" stop-color="#96b7ff"/><stop offset="1" stop-color="#507fe7"/>
+  </linearGradient>
+  <linearGradient id="shade" x2="1" y2=".5">
+   <stop stop-color="#f3f8ff"/><stop offset=".33" stop-color="#f3f8ff" stop-opacity=".98"/><stop offset=".64" stop-color="#fafaff" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="lamp">
+   <stop stop-color="#fff"/><stop offset=".56" stop-color="#faf6ff" stop-opacity=".68"/><stop offset="1" stop-color="#ddeaff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="a" x1="0" x2="1" y2="0"><stop stop-color="#2947ba"/><stop offset=".21" stop-color="#ebc7fd"/><stop offset=".5" stop-color="#fff"/><stop offset=".8" stop-color="#96edff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <path id="fold" d="M-50 653 C334 464 660 595 938 232 S1337 -74 1540 -159"/>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1440v580H0z"/>
+ <path fill="url(#prism)" d="M381 580C890 455 804 -32 1512 -121L1506 586Z"/>
+ <path fill="url(#lit)" d="M284 645C947 345 725 -1 1480 -60L1451 381Z"/>
+ <path fill="url(#edge)" d="M-20 641C436 498 689 497 938 232S1317 -7 1540 -92V620Z"/>
+ <path fill="url(#prism)" d="M-50 653C334 464 660 595 938 232S1337 -74 1540 -159L1540 700Z"/>
+ <use href="#fold" stroke="white" stroke-width="3" opacity=".85"/>
+ <use href="#fold" stroke="url(#a)" stroke-width="1" transform="translate(0,5)"/>
+ <use href="#fold" stroke="white" opacity=".55" transform="translate(0,9)"/>
+ <use href="#fold" stroke="white" opacity=".3" transform="translate(0,16)"/>
+ <ellipse cx="999" cy="232" rx="375" ry="431" fill="url(#lamp)"/>
+ <path d="M380 726C789 462 925 651 1221 286C1344 134 1457 82 1540 64L1580 730Z" fill="url(#lit)"/>
+ <path d="M437 690C820 461 1077 651 1284 242C1375 62 1515 36 1550 24L1580 730Z" fill="url(#edge)" stroke="#ffffff" stroke-width="2"/>
+ <path d="M458 686C943 436 1108 668 1322 209C1375 95 1470 34 1509 29L1580 730Z" fill="url(#prism)" stroke="url(#a)" stroke-width="1.6"/>
+ <path d="M749 649C1288 488 1302 271 1450 209V663Z" fill="url(#lit)" opacity=".62"/>
+ <path fill="url(#shade)" d="M0 0h1440v580H0z"/>
+</svg>

@@ -107,6 +107,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       </div>
     </header>
     <nav className="sr-jumps" aria-label="इस Category में">
+      {isPhone && <Link href="/phones">Phone Explorer <IconArrow /></Link>}
       <a href="#category-products">{isPhone ? "Phone Brands" : "Products"}</a>
       <a href="#buying-checklist">ख़रीदारी की Checklist</a>
       <a href="#category-questions">आम सवाल</a>

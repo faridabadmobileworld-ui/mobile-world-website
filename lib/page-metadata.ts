@@ -15,6 +15,7 @@ const covers: Record<string, string> = {
   '/returns': '/images/return-aur-exchange-9c382686.webp',
   '/repairing': '/images/repairing-mez-par-khula-phone-aur-auzaar.webp',
   '/after-sales-support': '/images/mobile-world-team-handing-over-a-purchase-to-b3645f82.webp',
+  '/phones': '/images/mid-range-5g-phones-five-colours-v2-7c07be19.webp',
   '/compare': '/images/flagship-phones-apple-samsung-xiaomi-vivo-c3df528a.webp',
   '/gallery': '/showcase/assets/customers.webp',
   '/offers': '/share/offers.jpg',
