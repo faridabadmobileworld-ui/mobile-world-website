@@ -7,12 +7,13 @@ import { reno17Post } from "./reno17Post";
 import { xiaomi18Post } from "./xiaomi18Post";
 
 import { ramExplainerPost } from "./ramExplainerPost";
+import { earbudsCallPost } from "./earbudsCallPost";
 import { electronicsPricesPost } from "./electronicsPricesPost";
 import { storageExplainerPost } from "./storageExplainerPost";
 
 // Keep unreleased copy out of client imports of content.ts. Use the same
 // clock for the article, metadata, hub, related links, search and sitemap.
-const scheduled: Post[] = [redmiAuraPost, reno17Post, xiaomi18Post, ramExplainerPost, storageExplainerPost, electronicsPricesPost];
+const scheduled: Post[] = [redmiAuraPost, reno17Post, xiaomi18Post, ramExplainerPost, storageExplainerPost, electronicsPricesPost, earbudsCallPost];
 
 export function publishedPosts(now = new Date()): Post[] {
   const due = scheduled.filter(p => p.publishAt && Date.parse(p.publishAt) <= now.getTime());
