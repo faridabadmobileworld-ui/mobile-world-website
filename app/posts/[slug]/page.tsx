@@ -238,6 +238,10 @@ export default async function PostPage({ params }: Params) {
             </div>
 
             </>}
+            <p data-post-signature="" style={{ margin: "28px auto 14px", textAlign: "center", lineHeight: 1.55, fontSize: "clamp(15px, 3.8vw, 17px)", textWrap: "balance" }}>
+              <strong style={{ display: "block" }}>Mobile World</strong>
+              आपकी अपनी Best Mobile Shop in Faridabad
+            </p>
             <ShareRow title={post.title} url={`${shop.siteUrl}/posts/${post.slug}`} />
 
             {/* Owner ने 7 Sep 2026 को यह क्रम तय किया: post का content ख़त्म →

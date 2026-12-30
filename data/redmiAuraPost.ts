@@ -10,7 +10,7 @@ export const redmiAuraPost: Post = {
   updatedISO: "2026-12-27T10:05:12+05:30",
   title: "REDMI Note 17 5G Aura Edition का 108 MP Camera शादी में कैसे काम आएगा?",
   excerpt: "शादी की group photo से अपना portrait कैसे निकालें? Aura Edition के 108 MP Camera और 4K OIS का फायदा समझिए। पतंग वाली photo पर 2× और 3× Crop ख़ुद आज़माइए।",
-  topics: ["REDMI Note 17 5G Aura Edition", "108 MP Camera और Photo Crop", "4K Video और OIS", "Best Mobile Shop in Faridabad कैसे चुनें?"],
+  topics: ["REDMI Note 17 5G Aura Edition", "108 MP Camera और Photo Crop", "4K Video और OIS", "दुकान पर Phone का Demo लेते समय क्या जाँचें?"],
   image: "/images/redmi-note-17-aura-mobile-world.webp",
   imageW: 1672,
   imageH: 941,
@@ -64,8 +64,8 @@ export const redmiAuraPost: Post = {
 <p>मान लीजिए आपने पूरे stage का video बनाया है। बीच में दूल्हा-दुल्हन का एक बढ़िया dance step आया जिसे आप थोड़ा पास से दिखाना चाहते हैं। <strong>Aura Edition की 4K recording</strong> में आप edit करते वक़्त उस हिस्से को बड़ा करके Full HD clip बना सकते हैं। Original video भी अलग से save रखिए।</p>
 <p>हाथ में Phone लेकर video बनाते समय पीछे की मेहराब को देखिए। आपके हाथ की हल्की हरकत के साथ frame भी हिलता है। <strong>OIS यानी Optical Image Stabilisation</strong> ऐसे छोटे झटकों का असर कम करने में मदद करता है। घूमते हुए लहँगे की कढ़ाई साफ़ दिखने में रोशनी भी अहम है। आख़िर OIS हाथ की हलचल संभाल सकता है, बारातियों का जोश थोड़े ही! 😄</p>
 
-<h2 id="before-you-buy">Best Mobile Shop in Faridabad कैसे चुनें?</h2>
-<p>मेरे हिसाब से इसका जवाब आपको Demo के वक़्त ही मिल जाता है। <strong>Phone आपको चलाना है, तो Demo भी आपके हाथ में होना चाहिए।</strong></p>
+<h2 id="before-you-buy">दुकान पर Phone का Demo लेते समय क्या जाँचें?</h2>
+<p><strong>Phone आपको चलाना है, तो Demo भी आपके हाथ में होना चाहिए।</strong></p>
 <p>हमारे यहाँ आकर बस इतना बताइए कि आप नए Phone में सबसे ज़्यादा क्या इस्तेमाल करेंगे। हमारी team पहले वो feature चलाकर दिखाएगी। फिर अपनी पसंद के दो उपलब्ध Demo Phone हाथ में लेकर देखिए। कौन सा पकड़ने में अच्छा लग रहा है? एक हाथ से Camera खोलकर photo खींचना किसमें आसान है?</p>
 <p>आप अपनी selfie लीजिए या अपने साथ आए दोस्त की photo खींचिए। फिर दोनों में zoom करके देखिए कि चेहरे की बारीकियाँ किसमें साफ़ दिख रही हैं और रंग किसमें ज़्यादा natural लग रहे हैं। थोड़ा चलकर दस-दस सेकंड का video बनाइए। मैं आपके साथ दोनों clips चलाकर दिखाऊँगा कि किसमें झटके कम हैं और किसकी file कितनी जगह ले रही है। <a href="/images/camera-demo-checklist.svg" download>ये तीनों बातें याद रखने के लिए Camera checklist save कर लीजिए</a>।</p>
 <p>DP के लिए मेरी पसंदीदा trick भी यहीं आज़मा लीजिए। एक बार group photo से चेहरा Crop कीजिए और फिर उसी जगह Portrait Mode में अलग photo लीजिए। दोनों को गोल DP में लगाकर देखिए। जिसमें आपको अपनी मुस्कान ज़्यादा पसंद आए, वही आपकी DP!</p>

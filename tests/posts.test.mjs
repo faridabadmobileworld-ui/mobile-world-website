@@ -247,7 +247,7 @@ test('Article topics track the visible guide and keep the scheduled metadata pri
     assert.equal(schema.datePublished, time);
     assert.ok(post.topics.length && new Set(post.topics).size === post.topics.length);
     assert.equal(metadata.keywords, undefined);
-    assert.equal((post.body.match(/best mobile (?:shop|store) in /gi) || []).length, 1);
+    assert.equal((post.body.match(/best mobile (?:shop|store) in /gi) || []).length, post.slug === "redmi-note-17-5g-aura-edition-india" ? 0 : 1);
     if (time === dates[0]) {
       assert.match(post.body, /href="\/finance"/);
       assert.match(post.body, /href="\/images\/[^"]+" download/);
@@ -312,7 +312,7 @@ test('Each guide credits its narrator only in the byline and metadata, with Mobi
   }
   const body = slug => posts.find(p => p.slug === slug).body;
   const aura = body('redmi-note-17-5g-aura-edition-india');
-  assert.match(aura, /Best Mobile Shop in Faridabad/);
+  assert.match(aura, /दुकान पर Phone का Demo लेते समय क्या जाँचें\?/);
   assert.match(aura, /हमारी team/);
   assert.match(aura, /108 MP AI Dual Camera/);
   assert.match(aura, /Aura का Camera test नहीं किया है/);
@@ -461,5 +461,20 @@ test('29 December lessons open independently at 08:00 and 19:00 IST, with no ear
     assert.ok(html.includes('"datePublished":"' + post.publishAt + '"'));
     if (slug === times[0][1]) assert.ok(!html.includes(times[1][1]));
     else assert.ok(html.includes('/posts/' + times[0][1]));
+  }
+});
+
+test('Every article has a single visible store signature outside SEO metadata', async t => {
+  campaigns = defaultCampaigns();
+  const now = Date.parse('2100-01-01T00:00:00Z');
+  t.mock.timers.enable({ apis: ['Date'], now });
+  const posts = load('data/editorial').publishedPosts(new Date(now));
+  assert.ok(posts.length > 0);
+  for (const {slug} of posts) {
+    const html = await render(slug);
+    const signature = html.match(/<p data-post-signature=""[^>]*>([\s\S]*?)<\/p>/)?.[1];
+    assert.ok(signature?.includes('आपकी अपनी Best Mobile Shop in Faridabad'), slug);
+    assert.equal((html.match(/best mobile shop in faridabad/gi) || []).length, 1, slug);
+    assert.doesNotMatch(JSON.stringify(await article.generateMetadata(params(slug))), /best mobile shop in faridabad/i, slug);
   }
 });
