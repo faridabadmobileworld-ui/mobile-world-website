@@ -58,7 +58,7 @@
 }
 
 .tree {
-  max-width: 572px;
+  max-width: 640px;
   margin: 18px auto 26px;
 }
 .tree img { display: block; width: 100%; height: auto; border-radius: 18px; }
@@ -70,7 +70,7 @@
 .story [data-history] details + details { border-top: 1px solid #d7e0eb; }
 .story [data-history] summary {
   display: grid;
-  grid-template-columns: 76px minmax(0,1fr) 26px;
+  grid-template-columns: clamp(105px,19vw,150px) minmax(0,1fr) 26px;
   gap: 12px;
   align-items: center;
   min-height: 68px;
@@ -87,7 +87,6 @@
 .story [data-history] details[open] > summary::after { content: "−"; }
 .story [data-history] summary:hover, .story [data-history] details[open] > summary { background: #eff5fc; }
 .story [data-history] summary:focus-visible, .tree a:focus-visible { outline: 3px solid #1655af; outline-offset: 2px; }
-.story [data-mark] { display: grid; place-items: center; height: 42px; padding: 4px; background: #fff; border: 1px solid #e6ebf2; border-radius: 8px; font-size: 14px; font-weight: 700; }
 .story [data-history] summary small { display: block; margin-top: 3px; color: #445a74; font-size: 14px; font-weight: 450; }
 .story [data-records] { padding: 6px 18px 12px; }
 main .story [data-records] p { font-size: 16px; line-height: 1.65; text-wrap: wrap; margin: 10px 0 12px; color: #3c5169; }
@@ -106,7 +105,7 @@ main .story [data-records] p { font-size: 16px; line-height: 1.65; text-wrap: wr
 @media (max-width:560px) {
   .tree figcaption { column-gap: 8px; }
   .tree figcaption a { font-size: 13px; }
-  .story [data-history] summary { grid-template-columns: 65px minmax(0,1fr) 20px; padding: 12px 10px; gap: 10px; }
+  .story [data-history] summary { grid-template-columns: clamp(82px,26vw,120px) minmax(0,1fr) 20px; padding: 12px 10px; gap: 10px; }
   .story [data-records] { padding: 6px 12px; }
   .story [data-observation] a { display: grid; }
   .story [data-observation] a span { font-size: 14px; }
@@ -115,18 +114,29 @@ main .story [data-records] p { font-size: 16px; line-height: 1.65; text-wrap: wr
 
 .story [data-quick] { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0; }
 main .story [data-quick] a { background: #edf3fc; color: #194580; font-size: 15px; font-weight: 620; line-height: 1.45; padding: 10px 14px; border-radius: 9px; text-decoration: none; }
-.story [data-mark] svg { width: 100%; height: auto; display: block; }
-.story [data-mark="ocean"] { color: #144896; }
-.story [data-mark="clay"] { color: #9f3e20; }
-.story [data-mark="mint"] { color: #06645a; }
-.story [data-mark="ink"] { color: #132d4c; }
-.story [data-mark="violet"] { color: #58418a; }
 .story [data-extra] { background: #f4f7fb; padding: 0 15px; border: 1px solid #d8e1ed; border-radius: 12px; margin: 18px 0; color: #112c4d; }
 .story [data-extra] summary { cursor: pointer; font-weight: 680; padding: 16px 0; }
 .story [data-extra][open] { padding-bottom: 8px; }
-.story [data-makers] { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(215px,100%),1fr)); gap: 9px; margin: 12px 0; }
-main .story [data-makers] a { display: grid; grid-template-columns: 68px minmax(0,1fr); line-height: 1.38; text-decoration: none; color:#09274f; background:#fff; border: 1px solid #cedaed; align-items:center; border-radius: 10px; padding: 10px; gap: 10px; font-size: 16px; }
-.story [data-makers] small { display:block; color: #486076; font-size:14px; }
-main .story :is([data-makers],[data-quick]) a:hover { background: #deeafa; text-decoration: underline; }
+main .story [data-quick] a:hover { background: #deeafa; text-decoration: underline; }
 .story :is([data-extra], [data-quick]) :is(a,summary):focus-visible { outline: 3px solid #1655af; outline-offset: 2px; }
 .story [id] { scroll-margin-top: 112px; }
+
+.story [data-brand-logo] { display: grid; place-items: center; border-radius: 9px; padding: 7px 6px; background: #fff; }
+main .story [data-brand-logo] img { display: block; width: 100%; max-width: 132px; height: 50px; margin: 0; object-fit: contain; border-radius: 0; }
+main .story [data-diagram] > a { display: block; cursor: zoom-in; }
+main .story [data-diagram] > a:focus-visible { outline: 3px solid #286abb; outline-offset: -4px; }
+main .story [data-diagram] figcaption { font-size: 15px; line-height: 1.6; padding: 10px 6px 6px; }
+main .story [data-diagram] figcaption a { font-size: inherit; text-underline-offset: 3px; }
+.tree nav { display: flex; gap: 5px 16px; flex-wrap: wrap; align-items: center; margin: 0 0 12px; }
+.tree nav a { display: inline-block; padding: 6px 0; color: #124b94; font-size: 15px; font-weight: 650; text-underline-offset: 4px; text-decoration: underline; }
+@media (max-width: 560px) {
+  main .story [data-brand-logo] img { height: 43px; }
+  .story [data-history] summary { padding: 10px 8px; gap: 7px; }
+  .tree nav { column-gap: 12px; }
+  .tree nav a { font-size: 14px; }
+}
+
+main .story [data-case] { display:grid;grid-template-columns:clamp(80px,23vw,156px) minmax(0,1fr);align-items:center;gap:16px;margin:18px 0;padding:16px 14px;border:1px solid #d4dfec;background:#fff;color:#113257;border-radius:16px;line-height:1.45; }
+main .story [data-case] img { width:100%;height:54px;display:block;object-fit:contain;border-radius:0;margin:0 auto; }
+.story [data-case] b, .story [data-case] strong { display:block;font-size:17px; }
+.story [data-case] span { display:block;font-size:15px;line-height:1.55;color:#3b5471; }

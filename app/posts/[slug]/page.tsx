@@ -172,12 +172,17 @@ export default async function PostPage({ params }: Params) {
             </div>
 
             {isPriceGuide ? (
-              <figure className={priceGuide.tree}>
-                <a href="/images/price-guide/price-tree.webp" target="_blank" rel="noopener noreferrer" aria-label="रेत से बिल तक का पूरा चित्र बड़े आकार में खोलें">
-                  <img src="/images/price-guide/price-tree.webp" width="1440" height="2204" fetchPriority="high"
-                    alt="सिलिका से Silicon और Wafer बनते हैं। DRAM से RAM और HBM, NAND से UFS, SSD और SD Card। चिप का सौदा, दूसरे पुर्ज़े, डॉलर, असेंबली, वितरण, टैक्स और छूट मिलकर बिल तय करते हैं।" />
+              <figure className={priceGuide.tree} id="price-tree">
+                <nav aria-label="चित्र में दिखाए गए पड़ाव">
+                  <a href="#chip-companies">चिप कौन बनाता है?</a>
+                  <a href="#nvidia-gh200">NVIDIA और AI</a>
+                  <a href="#company-tree">सभी 22 Brands का पूरा चित्र ↓</a>
+                </nav>
+                <a href="/images/price-guide/company-chain.webp" target="_blank" rel="noopener noreferrer" aria-label="रेत से बिल तक का पूरा चित्र बड़े आकार में खोलें">
+                  <img src="/images/price-guide/company-chain.webp" width="1440" height="5622" fetchPriority="high"
+                    alt="Arm, Qualcomm और MediaTek से चिप डिज़ाइन समझिए। ASML की मशीनें, TSMC और Samsung Foundry का उत्पादन। Samsung Electronics, SK hynix, Micron, CXMT, YMTC और Kioxia की Memory के उदाहरण। NVIDIA के AI सिस्टम और Intel वाले Laptop में अलग माँग। सिलिका से Silicon और Wafer बनते हैं। DRAM से RAM और HBM, NAND से UFS, SSD और SD Card। चिप का सौदा, दूसरे पुर्ज़े, डॉलर, असेंबली, वितरण, टैक्स और छूट मिलकर बिल तय करते हैं।" />
                 </a>
-                <figcaption><a href="/images/price-guide/price-tree.webp" target="_blank" rel="noopener noreferrer">चित्र बड़ा करें ↗</a><a href="#brand-history">अपने Brand के दाम देखें ↓</a></figcaption>
+                <figcaption><a href="/images/price-guide/company-chain.webp" target="_blank" rel="noopener noreferrer">चित्र बड़ा करें ↗</a><a href="/images/price-guide/company-chain-full.webp" target="_blank" rel="noopener noreferrer">पूरी कड़ी खोलें ↗</a><a href="#brand-history">अपने Brand के दाम देखें ↓</a></figcaption>
               </figure>
             ) : preview ? <preview.Viewer id={preview.id} /> : <div className={post.heroVideo ? "rmedia rmedia-video" : "rmedia"}>
               {slug === iphoneOffer.slug ? (

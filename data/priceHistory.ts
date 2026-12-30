@@ -1,3 +1,5 @@
+import { departmentMarks, phoneMarks } from "./brand-marks";
+
 // Frozen observations for this article. A shop URL can change after a check.
 const sources = {
   "x300": "https://vivonewsroom.in/press-release/vivo-unveils-x300-fe-launches-with-zeiss-telephoto-extender-gen-2-and-snapdragon-8-gen-5/",
@@ -618,81 +620,24 @@ function pointHtml([date, price, kind, source, note]: Point) {
 }
 
 // Original editorial symbols. No third-party logo files are embedded in this article.
-const badges: Record<string, string> = {
-  "Ai+": "AI+",
-  "Apple": "AP",
-  "vivo": "VV",
-  "Samsung": "SM",
-  "Xiaomi": "XM",
-  "Redmi": "RD",
-  "OPPO": "OP",
-  "Google": "GO",
-  "Sony": "SY",
-  "ASUS": "AS",
-  "Motorola": "MO",
-  "Nothing": "NT",
-  "OnePlus": "OPL",
-  "realme": "RM",
-  "iQOO": "IQ",
-  "POCO": "PC",
-  "Infinix": "IF",
-  "TECNO": "TC",
-  "Lava": "LV",
-  "Mivi": "MV",
-  "HMD": "HM",
-  "Nokia": "NK",
-  "Arm": "ARM",
-  "Qualcomm": "QC",
-  "MediaTek": "MT",
-  "ASML": "ASM",
-  "TSMC": "TS",
-  "Samsung Foundry": "SF",
-  "NVIDIA": "NV",
-  "SK hynix": "SK",
-  "Micron": "MC",
-  "Samsung Electronics": "SE",
-  "CXMT": "CX",
-  "YMTC": "YM",
-  "Kioxia": "KX"
+// Dark-on-white variants for the light price cards, scoped to this story.
+const storyMarks: Readonly<Record<string, string | undefined>> = {
+  redmi: "/images/price-guide/marks/redmi.svg",
+  sony: "/images/price-guide/marks/sony.svg",
+  poco: "/images/price-guide/marks/poco.svg",
+  lava: "/images/price-guide/marks/lava.svg",
+  hmd: "/images/price-guide/marks/hmd.png",
+  nokia: "/images/price-guide/marks/nokia.svg",
 };
-const makerLinks = [
-  ["Arm", "Processor की तकनीक", "https://investors.arm.com/static-files/0b97f8e1-ac58-4b25-84d8-9df66807ab19#page=68"],
-  ["Qualcomm", "Snapdragon", "https://www.qualcomm.com/products/mobile/snapdragon/smartphones"],
-  ["MediaTek", "Dimensity", "https://www.mediatek.com/products/smartphones"],
-  ["ASML", "लिथोग्राफ़ी मशीन", "https://www.asml.com/en/technology/lithography-principles/light-and-lasers"],
-  ["TSMC", "चिप का निर्माण", "https://www.tsmc.com/english/aboutTSMC/company_profile"],
-  ["Samsung Foundry", "चिप का निर्माण", "https://news.samsung.com/global/samsung-begins-chip-production-using-3nm-process-technology-with-gaa-architecture"],
-  ["NVIDIA", "AI कंप्यूटर", "https://developer.nvidia.com/blog/announcing-nvidia-dgx-gh200-first-100-terabyte-gpu-memory-system"],
-  ["SK hynix", "HBM4E", "https://news.skhynix.com/en/mass-production-hbm4e/"],
-  ["Micron", "HBM", "https://www.micron.com/products/memory/hbm"],
-  ["Samsung Electronics", "DRAM", "https://www.samsung.com/semiconductor/dram/"],
-  ["CXMT", "LPDDR5X", "https://www.cxmt.com/en/news/info_22.html"],
-  ["YMTC", "3D NAND", "https://www.ymtc.com/en/intro.html"],
-  ["Kioxia", "Enterprise SSD", "https://apac.kioxia.com/en-apac/business/news/2026/20260730-1.html"]
-] as const;
-
-function badge(brand: string) {
-  const code = badges[brand] ?? brand.slice(0, 2);
-  const index = Object.keys(badges).indexOf(brand);
-  const styles = ["ocean", "clay", "mint", "ink", "violet"];
-  const stroke = [
-    "M1 24h9l4-5m36-8 5-5h8", "M1 8h8l5 5m36 12 5 5h8",
-    "M1 18h14m34 0h14", "M1 26h7l6-7m36 0 6 7h7",
-    "M1 9h9v12h5m34 0h5V9h9"
-  ][index % 5];
-  return `<span data-mark="${styles[index % styles.length]}" aria-hidden="true"><svg viewBox="0 0 64 36" width="64" height="36" fill="none"><path d="${stroke}" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="2" width="38" height="32" rx="${3 + index % 11}" fill="currentColor"/><text x="32" y="23" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="${code.length === 3 ? 13 : 15}">${esc(code)}</text></svg></span>`;
-}
-
-export const makersHtml = `<div data-makers>${makerLinks.map(([brand, work, url]) =>
-  `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${badge(brand)}<span><b>${esc(brand)}</b><small>${esc(work)} ↗</small></span></a>`
-).join("")}</div>`;
 
 function brandHtml({ brand, hint, note, rows }: Brand) {
   const slug = brand === "Ai+" ? "ai-plus" : brand.toLowerCase();
+  const src = storyMarks[slug] ?? phoneMarks[slug] ?? departmentMarks[brand];
+  const mark = src ? `<span data-brand-logo><img alt="" src="${esc(src)}" width="132" height="56" decoding="async" loading="lazy"></span>` : "<span></span>";
   const list = rows.map(([model, variant, points]) =>
     `<div data-model><h4>${esc(model)} <span>${esc(variant)}</span></h4>${points.map(pointHtml).join("")}</div>`
   ).join("");
-  return `<details id="prices-${slug}"><summary>${badge(brand)}<span><b>${esc(brand)}</b><small>${esc(hint)}</small></span></summary><div data-records>${note ? `<p>${esc(note)}</p>` : ""}${list}</div></details>`;
+  return `<details id="prices-${slug}"><summary>${mark}<span><b>${esc(brand)}</b><small>${esc(hint)}</small></span></summary><div data-records>${note ? `<p>${esc(note)}</p>` : ""}${list}</div></details>`;
 }
 
 export const priceHistoryHtml = `<div data-history>${history.map(brandHtml).join("")}</div>`;
