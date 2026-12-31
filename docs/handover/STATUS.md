@@ -423,3 +423,9 @@ Owner ने [27 दिसंबर का Prabhat Khabar roundup](https://www.p
 - Base commit 99853a26641f6f4ac0c5332eb1a830720b117742 और पिछला production deployment dpl_DXH3r9FryXhCNfxwHa2pQBJn9cSv हैं। ज़रूरत पड़ने पर उसी deployment पर लौटें।
 - साझा Header, /products और /phones में Model, सही RAM और Storage जोड़ी, Colour, उपलब्ध Features, देवनागरी अंक और आम spelling variations से Search करें। केवल पहले से प्रकाशित जानकारी इस्तेमाल होती है। Private Dashboard, Draft, दस्तावेज़ और ग्राहक की जानकारी इस release में शामिल नहीं हैं।
 - 197 tests, typecheck और production build सफल रहे। बदली हुई files पर ESLint साफ़ है। Local browser में 320, 390, 768 और 1366 px पर सही और ग़लत Variant के उदाहरण जाँचे। Release की पुष्टि के लिए इस बदलाव का GitHub commit, उससे जुड़ा Vercel deployment, दोनों domains और live Search को मिलाएँ। अंतिम IDs और live जाँच का नतीजा release के साथ साझा किए जाएँगे।
+
+## 31 दिसंबर 2026 · New Year 2027 · Scheduled Store Update
+
+- पिछला main c1300090533dcac2fcc39f5f36159b2bfdc5e1ef और rollback deployment dpl_3ncmqjsKFpZhR4FZBTw2sshyugbY हैं। यह अलग greeting है। यह AM या PM के नियमित लेखों में नहीं गिनी जाती।
+- 1 जनवरी 00:00 IST पर /posts/happy-new-year-2027-mobile-world खुलेगा। Homepage पर 8 जनवरी 00:00 IST तक यह शुभकामना दिखाई देगी। चिट्ठी और उसका GIF उसके बाद भी /posts से मिलेंगे। कोई offer या inventory change नहीं है।
+- Local production build में 23:59:59 पर direct URL, JPG, GIF, MP4 और optimized image ने 404 दिया। उसी server पर 00:00 पर सबको 200 मिला। खुला Homepage refresh हुआ। /posts, sitemap, metadata, signature, 360 और 1400 px पर playback और layout की जाँच हुई। 198 tests, typecheck, ESLint (एक पुरानी image warning) और production build सफल हुए। दोनों domains का Vercel deployment और अंतिम SHA release में अलग से जाँचें।

@@ -478,3 +478,32 @@ test('Every article has a single visible store signature outside SEO metadata', 
     assert.doesNotMatch(JSON.stringify(await article.generateMetadata(params(slug))), /best mobile shop in faridabad/i, slug);
   }
 });
+
+test('New Year family greeting appears once at midnight IST, separate from daily articles', async t => {
+  const {newYear2027Post: post} = load('data/newYear2027Post');
+  const publish = Date.parse('2027-01-01T00:00:00+05:30');
+  const current = load('data/editorial').publishedPosts;
+  const page = () => renderToStaticMarkup(load('app/posts/page').default());
+  t.mock.timers.enable({apis:['Date'], now:publish-1});
+  assert.ok(!current().some(item=>item.slug===post.slug));
+  for (const token of [post.title,post.slug,post.image]) assert.ok(!page().includes(token));
+  assert.deepEqual(await article.generateMetadata(params(post.slug)), {});
+  await assert.rejects(render(post.slug), /Not found/);
+  t.mock.timers.setTime(publish);
+  assert.equal(current().filter(item=>item.slug===post.slug).length,1);
+  assert.equal(post.kicker,'Store Update');
+  assert.equal(post.publishAt,'2027-01-01T00:00:00+05:30');
+  assert.ok(page().includes('/posts/'+post.slug));
+  assert.equal((await article.generateMetadata(params(post.slug))).openGraph.publishedTime,post.publishAt);
+  const html=await render(post.slug);
+  assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
+  assert.equal(html.split('आपकी अपनी Best Mobile Shop in Faridabad').length,2);
+  assert.match(html,/ग्राहकों/);
+  assert.match(html,/हमारी पूरी Team/);
+  assert.match(html,/\.gif" download/);
+  assert.doesNotMatch(html,/mw-offer-validity|Gift पूछें|Wedding Season|₹/);
+  assert.ok(!renderToStaticMarkup(load('components/LatestPost').LatestPost({skipSlug:post.slug})).includes(post.slug));
+  for (const name of [post.image, post.heroVideo.src, post.image.replace('.jpg','.gif')]) {
+    assert.ok(fs.existsSync(path.join(root,'public',name)));
+  }
+});

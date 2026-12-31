@@ -8,9 +8,9 @@ import { postTopic } from "./postTopics";
 import styles from "./PostArchive.module.css";
 
 // The newest published entry and section links share the archive’s publication clock.
-export function LatestPost() {
+export function LatestPost({ skipSlug }: { skipSlug?: string } = {}) {
   const articles = publishedPosts();
-  const post = articles[0];
+  const post = articles.find(entry => entry.slug !== skipSlug);
   if (!post) return null;
 
   return (

@@ -1,3 +1,6 @@
+import { newYear2027Post } from "@/data/newYear2027Post";
+import { NewYearSpotlight } from "@/components/NewYearLetter";
+import { YearTurnRefresh } from "@/components/YearTurnRefresh";
 import { StoreTools } from '@/components/StoreTools';
 import { withSocialMetadata } from "@/lib/page-metadata";
 import { BirthdayFeature } from "@/components/Birthday";
@@ -32,17 +35,23 @@ export const metadata = {
   title: { absolute: homeTitle },
 };
 
-export const revalidate = 60;
+// A stale home page would show the previous day's closure at the year change.
+export const dynamic = "force-dynamic";
 export default async function Home() {
   const campaigns = await publicCampaigns();
-  const festive = showNewYear();
+  const now = new Date().getTime();
+  const festive = showNewYear(now);
+  const turn = Date.parse(newYear2027Post.publishAt!);
+  const greeting = festive && now >= turn;
   const live = (id: keyof typeof campaigns.items) => campaignIsLive(campaigns.items[id]);
   return (
     <>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(localBusinessSchema()) }} />
 
-      <DecemberClosure />
+      {festive && now < turn && <YearTurnRefresh at={turn} servedAt={now} />}
+      <DecemberClosure now={now} />
+      {greeting && <NewYearSpotlight />}
       <BirthdayFeature placement="home" />
       <CurrentOffers settings={campaigns} />
       <div className="wrap shopping-home mw-departments">
@@ -50,11 +59,11 @@ export default async function Home() {
         <StoreTools camera={live("vivo-v80-fe")} festive={festive} />
       </div>
       <IphoneOffer placement="home" />
-      {festive && <NewYear />}
+      {festive && !greeting && <NewYear />}
       <div className="wrap shopping-home">
         <HomeBody current="/" section="discovery" />
         <ReviewSlides />
-        <LatestPost />
+        <LatestPost skipSlug={greeting ? newYear2027Post.slug : undefined} />
         <HomeBody current="/" section="details" />
       </div>
       <FeaturedRedmi belowGreeting />

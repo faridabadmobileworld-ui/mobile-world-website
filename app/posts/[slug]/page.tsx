@@ -1,3 +1,5 @@
+import { NewYearLetter } from "@/components/NewYearLetter";
+import { newYear2027Post } from "@/data/newYear2027Post";
 import { VivoTribute } from "@/components/VivoTribute";
 import { vivoTributePost } from "@/data/vivoTributePost";
 import styles from "@/components/Birthday.module.css";
@@ -74,6 +76,7 @@ export default async function PostPage({ params }: Params) {
   const campaignId: CampaignId | undefined = slug.startsWith("redmi-17c-") ? "redmi" : slug === "vivo-v80-prebooking-offers-specifications-faridabad" ? "vivo" : slug.startsWith("oppo-f35-") ? "oppo" : undefined;
   const campaign = campaignId ? (await publicCampaigns()).items[campaignId] : undefined;
   const birthday = slug === birthdayPost.slug;
+  const newYear = slug === newYear2027Post.slug;
   const isPriceGuide = slug === "mobile-laptop-ssd-memory-card-price-rise-india";
   const tribute = slug === vivoTributePost.slug;
   const preview = phonePreviews.find(item => item.articleSlug === slug);
@@ -143,7 +146,7 @@ export default async function PostPage({ params }: Params) {
           <article className={birthday ? "reader " + styles.birthdayReader : "reader"} data-gift-story={slug === iphoneOffer.slug || undefined} data-product-guide={post.imageFit === "contain" ? "true" : undefined}>
             <Link className="btn btn-o btn-s rback" href="/posts">Tech Blog &amp; Guides पर वापस जाएँ</Link>
 
-            {birthday ? <BirthdayLetter /> : tribute ? <VivoTribute /> : <>
+            {newYear ? <NewYearLetter /> : birthday ? <BirthdayLetter /> : tribute ? <VivoTribute /> : <>
             {(archive || campaign) && (
               <aside className="mw-offer-validity" role="note">
                 <strong>{archive?.notice ?? "इस post में उस वक़्त की जानकारी है जब यह publish हुई थी।"}</strong>
@@ -251,7 +254,7 @@ export default async function PostPage({ params }: Params) {
             <PageFoot />
             <Byline date={post.date} dateISO={post.dateISO} time={time} />
 
-            {!birthday && <>
+            {!birthday && !newYear && <>
             <div className="shead" style={{ marginTop: 26 }}><MotionHeading as="h2">ये posts भी पढ़िए</MotionHeading></div>
             <div className="posts">
               {others.map((p) => (
