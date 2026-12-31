@@ -4,7 +4,7 @@ import { MotionHeading } from "@/components/MotionHeading";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { categoryHref } from "@/data/category-links";
 import { shop, writeReviewUrl } from "@/data/shop";
 import { artForCategory, whatsappGeneral } from "@/data/content";
@@ -230,7 +230,7 @@ function SearchBox({ id, index, onDone }:
   const router = useRouter();
   const box = useRef<HTMLDivElement>(null);
 
-  const hits = q.trim() ? searchIn(index, q) : [];
+  const hits = useMemo(() => q.trim() ? searchIn(index, q) : [], [index,q]);
   const open = hits.length > 0 && !shut;
 
   // Keep the focused result visible without moving the page behind the list.
@@ -299,7 +299,7 @@ function SearchBox({ id, index, onDone }:
       <form className="searchbox" onSubmit={submit} role="search">
         <label className="sr" htmlFor={id}>सामान ढूँढ़िए</label>
         <input
-          id={id} type="search" autoComplete="off" enterKeyHint="search" value={q}
+          id={id} maxLength={140} type="search" autoComplete="off" enterKeyHint="search" value={q}
           onFocus={() => setShut(false)}
           onClick={() => setShut(false)}
           onChange={(e) => { setQ(e.target.value); setSel(-1); setShut(false); }}

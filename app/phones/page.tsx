@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { withSocialMetadata } from '@/lib/page-metadata';
+import { phoneSearchRows } from '@/lib/catalog/public-search';
 import { publicPhoneGuides } from '@/lib/catalog/guides';
 import { initialFilters,explorerPath,shelfItem } from './explore';
 import { Explorer } from './Explorer';
@@ -12,10 +13,11 @@ export const metadata = withSocialMetadata({
 });
 
 export default async function Phones({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
-  const items = publicPhoneGuides().map(shelfItem);
+  const released = publicPhoneGuides();
+  const items = released.map(shelfItem);
   const initial=initialFilters(items,await searchParams);
   return <div className={s.explorer} data-motion="off">
     <nav aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/products/smartphones">Mobiles</Link> / <span aria-current="page">Phone Explorer</span></nav>
-    <Explorer items={items} initial={initial} key={explorerPath(initial)}/>
+    <Explorer items={items} rows={phoneSearchRows(released)} initial={initial} key={explorerPath(initial)}/>
   </div>;
 }

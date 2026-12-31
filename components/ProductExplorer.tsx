@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { phoneBrands, phoneBrandFor, phoneBrandEnquiry, phoneModels, searchPhoneModels, legacyGuideGroups, modelEnquiry, modelDisplayName, catalogueGuidePath } from "@/data/catalog";
 import { findRanges, ranges, rangeBrands, words, matchesWord } from "@/data/departments";
+import { phoneHit, queryText, type PhoneSearch } from "@/data/product-query";
 import { BrandMark, BrandRanges } from "./BrandRanges";
 import { shop } from "@/data/shop";
 import type { Item, NavCategory } from "@/data/content";
@@ -26,7 +27,7 @@ function selectedBrand(value:string | null) {
   const appliance = rangeBrands.find(b => words(b) === words(value.replace(/^range:/,'')));
   return appliance && 'range:' + appliance;
 }
-export function ProductExplorer({ categories, items, productPages = {}, listings = [] }: { categories: NavCategory[]; items: Item[]; productPages?: Record<string, string>; listings?: Listing[] }) {
+export function ProductExplorer({ categories, items, productPages = {}, listings = [], searchRows = {} }: { searchRows?:Record<string,PhoneSearch>; categories: NavCategory[]; items: Item[]; productPages?: Record<string, string>; listings?: Listing[] }) {
   const params = useSearchParams();
   const legacyGroup = legacyGuideGroups[params.get("model") ?? ""];
   const [query, setQuery] = useState(params.get("q") ?? legacyGroup?.query ?? "");
@@ -99,18 +100,31 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
     window.history.replaceState(null, "", url.pathname + url.search);
   }
   const filtersActive = query.trim() || brand !== "all" || category !== "all" || onlySaved || sort !== "relevance";
-  const terms = words(query).split(' ').filter(Boolean);
+  const normalized = queryText(query) || words(query);
+  const terms = normalized.split(' ').filter(Boolean);
   const rangeBrand = brand.startsWith('range:') ? brand.slice(6) : '';
   const brandChoices = category === 'all' ? rangeBrands :
     rangeBrands.filter(name => ranges.some(r => r.category === category && r.brands.includes(name)));
-  const onlyTV = /(?:^| )mi ?ultra(?: |$)/.test(words(query));
-  const queryBrand = (category === "all" || category === "smartphones") ? phoneBrandFor(query) : undefined;
+  const onlyTV = /(?:^| )mi ?ultra(?: |$)/.test(normalized);
+  const queryBrand = (category === "all" || category === "smartphones") ? phoneBrandFor(query) ?? phoneBrandFor(normalized) : undefined;
   const enquiryBrand = brand === "all" ? (queryBrand?.models.length === 0 ? queryBrand : undefined) : phoneBrandFor(brand);
   const phoneFilter = enquiryBrand?.slug ?? brand;
   const phoneQuery = queryBrand?.slug === phoneFilter ? "" : query;
   const byId = new Map(listings.map(item => [item.id,item]));
-  const legacyHits = new Set(searchPhoneModels(phoneQuery).map(p => p.id));
-  const matches = new Map(listings.map(item => [item.id,findChoice(item,phoneQuery)]));
+  const legacyHits = new Set(searchPhoneModels(phoneQuery,searchRows).map(p => p.id));
+  const ranks = new Map<string,number>();
+  const matches = new Map(listings.map(item => {
+    const row = searchRows[item.id];
+    if (!row) return [item.id,findChoice(item,phoneQuery)] as const;
+    const hit = phoneHit(row,phoneQuery ? terms : []);
+    if (!hit) return [item.id,null] as const;
+    ranks.set(item.id, hit.rank);
+    const v = item.variants[hit.option];
+    // Search rows and listing variants come from the same ordered public record.
+    const choice = v ? { productId:item.id, variant:v.key, colour:v.colour } :
+      findChoice(item,normalized) ?? defaultChoice(item);
+    return [item.id,choice] as const;
+  }));
   const models = phoneModels.filter(p => (legacyHits.has(p.id) || matches.get(p.id)) && (category === "all" || category === "smartphones") && (phoneFilter === "all" || p.brandSlug === phoneFilter) && (!onlySaved || saved.includes(p.id)));
   const known = new Set(phoneModels.map(p => p.id));
   const additional = listings.filter(p => !known.has(p.id) && matches.get(p.id) && (category === 'all' || category === 'smartphones') &&
@@ -122,6 +136,10 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
   const priority = (id: string) => id === 'xiaomi-xiaomi-17t' ? 0 : byId.has(id) ? 1 : 2;
   results.sort((a,b) => {
     if (sort === 'name') return a.name.localeCompare(b.name,'en-IN');
+    if (phoneQuery) {
+      const relevance = (ranks.get(a.id) ?? 2) - (ranks.get(b.id) ?? 2);
+      if (relevance) return relevance;
+    }
     return priority(a.id) - priority(b.id);
   });
   const showRanges = !onlySaved && (!enquiryBrand || brand === 'all') && (brand === 'all' || !!rangeBrand) &&
@@ -139,7 +157,7 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
   return <>
     <section className="catalogue-filters" id="smartphones" role="search" aria-label="Product search">
     <div className="mw-catalog-toolbar">
-      <label className="mw-catalog-search"><span className="sr">Product या brand ढूँढ़िए</span><IconSearch /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Model, brand या सामान का नाम…" type="search" /></label>
+      <label className="mw-catalog-search"><span className="sr">Product या brand ढूँढ़िए</span><IconSearch /><input maxLength={140} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Model, brand या सामान का नाम…" type="search" /></label>
       <label><span className="sr">Brand चुनिए</span>
         <select value={brand} onChange={event => {
           const selection = event.target.value;
@@ -160,6 +178,11 @@ export function ProductExplorer({ categories, items, productPages = {}, listings
       <label><span className="sr">Models का क्रम</span><select value={sort} onChange={e => setSort(e.target.value)}><option value="relevance">सुझाया गया क्रम</option><option value="name">Model का नाम · A–Z</option></select></label>
       {onlineOrderingEnabled && <button className={`mw-filter ${onlySaved ? "active" : ""}`} type="button" aria-pressed={onlySaved} onClick={() => {setOnlySaved(!onlySaved);setCategory("all");setQuery("");setBrand("all");}}>♡ मेरी Favourites <span>{saved.length}</span></button>}
     </div>
+    {!filtersActive && <div className="mw-query-examples" role="group" aria-label="Search के उदाहरण">
+      <span>ऐसे खोजें</span>
+      {["8 GB + 256 GB", "AMOLED", "पुराना Laptop", "कपड़े धोने की मशीन"].map(example =>
+        <button type="button" key={example} onClick={() => setQuery(example)}>{example}</button>)}
+    </div>}
     <div className="mw-filter-row" role="group" aria-label="Product category"><button type="button" className={`mw-filter ${category === "all" ? "active" : ""}`} aria-pressed={category === "all"} onClick={() => chooseCategory("all")}>सभी products</button>{categories.map((c) => <button type="button" key={c.slug} id={c.slug === "smartphones" ? undefined : c.slug} className={`mw-filter ${category === c.slug ? "active" : ""}`} aria-pressed={category === c.slug} onClick={() => chooseCategory(c.slug)}>{c.label}</button>)}</div>
     <div className="catalogue-count">
       <p role="status"><b>{results.length}</b> Phones और series <span>·</span> <b>{otherCount}</b> अन्य विकल्प</p>

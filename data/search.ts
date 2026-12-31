@@ -1,6 +1,7 @@
+import { phoneHit, phoneName, queryText, type PhoneSearch } from './product-query';
 import { categoryHref } from "@/data/category-links";
 import { ranges, rangeHref, words as tokenize, findRanges } from "@/data/departments";
-import { phoneBrands, phoneModels } from "@/data/catalog";
+import { phoneBrands, phoneModels, modelDisplayName } from "@/data/catalog";
 import { categories } from "@/data/shop";
 import { items, livePosts } from "@/data/content";
 import { sitePages } from "@/data/pages";
@@ -28,6 +29,7 @@ export type SearchEntry = {
   /** ढूँढ़ने लायक़ शब्द, सब छोटे अक्षरों में जुड़े हुए */
   s: string;
   range?: string;
+  phone?: PhoneSearch;
 };
 
 /**
@@ -61,11 +63,12 @@ function key(...parts: (string | undefined)[]): string {
  * क्रम मायने रखता है: पहले सामान (ग्राहक ज़्यादातर वही ढूँढ़ता है), फिर
  * category, फिर पढ़ने की चीज़ें, और आख़िर में बाक़ी pages।
  */
-export function buildSearchIndex(articles = livePosts()): SearchEntry[] {
+export function buildSearchIndex(articles = livePosts(), rows: Record<string,PhoneSearch> = {}): SearchEntry[] {
   const out: SearchEntry[] = phoneModels.map(p => ({
-    t: p.slug || p.name.toLowerCase().startsWith(p.brand.toLowerCase() + " ") ? p.name : `${p.brand} ${p.name}`, k: "Model की जानकारी",
+    t: p.slug ? p.name : modelDisplayName(p), k: "Model की जानकारी",
     h: p.slug ? '/phones/' + p.slug : `/products?model=${p.id}`,
-    s: key(p.brand, p.name, p.searchAliases, p.processor, "phone mobile मोबाइल"),
+    s: key(p.brand, p.name),
+    phone: rows[p.id] ?? { name:phoneName(p.brand,p.name) },
   }));
 
   for (const brand of phoneBrands.filter(b => !b.models.length)) {
@@ -149,11 +152,18 @@ export function searchIn(index: SearchEntry[], term: string, limit = 8): SearchE
   // है (आगे-पीछे जगह हो), वो सबसे ऊपर आती है।
   const whole = new RegExp(`(^|\\s)${words[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`);
 
+  const productTerms = (queryText(term) || words.join(' ')).split(' ');
   const hits: { e: SearchEntry; rank: number }[] = [];
   const departments = new Map(findRanges('all',term).map(r => [r.id, r]));
-  const ultraTV = /(?:^| )mi ?ultra(?: |$)/.test(words.join(' '));
+  const ultraTV = /(?:^| )mi ?ultra(?: |$)/.test(productTerms.join(' '));
   for (const e of index) {
-    if (e.range ? !departments.has(e.range) : !words.every((w) => e.s.includes(w))) continue;
+    if (e.phone) {
+      const hit=phoneHit(e.phone,productTerms);
+      if (hit && !ultraTV) hits.push({ e, rank:hit.rank-5 });
+      continue;
+    }
+    if (e.range ? !departments.has(e.range) : !words.every((w) => e.s.includes(w)) &&
+       !productTerms.every(w=>(' '+e.s+' ').includes(' '+w+' '))) continue;
     if (ultraTV && e.range !== 'smart-tv') continue;
     const match = e.range ? departments.get(e.range) : undefined;
     if (match?.matchedOption && match.options?.length) {

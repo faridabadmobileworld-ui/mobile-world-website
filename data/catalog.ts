@@ -1,3 +1,4 @@
+import { phoneHit, phoneName, queryText, type PhoneSearch } from "./product-query";
 import { phoneMarks } from "./brand-marks";
 import { shop } from "./shop";
 import redmiNote14India from "./india-models/redmi-note14.json";
@@ -876,13 +877,18 @@ xiaomiBrand.models.push(...redmiNote14India.map((model): PhoneModel => ({
 })));
 phoneBrands.push(...enquiryBrands);
 export const phoneModels:PhoneModel[]=phoneBrands.flatMap(x=>x.models);
-export function searchPhoneModels(query: string): PhoneModel[] {
+export function searchPhoneModels(query: string, rows:Record<string,PhoneSearch> = {}): PhoneModel[] {
   const phrase = query.trim().toLowerCase().replace(/\s+/g, ' ');
   // Preserve a series phrase as a group: the letter A also occurs in Samsung.
   const group = Object.values(legacyGuideGroups).find(group => group.query.toLowerCase() === phrase);
   if (group) return phoneModels.filter(model => model.brandSlug === group.brand && model.name.toLowerCase().startsWith(phrase));
-  const terms = phrase.split(' ').filter(Boolean);
-  return phoneModels.filter(model => terms.every(term => `${model.brand} ${model.name} ${model.searchAliases ?? ''} ${model.note} ${model.display} ${model.processor} ${model.system} phone mobile मोबाइल फोन फ़ोन smartphone`.toLowerCase().includes(term)));
+  const terms = (queryText(query) || phrase).split(' ').filter(Boolean);
+  if (!terms.length) return [...phoneModels];
+  return phoneModels.flatMap(model => {
+    const row = rows[model.id] ?? { name:phoneName(model.brand,model.name) };
+    const hit = phoneHit(row,terms);
+    return hit ? [{model,rank:hit.rank}] : [];
+  }).sort((a,b)=>a.rank-b.rank).map(({model})=>model);
 }
 export const shortlistStorageKey = 'mobile-world-shortlist-v1';
 export function catalogueGuidePath(id: string) { return '/products/guide/' + encodeURIComponent(id); }

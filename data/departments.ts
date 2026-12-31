@@ -1,3 +1,4 @@
+import { queryText } from './product-query';
 import { departmentOptions, type RangeOption } from './enquiry-options';
 
 /** Store-confirmed enquiry ranges. These are not per-model inventory or brand affiliations. */
@@ -273,6 +274,9 @@ export function rangeWords(range:Range) {
   return words(range.name + ' ' + range.keywords);
 }
 export function matchesWord(text:string, word:string) {
+  // Never turn a partial code or shorter capacity into a different model.
+  if (/^\d+$/.test(word)) return new RegExp('(?:^| )' + word + '(?: |$)').test(text);
+  if (/^[a-z]+\d+[a-z0-9]*$/.test(word)) return (' ' + text + ' ').includes(' ' + word + ' ');
   if (/^\d+[a-z]+$/.test(word)) return new RegExp('(?:^|[^0-9])' + word + '(?![a-z])').test(text);
   return word.length < 3 ? (' ' + text + ' ').includes(' ' + word + ' ') : text.includes(word);
 }
@@ -282,7 +286,7 @@ function labelKey(brand: string, label: string) {
   const text = words(label);
   const compact = text.replaceAll(' ', '');
   const separated = text.replace(/([0-9])([a-z])/g, '$1 $2').replace(/([a-z])([0-9])/g, '$1 $2');
-  return [brandWords(brand), text, separated, compact, text.replace(/(\d) (ah|kw|mm|va|l|w|v)\b/g, '$1$2')].join(' ');
+  return [brandWords(brand), text, separated, compact, text.replace(/([a-z]+) (\d+)/g, '$1$2'), text.replace(/(\d) (ah|kw|mm|va|l|w|v)\b/g, '$1$2')].join(' ');
 }
 const lookup = ranges.map(range => ({
   range,
@@ -292,7 +296,7 @@ const lookup = ranges.map(range => ({
 }));
 
 export function findRanges(category:string, query:string, brand = ''): Range[] {
-  const terms = words(query).split(' ').filter(Boolean);
+  const terms = (queryText(query) || words(query)).split(' ').filter(Boolean);
   return lookup.flatMap(({range, title, brands, options}) => {
     if (category !== 'all' && category !== range.category) return [];
     if (brand && !range.brands.includes(brand)) return [];

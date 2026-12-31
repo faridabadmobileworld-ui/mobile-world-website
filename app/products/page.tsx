@@ -11,7 +11,8 @@ import { items, navCategories } from "@/data/content";
 import { ProductExplorer } from "@/components/ProductExplorer";
 import { IconArrow } from "@/components/Icons";
 import { publicProducts } from '@/lib/catalog/sanity';
-import { phoneGuideLinks } from '@/lib/catalog/guides';
+import { publicPhoneGuides } from '@/lib/catalog/guides';
+import { phoneSearchRows } from '@/lib/catalog/public-search';
 import { catalogueGuidePath, phoneModels } from '@/data/catalog';
 import { shoppingCatalogue } from '@/lib/commerce/catalogue';
 import '../product-detail.css';
@@ -27,7 +28,8 @@ export const metadata: Metadata = withSocialMetadata({
 
 export default async function Products({ searchParams }: { searchParams: Promise<{ model?: string | string[]; q?: string | string[]; brand?: string | string[]; shortlist?: string | string[] }> }) {
   const [published, catalogue] = await Promise.all([publicProducts(),shoppingCatalogue()]);
-  const productPages = { ...phoneGuideLinks(), ...Object.fromEntries(published.map(product => [product.id, '/catalog/' + product.slug])) };
+  const guides = publicPhoneGuides();
+  const productPages = { ...Object.fromEntries(guides.map(p => [p.id, '/phones/' + p.slug])), ...Object.fromEntries(published.map(product => [product.id, '/catalog/' + product.slug])) };
   const { model, q, brand, shortlist } = await searchParams;
   const filtered = !!(model || q || brand || shortlist);
   if (typeof model === 'string') {
@@ -50,7 +52,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
     </header>
     {!filtered && <Showroom departments={departments} />}
     <div id="catalogue-search">
-    <Suspense fallback={<p className="mw-loading">आपके लिए product guide खुल रही है…</p>}><ProductExplorer categories={navCategories} items={items} productPages={productPages} listings={catalogue.filter(item => item.kind === 'model')} /></Suspense>
+    <Suspense fallback={<p className="mw-loading">आपके लिए product guide खुल रही है…</p>}><ProductExplorer searchRows={phoneSearchRows([...guides,...published])} categories={navCategories} items={items} productPages={productPages} listings={catalogue.filter(item => item.kind === 'model')} /></Suspense>
     </div>
     <section className="mw-section" aria-label="हर Category की Guide"><MotionHeading as="h2">अपनी Category की Buying Guide पढ़िए</MotionHeading><div className="mw-service-grid">{Object.entries(categoryGuides).map(([slug, guide]) => <Link className="mw-service-card" href={`/products/${slug}`} key={slug}><h3>{guide.heading}</h3><p>{guide.description}</p><b>पूरी Guide पढ़िए →</b></Link>)}</div></section>
   </div>;

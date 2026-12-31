@@ -8,6 +8,7 @@ import { IconArrow, IconSearch, IconWhatsApp } from '@/components/Icons';
 import { ShopIcon } from '@/components/commerce/ShopIcon';
 import { comparisonHref } from '@/lib/commerce/comparison';
 import type { Choice } from '@/lib/commerce/core';
+import type { PhoneSearch } from '@/data/product-query';
 import { shop } from '@/data/shop';
 import { explorerPath,highlights,lenses,matchPhones,restorePhones,type Item,type Lens,type Filters } from './explore';
 import s from './explorer.module.css';
@@ -28,7 +29,7 @@ type Option=Item['options'][number];
 const memory=(v?:Option)=>v?[v.ram,v.storage].filter(Boolean).join(' + '):'';
 const optionName=(v?:Option)=>[memory(v),v?.colour].filter(Boolean).join(' · ');
 
-export function Explorer({items,initial}:{items:Item[];initial:Filters}){
+export function Explorer({items,initial,rows}:{items:Item[];initial:Filters;rows?:Record<string,PhoneSearch>}){
   const [filters,set]=useState(initial);
   const [chosen,setChosen]=useState<Choice[]>([]);
   const [options,pick]=useState<Record<string,string>>({});
@@ -47,7 +48,7 @@ export function Explorer({items,initial}:{items:Item[];initial:Filters}){
     setChosen(next);
   }
   const lens=filters.lens;
-  const matches=matchPhones(items,filters);
+  const matches=matchPhones(items,filters,rows);
   const update=(changes:Partial<Filters>)=>{
     const next={...filters,...changes};
     if(changes.text===undefined || changes===blank)history.replaceState(null,'',explorerPath(next));
@@ -74,7 +75,7 @@ export function Explorer({items,initial}:{items:Item[];initial:Filters}){
   return <>
     <header className={s.hero}>
       <div><p lang="en">PHONE EXPLORER</p><h1>Phone में क्या ज़रूरी है?</h1></div>
-      <label className={s.search}><IconSearch/><input aria-label="Brand या Model खोजिए" type="search" maxLength={70} value={filters.text} onChange={e=>update({text:e.target.value})} placeholder="Brand या Model खोजिए"/></label>
+      <label className={s.search}><IconSearch/><input aria-label="Brand या Model खोजिए" type="search" maxLength={70} value={filters.text} onChange={e=>update({text:e.target.value})} placeholder="Model, RAM या Feature खोजिए"/></label>
       <div className={s.lenses} role="group" aria-label="किस ख़ूबी से Phone चुनेंगे?">
         {(Object.keys(lenses) as Lens[]).map(key=><button type="button" aria-pressed={key===lens} key={key} onClick={()=>update({lens:key})}>{lenses[key]}</button>)}
       </div>

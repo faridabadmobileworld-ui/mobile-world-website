@@ -417,3 +417,9 @@ Owner ने [27 दिसंबर का Prabhat Khabar roundup](https://www.p
 - Base commit 642911891153a7269e415dec7c657ebb1dfa924c, tree 0da87675fcfe3ebdf69b19742699383939b79f23. पिछला production deployment dpl_HujKVj7SeQyHdiBAaxKfJpyYCwHs है। वापस लौटने पर पुराने दावे भी लौट सकते हैं।
 - 28 guides, 2,142 fields, 88 variants और 10 रोके गए दावे। चार Homepage cards में अलग से specifications नहीं लिखे जाते। /phones, /catalog, /api/compare, Sanity की Publish कार्रवाई और fallback snapshot इसी जाँच के दायरे में हैं। किसी Sanity document को इस migration ने नहीं बदला है।
 - docs/OFFICIAL-INDIA.md में verification और नए review का तरीका है। npm run check:phones गलती मिलने पर release रोकता है। Production की पुष्टि के लिए इसी commit का Vercel deployment और दोनों domains अलग से जाँचें।
+
+## 31 दिसंबर 2026 · Catalogue Search · release candidate
+
+- Base commit 99853a26641f6f4ac0c5332eb1a830720b117742 और पिछला production deployment dpl_DXH3r9FryXhCNfxwHa2pQBJn9cSv हैं। ज़रूरत पड़ने पर उसी deployment पर लौटें।
+- साझा Header, /products और /phones में Model, सही RAM और Storage जोड़ी, Colour, उपलब्ध Features, देवनागरी अंक और आम spelling variations से Search करें। केवल पहले से प्रकाशित जानकारी इस्तेमाल होती है। Private Dashboard, Draft, दस्तावेज़ और ग्राहक की जानकारी इस release में शामिल नहीं हैं।
+- 197 tests, typecheck और production build सफल रहे। बदली हुई files पर ESLint साफ़ है। Local browser में 320, 390, 768 और 1366 px पर सही और ग़लत Variant के उदाहरण जाँचे। Release की पुष्टि के लिए इस बदलाव का GitHub commit, उससे जुड़ा Vercel deployment, दोनों domains और live Search को मिलाएँ। अंतिम IDs और live जाँच का नतीजा release के साथ साझा किए जाएँगे।

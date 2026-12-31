@@ -1,3 +1,4 @@
+import { phoneHit, phoneName, queryText, optionText, type PhoneSearch } from '@/data/product-query';
 import { modelListing } from '@/lib/commerce/model';
 import type { Choice } from '@/lib/commerce/core';
 import type { PublicProduct } from '@/lib/catalog/shared';
@@ -24,23 +25,29 @@ export function shelfItem(phone: PublicProduct) {
 }
 export type Item = ReturnType<typeof shelfItem>;
 export type Filters = {brand:string; storage:string; ram:string; text:string; lens:Lens};
-const compact = (s:string) => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}]/gu,'');
 const width = (i:Item)=> /^\d+(?:\.\d+)? mm$/.test(i.dimensions) ? parseFloat(i.dimensions) : 0;
 const typical = (i:Item)=> /^(\d+) mAh (?:typical|\(typical\))$/i.test(i.battery) ? parseInt(i.battery,10) : 0;
 
-export function matchPhones(items:Item[],f:Filters) {
+export function matchPhones(items:Item[],f:Filters, rows:Record<string,PhoneSearch> = {}) {
+  const terms = (queryText(f.text) || f.text.trim()).split(/\s+/).filter(Boolean);
+  const ranks = new Map<string,number>();
   const list=items.flatMap(phone=>{
-    const name=compact(phone.brand+' '+phone.name);
-    if ((f.brand && phone.brand!==f.brand) || !f.text.trim().split(/\s+/).every(q=>name.includes(compact(q)))) return [];
+    if (f.brand && phone.brand!==f.brand) return [];
+    const hit=phoneHit(rows[phone.id] ?? {
+      name:phoneName(phone.brand,phone.name), options:phone.options.map(optionText),
+    },terms);
+    if (!hit) return [];
+    ranks.set(phone.id,hit.rank);
     if (f.lens==='width' && !width(phone)) return [];
     if (f.lens==='battery' && !typical(phone)) return [];
     if (f.lens==='camera' && !phone.camera) return [];
     if (f.lens==='screen' && !phone.screen) return [];
     if (f.lens==='wireless' && !phone.wireless) return [];
-    const options=phone.options.filter(v=>(!f.storage||v.storage===f.storage)&&(!f.ram||v.ram===f.ram));
+    const options=phone.options.filter((v,i)=>(hit.option<0||hit.variants?.includes(i))&&(!f.storage||v.storage===f.storage)&&(!f.ram||v.ram===f.ram));
     if (!options.length && (f.storage||f.ram)) return [];
     return [{...phone, options}];
   });
+  if (terms.length) list.sort((a,b)=>(ranks.get(a.id) ?? 2)-(ranks.get(b.id) ?? 2));
   if(f.lens==='width')list.sort((a,b)=>width(a)-width(b));
   if(f.lens==='battery')list.sort((a,b)=>typical(b)-typical(a));
   return list;
