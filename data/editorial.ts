@@ -1,4 +1,5 @@
 import "server-only";
+import { geyserCapacityPost } from "./geyserCapacityPost";
 import { ipadPencilPost } from "./ipadPencilPost";
 import { newYear2027Post } from "./newYear2027Post";
 import { livePosts, type Post } from "./content";
@@ -17,7 +18,7 @@ import { storageExplainerPost } from "./storageExplainerPost";
 
 // Keep unreleased copy out of client imports of content.ts. Use the same
 // clock for the article, metadata, hub, related links, search and sitemap.
-const scheduled: Post[] = [redmiAuraPost, reno17Post, xiaomi18Post, ramExplainerPost, storageExplainerPost, electronicsPricesPost, earbudsCallPost, washerDryerPost, usbTransferPost, newYear2027Post, ipadPencilPost];
+const scheduled: Post[] = [redmiAuraPost, reno17Post, xiaomi18Post, ramExplainerPost, storageExplainerPost, electronicsPricesPost, earbudsCallPost, washerDryerPost, usbTransferPost, newYear2027Post, ipadPencilPost, geyserCapacityPost];
 
 export function publishedPosts(now = new Date()): Post[] {
   const due = scheduled.filter(p => p.publishAt && Date.parse(p.publishAt) <= now.getTime());
