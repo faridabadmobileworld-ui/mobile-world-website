@@ -100,7 +100,6 @@ export function localBusinessSchema(now: Date = new Date()) {
       addressCountry: shop.address.country,
     },
     ...geoBlock(),
-    areaServed: ["Faridabad", "Jawahar Colony", "Ballabgarh", "Delhi NCR"],
     openingHoursSpecification: groupedOpeningHours(),
 
     // हर महीने की आख़िरी तारीख़ की छुट्टी। opens और closes दोनों 00:00 का
