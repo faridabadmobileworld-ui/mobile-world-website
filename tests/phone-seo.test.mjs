@@ -162,7 +162,7 @@ test('New Year greeting follows IST and separates seasonal copy from prices', ()
   assert.equal(showNewYear(Date.parse('2027-01-07T18:30:00Z')), false);
   const html = renderToStaticMarkup(createElement(NewYear));
   assert.match(html,/Happy New Year/);
-  assert.match(html,/919315212131/);
+  assert.match(html,/919953335535/);
   assert.doesNotMatch(html,/₹|spin|gamble|discount/i);
   const offers = renderToStaticMarkup(createElement(load('app/CurrentOffers').CurrentOffers));
   assert.match(offers, /Specifications/);
@@ -197,7 +197,7 @@ test('Each retail range has its own real page, anchor and store enquiry without 
       const card = html.split('id="'+group.id+'"')[1].split('</article>')[0];
       const messages = [...card.matchAll(/href="(https:\/\/wa.me\/[^"]+)"/g)].map(m=>{
         const target = new URL(m[1]);
-        assert.equal(target.pathname,'/919315212131');
+        assert.equal(target.pathname,'/919953335535');
         return target.searchParams.get('text');
       });
       assert.equal(messages.length, group.brands.length+1);
@@ -383,18 +383,36 @@ test('Useful links lead to canonical department and store pages before any brows
   assert.match(html, /href="\/products\/smartphones"/);
 });
 
-test('Shopping is in-store and used-phone warranty is distinct from exchange and used laptops', async () => {
-  const { serviceCards, livePosts } = load('data/content');
-  const policy = /Second-hand Phone पर कोई guarantee या warranty नहीं मिलती/;
-  const retired = /delivery|भाड़ा|भिजवाना|डिलीवरी|डिलिवरी|घर तक पहुँचाने/i;
+test('Purchases stay in-store and large-appliance delivery follows in-store payment and agreement', () => {
   assert.equal(load('lib/commerce/availability').onlineOrderingEnabled, false);
-  assert.doesNotMatch(JSON.stringify([shop.services, serviceCards, livePosts()]), retired);
-  for (const route of ['terms', 'returns', 'after-sales-support', 'visit']) {
+  const terms = renderToStaticMarkup(createElement(load('app/terms/page').default));
+  assert.match(terms, /एक ही दुकान/);
+  assert.match(terms, /online order या payment नहीं लेते/);
+  assert.match(terms, /id="delivery"/);
+  assert.match(terms, /TV, Fridge या AC/);
+  assert.match(terms, /दुकान पर payment होने के बाद आपसी सहमति से हम Delivery का इंतज़ाम कर सकते हैं/);
+  for (const route of ['returns', 'after-sales-support', 'privacy']) {
+    const html = renderToStaticMarkup(createElement(load('app/' + route + '/page').default));
+    assert.match(html, /href="\/terms#delivery"/, route);
+  }
+  const { serviceCards, livePosts } = load('data/content');
+  const oldOffers = /Delivery की request|Delivery के लिए पूरा पता|भाड़ा ग्राहक|भाड़ा आपका|Delivery मुफ़्त|free (?:home )?delivery|same[- ]day delivery|href="\/(?:checkout|cart)(?:[?#"])/i;
+  assert.doesNotMatch(JSON.stringify([shop.services, serviceCards, livePosts()]), oldOffers);
+  for (const route of ['terms', 'returns', 'after-sales-support', 'visit', 'finance', 'privacy']) {
     const page = load('app/' + route + '/page');
     const html = renderToStaticMarkup(createElement(page.default));
-    assert.doesNotMatch(JSON.stringify(page.metadata) + html, retired);
+    assert.doesNotMatch(JSON.stringify(page.metadata) + html, oldOffers, route);
     if (route === 'visit') assert.match(html, /खरीदारी सिर्फ़ दुकान पर होती है/);
-    else assert.match(html, policy);
+  }
+  assert.doesNotMatch(fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8'), oldOffers);
+});
+
+test('Used-phone warranty is distinct from exchange and used laptops', async () => {
+  const policy = /Second-hand Phone पर कोई guarantee या warranty नहीं मिलती/;
+  for (const route of ['terms', 'returns', 'after-sales-support']) {
+    const page = load('app/' + route + '/page');
+    const html = renderToStaticMarkup(createElement(page.default));
+    assert.match(html, policy);
     if (route === 'returns') {
       assert.match(html, /id="used-phones"/);
       assert.match(html, /पुराने Laptop/);
@@ -404,7 +422,6 @@ test('Shopping is in-store and used-phone warranty is distinct from exchange and
   const phones = load('app/products/[category]/page');
   const html = renderToStaticMarkup(await phones.default({ params: Promise.resolve({ category:'smartphones' }) }));
   assert.match(html, policy);
-  assert.doesNotMatch(fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8'), retired);
 });
 
 test('Phone spotlight leads with all four enabled guides and keeps Old is Gold distinct', () => {
@@ -475,7 +492,7 @@ test('Specific appliance requests match one label, offer a shop enquiry and disc
     assert.ok(href,query);
     const url=new URL(href);
     assert.equal(url.host,'wa.me');
-    assert.equal(url.pathname,'/919315212131');
+    assert.equal(url.pathname,'/919953335535');
     assert.ok(url.searchParams.get('text').includes(subject),query);
     assert.equal(searchIn(index,query)[0].h,'/products?q='+encodeURIComponent(query)+'#product-search',query);
   }
