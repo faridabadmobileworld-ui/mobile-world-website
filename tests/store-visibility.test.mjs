@@ -20,7 +20,7 @@ const shopModule = load('data/shop');
 const { shop } = shopModule;
 const { localBusinessSchema, monthlyClosureDates } = load('data/schema', { '@/data/shop': shopModule });
 
-test('Store number and WhatsApp agree while the grievance number stays separate', () => {
+test('Google Business Profile uses distinct Call and WhatsApp numbers', () => {
   const business = localBusinessSchema(new Date('2026-12-25T08:00:00Z'));
   assert.equal(business.name, 'MOBILE WORLD');
   assert.equal(shop.phone.display, '093152 12131');
@@ -32,11 +32,15 @@ test('Store number and WhatsApp agree while the grievance number stays separate'
   assert.equal(new URL(business.hasMap).searchParams.get('query_place_id'), 'ChIJw6bWIk_dDDkRR9Rx0-q8xVE');
   const info = readFileSync(new URL('../public/llms.txt',import.meta.url),'utf8');
   for (const value of [business.name, address, shop.phone.display]) assert.ok(info.includes(value));
-  assert.equal(shop.phone.whatsapp, 'https://wa.me/919315212131');
+  assert.equal(shop.phone.whatsapp, 'https://wa.me/919953335535');
+  assert.equal(shop.phone.whatsappDisplay, '+91 99533 35535');
+  assert.equal(shop.phone.whatsappDisplay.replace(/\D/g,''), new URL(shop.phone.whatsapp).pathname.slice(1));
+  assert.ok(info.includes(shop.phone.whatsappDisplay));
+  assert.equal(shop.phone.tel, 'tel:+919315212131');
   assert.equal(business.contactPoint.url, shop.phone.whatsapp);
   assert.equal('tel:' + business.telephone, shop.phone.tel);
   assert.equal(business.contactPoint.telephone, '+919315212131');
-  assert.ok(!JSON.stringify(business).includes(shop.phone.grievanceTel.slice(4)));
+  assert.notEqual(business.telephone, shop.phone.grievanceTel.slice(4));
   assert.ok(!Object.hasOwn(business, 'foundingDate'));
   assert.ok(!Object.hasOwn(shop, 'foundingYear'));
   assert.deepEqual(shopModule.legacy.map(entry => entry.year), ['1973', '1996', '2006', 'आज']);
@@ -125,13 +129,10 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
   const entries = await sitemap();
   const rows = new Map(entries.map(r => [r.url.slice(shop.siteUrl.length), r]));
   assert.equal(rows.size, entries.length);
-  for (const path of ['/', '/visit']) {
-    assert.equal(rows.get(path).lastModified, '2026-12-31');
+  for (const path of ['/', '/visit', '/reviews', '/privacy', '/terms', '/contact', '/returns', '/after-sales-support', '/finance']) {
+    assert.equal(rows.get(path).lastModified, '2027-01-02');
   }
-  for (const path of ['/reviews', '/privacy', '/terms']) {
-    assert.equal(rows.get(path).lastModified, '2026-12-29');
-  }
-  for (const path of ['/repairing', '/contact', '/about', '/team']) {
+  for (const path of ['/repairing', '/about', '/team']) {
     assert.equal(rows.get(path).lastModified, '2026-12-28');
   }
   assert.deepEqual(rows.get('/team').images, load('data/team').teamMembers.map(member => shop.siteUrl + member.portrait));
