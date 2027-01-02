@@ -127,7 +127,7 @@ export function BrandRanges({ groups, catalogue = false }: {groups:Range[]; cata
       <div><h2 id="brands-heading">{catalogue ? 'आपके लिए brands और products' : 'अपनी पसंद का brand और model ढूँढ़िए'}</h2>
         <p>Brand पर tap कीजिए या model चुनकर WhatsApp पर पूछिए। आने से पहले stock ज़रूर पता कर लें।</p>
       </div>
-      <a className="ranges-wa" target="_blank" rel="noopener noreferrer" href={shop.phone.whatsapp}><IconWhatsApp/> {shop.phone.display}</a>
+      <a className="ranges-wa" target="_blank" rel="noopener noreferrer" href={shop.phone.whatsapp}><IconWhatsApp/> {shop.phone.whatsappDisplay}</a>
     </div>
     {!catalogue && <div className="range-tools">
       <label className="range-search"><IconSearch/><input type="search" aria-label="इस category में ढूँढ़िए"
