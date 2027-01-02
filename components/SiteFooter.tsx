@@ -40,7 +40,7 @@ export function SiteFooter() {
             <MotionHeading as="h2">आपकी मदद के लिए</MotionHeading>
             <Link href="/finance">EMI और Finance</Link>
             <Link href="/returns">Return और Exchange</Link>
-            <Link href="/terms#delivery">बड़े सामान की Delivery</Link>
+            <Link href="/terms#delivery">दुकान से लें · No Delivery</Link>
             <Link href="/repairing">Phone की मरम्मत</Link>
             <Link href="/after-sales-support">ख़रीदारी के बाद Support</Link>
             <Link href="/contact">Contact और शिकायत</Link>
