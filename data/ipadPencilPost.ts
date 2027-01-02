@@ -1,4 +1,5 @@
 import "server-only";
+import { shop } from "./shop";
 import type { Post } from "./content";
 
 export const ipadPencilPost = {
@@ -72,7 +73,7 @@ export const ipadPencilPost = {
 <p><strong>क्या पढ़ाई के लिए Tablet से पूरा काम हो जाएगा?</strong><br>हाथ से Notes बनाने के साथ अगर College में कोई ख़ास Software भी चलाना है तो उसका नाम और ज़रूरी Operating System पहले मिला लीजिए। इस जाँच के लिए हमारी <a href="/products/laptops-tablets">Laptop और Tablet चुनने की Guide</a> में पढ़ाई वाली Checklist भी देख सकते हैं।</p>
 
 <h2 id="demo">Jawahar Colony में Demo के लिए क्या साथ लाएँ?</h2>
-<p>Faridabad में <a href="/visit">हमारी दुकान आने से पहले</a> हमारे WhatsApp नंबर 093152 12131 पर Demo की उपलब्धता पूछ लीजिए। अपने iPad का Model Name और लिखने वाली App का नाम भेजना काफ़ी है। Serial Number या Settings का Screenshot भेजने की ज़रूरत नहीं है।</p>
+<p>Faridabad में <a href="/visit">हमारी दुकान आने से पहले</a> हमारे WhatsApp नंबर ${shop.phone.whatsappDisplay} पर Demo की उपलब्धता पूछ लीजिए। अपने iPad का Model Name और लिखने वाली App का नाम भेजना काफ़ी है। Serial Number या Settings का Screenshot भेजने की ज़रूरत नहीं है।</p>
 <p>अपना iPad है तो उसे साथ ले आइए। पुरानी Pencil है तो उसका Adapter और Cable भी रख लीजिए। हमारी team उपलब्ध Model पर आपकी पसंद का Brush चुनने में मदद करेगी। Pencil आप ख़ुद हाथ में लेकर लिखिए और फिर Zoom हटाकर देखिए कि आपकी लिखावट कैसी दिखती है।</p>
 `,
 } satisfies Post;
