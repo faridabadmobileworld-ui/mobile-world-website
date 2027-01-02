@@ -44,7 +44,7 @@ export default function Contact() {
             <a href={whatsappGeneral} target="_blank" rel="noopener noreferrer">{shop.phone.whatsappDisplay}</a>{" "}
             पर WhatsApp कीजिए। हम उस variant का stock बता देंगे। बात करने के लिए <a href={shop.phone.tel}>{shop.phone.display}</a> पर Call कीजिए। शिकायत के लिए <a href="#grievance">{shop.owner} जी का सीधा नंबर</a> नीचे है।
           </p>
-          <p>हमारी एक ही दुकान है, जवाहर कॉलोनी, फ़रीदाबाद में। Website पर products देखिए और उनकी तुलना कीजिए। ख़रीदारी और payment दुकान पर ही होते हैं। बड़े सामान की <a href="/terms#delivery">Delivery की जानकारी यहाँ देखें</a>।</p>
+          <p>हमारी एक ही दुकान है, जवाहर कॉलोनी, फ़रीदाबाद में। Website पर products देखिए और उनकी तुलना कीजिए। ख़रीदारी और payment दुकान पर ही होते हैं। फ़िलहाल Home Delivery उपलब्ध नहीं है। <a href="/terms#delivery">सामान दुकान से ही लीजिए</a>।</p>
         </div>
 
         <div className="cband rv in" id="abhi-baat">

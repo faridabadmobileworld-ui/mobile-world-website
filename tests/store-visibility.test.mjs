@@ -129,10 +129,10 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
   const entries = await sitemap();
   const rows = new Map(entries.map(r => [r.url.slice(shop.siteUrl.length), r]));
   assert.equal(rows.size, entries.length);
-  for (const path of ['/', '/visit', '/reviews', '/privacy', '/terms', '/contact', '/returns', '/after-sales-support', '/finance']) {
+  for (const path of ['/', '/about', '/visit', '/reviews', '/privacy', '/terms', '/contact', '/returns', '/after-sales-support', '/finance']) {
     assert.equal(rows.get(path).lastModified, '2027-01-02');
   }
-  for (const path of ['/repairing', '/about', '/team']) {
+  for (const path of ['/repairing', '/team']) {
     assert.equal(rows.get(path).lastModified, '2026-12-28');
   }
   assert.deepEqual(rows.get('/team').images, load('data/team').teamMembers.map(member => shop.siteUrl + member.portrait));
@@ -157,6 +157,20 @@ test('Sitemap advertises only genuine content dates, public URLs and published g
   assert.deepEqual(rows.get('/gallery/vivo-tarun-birthday-2026').images,
     [shop.siteUrl + '/images/vivo-tarun-birthday-2026.webp']);
   assert.ok(entries.every(e => e.url.startsWith(shop.siteUrl + '/') && !e.url.includes('/admin')));
+});
+
+test('Home and Reviews show the same Google count with an explicit India timestamp', () => {
+  const { googleRating, ratingCheckedLabel } = load('data/reviewPicks', { './shop': shopModule });
+  assert.equal(googleRating.url, shopModule.readReviewsUrl);
+  assert.match(googleRating.checkedAt, /T\d{2}:\d{2}:\d{2}\+05:30$/);
+  assert.ok(Number.isInteger(googleRating.count) && googleRating.count > 0);
+  assert.ok(googleRating.average > 0 && googleRating.average <= 5);
+  assert.match(ratingCheckedLabel.replace(/\s/g, ' '), /^\d+ .+ \d{4} · \d{1,2}:\d{2} (AM|PM) IST$/);
+  for (const route of ['app/page.tsx', 'app/reviews/page.tsx']) {
+    assert.match(readFileSync(new URL('../' + route, import.meta.url), 'utf8'), /<ReviewSlides[\s/>]/);
+  }
+  const slides = readFileSync(new URL('../components/ReviewSlides.tsx', import.meta.url), 'utf8');
+  assert.ok(slides.includes('<time dateTime={checkedAt}>{ratingCheckedLabel}</time>'));
 });
 
 test('Review links open the selected card and WhatsApp lets the visitor pick a recipient', () => {

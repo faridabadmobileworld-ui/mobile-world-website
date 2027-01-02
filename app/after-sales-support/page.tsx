@@ -20,7 +20,7 @@ export const metadata: Metadata = withSocialMetadata({
 
 const toc: TocItem[] = [
   { id: "madad", label: "ख़रीदारी के बाद हमारी team से क्या पूछें?" },
-  { id: "delivery", label: "बड़े सामान की Delivery" },
+  { id: "delivery", label: "दुकान से सामान लें · No Delivery" },
   { id: "warranty", label: "Warranty और Service Centre" },
   { id: "vaada", label: "Support के लिए कहाँ आएँ?" },
 ];
@@ -72,11 +72,10 @@ export default function AfterSalesSupport() {
             </li>
           </ul>
 
-          <MotionHeading as="h2" id="delivery">बड़े सामान की Delivery कैसे तय करें?</MotionHeading>
+          <MotionHeading as="h2" id="delivery">क्या बड़े सामान की Home Delivery होती है?</MotionHeading>
           <p>
-            TV, Fridge या AC घर मँगवाना हो तो ख़रीदने से पहले दुकान पर हमारी team से बात कीजिए।
-            दुकान पर payment होने के बाद आपसी सहमति से हम{" "}
-            <Link href="/terms#delivery">Delivery का इंतज़ाम</Link> कर सकते हैं।
+            फ़िलहाल Home Delivery उपलब्ध नहीं है। TV, Fridge या AC भी{" "}
+            <Link href="/terms#delivery">दुकान से ही ले जाइए</Link>।{" "}
             Installation के लिए अपने brand से संपर्क कीजिए।
           </p>
 

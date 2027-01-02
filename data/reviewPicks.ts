@@ -2,8 +2,18 @@ import { shop, readReviewsUrl } from "./shop";
 
 // Dated public Google Maps snapshot. Keep published excerpts verbatim.
 export const googleRating = {
-  average: 4.9, count: 3692, asOf: "2 जनवरी 2027", url: readReviewsUrl,
+  average: 4.9, count: 3689, checkedAt: "2027-01-02T16:33:14+05:30", url: readReviewsUrl,
 } as const;
+
+// Show the time the listing was checked, independent of build time or the visitor's timezone.
+const checked = new Date(googleRating.checkedAt);
+const dateIST = checked.toLocaleDateString("hi-IN", {
+  timeZone: "Asia/Kolkata", day: "numeric", month: "long", year: "numeric",
+});
+const timeIST = checked.toLocaleTimeString("en-IN", {
+  timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true,
+}).toUpperCase();
+export const ratingCheckedLabel = `${dateIST} · ${timeIST} IST`;
 
 // IDs are public links. Keep them stable when changing display names or order.
 export const reviewPicks = [

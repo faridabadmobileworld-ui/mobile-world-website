@@ -28,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${shop.siteUrl}/offers`, changeFrequency: "daily", priority: 0.8 },
     { url: `${shop.siteUrl}/visit`, lastModified: "2027-01-02", images: [shop.siteUrl + "/shop-exterior.webp"], changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/contact`, lastModified: "2027-01-02", changeFrequency: "monthly", priority: 0.8 },
-    { url: `${shop.siteUrl}/about`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.6 },
+    { url: `${shop.siteUrl}/about`, lastModified: "2027-01-02", changeFrequency: "monthly", priority: 0.6 },
     { url: `${shop.siteUrl}/repairing`, lastModified: "2026-12-28", images: [shop.siteUrl + "/images/repairing-mez-par-khula-phone-aur-auzaar.webp"], changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/after-sales-support`, lastModified: "2027-01-02", changeFrequency: "monthly", priority: 0.7 },
     { url: `${shop.siteUrl}/finance`, lastModified: "2027-01-02", changeFrequency: "monthly", priority: 0.8 },

@@ -66,8 +66,8 @@ const faq: QA[] = [
     a: "खरीदारी सिर्फ़ दुकान पर होती है। हमारी एक ही दुकान जवाहर कॉलोनी, फ़रीदाबाद में है। Website पर आप models की तुलना कर सकते हैं। हम यहाँ online order या payment नहीं लेते।",
   },
   {
-    q: "TV, Fridge या AC घर कैसे पहुँचाएँ?",
-    a: "दुकान पर ख़रीदारी और payment के बाद हम आपसी सहमति से बड़े सामान की Delivery का इंतज़ाम कर सकते हैं। पहले अपनी जगह, समय और लागू ख़र्च के बारे में हमारी team से बात कर लीजिए।",
+    q: "क्या TV, Fridge या AC की Home Delivery होती है?",
+    a: "फ़िलहाल Home Delivery उपलब्ध नहीं है। बड़े सामान के लिए गाड़ी तय करने से पहले हमारी team से डिब्बे का आकार पूछ लीजिए।",
   },
 ];
 
@@ -117,7 +117,7 @@ export default function Visit() {
         <section id="pehchan">
           <h2>दुकान की पहचान</h2>
           <p>{shop.address.road} पर {shop.name} का board देखिए। Google Maps पर दुकान का pin खोलने के लिए QR code पर टैप करें या उसे scan करें।</p>
-          <p>जवाहर कॉलोनी में हमारी यही एक दुकान है। यहाँ ख़रीदारी और payment करने के बाद TV, Fridge या AC की <Link href="/terms#delivery">Delivery का इंतज़ाम</Link> भी करवा सकते हैं।</p>
+          <p>जवाहर कॉलोनी में हमारी यही एक दुकान है। ख़रीदारी और payment के बाद <Link href="/terms#delivery">सामान दुकान से ही लीजिए</Link>। फ़िलहाल Home Delivery उपलब्ध नहीं है।</p>
           <GoogleQR />
         </section>
         <section id="demo">

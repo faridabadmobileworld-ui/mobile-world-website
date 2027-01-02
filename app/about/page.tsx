@@ -15,8 +15,9 @@ export default function About() {
     <p>स्व. श्री बाबू लाल जी ने 1973 में एक छोटी सी Kiryana store और बहुत बड़ी ईमानदारी के साथ इस सफ़र की नींव रखी थी।</p>
     <p>साल 1996 में Tarun Gupta जी ने अपने आदरणीय पिताजी के साथ इस business को सँभाला और आगे बढ़ाया।</p>
     <p>इसके बाद 2006 में ज़रूरतें बदलीं, और यह सफ़र Aggarwal Kiryana &amp; Communication के रूप में आगे बढ़ा।</p>
-    <p>आज Mobile World में हमारी team आपको Phone से लेकर Home Appliances तक चुनने में मदद करती है।</p>
+    <p>हमारी Google Business Profile में Mobile World की दुकान खुलने की तारीख़ <time dateTime="2018-05">मई 2018</time> दर्ज है।</p>
     <p>तब से लेकर आज तक, हमारे साथ जुड़े हर ग्राहक ने इस सफ़र को आगे बढ़ाने में अपना योगदान दिया है।</p>
+    <p>आज Mobile World में हमारी team आपको Phone से लेकर Home Appliances तक चुनने में मदद करती है।</p>
     <p>हम उन सभी ग्राहकों का दिल से धन्यवाद करते हैं, जिन्होंने वर्षों से हम पर अपना भरोसा बनाए रखा और Mobile World को अपने परिवार का हिस्सा माना।</p></div>
     <aside className="mw-about-photo"><Image src="/images/mobile-world-storefront-on-gurudwara-road-ja-a182b026.webp" alt="Gurudwara Rd पर Mobile World की दुकान" width={720} height={340} sizes="(max-width:760px) 90vw, 420px" /><MotionHeading as="h2">अपनी दुकान। अपनी Team.</MotionHeading><p>{shop.address.road}, {shop.address.locality}, {shop.address.city} — हमारी एक ही दुकान है। यहाँ मिलने वाले लोगों से परिचय कीजिए।</p><Link className="mw-text-link" href="/team">हमारी Team <IconArrow /></Link></aside></section>
     <BirthdayFeature placement="about" />

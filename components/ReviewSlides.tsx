@@ -6,7 +6,7 @@ import { GoogleReviews } from "./GoogleReviews";
 import { GoogleStories } from "./GoogleStories";
 import { ReviewShare } from "./ReviewShare";
 import { useEffect, useRef, useState } from "react";
-import { googleRating, reviewPicks, type ReviewPick } from "@/data/reviewPicks";
+import { googleRating, ratingCheckedLabel, reviewPicks, type ReviewPick } from "@/data/reviewPicks";
 import { IconArrow, IconChevL, IconChevR, IconList, IconPause, IconPin, IconPlay } from "./Icons";
 import s from "./ReviewSlides.module.css";
 
@@ -155,7 +155,7 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
   }
 
   if (!total) return null;
-  const { average, count, asOf, url } = googleRating;
+  const { average, count, checkedAt, url } = googleRating;
   // The existing privacy notice promises that Maps contacts Google only on request.
   const map = <div className={s.map}>
     <button className={s.back} type="button" aria-expanded={mapOpen} aria-controls="store-review-map" onClick={() => setMapOpen(!mapOpen)}>
@@ -183,7 +183,7 @@ export function ReviewSlides({ page = false }: { page?: boolean }) {
       <div className={s.rating}>
         <strong>{average}<span>/5</span></strong>
         <div>Google पर कुल <b>{new Intl.NumberFormat("en-IN").format(count)}</b> Reviews
-          <small>{asOf} तक की Rating</small>
+          <small>आख़िरी अपडेट<br /><time dateTime={checkedAt}>{ratingCheckedLabel}</time></small>
         </div>
       </div>
       <div className={s.actions}>

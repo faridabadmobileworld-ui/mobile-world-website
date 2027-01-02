@@ -383,28 +383,41 @@ test('Useful links lead to canonical department and store pages before any brows
   assert.match(html, /href="\/products\/smartphones"/);
 });
 
-test('Purchases stay in-store and large-appliance delivery follows in-store payment and agreement', () => {
+test('Purchases and collection stay in-store with no home delivery, including large appliances', () => {
   assert.equal(load('lib/commerce/availability').onlineOrderingEnabled, false);
   const terms = renderToStaticMarkup(createElement(load('app/terms/page').default));
   assert.match(terms, /एक ही दुकान/);
   assert.match(terms, /online order या payment नहीं लेते/);
   assert.match(terms, /id="delivery"/);
   assert.match(terms, /TV, Fridge या AC/);
-  assert.match(terms, /दुकान पर payment होने के बाद आपसी सहमति से हम Delivery का इंतज़ाम कर सकते हैं/);
-  for (const route of ['returns', 'after-sales-support', 'privacy']) {
-    const html = renderToStaticMarkup(createElement(load('app/' + route + '/page').default));
-    assert.match(html, /href="\/terms#delivery"/, route);
-  }
+  assert.match(terms, /No Delivery/);
+  assert.match(terms, /फ़िलहाल हम Home Delivery नहीं करते/);
+  assert.match(load('app/terms/page').metadata.description, /Delivery उपलब्ध नहीं है/);
+  const footer = renderToStaticMarkup(createElement(load('components/SiteFooter').SiteFooter));
+  assert.match(footer, /href="\/terms#delivery"[^>]*>[^<]*No Delivery/);
   const { serviceCards, livePosts } = load('data/content');
-  const oldOffers = /Delivery की request|Delivery के लिए पूरा पता|भाड़ा ग्राहक|भाड़ा आपका|Delivery मुफ़्त|free (?:home )?delivery|same[- ]day delivery|href="\/(?:checkout|cart)(?:[?#"])/i;
+  const oldOffers = /Delivery का इंतज़ाम|Delivery की व्यवस्था|Delivery कैसे तय करें|Delivery की request|Delivery के लिए पूरा पता|भाड़ा ग्राहक|भाड़ा आपका|Delivery मुफ़्त|free (?:home )?delivery|same[- ]day delivery|href="\/(?:checkout|cart)(?:[?#"])/i;
   assert.doesNotMatch(JSON.stringify([shop.services, serviceCards, livePosts()]), oldOffers);
-  for (const route of ['terms', 'returns', 'after-sales-support', 'visit', 'finance', 'privacy']) {
+  for (const route of ['terms', 'returns', 'after-sales-support', 'visit', 'contact', 'finance', 'privacy']) {
     const page = load('app/' + route + '/page');
     const html = renderToStaticMarkup(createElement(page.default));
     assert.doesNotMatch(JSON.stringify(page.metadata) + html, oldOffers, route);
-    if (route === 'visit') assert.match(html, /खरीदारी सिर्फ़ दुकान पर होती है/);
+    if (route !== 'terms' && route !== 'finance') {
+      assert.match(html, /href="\/terms#delivery"/, route);
+      assert.match(html, /Home Delivery उपलब्ध नहीं है/, route);
+    }
+    if (route === 'visit') {
+      assert.match(html, /खरीदारी सिर्फ़ दुकान पर होती है/);
+      const faq = [...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)]
+        .map(([, text]) => JSON.parse(text)).find(data => data['@type'] === 'FAQPage');
+      const answer = faq.mainEntity.find(item => item.name.includes('Home Delivery')).acceptedAnswer.text;
+      assert.match(answer, /Home Delivery उपलब्ध नहीं है/);
+      assert.ok(html.includes('<p>' + answer + '</p>'));
+    }
   }
-  assert.doesNotMatch(fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8'), oldOffers);
+  const summary = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8');
+  assert.doesNotMatch(summary, oldOffers);
+  assert.match(summary, /No Delivery/);
 });
 
 test('Used-phone warranty is distinct from exchange and used laptops', async () => {

@@ -429,3 +429,10 @@ Owner ने [27 दिसंबर का Prabhat Khabar roundup](https://www.p
 - पिछला main c1300090533dcac2fcc39f5f36159b2bfdc5e1ef और rollback deployment dpl_3ncmqjsKFpZhR4FZBTw2sshyugbY हैं। यह अलग greeting है। यह AM या PM के नियमित लेखों में नहीं गिनी जाती।
 - 1 जनवरी 00:00 IST पर /posts/happy-new-year-2027-mobile-world खुलेगा। Homepage पर 8 जनवरी 00:00 IST तक यह शुभकामना दिखाई देगी। चिट्ठी और उसका GIF उसके बाद भी /posts से मिलेंगे। कोई offer या inventory change नहीं है।
 - Local production build में 23:59:59 पर direct URL, JPG, GIF, MP4 और optimized image ने 404 दिया। उसी server पर 00:00 पर सबको 200 मिला। खुला Homepage refresh हुआ। /posts, sitemap, metadata, signature, 360 और 1400 px पर playback और layout की जाँच हुई। 198 tests, typecheck, ESLint (एक पुरानी image warning) और production build सफल हुए। दोनों domains का Vercel deployment और अंतिम SHA release में अलग से जाँचें।
+
+## 2 जनवरी 2027 · दुकान से सामान लेना और Google Reviews
+
+- मौजूदा production और rollback के लिए Git commit 35b29795d355a9d775344cb08bf774b35411c1ad और deployment dpl_6VccTk5xRprYfAC1ZVg6aKpfGjck हैं। Release का commit, preview, दोनों domains और live checks का नतीजा संबंधित PR और release report में देखें।
+- फ़िलहाल Home Delivery उपलब्ध नहीं है। /terms#delivery, /contact, /visit के FAQ और schema, /returns, /after-sales-support, /privacy, Footer और /llms.txt में यही बताया है। ख़रीदारी और payment दुकान पर ही होते हैं। पुराने records की privacy लागू है। Google की Pickup setting नहीं बदली।
+- सिर्फ़ /about के मुख्य परिचय में Google Profile की Opening Date मई 2018 लिखी है। यह परिवार के business की शुरुआत का साल नहीं है। / और /reviews पर Google Maps में 2 जनवरी 2027, 4:33 PM IST पर दिखे 3,689 Reviews और 4.9/5 Rating हैं। अगली जाँच पर data/reviewPicks.ts में count, average और checkedAt एक साथ अपडेट करें।
+- Google को 31 जनवरी की छुट्टी भेजी है। भेजते समय review pending था। Website की कोई नई appeal इस release में नहीं भेजी। Analytics के private Blob की usage limit पूरी हुई है। Billing, credentials और customer records में कोई बदलाव नहीं किया।
