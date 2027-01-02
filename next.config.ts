@@ -57,7 +57,22 @@ const nextConfig: NextConfig = {
    */
   ...(preview
     ? { output: "export" as const, images: { unoptimized: true }, trailingSlash: true }
-    : {}),
+    : {
+        // Keep old bookmarks useful after retiring the music feature and its thumbnail.
+        async redirects() {
+          const cover = "/images/mobile-world-storefront-on-gurudwara-road-ja-a182b026.webp";
+          return [
+            { source: "/posts/mobile-world-faridabad-official-rap-song", destination: "/about", permanent: true },
+            { source: "/images/mobile-world-rap-OhNIewPYwuY.jpg", destination: cover, permanent: true },
+            {
+              source: "/_next/image",
+              has: [{ type: "query" as const, key: "url", value: "/images/mobile-world-rap-OhNIewPYwuY[.]jpg" }],
+              destination: cover,
+              permanent: true,
+            },
+          ];
+        },
+      }),
 };
 
 export default nextConfig;
