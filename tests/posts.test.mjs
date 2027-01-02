@@ -61,7 +61,12 @@ test('Family history stays visible without the retired music feature or the disp
   await assert.rejects(render(slug), /Not found/);
   const retired = /2016|२०१६|2018|OhNIewPYwuY|officialRapUrl|rapCover|mobile-world-rap|official-rap-song/;
   assert.doesNotMatch(JSON.stringify([slides, livePosts(), legacy]), retired);
-  for (const file of ['app/page.tsx', 'app/about/page.tsx', 'app/posts/[slug]/page.tsx', 'components/Journey.tsx']) {
+  // Only About cites the month on the Google listing, not a founding year for the family business.
+  const about = fs.readFileSync(path.join(root, 'app/about/page.tsx'), 'utf8');
+  const profileDate = '<time dateTime="2018-05">मई 2018</time>';
+  assert.ok(about.includes('Google Business Profile') && about.includes(profileDate));
+  assert.doesNotMatch(about.replace(profileDate, ''), retired);
+  for (const file of ['app/page.tsx', 'app/posts/[slug]/page.tsx', 'components/Journey.tsx']) {
     assert.doesNotMatch(fs.readFileSync(path.join(root, file), 'utf8'), retired);
   }
 });
