@@ -82,11 +82,11 @@ export default function Privacy() {
               <strong>Bill का record</strong> — कुछ ख़रीदने पर GST bill और brand
               warranty के लिए जो जानकारी क़ानूनन ज़रूरी होती है।
             </li>
-            <li>
-              <strong>Delivery का पता और संपर्क नंबर</strong> — अगर आप दुकान पर बड़ा सामान ख़रीदते हैं और
-              हमसे <Link href="/terms#delivery">Delivery का इंतज़ाम</Link> करने के लिए कहते हैं।
-            </li>
           </ul>
+          <p>
+            फ़िलहाल <Link href="/terms#delivery">Home Delivery उपलब्ध नहीं है</Link>।
+            अगर आपने पहले किसी Delivery के लिए पता और संपर्क नंबर दिया था, तो उस जानकारी पर भी यही Privacy Policy लागू होती है।
+          </p>
 
           <MotionHeading as="h2" id="use">2. हम आपकी जानकारी कैसे इस्तेमाल करते हैं?</MotionHeading>
           <ul>
@@ -94,7 +94,6 @@ export default function Privacy() {
             <li>Stock है या नहीं, यह बताने के लिए।</li>
             <li>Repairing या सामान लेने के बाद की मदद में आपसे बात करने के लिए।</li>
             <li>GST bill और warranty का record रखने के लिए।</li>
-            <li>आपकी सहमति से दुकान पर payment के बाद बड़े सामान की Delivery का इंतज़ाम करने के लिए।</li>
             <li>पहले जारी कूपन की जाँच करने और दोबारा इस्तेमाल रोकने के लिए।</li>
           </ul>
 
