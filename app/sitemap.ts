@@ -21,23 +21,23 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Do not tell crawlers an unchanged page was modified on every request.
   const pages: MetadataRoute.Sitemap = [
-    { url: `${shop.siteUrl}/`, lastModified: "2026-12-31", changeFrequency: "weekly", priority: 1 },
-    { url: `${shop.siteUrl}/reviews`, lastModified: "2026-12-29", changeFrequency: "weekly", priority: 0.7 },
+    { url: `${shop.siteUrl}/`, lastModified: "2027-01-02", changeFrequency: "weekly", priority: 1 },
+    { url: `${shop.siteUrl}/reviews`, lastModified: "2027-01-02", changeFrequency: "weekly", priority: 0.7 },
     { url: `${shop.siteUrl}/phones`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${shop.siteUrl}/products`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${shop.siteUrl}/offers`, changeFrequency: "daily", priority: 0.8 },
-    { url: `${shop.siteUrl}/visit`, lastModified: "2026-12-31", images: [shop.siteUrl + "/shop-exterior.webp"], changeFrequency: "monthly", priority: 0.8 },
-    { url: `${shop.siteUrl}/contact`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${shop.siteUrl}/visit`, lastModified: "2027-01-02", images: [shop.siteUrl + "/shop-exterior.webp"], changeFrequency: "monthly", priority: 0.8 },
+    { url: `${shop.siteUrl}/contact`, lastModified: "2027-01-02", changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/about`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.6 },
     { url: `${shop.siteUrl}/repairing`, lastModified: "2026-12-28", images: [shop.siteUrl + "/images/repairing-mez-par-khula-phone-aur-auzaar.webp"], changeFrequency: "monthly", priority: 0.8 },
-    { url: `${shop.siteUrl}/after-sales-support`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${shop.siteUrl}/finance`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${shop.siteUrl}/after-sales-support`, lastModified: "2027-01-02", changeFrequency: "monthly", priority: 0.7 },
+    { url: `${shop.siteUrl}/finance`, lastModified: "2027-01-02", changeFrequency: "monthly", priority: 0.8 },
     { url: `${shop.siteUrl}/team`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.5,
       images: teamMembers.map(member => shop.siteUrl + member.portrait) },
     { url: `${shop.siteUrl}/posts`, changeFrequency: "daily", priority: 0.6 },
-    { url: `${shop.siteUrl}/privacy`, lastModified: "2026-12-29", changeFrequency: "yearly", priority: 0.2 },
-    { url: `${shop.siteUrl}/terms`, lastModified: "2026-12-29", changeFrequency: "yearly", priority: 0.2 },
-    { url: `${shop.siteUrl}/returns`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${shop.siteUrl}/privacy`, lastModified: "2027-01-02", changeFrequency: "yearly", priority: 0.2 },
+    { url: `${shop.siteUrl}/terms`, lastModified: "2027-01-02", changeFrequency: "yearly", priority: 0.2 },
+    { url: `${shop.siteUrl}/returns`, lastModified: "2027-01-02", changeFrequency: "yearly", priority: 0.3 },
   ];
 
   // जिस post का वक़्त नहीं आया वो sitemap में भी नहीं जाती — वरना Google
