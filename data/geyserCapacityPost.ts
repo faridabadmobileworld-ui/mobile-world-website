@@ -1,4 +1,5 @@
 import "server-only";
+import { shop } from "./shop";
 import type { Post } from "./content";
 
 export const geyserCapacityPost = {
@@ -85,7 +86,7 @@ export const geyserCapacityPost = {
 <p><strong>अगर पहली बाल्टी के बाद पानी ठंडा हो जाता है तो क्या बड़ा Geyser ही चाहिए?</strong><br>पहले देखिए कि बाल्टी का Size, Shower का Flow या मौसम बदला है या नहीं। अगर पहले इसी Routine में पानी ठीक मिल रहा था और अचानक फ़र्क़ आया है तो अधिकृत Service से जाँच कराइए। ख़ुद Cover मत खोलिए।</p>
 
 <h2 id="visit">Jawahar Colony में हमारी team को क्या बताना है?</h2>
-<p>आप हमारी <a href="/products/kitchen-appliances">Home Appliances की सूची</a> में Electric Geyser देख सकते हैं। <a href="/visit">Faridabad में हमारी दुकान आने से पहले</a> हमारे WhatsApp नंबर 093152 12131 पर बस तीन बातें लिखकर भेज दीजिए। एक के बाद एक कितने लोग नहाते हैं, एक बार में कितने लीटर पानी या कितने मिनट Shower चलता है और दीवार पर कितनी जगह खाली है।</p>
+<p>आप हमारी <a href="/products/kitchen-appliances">Home Appliances की सूची</a> में Electric Geyser देख सकते हैं। <a href="/visit">Faridabad में हमारी दुकान आने से पहले</a> हमारे WhatsApp नंबर ${shop.phone.whatsappDisplay} पर बस तीन बातें लिखकर भेज दीजिए। एक के बाद एक कितने लोग नहाते हैं, एक बार में कितने लीटर पानी या कितने मिनट Shower चलता है और दीवार पर कितनी जगह खाली है।</p>
 <p>मिसाल के लिए, “दो लोग, 6 L प्रति मिनट वाला Shower तीन-तीन मिनट, जगह 70 × 45 cm।” इतना बताने पर हमारी team आपकी ज़रूरत के हिसाब से Capacity और Model के माप मिलाने में मदद कर सकेगी। Bathroom की Photo भेजने की ज़रूरत नहीं है।</p>
 `,
 } satisfies Post;
