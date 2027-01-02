@@ -62,8 +62,12 @@ const faq: QA[] = [
     a: "आप Cash, UPI, Credit Card या Debit Card से payment कर सकते हैं। EMI के लिए पहले अपनी eligibility पूछ लीजिए।",
   },
   {
-    q: "क्या website से Phone ख़रीद सकते हैं?",
-    a: "अभी खरीदारी सिर्फ़ दुकान पर होती है। Website पर models की तुलना कीजिए। फिर दुकान पर आकर अपना Phone जाँचिए और साथ ले जाइए।",
+    q: "क्या Website पर Phone ख़रीद सकते हैं?",
+    a: "खरीदारी सिर्फ़ दुकान पर होती है। हमारी एक ही दुकान जवाहर कॉलोनी, फ़रीदाबाद में है। Website पर आप models की तुलना कर सकते हैं। हम यहाँ online order या payment नहीं लेते।",
+  },
+  {
+    q: "TV, Fridge या AC घर कैसे पहुँचाएँ?",
+    a: "दुकान पर ख़रीदारी और payment के बाद हम आपसी सहमति से बड़े सामान की Delivery का इंतज़ाम कर सकते हैं। पहले अपनी जगह, समय और लागू ख़र्च के बारे में हमारी team से बात कर लीजिए।",
   },
 ];
 
@@ -113,6 +117,7 @@ export default function Visit() {
         <section id="pehchan">
           <h2>दुकान की पहचान</h2>
           <p>{shop.address.road} पर {shop.name} का board देखिए। Google Maps पर दुकान का pin खोलने के लिए QR code पर टैप करें या उसे scan करें।</p>
+          <p>जवाहर कॉलोनी में हमारी यही एक दुकान है। यहाँ ख़रीदारी और payment करने के बाद TV, Fridge या AC की <Link href="/terms#delivery">Delivery का इंतज़ाम</Link> भी करवा सकते हैं।</p>
           <GoogleQR />
         </section>
         <section id="demo">
