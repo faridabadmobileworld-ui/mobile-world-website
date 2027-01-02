@@ -20,6 +20,7 @@ export const metadata: Metadata = withSocialMetadata({
 
 const toc: TocItem[] = [
   { id: "madad", label: "ख़रीदारी के बाद हमारी team से क्या पूछें?" },
+  { id: "delivery", label: "बड़े सामान की Delivery" },
   { id: "warranty", label: "Warranty और Service Centre" },
   { id: "vaada", label: "Support के लिए कहाँ आएँ?" },
 ];
@@ -35,7 +36,7 @@ export default function AfterSalesSupport() {
         <TableOfContents items={toc} />
 
         <div className="prose">
-          <MotionHeading as="h2">Best Mobile Store in Jawahar Colony, Faridabad चुनते समय Service के बारे में क्या पूछें?</MotionHeading>
+          <MotionHeading as="h2">नया Phone लेते समय क्या पूछें?</MotionHeading>
           <p>
             Phone बदलने से पहले दो बातें पूछ लीजिए। पुराने Phone से Photos और WhatsApp chats नए में लाने में कौन मदद करेगा?
             बाद में Camera या charging में दिक्कत आए तो दुकान पर बात करें या सीधे brand के Service Centre जाएँ?
@@ -70,6 +71,14 @@ export default function AfterSalesSupport() {
               <strong>Accessories</strong> लेते समय screen guard, tempered glass या cover की fitting दुकान पर ही जाँच लीजिए। हमारी team इसमें मदद करेगी।
             </li>
           </ul>
+
+          <MotionHeading as="h2" id="delivery">बड़े सामान की Delivery कैसे तय करें?</MotionHeading>
+          <p>
+            TV, Fridge या AC घर मँगवाना हो तो ख़रीदने से पहले दुकान पर हमारी team से बात कीजिए।
+            दुकान पर payment होने के बाद आपसी सहमति से हम{" "}
+            <Link href="/terms#delivery">Delivery का इंतज़ाम</Link> कर सकते हैं।
+            Installation के लिए अपने brand से संपर्क कीजिए।
+          </p>
 
           <MotionHeading as="h2" id="warranty">Warranty के लिए Service Centre कब जाएँ?</MotionHeading>
           <p><strong>Second-hand Phone पर कोई guarantee या warranty नहीं मिलती।</strong>{" "}ख़रीदने से पहले दुकान पर <Link href="/returns#used-phones">Phone की पूरी जाँच कर लीजिए</Link>।</p>
