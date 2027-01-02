@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
    * दोबारा बनवाने का कोई फ़ायदा नहीं। यह list सिर्फ़ इसलिए है कि Next.js
    * इन पतों को पहचान ले।
    */
-  images: {
+  images: preview ? { unoptimized: true } : {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**", search: "" },
       { protocol: "https", hostname: "**.cdninstagram.com" },
@@ -56,8 +56,23 @@ const nextConfig: NextConfig = {
    * `public/showcase/assets/` में ही हैं, इसलिए उनके पते नहीं बदले।
    */
   ...(preview
-    ? { output: "export" as const, images: { unoptimized: true }, trailingSlash: true }
-    : {}),
+    ? { output: "export" as const, trailingSlash: true }
+    : {
+        // Keep old bookmarks useful after retiring the music feature and its thumbnail.
+        async redirects() {
+          const cover = "/images/mobile-world-storefront-on-gurudwara-road-ja-a182b026.webp";
+          return [
+            { source: "/posts/mobile-world-faridabad-official-rap-song", destination: "/about", permanent: true },
+            { source: "/images/mobile-world-rap-OhNIewPYwuY.jpg", destination: cover, permanent: true },
+            {
+              source: "/_next/image",
+              has: [{ type: "query" as const, key: "url", value: "/images/mobile-world-rap-OhNIewPYwuY[.]jpg" }],
+              destination: cover,
+              permanent: true,
+            },
+          ];
+        },
+      }),
 };
 
 export default nextConfig;

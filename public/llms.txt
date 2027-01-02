@@ -7,7 +7,8 @@
 - Shop: MOBILE WORLD (registered: Aggarwal Kiryana And Communication)
 - Proprietor: Tarun Gupta
 - Address: shop no 3896/661, 29, Gurudwara Rd, Block F, Jawahar Colony, Faridabad, Haryana 121005
-- Phone / WhatsApp: 093152 12131
+- Phone: 093152 12131
+- WhatsApp: +91 99533 35535 (https://wa.me/919953335535)
 - Hours: 10:00–22:00 IST। हर महीने की आख़िरी तारीख़ को बंद।
 - परिवार का business 1973 में Aggarwal Kiryana Store से शुरू हुआ।
 
@@ -17,13 +18,14 @@ refrigerators, inverters & batteries, audio & wearables, kitchen appliances,
 accessories — सब पक्के GST bill के साथ। Mobile repairing, पुराने phone का
 exchange, EMI (paper finance और card दोनों) और सामान लेने के बाद की मदद (data transfer, settings, guidance)।
 
-## क्या नहीं करते
+## खरीदारी, Delivery और सेवाएँ
 - Installation नहीं करते — AC/TV लगाने का काम दुकान नहीं करती।
-- खरीदारी दुकान पर ही होती है। सामान दुकान से ही ले जाएँ।
+- खरीदारी और payment दुकान पर ही होते हैं। Website पर online order या payment नहीं लेते।
+- TV, Fridge या AC जैसे बड़े सामान की Delivery का इंतज़ाम दुकान पर payment के बाद आपसी सहमति से कर सकते हैं। विवरण /terms#delivery पर है।
 - सेकंड हैंड फ़ोन पर कोई गारंटी या वारंटी नहीं मिलती। दुकान पर तसल्ली से जाँचकर ही खरीदें।
 - नए सामान पर वारंटी ब्रांड और मॉडल की शर्तों के अनुसार है। पुराने laptop के लिए अलग से जाँचें।
 - Camera और lens नहीं बेचते।
-- Website पर कोई दाम नहीं लिखा जाता — दाम रोज़ बदलते हैं, counter पर तय होते हैं।
+- Website पर दुकान के selling prices नहीं दिखाए जाते। दाम और stock दुकान से पूछें।
 
 ## Pages
 - /: दुकान की झलक

@@ -27,13 +27,9 @@ export type Address = {
 export type Phone = {
   /** Screen पर दिखाने के लिए — "093152 12131" */
   display: string;
-  /**
-   * Tarun Gupta जी का सीधा नंबर — सिर्फ़ शिकायत (grievance) के लिए।
-   *
-   * ⚠️ यह दुकान का आम नंबर **नहीं** है। ग्राहक को हमेशा ऊपर वाला
-   * `display` नंबर ही दिखाइए। यह सिर्फ़ Contact page के grievance
-   * वाले हिस्से में आता है (owner, 1 Sep 2026)।
-   */
+  /** Google Profile में Chat और मुख्य Call के लिए अलग नंबर हैं। */
+  whatsappDisplay: string;
+  /** Tarun Gupta जी के पास शिकायत के लिए सीधा Call भी इसी WhatsApp नंबर पर जाता है। */
   grievanceDisplay: string;
   grievanceTel: string;
   /** Call button के लिए — <a href={shop.phone.tel}> */
@@ -256,14 +252,14 @@ export const shop: Shop = {
     country: "IN",
   },
 
-  // तीनों एक ही नंबर के अलग-अलग रूप हैं: 093152 12131
-  // (owner ने 24 Aug 2026 को confirm किया — यही चालू नंबर है)
+  // Google Business Profile के Call और WhatsApp Chat, 2 जनवरी 2027।
   phone: {
     display: "093152 12131",
     tel: "tel:+919315212131",
     grievanceDisplay: "+91 99533 35535",
     grievanceTel: "tel:+919953335535",
-    whatsapp: "https://wa.me/919315212131",
+    whatsappDisplay: "+91 99533 35535",
+    whatsapp: "https://wa.me/919953335535",
   },
 
   social: {

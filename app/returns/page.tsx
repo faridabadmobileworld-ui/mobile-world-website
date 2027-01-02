@@ -75,7 +75,7 @@ export default function Returns() {
 
         <MotionHeading as="h1" style={{ fontSize: "clamp(1.4rem,4vw,2rem)", fontWeight: 800,
                      letterSpacing: "-.03em", margin: "0 0 10px" }}>
-          Return, Refund और Exchange — साफ़ बात, पक्का भरोसा 🤝
+          Return, Refund और Exchange के नियम
         </MotionHeading>
         <TableOfContents items={toc} />
 
@@ -86,9 +86,9 @@ export default function Returns() {
             लागू warranty और वापसी की शर्तें खरीदने से पहले पूछिए।
           </p>
           <p>
-            नए इलेक्ट्रॉनिक सामान की वापसी और उसे बदलने के नियम सख़्त होते हैं — वो brand बनाती है,
-            दुकान नहीं। इसलिए हम शुरू में ही सब साफ़ लिख देते हैं, ताकि बाद में किसी
-            को कोई हैरानी न हो।
+            नया सामान ख़रीदने से पहले अपने model की वापसी और replacement की शर्तें हमारी team से समझ लीजिए।
+            अगर TV, Fridge या AC घर मँगवाना है, तो दुकान पर payment करने से पहले{" "}
+            <Link href="/terms#delivery">Delivery की व्यवस्था</Link> भी तय कर लीजिए।
           </p>
         </div>
       </section>
@@ -178,7 +178,7 @@ export default function Returns() {
             वहीं पूछ लीजिए — बाद में परेशान होने से यह हमेशा अच्छा है।
           </p>
           <p>
-            इन नियमों को लेकर कुछ भी पूछना हो, तो सीधे बात कर लीजिए:
+            इन नियमों के बारे में कोई सवाल हो तो हमसे सीधे बात कीजिए।
           </p>
 
           <div className="btns" style={{ marginTop: 14 }}>

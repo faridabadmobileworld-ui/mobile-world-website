@@ -40,10 +40,11 @@ export default function Contact() {
 
         <div className="prose" style={{ marginBottom: 18 }}>
           <p>
-            अपनी पसंद का model, रंग और storage बताने के लिए दुकान के नंबर{" "}
-            <a href={whatsappGeneral} target="_blank" rel="noopener noreferrer">{shop.phone.display}</a>{" "}
-            पर WhatsApp कीजिए। हम बता देंगे कि वह variant दुकान पर है या नहीं। शिकायत के लिए <a href="#grievance">{shop.owner} जी का सीधा नंबर</a> नीचे है।
+            अपनी पसंद का model, रंग और storage हमें{" "}
+            <a href={whatsappGeneral} target="_blank" rel="noopener noreferrer">{shop.phone.whatsappDisplay}</a>{" "}
+            पर WhatsApp कीजिए। हम उस variant का stock बता देंगे। बात करने के लिए <a href={shop.phone.tel}>{shop.phone.display}</a> पर Call कीजिए। शिकायत के लिए <a href="#grievance">{shop.owner} जी का सीधा नंबर</a> नीचे है।
           </p>
+          <p>हमारी एक ही दुकान है, जवाहर कॉलोनी, फ़रीदाबाद में। Website पर products देखिए और उनकी तुलना कीजिए। ख़रीदारी और payment दुकान पर ही होते हैं। बड़े सामान की <a href="/terms#delivery">Delivery की जानकारी यहाँ देखें</a>।</p>
         </div>
 
         <div className="cband rv in" id="abhi-baat">
@@ -55,7 +56,7 @@ export default function Contact() {
           </p>
           <div className="btns" style={{ justifyContent: "center" }}>
             <a className="btn btn-w" href={whatsappGeneral} target="_blank" rel="noopener">
-              <IconWhatsApp /> WhatsApp पर पूछिए
+              <IconWhatsApp /> WhatsApp {shop.phone.whatsappDisplay}
             </a>
             <a className="btn btn-d" href={shop.phone.tel}><IconPhone /> {shop.phone.display}</a>
             <a className="btn btn-o" href={shop.social.googleMaps} target="_blank" rel="noopener">
@@ -158,7 +159,7 @@ export default function Contact() {
           </div>
           <div>
             <dt>दुकान का WhatsApp</dt>
-            <dd><a href={whatsappGeneral} target="_blank" rel="noopener noreferrer">{shop.phone.display}</a></dd>
+            <dd><a href={whatsappGeneral} target="_blank" rel="noopener noreferrer">{shop.phone.whatsappDisplay}</a></dd>
           </div>
           <div>
             <dt>दुकान की Timing</dt>

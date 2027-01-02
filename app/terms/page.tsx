@@ -13,12 +13,13 @@ export const metadata: Metadata = withSocialMetadata({
   title: "Terms & Conditions — दुकान के नियम",
   description:
     `${shop.name} ${shop.address.locality} के नियम और शर्तें — bill, brand ` +
-    `warranty, Second-hand Phone, exchange और खुलने के समय की जानकारी।`,
+    `warranty, Second-hand Phone, exchange और बड़े सामान की Delivery की जानकारी।`,
   alternates: { canonical: "/terms" },
 });
 
 const toc: TocItem[] = [
-  { id: "website", label: "Website और दुकान पर खरीदारी" },
+  { id: "website", label: "दुकान पर ख़रीदारी" },
+  { id: "delivery", label: "बड़े सामान की Delivery" },
   { id: "issued-codes", label: "पहले जारी कूपन" },
   { id: "price", label: "दाम, offer और stock" },
   { id: "bill", label: "पक्का bill और genuine सामान" },
@@ -39,26 +40,27 @@ export default function Terms() {
       <section className="sec">
         <MotionHeading as="h1" style={{ fontSize: "clamp(1.4rem,4vw,2rem)", fontWeight: 800,
                      letterSpacing: "-.03em", margin: "0 0 10px" }}>
-          Terms &amp; Conditions — हमारे नियम, आपका और हमारा साफ़ रिश्ता 📜
+          Terms &amp; Conditions — दुकान पर ख़रीदारी के नियम
         </MotionHeading>
         <TableOfContents items={toc} />
 
         <div className="prose">
           <p>
-            {shop.name} ({shop.address.locality}, {shop.address.city}) की website पर
-            आपका स्वागत है।
-          </p>
-          <p>
-            दुकान पर आने से पहले कृपया ये नियम और शर्तें एक बार पढ़ लीजिए। यहाँ हमारे
-            काम करने का तरीक़ा, नियम और आपकी ज़िम्मेदारियाँ — सब साफ़-साफ़ लिखी हैं।
+            {shop.name} की एक ही दुकान है। आप हमें {shop.address.road}, {shop.address.locality}, {shop.address.city} में मिलेंगे।
+            {" "}<Link href="/visit">दुकान का रास्ता देखिए</Link>।
           </p>
         </div>
       </section>
 
       <section className="sec">
         <div className="prose">
-          <MotionHeading as="h2" id="website">1. Website और दुकान पर खरीदारी</MotionHeading>
-          <p>Website पर product की specifications, colours और variants देख सकते हैं और models की तुलना कर सकते हैं। खरीदारी सिर्फ़ <Link href="/visit">दुकान पर</Link> होती है। अपना सामान यहीं जाँचकर साथ ले जाइए। वेबसाइट पर ऑनलाइन ऑर्डर नहीं लिए जाते। आने से पहले दाम और stock पूछने के लिए <a href={shop.phone.tel}>{shop.phone.display}</a> पर बात कीजिए।</p>
+          <MotionHeading as="h2" id="website">1. ख़रीदारी कहाँ और कैसे होती है?</MotionHeading>
+          <p>Website पर अलग-अलग models के features, रंग और variants की तुलना कर सकते हैं। हम यहाँ दाम नहीं दिखाते और online order या payment नहीं लेते।</p>
+          <p>ख़रीदारी और payment सिर्फ़ दुकान पर होते हैं। आने से पहले दाम और stock जानने के लिए <a href={shop.phone.tel}>{shop.phone.display}</a> पर Call कीजिए या <a href={shop.phone.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp पर model भेजिए</a>।</p>
+
+          <MotionHeading as="h2" id="delivery">TV, Fridge या AC की Delivery कैसे होगी?</MotionHeading>
+          <p>अगर आप TV, Fridge या AC जैसा बड़ा सामान घर मँगवाना चाहते हैं, तो ख़रीदने से पहले हमारी team से पता, समय और किसी भी लागू ख़र्च के बारे में बात कर लीजिए।</p>
+          <p>दुकान पर payment होने के बाद आपसी सहमति से हम Delivery का इंतज़ाम कर सकते हैं। दुकान की ओर से installation की सुविधा नहीं है।</p>
 
           <MotionHeading as="h2" id="issued-codes">पहले जारी कूपन</MotionHeading>
           <p>यह योजना समाप्त हो गई है। पहले जारी वैध कूपन पर उसकी मूल शर्तें और लाभ बरक़रार हैं। कूपन और उससे जुड़ा mobile number लेकर दुकान पर आइए।</p>
@@ -218,10 +220,11 @@ export default function Terms() {
           </p>
           <p>
             <strong>Proprietor:</strong> {shop.owner}<br />
-            <strong>Call / WhatsApp:</strong>{" "}
+            <strong>Call</strong>{" "}
             <a href={shop.phone.tel} style={{ color: "var(--brand)", fontWeight: 700 }}>
               {shop.phone.display}
-            </a><br />
+            </a>{" · "}
+            <a href={shop.phone.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp पर पूछिए</a><br />
             <strong>पता:</strong> {fullAddress}
           </p>
         </div>

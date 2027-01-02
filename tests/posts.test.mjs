@@ -51,16 +51,19 @@ const launches = [
 ];
 const misleading = /pre-booking खुली है|pre-bookings भी अभी|sale शुरू हो चुकी|sale खुलेगी|variant pre-book कीजिए|live demo दुकान पर उपलब्ध|sale offer भी जानिए|pre-booking benefits भी देखिए|₹17 Customer Processing Fee<\/strong> का offer है/i;
 
-test('Family history is separate from the store founding date and the rap opens on YouTube', async () => {
-  campaigns = defaultCampaigns();
-  const { officialRapUrl, slides } = load('data/content');
-  assert.equal(officialRapUrl, 'https://www.youtube.com/watch?v=OhNIewPYwuY');
+test('Family history stays visible without the retired music feature or the disputed opening year', async () => {
   const slug = 'mobile-world-faridabad-official-rap-song';
-  const html = await render(slug);
-  assert.ok(html.includes('href="' + officialRapUrl + '"'));
-  assert.match(html, /1973[\s\S]*1996[\s\S]*2006/);
-  assert.doesNotMatch(html, /<iframe|2016|2018/);
-  assert.doesNotMatch(JSON.stringify([slides, livePosts(), await article.generateMetadata(params(slug))]), /2016|2018/);
+  const { slides } = load('data/content');
+  const { legacy } = load('data/shop');
+  assert.deepEqual(legacy.map(row => row.year), ['1973', '1996', '2006', 'आज']);
+  assert.ok(!article.generateStaticParams().some(item => item.slug === slug));
+  assert.deepEqual(await article.generateMetadata(params(slug)), {});
+  await assert.rejects(render(slug), /Not found/);
+  const retired = /2016|२०१६|2018|OhNIewPYwuY|officialRapUrl|rapCover|mobile-world-rap|official-rap-song/;
+  assert.doesNotMatch(JSON.stringify([slides, livePosts(), legacy]), retired);
+  for (const file of ['app/page.tsx', 'app/about/page.tsx', 'app/posts/[slug]/page.tsx', 'components/Journey.tsx']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(root, file), 'utf8'), retired);
+  }
 });
 
 test('Launch archives retain their URLs, dates, dated cards and WhatsApp shares', async () => {

@@ -21,7 +21,7 @@ import priceGuide from "@/components/PriceStory.module.css";
 import { StorageCalculator } from "@/components/StorageCalculator";
 import { TableOfContents, type TocItem } from "@/components/TableOfContents";
 import { publishedPosts } from "@/data/editorial";
-import { publishTimeLabel, officialRapUrl, rapCover } from "@/data/content";
+import { publishTimeLabel } from "@/data/content";
 import { modelEnquiry } from "@/data/phoneLaunchPosts";
 import { jsonLdScript } from "@/data/schema";
 import { IconWhatsApp, IconPhone, IconCal, IconClock, IconList } from "@/components/Icons";
@@ -190,10 +190,6 @@ export default async function PostPage({ params }: Params) {
             ) : preview ? <preview.Viewer id={preview.id} /> : <div className={post.heroVideo ? "rmedia rmedia-video" : "rmedia"}>
               {slug === iphoneOffer.slug ? (
                 <GiftMotion alt={post.alt} active={offerPhase(new Date().getTime()) === "active"} />
-              ) : post.image === rapCover ? (
-                <a className="rap-video" href={officialRapUrl} target="_blank" rel="noopener noreferrer" aria-label="Mobile World का Official Rap YouTube पर चलाएँ">
-                  <Image className="ph-img" src={post.image} alt={post.alt} width={post.imageW} height={post.imageH} preload sizes="(max-width:900px) 100vw, 900px" />
-                </a>
               ) : post.gallery ? <div className="official-phone-gallery">{post.gallery.map((photo) => <Image key={photo.src} src={photo.src} alt={photo.alt} width={277} height={760} sizes="(max-width:767px) 27vw, 200px" preload />)}</div> : post.heroVideo ? (
                 /* ⚠️ यह जान-बूझकर एक client component है। सीधा
                    `<video autoPlay>` लिखने पर browser `preload="none"` को
