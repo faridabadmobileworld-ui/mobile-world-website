@@ -18,8 +18,8 @@ export const metadata: Metadata = withSocialMetadata({
 });
 
 const toc: TocItem[] = [
-  { id: "collect", label: "हम कौन सी information collect करते हैं?" },
-  { id: "use", label: "हम आपके data का use कैसे करते हैं?" },
+  { id: "collect", label: "हम कौन सी जानकारी लेते हैं?" },
+  { id: "use", label: "हम आपकी जानकारी कैसे इस्तेमाल करते हैं?" },
   { id: "security", label: "Data protection और security" },
   { id: "cookies", label: "Cookies और tracking" },
   { id: "issued-codes", label: "पहले जारी कूपन का रिकॉर्ड" },
@@ -38,7 +38,7 @@ export default function Privacy() {
       <section className="sec">
         <MotionHeading as="h1" style={{ fontSize: "clamp(1.4rem,4vw,2rem)", fontWeight: 800,
                      letterSpacing: "-.03em", margin: "0 0 10px" }}>
-          Privacy Policy — आपका data, हमारा पारिवारिक भरोसा 🔒
+          Privacy Policy — हम आपकी जानकारी कैसे सँभालते हैं?
         </MotionHeading>
         <TableOfContents items={toc} />
 
@@ -61,9 +61,10 @@ export default function Privacy() {
 
       <section className="sec">
         <div className="prose">
-          <MotionHeading as="h2" id="collect">1. हम कौन सी information collect करते हैं?</MotionHeading>
+          <MotionHeading as="h2" id="collect">1. हम कौन सी जानकारी लेते हैं?</MotionHeading>
           <p>
-            Account बनाए बिना website देख सकते हैं। Website पर कुछ ढूँढ़ते हैं तो उस search में से सिर्फ़ पहचाने गए shopping terms ही analytics में दर्ज होते हैं।
+            आप बिना account बनाए website देख सकते हैं। हम website पर online order या payment नहीं लेते।
+            आपकी search में से सिर्फ़ पहचाने गए shopping terms ही analytics में दर्ज होते हैं।
           </p>
           <p>दुकान पर खरीदारी या हमसे संपर्क करने पर ज़रूरत के अनुसार हम यह जानकारी इस्तेमाल करते हैं।</p>
           <ul>
@@ -81,37 +82,36 @@ export default function Privacy() {
               <strong>Bill का record</strong> — कुछ ख़रीदने पर GST bill और brand
               warranty के लिए जो जानकारी क़ानूनन ज़रूरी होती है।
             </li>
+            <li>
+              <strong>Delivery का पता और संपर्क नंबर</strong> — अगर आप दुकान पर बड़ा सामान ख़रीदते हैं और
+              हमसे <Link href="/terms#delivery">Delivery का इंतज़ाम</Link> करने के लिए कहते हैं।
+            </li>
           </ul>
 
-          <MotionHeading as="h2" id="use">2. हम आपके data का use कैसे करते हैं?</MotionHeading>
-          <p>
-            आपकी दी हुई जानकारी सिर्फ़ आपकी ही मदद के लिए इस्तेमाल होती है:
-          </p>
+          <MotionHeading as="h2" id="use">2. हम आपकी जानकारी कैसे इस्तेमाल करते हैं?</MotionHeading>
           <ul>
             <li>आपके WhatsApp message या call का जवाब देने के लिए।</li>
             <li>Stock है या नहीं, यह बताने के लिए।</li>
             <li>Repairing या सामान लेने के बाद की मदद में आपसे बात करने के लिए।</li>
             <li>GST bill और warranty का record रखने के लिए।</li>
+            <li>आपकी सहमति से दुकान पर payment के बाद बड़े सामान की Delivery का इंतज़ाम करने के लिए।</li>
             <li>पहले जारी कूपन की जाँच करने और दोबारा इस्तेमाल रोकने के लिए।</li>
           </ul>
 
           <MotionHeading as="h2" id="security">3. Data protection और security</MotionHeading>
-          <p>हम आपकी जानकारी की हिफ़ाज़त को सबसे ऊपर रखते हैं।</p>
           <p>
-            आपका mobile number, WhatsApp chat या कोई भी personal जानकारी किसी
-            third-party marketing company को <strong>न बेची जाती है, न share की
-            जाती है</strong>। वो सिर्फ़ हमारी अपनी team तक सीमित रहती है।
+            हम आपका mobile number, WhatsApp chat या दूसरी निजी जानकारी किसी marketing company को बेचते या उसके साथ share नहीं करते।
           </p>
           <p>
-            ध्यान रहे — WhatsApp और phone call उनकी अपनी apps हैं। वहाँ भेजे गए
-            message उनकी अपनी terms के हिसाब से चलते हैं।
+            WhatsApp पर बात करते समय उस सेवा की अपनी शर्तें लागू होती हैं।
+            किसी भी message में अपना password, OTP या UPI PIN न भेजें।
           </p>
 
           <MotionHeading as="h2" id="cookies">4. Cookies और website analytics</MotionHeading>
           <p>पहले से रखी गई पसंद या पुरानी request की रसीद इस browser की local storage में हो सकती है। Browser का site data साफ़ करने पर यह local copy भी हट जाती है।</p>
           <p>Website को बेहतर बनाने के लिए public pages की visits, contact-button clicks, product interactions, scroll और active screen time दर्ज होते हैं। Random browser और session IDs को server पर keyed hash में बदलकर private storage में रखा जाता है। यह customer की पहचान नहीं बताता।</p>
           <p>Analytics में नाम, phone number, password, WhatsApp messages या form का पूरा text record नहीं होता। Search में केवल पहचाने गए shopping terms आते हैं। Referrer, campaign, device type और approximate country भी report में आ सकते हैं। Call/WhatsApp click से वास्तविक बातचीत की पुष्टि नहीं होती।</p>
-          <p>Browser ID अधिकतम 90 दिन और session 30 मिनट की inactivity तक चलता है। Detailed reports पिछले 90 दिनों की हैं; पुराने server records owner dashboard की अगली maintenance पर हटाए जाते हैं। Hosting provider संचालन और सुरक्षा के request logs अलग रख सकता है।</p>
+          <p>Browser ID अधिकतम 90 दिन और session 30 मिनट की inactivity तक चलता है। Detailed reports पिछले 90 दिनों की हैं। पुराने server records owner dashboard की अगली maintenance पर हटाए जाते हैं। Hosting provider संचालन और सुरक्षा के request logs अलग रख सकता है।</p>
           <p>Analytics owner login के पीछे है। Browser का Do Not Track और Global Privacy Control माना जाता है। नीचे analytics बंद कर सकते हैं। Owner login के लिए सुरक्षित session cookie इस्तेमाल होती है।</p>
           <AnalyticsPrivacy />
 
@@ -133,7 +133,7 @@ export default function Privacy() {
             {" "}<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google की Privacy Policy पढ़ें</a>।
           </p>
           <p>
-            उदाहरण के लिए, Home पर हमारा Rap सुनने के लिए आप YouTube का link खोलते हैं।
+            Website के नीचे YouTube का link खोलने पर आप हमारे channel पर जाते हैं।
             Instagram पर हमारी photos देखने के लिए भी आप सीधे हमारे profile पर जाते हैं।
           </p>
           <p>
@@ -144,7 +144,7 @@ export default function Privacy() {
           <MotionHeading as="h2" id="rights">6. आपके अधिकार</MotionHeading>
           <p>
             भारत के <strong>Digital Personal Data Protection Act, 2023</strong> के
-            तहत आपकी जानकारी पर आपके कुछ अधिकार हैं। हम उन्हें पूरा मानते हैं:
+            तहत आपकी जानकारी पर आपके कुछ अधिकार हैं। हम उनका सम्मान करते हैं।
           </p>
           <ul>
             <li>
@@ -221,14 +221,15 @@ export default function Privacy() {
           <p>
             आपकी privacy या data को लेकर कोई सवाल हो, या आप जानना चाहें कि हमारे पास
             आपकी कौन सी जानकारी है — उसे ठीक करवाना हो या हटवाना हो — तो बेझिझक
-            संपर्क कीजिए:
+            संपर्क कीजिए।
           </p>
           <p>
             <strong>Proprietor:</strong> {shop.owner}<br />
-            <strong>Call / WhatsApp:</strong>{" "}
+            <strong>Call</strong>{" "}
             <a href={shop.phone.tel} style={{ color: "var(--brand)", fontWeight: 700 }}>
               {shop.phone.display}
-            </a><br />
+            </a>{" · "}
+            <a href={shop.phone.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp पर पूछिए</a><br />
             <strong>पता:</strong> {fullAddress}
           </p>
           <p>
@@ -240,7 +241,7 @@ export default function Privacy() {
             पर दिया गया है।
           </p>
           <p style={{ color: "var(--ink-3)", fontSize: "13px" }}>
-            आख़िरी update <time dateTime="2026-12-29">29 दिसंबर 2026</time>
+            आख़िरी update <time dateTime="2027-01-02">2 जनवरी 2027</time>
           </p>
         </div>
       </section>
