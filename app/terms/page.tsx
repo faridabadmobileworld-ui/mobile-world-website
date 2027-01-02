@@ -13,13 +13,13 @@ export const metadata: Metadata = withSocialMetadata({
   title: "Terms & Conditions — दुकान के नियम",
   description:
     `${shop.name} ${shop.address.locality} के नियम और शर्तें — bill, brand ` +
-    `warranty, Second-hand Phone, exchange और बड़े सामान की Delivery की जानकारी।`,
+    `warranty, Second-hand Phone और exchange की जानकारी। सामान दुकान से लीजिए। फ़िलहाल Delivery उपलब्ध नहीं है।`,
   alternates: { canonical: "/terms" },
 });
 
 const toc: TocItem[] = [
   { id: "website", label: "दुकान पर ख़रीदारी" },
-  { id: "delivery", label: "बड़े सामान की Delivery" },
+  { id: "delivery", label: "दुकान से सामान लें · No Delivery" },
   { id: "issued-codes", label: "पहले जारी कूपन" },
   { id: "price", label: "दाम, offer और stock" },
   { id: "bill", label: "पक्का bill और genuine सामान" },
@@ -58,9 +58,9 @@ export default function Terms() {
           <p>Website पर अलग-अलग models के features, रंग और variants की तुलना कर सकते हैं। हम यहाँ दाम नहीं दिखाते और online order या payment नहीं लेते।</p>
           <p>ख़रीदारी और payment सिर्फ़ दुकान पर होते हैं। आने से पहले दाम और stock जानने के लिए <a href={shop.phone.tel}>{shop.phone.display}</a> पर Call कीजिए या <a href={shop.phone.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp पर model भेजिए</a>।</p>
 
-          <MotionHeading as="h2" id="delivery">TV, Fridge या AC की Delivery कैसे होगी?</MotionHeading>
-          <p>अगर आप TV, Fridge या AC जैसा बड़ा सामान घर मँगवाना चाहते हैं, तो ख़रीदने से पहले हमारी team से पता, समय और किसी भी लागू ख़र्च के बारे में बात कर लीजिए।</p>
-          <p>दुकान पर payment होने के बाद आपसी सहमति से हम Delivery का इंतज़ाम कर सकते हैं। दुकान की ओर से installation की सुविधा नहीं है।</p>
+          <MotionHeading as="h2" id="delivery">दुकान से सामान लें · No Delivery</MotionHeading>
+          <p>फ़िलहाल हम Home Delivery नहीं करते। ख़रीदारी और payment के बाद अपना सामान दुकान से ही ले जाइए।</p>
+          <p>TV, Fridge या AC ख़रीदने से पहले डिब्बे का आकार पूछ लीजिए, ताकि आप सामान ले जाने के लिए सही गाड़ी चुन सकें। दुकान की ओर से installation की सुविधा नहीं है।</p>
 
           <MotionHeading as="h2" id="issued-codes">पहले जारी कूपन</MotionHeading>
           <p>यह योजना समाप्त हो गई है। पहले जारी वैध कूपन पर उसकी मूल शर्तें और लाभ बरक़रार हैं। कूपन और उससे जुड़ा mobile number लेकर दुकान पर आइए।</p>
