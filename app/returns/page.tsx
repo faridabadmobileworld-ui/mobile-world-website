@@ -87,8 +87,8 @@ export default function Returns() {
           </p>
           <p>
             नया सामान ख़रीदने से पहले अपने model की वापसी और replacement की शर्तें हमारी team से समझ लीजिए।
-            अगर TV, Fridge या AC घर मँगवाना है, तो दुकान पर payment करने से पहले{" "}
-            <Link href="/terms#delivery">Delivery की व्यवस्था</Link> भी तय कर लीजिए।
+            फ़िलहाल Home Delivery उपलब्ध नहीं है।{" "}
+            <Link href="/terms#delivery">दुकान से सामान ले जाते समय</Link> अपना model और bill मिला लीजिए।
           </p>
         </div>
       </section>
